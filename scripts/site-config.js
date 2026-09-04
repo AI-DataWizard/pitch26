@@ -16,7 +16,7 @@
    works under ANY repo name even before this file is edited.
    ───────────────────────────────────────────────────────────── */
 window.P26_CONFIG = {
-  siteBase: "",
+  siteBase: "/pitch26/",
   productionDomain: "https://pitch26.com",
 };
 
