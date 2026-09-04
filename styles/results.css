@@ -312,6 +312,7 @@
   font-weight: 600;
   font-size: var(--font-size-body);
   color: var(--true-white);
+  min-width: 0;
 }
 .latest-result-team img {
   width: 20px;
@@ -1098,11 +1099,13 @@
   display: flex;
   align-items: center;
   gap: var(--space-sm);
+  min-width: 0;
 }
 .group-match-team {
   display: flex;
   align-items: center;
   gap: 6px;
+  min-width: 0;
 }
 .group-match-team img {
   width: 20px;
@@ -1295,6 +1298,7 @@
 }
 .ranking-info {
   flex-grow: 1;
+  min-width: 0;
 }
 .ranking-name {
   font-family: var(--font-heading);
@@ -4577,6 +4581,34 @@
   .md-h2h-result,
   .md-h2h-winner {
     flex: 0 0 auto;
+  }
+}
+
+/* RESULTS INDEX — NARROW MOBILE FIXES (<480px) */
+@media (max-width: 480px) {
+  .latest-result-card {
+    padding: var(--space-md);
+  }
+  .latest-result-teams {
+    gap: var(--space-sm);
+  }
+  .latest-result-score {
+    padding: 6px 12px;
+  }
+  .group-match {
+    gap: var(--space-sm);
+    padding: var(--space-sm);
+  }
+  .group-match-date,
+  .group-match-score {
+    white-space: nowrap;
+  }
+  .ranking-row {
+    gap: var(--space-sm);
+    padding: var(--space-md);
+  }
+  .ranking-stat-label {
+    font-size: 9px;
   }
 }
 

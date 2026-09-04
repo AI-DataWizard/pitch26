@@ -7,7 +7,7 @@
       "question": "Which country won the 2026 FIFA World Cup?",
       "options": ["Argentina", "Spain", "France", "England"],
       "correct_index": 1,
-      "explanation": "Spain defeated Argentina 1-0 in extra time to win their second World Cup title."
+      "explanation": "Spain defeated Argentina 1-0 in the final to win their second World Cup title."
     },
     {
       "id": "trivia_002",
@@ -74,9 +74,9 @@
       "category": "Tournament History",
       "difficulty": "medium",
       "question": "How many total matches were played at the 2026 World Cup?",
-      "options": ["64", "80", "108", "128"],
+      "options": ["64", "80", "104", "128"],
       "correct_index": 2,
-      "explanation": "The expanded format brought the total to 108 matches, up from 64 in the 32-team format."
+      "explanation": "The expanded format brought the total to 104 matches, up from 64 in the 32-team format."
     },
     {
       "id": "trivia_008",
@@ -127,7 +127,7 @@
         "Spain 3-1 Argentina"
       ],
       "correct_index": 1,
-      "explanation": "Spain won 1-0 in extra time, with Ferran Torres scoring the only goal in the 106th minute against Argentina."
+      "explanation": "Spain won 1-0, with Mikel Oyarzabal scoring the only goal of the final against Argentina."
     },
     {
       "id": "trivia_012",
@@ -150,7 +150,7 @@
       "question": "How many goals were scored in total at the 2026 World Cup?",
       "options": ["172", "248", "308", "352"],
       "correct_index": 2,
-      "explanation": "308 goals were scored across 108 matches, setting a new World Cup record for most goals in a tournament."
+      "explanation": "308 goals were scored across 104 matches, setting a new World Cup record for most goals in a tournament."
     },
     {
       "id": "trivia_014",
@@ -158,8 +158,8 @@
       "difficulty": "hard",
       "question": "What was the total attendance figure for the 2026 World Cup?",
       "options": ["3.4 million", "4.6 million", "5.4 million", "6.8 million"],
-      "correct_index": 3,
-      "explanation": "Total attendance was 6,810,966 fans across 108 matches — an average of over 63,000 per game."
+      "correct_index": 2,
+      "explanation": "Total attendance was 5,408,000 fans across 104 matches — an average of 52,000 per game."
     },
     {
       "id": "trivia_015",
@@ -388,7 +388,7 @@
       "question": "Which nation did Spain beat in the quarter-finals?",
       "options": ["France", "Belgium", "Portugal", "Morocco"],
       "correct_index": 1,
-      "explanation": "Spain beat Belgium 2-1 in the quarter-finals."
+      "explanation": "Spain beat Belgium 2-1 after extra time in the quarter-finals."
     },
     {
       "id": "trivia_036",
@@ -454,14 +454,9 @@
       "category": "Players & Performances",
       "difficulty": "easy",
       "question": "Who scored the winning goal in the 2026 World Cup final?",
-      "options": [
-        "Lamine Yamal",
-        "Mikel Oyarzabal",
-        "Ferran Torres",
-        "Álvaro Morata"
-      ],
-      "correct_index": 2,
-      "explanation": "Ferran Torres scored the only goal in extra time (106th minute) to give Spain a 1-0 victory over Argentina in the final."
+      "options": ["Lamine Yamal", "Mikel Oyarzabal", "Rodri", "Álvaro Morata"],
+      "correct_index": 1,
+      "explanation": "Oyarzabal's 38th-minute goal gave Spain a 1-0 victory over Argentina in the final."
     },
     {
       "id": "trivia_043",
@@ -539,8 +534,8 @@
         "Torres and Rodri",
         "Oyarzabal and Porro"
       ],
-      "correct_index": 3,
-      "explanation": "Mikel Oyarzabal scored a penalty in the 22nd minute and Pedro Porro added a second in the 58th as Spain beat France 2-0 in Dallas."
+      "correct_index": 1,
+      "explanation": "Alejandro Grimaldo struck in the 4th minute and Gavi added a second in the 66th as Spain beat France 2-0 in Dallas."
     },
     {
       "id": "trivia_049",
@@ -558,7 +553,7 @@
       "question": "How many saves did Emiliano Martínez make in the 2026 World Cup final?",
       "options": ["3", "7", "11", "13"],
       "correct_index": 0,
-      "explanation": "Martínez made 3 saves in the final — Spain managed just 4 shots on target, one of which was the winning goal."
+      "explanation": "Martínez made 3 saves in the final — Spain managed just 4 shots on target, one of which was Oyarzabal's goal."
     },
     {
       "id": "trivia_051",
@@ -593,8 +588,8 @@
       "difficulty": "hard",
       "question": "How many goals did Jude Bellingham score at the 2026 World Cup?",
       "options": ["5", "6", "7", "8"],
-      "correct_index": 1,
-      "explanation": "Bellingham scored 6 goals for England, finishing fourth in the Golden Boot race."
+      "correct_index": 2,
+      "explanation": "Bellingham scored 7 goals for England, finishing tied for third in the Golden Boot race."
     },
     {
       "id": "trivia_055",
@@ -603,12 +598,12 @@
       "question": "Who scored Spain's winning goal in their quarter-final against Belgium?",
       "options": [
         "Mikel Oyarzabal",
-        "Mikel Merino",
+        "Ferran Torres",
         "Lamine Yamal",
         "Nico Williams"
       ],
       "correct_index": 1,
-      "explanation": "Álex Baena put Spain ahead in the 3rd minute, Dodi Lukebakio equalised before half-time, and Mikel Merino hit the 88th-minute winner in Inglewood."
+      "explanation": "Álex Baena put Spain ahead in the 3rd minute, Dodi Lukebakio equalised before half-time, and Ferran Torres hit the 83rd-minute winner in Inglewood."
     },
     {
       "id": "trivia_056",
@@ -642,10 +637,10 @@
       "id": "trivia_058",
       "category": "Players & Performances",
       "difficulty": "expert",
-      "question": "In which minute did Ferran Torres score the winning goal in the 2026 final?",
+      "question": "In which minute did Mikel Oyarzabal score the winning goal in the 2026 final?",
       "options": ["38th minute", "61st minute", "88th minute", "106th minute"],
-      "correct_index": 3,
-      "explanation": "Ferran Torres struck in the 106th minute — the only goal of the final against Argentina."
+      "correct_index": 0,
+      "explanation": "Oyarzabal struck in the 38th minute — the only goal of the final against Argentina."
     },
     {
       "id": "trivia_059",
@@ -714,7 +709,7 @@
         "Yes, and it went to penalties too"
       ],
       "correct_index": 1,
-      "explanation": "The final was decided in extra time, with Ferran Torres scoring in the 106th minute for a 1-0 Spain win."
+      "explanation": "The official record shows the final was decided in extra time, with Spain winning 1-0 against Argentina."
     },
     {
       "id": "trivia_065",
@@ -723,7 +718,7 @@
       "question": "In which city did Spain beat Portugal 1-0 in the Round of 16?",
       "options": ["Dallas", "Atlanta", "Boston", "Philadelphia"],
       "correct_index": 0,
-      "explanation": "Mikel Merino's 90th-minute goal gave Spain a 1-0 win over Portugal at the Dallas Stadium."
+      "explanation": "Yeremy Pino's 48th-minute goal gave Spain a 1-0 win over Portugal at the Dallas Stadium."
     },
     {
       "id": "trivia_066",
@@ -746,7 +741,7 @@
         "England 4-2 France"
       ],
       "correct_index": 1,
-      "explanation": "England defeated France 6-4 in a high-scoring third-place playoff, with Bukayo Saka scoring a hat-trick."
+      "explanation": "England defeated France 6-4 in a high-scoring third-place playoff, with France attempting a comeback in the second half."
     },
     {
       "id": "trivia_068",
@@ -782,13 +777,13 @@
       "difficulty": "medium",
       "question": "Who scored Spain's goals in their 3-0 Round of 32 win over Austria?",
       "options": [
-        "Oyarzabal (2) and Porro",
+        "Mikel Oyarzabal (all three)",
         "Torres, Yamal and Morata",
         "Oyarzabal, Porro and Yamal",
         "Baena, Torres and Rodri"
       ],
       "correct_index": 0,
-      "explanation": "Mikel Oyarzabal struck in the 36th and 89th minutes, and Pedro Porro added the third in the 66th minute."
+      "explanation": "Mikel Oyarzabal struck in the 2nd, 18th and 80th minutes — one of seven hat-tricks scored at the tournament."
     },
     {
       "id": "trivia_071",
@@ -816,7 +811,7 @@
         "Beat Spain 1-0 in the semifinal"
       ],
       "correct_index": 0,
-      "explanation": "Argentina beat England 2-1 in the semifinal, with Enzo Fernández and Lautaro Martínez scoring late."
+      "explanation": "Argentina beat England 2-1 in the semifinal, with Messi delivering a standout performance rated 9/10."
     },
     {
       "id": "trivia_073",
@@ -831,21 +826,21 @@
       "id": "trivia_074",
       "category": "Matches & Moments",
       "difficulty": "hard",
-      "question": "Which two players scored Switzerland's goals in their 2-0 Round of 32 win over Algeria?",
+      "question": "Who scored both of Switzerland's goals in their 2-0 Round of 32 win over Algeria?",
       "options": [
-        "Elvedi and Xhaka",
-        "Embolo and Ndoye",
-        "Embolo and Xhaka",
-        "Ndoye and Freuler"
+        "Nico Elvedi",
+        "Granit Xhaka",
+        "Breel Embolo",
+        "Remo Freuler"
       ],
-      "correct_index": 1,
-      "explanation": "Breel Embolo opened the scoring in the 10th minute and Dan Ndoye added a second in the 46th minute against Algeria in Kansas City."
+      "correct_index": 0,
+      "explanation": "Nico Elvedi struck in the 10th and 21st minutes against Algeria in Kansas City."
     },
     {
       "id": "trivia_075",
       "category": "Matches & Moments",
       "difficulty": "hard",
-      "question": "Which Round of 16 match was played in Vancouver, Canada?",
+      "question": "Which knockout match was played in Vancouver, Canada?",
       "options": [
         "Colombia vs Switzerland (Round of 16)",
         "Switzerland vs Algeria (Round of 32)",
@@ -853,7 +848,7 @@
         "England vs Norway (Quarter-final)"
       ],
       "correct_index": 0,
-      "explanation": "The Round of 16 match between Colombia and Switzerland was staged in Vancouver, ending 0-0 after extra time with Switzerland progressing 4-3 on penalties."
+      "explanation": "The only knockout match staged in Vancouver was Colombia vs Switzerland — 0-0 after extra time, with Switzerland progressing 4-3 on penalties."
     },
     {
       "id": "trivia_076",
@@ -899,7 +894,7 @@
         "Colombia vs Switzerland"
       ],
       "correct_index": 0,
-      "explanation": "Egypt beat Australia 4-2 on penalties after a 1-1 draw in Dallas — one of four shoot-outs in the tournament."
+      "explanation": "Egypt beat Australia 4-2 on penalties after a 1-1 draw in Dallas — the only 2026 shoot-out with six converted spot-kicks."
     },
     {
       "id": "trivia_080",
@@ -929,9 +924,9 @@
       "category": "Records & Stats",
       "difficulty": "easy",
       "question": "How many own goals were scored at the 2026 World Cup?",
-      "options": ["5", "8", "11", "14"],
-      "correct_index": 3,
-      "explanation": "Fourteen own goals were scored across the tournament's 108 matches."
+      "options": ["5", "3", "8", "11"],
+      "correct_index": 0,
+      "explanation": "Five own goals were scored across the tournament's 104 matches."
     },
     {
       "id": "trivia_083",
@@ -940,7 +935,7 @@
       "question": "How many red cards were shown at the 2026 World Cup?",
       "options": ["15", "20", "24", "31"],
       "correct_index": 0,
-      "explanation": "Referees showed 15 red cards across the 108 matches."
+      "explanation": "Referees showed 15 red cards across the 104 matches."
     },
     {
       "id": "trivia_084",
@@ -957,17 +952,17 @@
       "difficulty": "easy",
       "question": "How many hat-tricks were scored at the 2026 World Cup?",
       "options": ["7", "4", "10", "12"],
-      "correct_index": 1,
-      "explanation": "Four hat-tricks were scored — by Lionel Messi (vs Algeria), Ousmane Dembélé (vs Norway), Bukayo Saka (vs France in the third-place playoff), and Jonathan David (vs Qatar)."
+      "correct_index": 0,
+      "explanation": "Seven hat-tricks were scored — including Mikel Oyarzabal's against Austria in the Round of 32."
     },
     {
       "id": "trivia_086",
       "category": "Records & Stats",
       "difficulty": "medium",
       "question": "What was the average goals-per-match figure at the 2026 World Cup?",
-      "options": ["2.50", "2.75", "2.85", "3.12"],
+      "options": ["2.50", "2.75", "2.96", "3.12"],
       "correct_index": 2,
-      "explanation": "The 308 goals across 108 matches averaged 2.85 per match."
+      "explanation": "The 308 goals across 104 matches averaged 2.96 per match, the highest since Mexico 1970."
     },
     {
       "id": "trivia_087",
@@ -997,9 +992,9 @@
       "category": "Records & Stats",
       "difficulty": "medium",
       "question": "What was the average attendance per match at the 2026 World Cup?",
-      "options": ["52,000", "58,500", "63,000", "72,300"],
-      "correct_index": 2,
-      "explanation": "Average attendance was 63,064 per match, from a total of 6,810,966 fans across the 108 games."
+      "options": ["52,000", "58,500", "65,490", "72,300"],
+      "correct_index": 0,
+      "explanation": "Average attendance was 52,000 per match, from a total of 5,408,000 fans across the 104 games."
     },
     {
       "id": "trivia_090",
@@ -1130,7 +1125,7 @@
       "id": "trivia_100",
       "category": "Records & Stats",
       "difficulty": "expert",
-      "question": "How many of the 108 matches were decided by a penalty shoot-out?",
+      "question": "How many of the 104 matches were decided by a penalty shoot-out?",
       "options": ["2", "3", "4", "6"],
       "correct_index": 2,
       "explanation": "Four ties went to shoot-outs: Germany vs Paraguay, Netherlands vs Morocco and Egypt vs Australia (all Round of 32), plus Colombia vs Switzerland (Round of 16)."

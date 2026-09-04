@@ -396,6 +396,8 @@
   width: 100%;
   max-width: 640px;
   max-height: min(calc(100vh - 144px), 620px);
+  max-height: min(calc(100dvh - 144px), 620px);
+
   overflow: hidden;
   box-shadow: 0 32px 64px -20px rgba(0, 0, 0, 0.6);
   opacity: 0;
@@ -558,7 +560,8 @@
 
   .notice-modal-panel {
     max-width: 100%;
-    max-height: min(88vh, 100%);
+    max-height: 84vh;
+    max-height: 84dvh;
     border-radius: 20px 20px 0 0;
   }
 
