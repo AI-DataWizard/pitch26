@@ -1,0 +1,454 @@
+{
+  "competitors": [
+    {
+      "rank": 1,
+      "name": "TikiTakaMaestro",
+      "avatar_seed": "spain",
+      "total_xp": 12450,
+      "games_played": 47,
+      "favorite_game": "trivia",
+      "streak": 23
+    },
+    {
+      "rank": 2,
+      "name": "YamalFan42",
+      "avatar_seed": "spain",
+      "total_xp": 11800,
+      "games_played": 45,
+      "favorite_game": "statbattle",
+      "streak": 19
+    },
+    {
+      "rank": 3,
+      "name": "CounterAttackKing",
+      "avatar_seed": "germany",
+      "total_xp": 11250,
+      "games_played": 42,
+      "favorite_game": "simulator",
+      "streak": 15
+    },
+    {
+      "rank": 4,
+      "name": "LesBleusRooster",
+      "avatar_seed": "france",
+      "total_xp": 10890,
+      "games_played": 41,
+      "favorite_game": "whoami",
+      "streak": 14
+    },
+    {
+      "rank": 5,
+      "name": "MbappeFan77",
+      "avatar_seed": "france",
+      "total_xp": 10420,
+      "games_played": 39,
+      "favorite_game": "guesscore",
+      "streak": 12
+    },
+    {
+      "rank": 6,
+      "name": "SambaWizard",
+      "avatar_seed": "brazil",
+      "total_xp": 9850,
+      "games_played": 38,
+      "favorite_game": "personality",
+      "streak": 11
+    },
+    {
+      "rank": 7,
+      "name": "Messi10Fan",
+      "avatar_seed": "argentina",
+      "total_xp": 9510,
+      "games_played": 37,
+      "favorite_game": "trivia",
+      "streak": 10
+    },
+    {
+      "rank": 8,
+      "name": "ThreeLionsPride",
+      "avatar_seed": "england",
+      "total_xp": 9200,
+      "games_played": 35,
+      "favorite_game": "statbattle",
+      "streak": 9
+    },
+    {
+      "rank": 9,
+      "name": "GegenpressGerman",
+      "avatar_seed": "germany",
+      "total_xp": 8940,
+      "games_played": 34,
+      "favorite_game": "simulator",
+      "streak": 8
+    },
+    {
+      "rank": 10,
+      "name": "BellinghamBoxToBox",
+      "avatar_seed": "england",
+      "total_xp": 8700,
+      "games_played": 33,
+      "favorite_game": "whoami",
+      "streak": 8
+    },
+    {
+      "rank": 11,
+      "name": "AzzurriEagle",
+      "avatar_seed": "italy",
+      "total_xp": 8450,
+      "games_played": 32,
+      "favorite_game": "guesscore",
+      "streak": 7
+    },
+    {
+      "rank": 12,
+      "name": "TotalFootballKing",
+      "avatar_seed": "netherlands",
+      "total_xp": 8210,
+      "games_played": 31,
+      "favorite_game": "trivia",
+      "streak": 7
+    },
+    {
+      "rank": 13,
+      "name": "HaalandStriker",
+      "avatar_seed": "norway",
+      "total_xp": 7980,
+      "games_played": 30,
+      "favorite_game": "statbattle",
+      "streak": 6
+    },
+    {
+      "rank": 14,
+      "name": "SelecaoJaguar",
+      "avatar_seed": "brazil",
+      "total_xp": 7760,
+      "games_played": 29,
+      "favorite_game": "personality",
+      "streak": 6
+    },
+    {
+      "rank": 15,
+      "name": "CatenaccioKing",
+      "avatar_seed": "italy",
+      "total_xp": 7550,
+      "games_played": 28,
+      "favorite_game": "simulator",
+      "streak": 5
+    },
+    {
+      "rank": 16,
+      "name": "AtlasLionsRoar",
+      "avatar_seed": "morocco",
+      "total_xp": 7380,
+      "games_played": 27,
+      "favorite_game": "whoami",
+      "streak": 5
+    },
+    {
+      "rank": 17,
+      "name": "ValverdeEngine",
+      "avatar_seed": "uruguay",
+      "total_xp": 7210,
+      "games_played": 27,
+      "favorite_game": "guesscore",
+      "streak": 4
+    },
+    {
+      "rank": 18,
+      "name": "RodriGoldenBall",
+      "avatar_seed": "spain",
+      "total_xp": 7100,
+      "games_played": 26,
+      "favorite_game": "trivia",
+      "streak": 4
+    },
+    {
+      "rank": 19,
+      "name": "SamuraiBlueNinja",
+      "avatar_seed": "japan",
+      "total_xp": 7020,
+      "games_played": 25,
+      "favorite_game": "statbattle",
+      "streak": 4
+    },
+    {
+      "rank": 20,
+      "name": "ElTriEagle",
+      "avatar_seed": "mexico",
+      "total_xp": 6950,
+      "games_played": 25,
+      "favorite_game": "personality",
+      "streak": 3
+    },
+    {
+      "rank": 21,
+      "name": "HighPressKing",
+      "avatar_seed": "austria",
+      "total_xp": 6800,
+      "games_played": 24,
+      "favorite_game": "simulator",
+      "streak": 3
+    },
+    {
+      "rank": 22,
+      "name": "StarsAndStripesFan",
+      "avatar_seed": "united-states",
+      "total_xp": 6620,
+      "games_played": 24,
+      "favorite_game": "whoami",
+      "streak": 3
+    },
+    {
+      "rank": 23,
+      "name": "MusialaMagic",
+      "avatar_seed": "germany",
+      "total_xp": 6450,
+      "games_played": 23,
+      "favorite_game": "guesscore",
+      "streak": 3
+    },
+    {
+      "rank": 24,
+      "name": "ModricMaestro",
+      "avatar_seed": "croatia",
+      "total_xp": 6290,
+      "games_played": 23,
+      "favorite_game": "trivia",
+      "streak": 3
+    },
+    {
+      "rank": 25,
+      "name": "LowBlockKing",
+      "avatar_seed": "greece",
+      "total_xp": 6110,
+      "games_played": 22,
+      "favorite_game": "statbattle",
+      "streak": 2
+    },
+    {
+      "rank": 26,
+      "name": "AlbicelesteSun",
+      "avatar_seed": "argentina",
+      "total_xp": 5950,
+      "games_played": 22,
+      "favorite_game": "personality",
+      "streak": 2
+    },
+    {
+      "rank": 27,
+      "name": "MitomaDribbler",
+      "avatar_seed": "japan",
+      "total_xp": 5780,
+      "games_played": 21,
+      "favorite_game": "simulator",
+      "streak": 2
+    },
+    {
+      "rank": 28,
+      "name": "PharaohsKing",
+      "avatar_seed": "egypt",
+      "total_xp": 5620,
+      "games_played": 21,
+      "favorite_game": "whoami",
+      "streak": 2
+    },
+    {
+      "rank": 29,
+      "name": "SuperEaglesFly",
+      "avatar_seed": "nigeria",
+      "total_xp": 5450,
+      "games_played": 20,
+      "favorite_game": "guesscore",
+      "streak": 2
+    },
+    {
+      "rank": 30,
+      "name": "DaviesSpeedster",
+      "avatar_seed": "canada",
+      "total_xp": 5300,
+      "games_played": 20,
+      "favorite_game": "trivia",
+      "streak": 2
+    },
+    {
+      "rank": 31,
+      "name": "TartanArmyFan",
+      "avatar_seed": "scotland",
+      "total_xp": 5150,
+      "games_played": 19,
+      "favorite_game": "statbattle",
+      "streak": 2
+    },
+    {
+      "rank": 32,
+      "name": "BlackStarsShine",
+      "avatar_seed": "ghana",
+      "total_xp": 5010,
+      "games_played": 19,
+      "favorite_game": "personality",
+      "streak": 1
+    },
+    {
+      "rank": 33,
+      "name": "SkhiriShield",
+      "avatar_seed": "tunisia",
+      "total_xp": 4880,
+      "games_played": 18,
+      "favorite_game": "simulator",
+      "streak": 1
+    },
+    {
+      "rank": 34,
+      "name": "SonnyHeungMin",
+      "avatar_seed": "south-korea",
+      "total_xp": 4720,
+      "games_played": 18,
+      "favorite_game": "whoami",
+      "streak": 1
+    },
+    {
+      "rank": 35,
+      "name": "FalconStriker",
+      "avatar_seed": "saudi-arabia",
+      "total_xp": 4580,
+      "games_played": 17,
+      "favorite_game": "guesscore",
+      "streak": 1
+    },
+    {
+      "rank": 36,
+      "name": "XhakaCannon",
+      "avatar_seed": "switzerland",
+      "total_xp": 4430,
+      "games_played": 17,
+      "favorite_game": "trivia",
+      "streak": 1
+    },
+    {
+      "rank": 37,
+      "name": "GyokeresPower",
+      "avatar_seed": "sweden",
+      "total_xp": 4300,
+      "games_played": 16,
+      "favorite_game": "statbattle",
+      "streak": 1
+    },
+    {
+      "rank": 38,
+      "name": "PulisicCaptain",
+      "avatar_seed": "united-states",
+      "total_xp": 4160,
+      "games_played": 16,
+      "favorite_game": "personality",
+      "streak": 1
+    },
+    {
+      "rank": 39,
+      "name": "McTominayClutch",
+      "avatar_seed": "scotland",
+      "total_xp": 4020,
+      "games_played": 15,
+      "favorite_game": "simulator",
+      "streak": 1
+    },
+    {
+      "rank": 40,
+      "name": "HakimiBullet",
+      "avatar_seed": "morocco",
+      "total_xp": 3890,
+      "games_played": 15,
+      "favorite_game": "whoami",
+      "streak": 1
+    },
+    {
+      "rank": 41,
+      "name": "CaicedoDestroyer",
+      "avatar_seed": "ecuador",
+      "total_xp": 3760,
+      "games_played": 14,
+      "favorite_game": "guesscore",
+      "streak": 1
+    },
+    {
+      "rank": 42,
+      "name": "GulerArtist",
+      "avatar_seed": "turkey",
+      "total_xp": 3640,
+      "games_played": 14,
+      "favorite_game": "trivia",
+      "streak": 1
+    },
+    {
+      "rank": 43,
+      "name": "EncisoThunder",
+      "avatar_seed": "paraguay",
+      "total_xp": 3520,
+      "games_played": 13,
+      "favorite_game": "statbattle",
+      "streak": 1
+    },
+    {
+      "rank": 44,
+      "name": "TaremiPhantom",
+      "avatar_seed": "iran",
+      "total_xp": 3410,
+      "games_played": 13,
+      "favorite_game": "personality",
+      "streak": 1
+    },
+    {
+      "rank": 45,
+      "name": "AfifDesertWizard",
+      "avatar_seed": "qatar",
+      "total_xp": 3300,
+      "games_played": 12,
+      "favorite_game": "simulator",
+      "streak": 1
+    },
+    {
+      "rank": 46,
+      "name": "WissaLeopard",
+      "avatar_seed": "congo-dr",
+      "total_xp": 3200,
+      "games_played": 12,
+      "favorite_game": "whoami",
+      "streak": 1
+    },
+    {
+      "rank": 47,
+      "name": "HallerComeback",
+      "avatar_seed": "ivory-coast",
+      "total_xp": 3140,
+      "games_played": 11,
+      "favorite_game": "guesscore",
+      "streak": 1
+    },
+    {
+      "rank": 48,
+      "name": "TamariJordanMessi",
+      "avatar_seed": "jordan",
+      "total_xp": 3110,
+      "games_played": 11,
+      "favorite_game": "trivia",
+      "streak": 1
+    },
+    {
+      "rank": 49,
+      "name": "ShomurodovWolf",
+      "avatar_seed": "uzbekistan",
+      "total_xp": 3080,
+      "games_played": 10,
+      "favorite_game": "statbattle",
+      "streak": 1
+    },
+    {
+      "rank": 50,
+      "name": "BacunaIslandShot",
+      "avatar_seed": "curacao",
+      "total_xp": 3050,
+      "games_played": 10,
+      "favorite_game": "personality",
+      "streak": 1
+    }
+  ]
+}

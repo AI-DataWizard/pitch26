@@ -1,0 +1,2833 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Pitch26 is a 591,000-line retrospective archive of the 2026 FIFA World Cup. 48 nations, 1,248 players, 104 matches, 9 ways to play in the Fan Zone, 1,248 player cards, and a complete progression system — built solo in vanilla HTML, CSS, and JavaScript with an AI-native workflow." />
+    <meta name="robots" content="index, follow" />
+    <meta property="og:title" content="About — Pitch26" />
+    <meta
+      property="og:description"
+      content="591,000 lines. 77 files. 48 nations. 1,248 players. 104 matches. 9 ways to play. Built solo. No frameworks. No backend. Just HTML, CSS, JavaScript, and 3 months of obsession — then shipped anyway, seven weeks after the final." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://pitch26.com/about.html" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="About — Pitch26" />
+    <meta
+      name="twitter:description"
+      content="591,000 lines. 77 files. 48 nations. 1,248 players. 104 matches. 9 ways to play. Built solo. No frameworks. No backend. Shipped anyway." />
+    <link rel="canonical" href="https://pitch26.com/about.html" />
+    <title>About — Pitch26</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%0A%20%20%3C%21--%20Pitch26%20favicon%3A%20floodlight-gold%20football%20on%20deep%20navy%20--%3E%0A%20%20%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%230b0f1e%22%2F%3E%0A%20%20%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2221%22%20fill%3D%22none%22%20stroke%3D%22%23f2b705%22%20stroke-width%3D%224%22%2F%3E%0A%20%20%3Cpolygon%20points%3D%2232%2C22.5%2041.5%2C29.4%2037.9%2C40.5%2026.1%2C40.5%2022.5%2C29.4%22%20fill%3D%22%23f2b705%22%2F%3E%0A%3C%2Fsvg%3E%0A" />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="assets/favicons/favicon-32.png" />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="16x16"
+      href="assets/favicons/favicon-16.png" />
+    <link rel="apple-touch-icon" href="assets/favicons/apple-touch-icon.png" />
+    <meta name="theme-color" content="#0b0f1e" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap"
+      rel="stylesheet" />
+    <link rel="stylesheet" href="styles/main.css" />
+    <link rel="stylesheet" href="styles/about.css" />
+  </head>
+  <body>
+    <a href="#main-content" class="skip-to-content">Skip to main content</a>
+
+    <!-- ============ STICKY NAV ============ -->
+    <nav class="nav" role="navigation" aria-label="Main navigation">
+      <div class="nav-container">
+        <a href="index.html" class="nav-logo" aria-label="Pitch26 Home"
+          >PITCH<span class="logo-accent">26</span></a
+        >
+        <button
+          class="nav-toggle"
+          aria-label="Toggle mobile menu"
+          aria-expanded="false">
+          <span aria-hidden="true">☰</span>
+        </button>
+        <ul class="nav-links">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="encyclopedia.html" class="nav-link">Nations</a></li>
+          <li><a href="results.html" class="nav-link">Results</a></li>
+          <li><a href="fanzone.html" class="nav-link">Fan Zone</a></li>
+          <li><a href="about.html" class="nav-link active">About</a></li>
+        </ul>
+        <div class="nav-search">
+          <input
+            type="search"
+            class="nav-search-input"
+            placeholder="Search nations or players…"
+            aria-label="Search nations and players"
+            id="global-search"
+            autocomplete="off" />
+        </div>
+      </div>
+    </nav>
+
+    <!-- ============ ABOUT SUBNAV ============ -->
+    <nav
+      class="about-subnav"
+      id="about-subnav"
+      aria-label="About page sections">
+      <div class="about-subnav-container">
+        <div class="about-subnav-progress" aria-hidden="true">
+          <div
+            class="about-subnav-progress-bar"
+            id="about-subnav-progress-bar"></div>
+        </div>
+        <ul class="about-subnav-list">
+          <li>
+            <a
+              href="#about-hero"
+              class="about-subnav-link"
+              data-section="about-hero"
+              >Intro</a
+            >
+          </li>
+          <li>
+            <a
+              href="#about-what"
+              class="about-subnav-link"
+              data-section="about-what"
+              >What Is Pitch26</a
+            >
+          </li>
+          <li>
+            <a
+              href="#about-stats"
+              class="about-subnav-link"
+              data-section="about-stats"
+              >The Numbers</a
+            >
+          </li>
+          <li>
+            <a
+              href="#about-origin"
+              class="about-subnav-link"
+              data-section="about-origin"
+              >Origin Story</a
+            >
+          </li>
+          <li>
+            <a
+              href="#about-timeline"
+              class="about-subnav-link"
+              data-section="about-timeline"
+              >Timeline</a
+            >
+          </li>
+          <li>
+            <a
+              href="#about-tech"
+              class="about-subnav-link"
+              data-section="about-tech"
+              >Tech Stack</a
+            >
+          </li>
+          <li>
+            <a
+              href="#about-architecture"
+              class="about-subnav-link"
+              data-section="about-architecture"
+              >Architecture</a
+            >
+          </li>
+          <li>
+            <a
+              href="#about-design"
+              class="about-subnav-link"
+              data-section="about-design"
+              >Design</a
+            >
+          </li>
+          <li>
+            <a
+              href="#about-fanzone"
+              class="about-subnav-link"
+              data-section="about-fanzone"
+              >Fan Zone</a
+            >
+          </li>
+          <li>
+            <a
+              href="#about-data"
+              class="about-subnav-link"
+              data-section="about-data"
+              >Data Layer</a
+            >
+          </li>
+          <li>
+            <a
+              href="#about-ai"
+              class="about-subnav-link"
+              data-section="about-ai"
+              >AI Workflow</a
+            >
+          </li>
+          <li>
+            <a
+              href="#about-lessons"
+              class="about-subnav-link"
+              data-section="about-lessons"
+              >Lessons</a
+            >
+          </li>
+          <li>
+            <a
+              href="#about-creator"
+              class="about-subnav-link"
+              data-section="about-creator"
+              >Creator</a
+            >
+          </li>
+          <li>
+            <a
+              href="#about-credits"
+              class="about-subnav-link"
+              data-section="about-credits"
+              >Credits</a
+            >
+          </li>
+          <li>
+            <a
+              href="#about-roadmap"
+              class="about-subnav-link"
+              data-section="about-roadmap"
+              >Roadmap</a
+            >
+          </li>
+          <li>
+            <a
+              href="#about-contact"
+              class="about-subnav-link"
+              data-section="about-contact"
+              >Get In Touch</a
+            >
+          </li>
+        </ul>
+      </div>
+    </nav>
+
+    <main id="main-content" role="main">
+      <!-- ════════════════════════════════════════════════════════════
+           1. HERO — The opening statement
+           ════════════════════════════════════════════════════════════ -->
+      <section class="section about-hero" id="about-hero">
+        <div class="about-hero-trophy" aria-hidden="true">
+          <svg
+            viewBox="0 0 200 280"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M60 30 Q60 100 100 120 Q140 100 140 30 Z"
+              fill="rgba(242,183,5,0.04)"
+              stroke="rgba(242,183,5,0.12)"
+              stroke-width="1.5" />
+            <path
+              d="M60 50 Q35 50 35 80 Q35 100 55 95"
+              fill="none"
+              stroke="rgba(242,183,5,0.08)"
+              stroke-width="1.5" />
+            <path
+              d="M140 50 Q165 50 165 80 Q165 100 145 95"
+              fill="none"
+              stroke="rgba(242,183,5,0.08)"
+              stroke-width="1.5" />
+            <rect
+              x="92"
+              y="120"
+              width="16"
+              height="50"
+              fill="rgba(242,183,5,0.04)"
+              stroke="rgba(242,183,5,0.12)"
+              stroke-width="1" />
+            <rect
+              x="70"
+              y="170"
+              width="60"
+              height="20"
+              rx="3"
+              fill="rgba(242,183,5,0.04)"
+              stroke="rgba(242,183,5,0.12)"
+              stroke-width="1" />
+            <rect
+              x="60"
+              y="190"
+              width="80"
+              height="14"
+              rx="2"
+              fill="rgba(242,183,5,0.04)"
+              stroke="rgba(242,183,5,0.12)"
+              stroke-width="1" />
+            <path
+              d="M100 55 L104 67 L116 67 L106 75 L110 87 L100 79 L90 87 L94 75 L84 67 L96 67 Z"
+              fill="rgba(242,183,5,0.08)"
+              stroke="rgba(242,183,5,0.15)"
+              stroke-width="0.5" />
+          </svg>
+        </div>
+        <div class="about-hero-grid" aria-hidden="true"></div>
+        <div class="about-hero-orb about-hero-orb--1" aria-hidden="true"></div>
+        <div class="about-hero-orb about-hero-orb--2" aria-hidden="true"></div>
+        <div class="about-hero-orb about-hero-orb--3" aria-hidden="true"></div>
+        <div class="container about-hero-inner">
+          <div class="about-hero-content">
+            <p class="about-hero-eyebrow">2026 FIFA World Cup Retrospective</p>
+            <h1 class="about-hero-title">
+              About <span class="about-hero-title-accent">Pitch26</span>
+            </h1>
+            <p class="about-hero-tagline">
+              591,000 lines of code. 77 files. 48 nations. 1,248 players. 104
+              matches. 9 ways to play. 1,248 collectible cards. Built by one
+              person — three months of obsession, shipped seven weeks after the
+              final whistle.
+              <span class="about-hero-emphasis"
+                >No frameworks. No backend. No excuses.</span
+              >
+            </p>
+            <div class="about-hero-chips">
+              <span class="about-hero-chip about-hero-chip--amber"
+                >48 Nations</span
+              >
+              <span class="about-hero-chip about-hero-chip--green"
+                >1,248 Players</span
+              >
+              <span class="about-hero-chip about-hero-chip--blue"
+                >104 Matches</span
+              >
+              <span class="about-hero-chip about-hero-chip--red">6 Games</span>
+              <span class="about-hero-chip about-hero-chip--purple"
+                >1,248 Cards</span
+              >
+              <span class="about-hero-chip about-hero-chip--cyan"
+                >57 Achievements</span
+              >
+            </div>
+            <div class="about-hero-scroll-cue">
+              <span class="about-hero-scroll-text">Scroll to explore</span>
+              <span class="about-hero-scroll-line"></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ════════════════════════════════════════════════════════════
+           2. WHAT IS PITCH26 — The elevator pitch
+           ════════════════════════════════════════════════════════════ -->
+      <section class="section about-what" id="about-what">
+        <div class="container">
+          <div class="section-header">
+            <p class="section-eyebrow">The Project</p>
+            <h2 class="section-title">What is Pitch26</h2>
+            <p class="section-subtitle">
+              Not a blog post about football. A software product about football.
+            </p>
+          </div>
+          <div class="about-what-grid">
+            <div class="about-what-text">
+              <div class="about-what-paragraph">
+                <div class="about-what-marker about-what-marker--amber"></div>
+                <p>
+                  Pitch26 is a retrospective archive of the
+                  <span class="about-what-highlight">2026 FIFA World Cup</span>
+                  — the first 48-team, 104-match, three-country tournament in
+                  FIFA history. Every nation, every squad, every match result,
+                  and every key moment — structured as data, rendered as a web
+                  experience. No CMS. No framework. No backend server. Just
+                  HTML, CSS, JavaScript, and
+                  <span class="about-what-highlight about-what-highlight--green"
+                    >14 JSON files totaling over 16MB</span
+                  >
+                  of structured tournament data.
+                </p>
+              </div>
+              <div class="about-what-paragraph">
+                <div class="about-what-marker about-what-marker--blue"></div>
+                <p>
+                  The project started as a question: what happens when you treat
+                  a football tournament like a software engineering problem? The
+                  answer is
+                  <span class="about-what-highlight about-what-highlight--amber"
+                    >1,248 player records</span
+                  >
+                  normalized to shirt-number position ranges,
+                  <span class="about-what-highlight about-what-highlight--amber"
+                    >104 match results</span
+                  >
+                  with xG timelines, momentum graphs, and player ratings,
+                  <span class="about-what-highlight about-what-highlight--amber"
+                    >9 ways to play in the Fan Zone</span
+                  >
+                  — six games, a 1,248-card collection, and a 15-secret easter
+                  egg hunt — with localStorage-based progression and a unified
+                  achievement system tracking
+                  <span class="about-what-highlight about-what-highlight--amber"
+                    >57 unlockable badges</span
+                  >
+                  across all of them.
+                </p>
+              </div>
+              <div class="about-what-paragraph">
+                <div class="about-what-marker about-what-marker--green"></div>
+                <p>
+                  It's built by one person using an
+                  <span class="about-what-highlight">AI-native workflow</span> —
+                  Claude, Cursor, Windsurf, and a modular prompt strategy that
+                  breaks complex features into granular, token-efficient tasks.
+                  No lorem ipsum. No placeholder content. Every stat, every
+                  scoreline, every player rating is real data from the
+                  tournament, cross-referenced and verified across multiple
+                  sources.
+                </p>
+              </div>
+              <div class="about-what-paragraph">
+                <div class="about-what-marker about-what-marker--red"></div>
+                <p>
+                  And it's
+                  <span class="about-what-highlight about-what-highlight--green"
+                    >completely static</span
+                  >. No databases to query. No servers to maintain. No API keys
+                  to rotate. It loads on GitHub Pages for free, runs entirely in
+                  the browser, and persists user progress through localStorage.
+                  That's not a limitation — it's a design decision that makes
+                  the site fast, resilient, and genuinely portable.
+                </p>
+              </div>
+            </div>
+            <div class="about-what-code">
+              <div class="about-code-window">
+                <div class="about-code-bar">
+                  <span class="about-code-dot about-code-dot--red"></span>
+                  <span class="about-code-dot about-code-dot--amber"></span>
+                  <span class="about-code-dot about-code-dot--green"></span>
+                  <span class="about-code-filename"
+                    >nation_archive_merged.json</span
+                  >
+                </div>
+                <pre
+                  class="about-code-body"><code><span class="about-code-key">"teams"</span>: [
+  {
+    <span class="about-code-key">"team_id"</span>: <span class="about-code-num">1</span>,
+    <span class="about-code-key">"team_name"</span>: <span class="about-code-str">"Argentina"</span>,
+    <span class="about-code-key">"team_slug"</span>: <span class="about-code-str">"argentina"</span>,
+    <span class="about-code-key">"tla"</span>: <span class="about-code-str">"ARG"</span>,
+    <span class="about-code-key">"group"</span>: <span class="about-code-str">"C"</span>,
+    <span class="about-code-key">"fifa_rank"</span>: <span class="about-code-num">1</span>,
+    <span class="about-code-key">"titles"</span>: <span class="about-code-num">3</span>,
+    <span class="about-code-key">"world_cup_appearances"</span>: <span class="about-code-num">18</span>,
+    <span class="about-code-key">"best_finish"</span>: <span class="about-code-str">"Champions"</span>,
+    <span class="about-code-key">"all_time_xi"</span>: { ... },
+    <span class="about-code-key">"iconic_moments"</span>: [ ... ],
+    <span class="about-code-key">"path_to_2026"</span>: [ ... ]
+  },
+  <span class="about-code-comment">// ... 47 more teams</span>
+]</code></pre>
+              </div>
+            </div>
+            <div class="about-what-code-extra">
+              <div class="about-code-window about-code-window--compact">
+                <div class="about-code-bar">
+                  <span class="about-code-dot about-code-dot--red"></span>
+                  <span class="about-code-dot about-code-dot--amber"></span>
+                  <span class="about-code-dot about-code-dot--green"></span>
+                  <span class="about-code-filename">players.json</span>
+                </div>
+                <pre
+                  class="about-code-body about-code-body--compact"><code><span class="about-code-key">"players"</span>: [
+  [
+    {
+      <span class="about-code-key">"id"</span>: <span class="about-code-num">19001</span>,
+      <span class="about-code-key">"name"</span>: <span class="about-code-str">"Emiliano Mart&iacute;nez"</span>,
+      <span class="about-code-key">"team_name"</span>: <span class="about-code-str">"Argentina"</span>,
+      <span class="about-code-key">"position"</span>: <span class="about-code-str">"GK"</span>,
+      <span class="about-code-key">"detailed_position"</span>: <span class="about-code-str">"GK"</span>,
+      <span class="about-code-key">"shirt_number"</span>: <span class="about-code-num">23</span>,
+      <span class="about-code-key">"market_value_eur"</span>: <span class="about-code-num">28000000</span>,
+      <span class="about-code-key">"form_score"</span>: <span class="about-code-num">87</span>
+    },
+    <span class="about-code-comment">// ... 25 more Argentina players</span>
+  ],
+  <span class="about-code-comment">// ... 47 more nation squads (1,248 total)</span>
+]</code></pre>
+              </div>
+              <div class="about-code-window about-code-window--compact">
+                <div class="about-code-bar">
+                  <span class="about-code-dot about-code-dot--red"></span>
+                  <span class="about-code-dot about-code-dot--amber"></span>
+                  <span class="about-code-dot about-code-dot--green"></span>
+                  <span class="about-code-filename">results.json</span>
+                </div>
+                <pre class="about-code-body about-code-body--compact"><code>{
+  <span class="about-code-key">"match_id"</span>: <span class="about-code-num">1</span>,
+  <span class="about-code-key">"slug"</span>: <span class="about-code-str">"mexico_vs_south_africa"</span>,
+  <span class="about-code-key">"round"</span>: <span class="about-code-str">"Group A"</span>,
+  <span class="about-code-key">"date"</span>: <span class="about-code-str">"2026-06-11"</span>,
+  <span class="about-code-key">"venue"</span>: { <span class="about-code-key">"name"</span>: <span class="about-code-str">"Estadio Banorte"</span>, <span class="about-code-key">"city"</span>: <span class="about-code-str">"Mexico City"</span> },
+  <span class="about-code-key">"home_team"</span>: { <span class="about-code-key">"name"</span>: <span class="about-code-str">"Mexico"</span>, <span class="about-code-key">"score"</span>: <span class="about-code-num">2</span>, <span class="about-code-key">"formation"</span>: <span class="about-code-str">"4-3-3"</span> },
+  <span class="about-code-key">"away_team"</span>: { <span class="about-code-key">"name"</span>: <span class="about-code-str">"South Africa"</span>, <span class="about-code-key">"score"</span>: <span class="about-code-num">0</span> },
+  <span class="about-code-key">"key_events"</span>: [
+    { <span class="about-code-key">"minute"</span>: <span class="about-code-num">9</span>, <span class="about-code-key">"type"</span>: <span class="about-code-str">"goal"</span>, <span class="about-code-key">"player"</span>: <span class="about-code-str">"Juli&aacute;n Qui&ntilde;ones"</span> },
+    { <span class="about-code-key">"minute"</span>: <span class="about-code-num">67</span>, <span class="about-code-key">"type"</span>: <span class="about-code-str">"goal"</span>, <span class="about-code-key">"player"</span>: <span class="about-code-str">"Ra&uacute;l Jim&eacute;nez"</span> }
+  ],
+  <span class="about-code-key">"man_of_the_match"</span>: <span class="about-code-str">"Ra&uacute;l Jim&eacute;nez"</span>,
+  <span class="about-code-comment">// ... xG timelines, momentum, player ratings, stats</span>
+}</code></pre>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ════════════════════════════════════════════════════════════
+           2B. DATA & ACCURACY — An honest disclaimer
+           ════════════════════════════════════════════════════════════ -->
+      <section class="section about-accuracy" id="data-accuracy">
+        <div class="container">
+          <div class="section-header">
+            <p class="section-eyebrow">Transparency</p>
+            <h2 class="section-title">Data &amp; Accuracy</h2>
+            <p class="section-subtitle">
+              What&rsquo;s real, what&rsquo;s illustrative, and what&rsquo;s
+              coming next.
+            </p>
+          </div>
+          <div class="about-accuracy-card">
+            <div class="about-accuracy-item">
+              <h3 class="about-accuracy-item-title">
+                A soft launch, honestly labelled
+              </h3>
+              <p class="about-accuracy-item-text">
+                Pitch26 launched as a soft launch so the full experience &mdash;
+                the archive, the encyclopedia, and the Fan Zone &mdash; could go
+                live as one piece. As part of that, a meaningful share of the
+                deeper numbers &mdash; individual player statistics, match
+                events, ratings, and head-to-head details &mdash; are currently
+                <strong>illustrative rather than fully verified</strong>.
+              </p>
+            </div>
+            <div class="about-accuracy-item">
+              <h3 class="about-accuracy-item-title">
+                What&rsquo;s being refined
+              </h3>
+              <p class="about-accuracy-item-text">
+                Future updates will progressively verify and refine player
+                stats, match data, ratings, and records against reliable
+                sources. Core tournament structure &mdash; the 104-match
+                schedule, 48 nations, squads, and final results &mdash; is
+                solid; the layers of detail around it are what will get sharper
+                over time.
+              </p>
+            </div>
+            <div class="about-accuracy-item">
+              <h3 class="about-accuracy-item-title">Found something off?</h3>
+              <p class="about-accuracy-item-text">
+                If a stat looks wrong, it probably is &mdash; and it&rsquo;s on
+                the refinement list. The
+                <a href="index.html">release notice board</a>
+                on the home page &mdash; always reachable via the
+                <strong>What&rsquo;s New</strong> button &mdash; tracks every
+                batch of data and feature updates as they ship.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ════════════════════════════════════════════════════════════
+           3. THE NUMBERS — Stats that speak for themselves
+           ════════════════════════════════════════════════════════════ -->
+      <section class="section about-stats" id="about-stats">
+        <div class="container">
+          <div class="section-header">
+            <p class="section-eyebrow">Scale</p>
+            <h2 class="section-title">The Numbers</h2>
+            <p class="section-subtitle">
+              What three months of obsession looks like when you measure it.
+            </p>
+          </div>
+          <div class="about-stats-grid">
+            <div class="about-stat-card">
+              <div class="about-stat-value" data-target="591097">0</div>
+              <div class="about-stat-label">Lines of Code</div>
+              <div class="about-stat-desc">HTML + CSS + JS + JSON</div>
+            </div>
+            <div class="about-stat-card">
+              <div class="about-stat-value" data-target="77">0</div>
+              <div class="about-stat-label">Total Files</div>
+              <div class="about-stat-desc">19 HTML, 22 CSS, 22 JS, 14 JSON</div>
+            </div>
+            <div class="about-stat-card about-stat-card--accent">
+              <div class="about-stat-value" data-target="48">0</div>
+              <div class="about-stat-label">Nations</div>
+              <div class="about-stat-desc">First 48-team World Cup</div>
+            </div>
+            <div class="about-stat-card about-stat-card--accent">
+              <div class="about-stat-value" data-target="1248">0</div>
+              <div class="about-stat-label">Player Records</div>
+              <div class="about-stat-desc">26 per squad × 48 teams</div>
+            </div>
+            <div class="about-stat-card">
+              <div class="about-stat-value" data-target="104">0</div>
+              <div class="about-stat-label">Match Results</div>
+              <div class="about-stat-desc">With xG, momentum, lineups</div>
+            </div>
+            <div class="about-stat-card">
+              <div class="about-stat-value" data-target="9">0</div>
+              <div class="about-stat-label">Ways to Play</div>
+              <div class="about-stat-desc">
+                6 games, cards, achievements &amp; eggs
+              </div>
+            </div>
+            <div class="about-stat-card">
+              <div class="about-stat-value" data-target="1248">0</div>
+              <div class="about-stat-label">Collectible Cards</div>
+              <div class="about-stat-desc">With unlock conditions</div>
+            </div>
+            <div class="about-stat-card">
+              <div class="about-stat-value" data-target="57">0</div>
+              <div class="about-stat-label">Achievements</div>
+              <div class="about-stat-desc">4 tiers + Platinum</div>
+            </div>
+            <div class="about-stat-card">
+              <div class="about-stat-value" data-target="15">0</div>
+              <div class="about-stat-label">JSON Data Files</div>
+              <div class="about-stat-desc">16MB+ of structured data</div>
+            </div>
+            <div class="about-stat-card">
+              <div class="about-stat-value" data-target="0">0</div>
+              <div class="about-stat-label">Dependencies</div>
+              <div class="about-stat-desc">No npm, no build step</div>
+            </div>
+            <div class="about-stat-card">
+              <div class="about-stat-value" data-target="0">0</div>
+              <div class="about-stat-label">Server Costs</div>
+              <div class="about-stat-desc">100% static, GitHub Pages</div>
+            </div>
+            <div class="about-stat-card about-stat-card--accent">
+              <div class="about-stat-value" data-target="1">0</div>
+              <div class="about-stat-label">Developer</div>
+              <div class="about-stat-desc">
+                One person. Three months. Shipped anyway.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ════════════════════════════════════════════════════════════
+           4. THE ORIGIN STORY — How it began
+           ════════════════════════════════════════════════════════════ -->
+      <section class="section about-origin" id="about-origin">
+        <div class="container">
+          <div class="section-header">
+            <p class="section-eyebrow">The Journey</p>
+            <h2 class="section-title">The Origin Story</h2>
+            <p class="section-subtitle">
+              Every project has a moment where it goes from "wouldn't it be
+              cool" to "I'm actually doing this."
+            </p>
+          </div>
+          <div class="about-origin-content">
+            <div class="about-origin-narrative">
+              <div class="about-origin-chapter">
+                <div class="about-origin-chapter-num">01</div>
+                <h3 class="about-origin-chapter-title">The Spark</h3>
+                <p>
+                  The 2026 World Cup was the biggest edition in FIFA history —
+                  48 teams, 104 matches, 16 venues across three countries. It
+                  was the kind of tournament that generates data at a scale no
+                  previous World Cup had. Every match had xG timelines, momentum
+                  shifts, player ratings, and tactical narratives. Every nation
+                  had a story — debutants like Cabo Verde, heavyweights like
+                  Argentina, underdogs like Uzbekistan.
+                </p>
+                <p>
+                  Watching it unfold, the question wasn't "can I build a website
+                  about this?" — anyone can do that. The question was
+                  <span class="about-origin-emphasis"
+                    >"what happens if you treat the entire tournament like a
+                    software engineering problem?"</span
+                  >
+                  Not a blog. Not a WordPress site. A product. With a data
+                  layer, a design system, interactive features, and user
+                  progression.
+                </p>
+              </div>
+              <div class="about-origin-chapter">
+                <div class="about-origin-chapter-num">02</div>
+                <h3 class="about-origin-chapter-title">The Decision</h3>
+                <p>
+                  The easy path was to use React, Next.js, and a database. Spin
+                  up a Vercel project, use an API for match data, and ship a
+                  CRUD app. But that would've been the same as every other
+                  tutorial project. Instead, the decision was made to go
+                  <span class="about-origin-emphasis">framework-less</span> —
+                  pure HTML, CSS, and JavaScript. No npm install. No webpack
+                  config. No node_modules folder. Just files that open in a
+                  browser and work.
+                </p>
+                <p>
+                  This wasn't about being contrarian. It was about proving that
+                  a solo developer with the right AI tools could build something
+                  at the scale of a small product team — without the overhead of
+                  a modern JavaScript toolchain. Every constraint was a feature.
+                  Every limitation was a design decision.
+                </p>
+              </div>
+              <div class="about-origin-chapter">
+                <div class="about-origin-chapter-num">03</div>
+                <h3 class="about-origin-chapter-title">The Build</h3>
+                <p>
+                  Three months. Not three months of weekends — three months of
+                  sustained, obsessive, iterative development. The data layer
+                  came first: 48 nations with historical stats, All-Time XIs,
+                  and iconic moments. Then 1,248 player records with positions,
+                  clubs, and tournament stats. Then 104 match results with
+                  detailed analytics. Then the Fan Zone — 6 games, a card
+                  collection system, achievements, and a progression engine.
+                </p>
+                <p>
+                  The AI-native workflow was central. Instead of writing every
+                  line manually, complex tasks were decomposed into granular
+                  prompts — research, generation, validation, refinement. Claude
+                  handled data architecture. Cursor handled file manipulation.
+                  The two-stage prompting strategy (research first, then JSON
+                  generation) ensured data accuracy without manual data entry.
+                  This wasn't AI writing the site — it was AI
+                  <span class="about-origin-emphasis">amplifying</span> a single
+                  developer's output by an order of magnitude.
+                </p>
+              </div>
+              <div class="about-origin-chapter">
+                <div class="about-origin-chapter-num">04</div>
+                <h3 class="about-origin-chapter-title">The Finish Line</h3>
+                <p>
+                  The tournament ended July 19. The site wasn't ready. The easy
+                  thing would've been to abandon it — the World Cup was over,
+                  the traffic window had closed, the "relevance" argument was
+                  dead. But that's not how software works. You don't ship when
+                  the hype peaks. You ship when it's
+                  <span class="about-origin-emphasis">done</span>.
+                </p>
+                <p>
+                  So the work continued. While the football world moved on,
+                  August became about finishing what was started — polishing the
+                  Fan Zone, rebuilding the results archive, shipping the
+                  achievements system and the stats dashboard, and preparing for
+                  launch. Seven weeks after the final whistle, with nobody
+                  watching, the site shipped anyway. Not because the moment
+                  demanded it — because the work deserved to be finished. The
+                  hardest part of this project was never writing the code. It
+                  was refusing to stop.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ════════════════════════════════════════════════════════════
+           5. THE BUILD TIMELINE — Visual journey
+           ════════════════════════════════════════════════════════════ -->
+      <section class="section about-timeline" id="about-timeline">
+        <div class="container">
+          <div class="section-header">
+            <p class="section-eyebrow">Chronology</p>
+            <h2 class="section-title">The Build Timeline</h2>
+            <p class="section-subtitle">
+              Three months, four phases, one developer.
+            </p>
+          </div>
+          <div class="about-timeline-track">
+            <div class="about-timeline-line" aria-hidden="true"></div>
+
+            <div class="about-timeline-item">
+              <div class="about-timeline-dot about-timeline-dot--done"></div>
+              <div class="about-timeline-content">
+                <div class="about-timeline-phase">Phase 1</div>
+                <div class="about-timeline-date">June 2026</div>
+                <h3 class="about-timeline-title">
+                  Foundation &amp; Data Layer
+                </h3>
+                <p class="about-timeline-desc">
+                  Built the core architecture: appState pattern in main.js, 48
+                  nations with group assignments, historical performance stats,
+                  All-Time XIs, iconic moments, and Path to 2026 narratives.
+                  Normalized 1,248 player records to shirt-number position
+                  ranges (GK 1-3, DEF 4-8, MID 9-19, FWD 20-26).
+                </p>
+                <div class="about-timeline-tags">
+                  <span class="about-timeline-tag">Data Architecture</span>
+                  <span class="about-timeline-tag">48 Nations</span>
+                  <span class="about-timeline-tag">1,248 Players</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="about-timeline-item">
+              <div class="about-timeline-dot about-timeline-dot--done"></div>
+              <div class="about-timeline-content">
+                <div class="about-timeline-phase">Phase 2</div>
+                <div class="about-timeline-date">July 2026</div>
+                <h3 class="about-timeline-title">Encyclopedia &amp; Results</h3>
+                <p class="about-timeline-desc">
+                  Built the nation encyclopedia with dynamic filtering and
+                  glassmorphism detail pages. Implemented inline SVG pitch
+                  graphics for squad views. Created the results page with 104
+                  matches, knockout bracket, tournament awards, and FotMob-style
+                  match detail views with xG timelines and momentum graphs.
+                </p>
+                <div class="about-timeline-tags">
+                  <span class="about-timeline-tag">Encyclopedia</span>
+                  <span class="about-timeline-tag">104 Matches</span>
+                  <span class="about-timeline-tag">Glassmorphism</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="about-timeline-item">
+              <div class="about-timeline-dot about-timeline-dot--done"></div>
+              <div class="about-timeline-content">
+                <div class="about-timeline-phase">Phase 3</div>
+                <div class="about-timeline-date">August 2026 (Early)</div>
+                <h3 class="about-timeline-title">Fan Zone Games &amp; Cards</h3>
+                <p class="about-timeline-desc">
+                  Built 6 interactive games: Trivia Challenge, Match Simulator,
+                  Who Am I?, Stat Battle, Guess the Score, and Personality Quiz.
+                  Implemented the card collection system with 1,248 player
+                  cards, 5 rarity tiers, and unlock conditions tied to
+                  achievements and game performance.
+                </p>
+                <div class="about-timeline-tags">
+                  <span class="about-timeline-tag">6 Games</span>
+                  <span class="about-timeline-tag">1,248 Cards</span>
+                  <span class="about-timeline-tag">localStorage</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="about-timeline-item">
+              <div class="about-timeline-dot about-timeline-dot--done"></div>
+              <div class="about-timeline-content">
+                <div class="about-timeline-phase">Phase 4</div>
+                <div class="about-timeline-date">August 2026 (Late)</div>
+                <h3 class="about-timeline-title">Polish &amp; Launch Prep</h3>
+                <p class="about-timeline-desc">
+                  Implemented the achievements system (57 badges across 4 tiers
+                  plus Platinum), the stats dashboard with composite Fan Zone
+                  Score, settings with nation theme picker, data export/import,
+                  and the dynamic nation theming system. Removed deprecated
+                  features. Then the launch grind: release notice board,
+                  data-accuracy disclosure, this About audit — seven weeks after
+                  the final whistle, still shipping.
+                </p>
+                <div class="about-timeline-tags">
+                  <span class="about-timeline-tag">57 Achievements</span>
+                  <span class="about-timeline-tag">Nation Themes</span>
+                  <span class="about-timeline-tag">Stats Dashboard</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ════════════════════════════════════════════════════════════
+           6. TECH STACK — What it's built with
+           ════════════════════════════════════════════════════════════ -->
+      <section class="section about-tech" id="about-tech">
+        <div class="container">
+          <div class="section-header">
+            <p class="section-eyebrow">Engineering</p>
+            <h2 class="section-title">Tech Stack</h2>
+            <p class="section-subtitle">
+              Everything here is deliberately vanilla. No frameworks, no
+              compilers, no dependencies.
+            </p>
+          </div>
+          <div class="about-tech-grid">
+            <div class="about-tech-card">
+              <div class="about-tech-icon" aria-hidden="true">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <path
+                    d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                  <polyline points="14 2 14 8 20 8" />
+                  <line x1="9" y1="13" x2="15" y2="13" />
+                  <line x1="9" y1="17" x2="15" y2="17" />
+                </svg>
+              </div>
+              <h3 class="about-tech-name">HTML5</h3>
+              <p class="about-tech-desc">
+                Semantic markup across 18 pages. No templating engine — every
+                page is hand-structured with accessibility-first aria
+                attributes, skip links, and proper landmark roles.
+              </p>
+              <div class="about-tech-stats">
+                <span>18 pages</span>
+                <span>0 templates</span>
+              </div>
+            </div>
+            <div class="about-tech-card">
+              <div class="about-tech-icon" aria-hidden="true">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <circle cx="13.5" cy="6.5" r="2.5" />
+                  <circle cx="17.5" cy="10.5" r="2.5" />
+                  <circle cx="8.5" cy="7.5" r="2.5" />
+                  <circle cx="6.5" cy="12.5" r="2.5" />
+                  <path
+                    d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z" />
+                </svg>
+              </div>
+              <h3 class="about-tech-name">CSS3</h3>
+              <p class="about-tech-desc">
+                20 stylesheet files using CSS custom properties (variables),
+                grid, flexbox, backdrop-filter glassmorphism, color-mix(),
+                background-clip: text, and clamp() for fluid typography. Zero
+                preprocessor.
+              </p>
+              <div class="about-tech-stats">
+                <span>20 files</span>
+                <span>~18,000 lines</span>
+              </div>
+            </div>
+            <div class="about-tech-card">
+              <div class="about-tech-icon" aria-hidden="true">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <polyline points="16 18 22 12 16 6" />
+                  <polyline points="8 6 2 12 8 18" />
+                </svg>
+              </div>
+              <h3 class="about-tech-name">JavaScript (ES6+)</h3>
+              <p class="about-tech-desc">
+                Vanilla JS with no transpiler. Uses fetch API,
+                IntersectionObserver, localStorage, CSS Custom Properties API,
+                and the Web Animations API. The appState architecture in main.js
+                loads data once and shares it across all pages.
+              </p>
+              <div class="about-tech-stats">
+                <span>24 files</span>
+                <span>~35,000 lines</span>
+              </div>
+            </div>
+            <div class="about-tech-card">
+              <div class="about-tech-icon" aria-hidden="true">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <ellipse cx="12" cy="5" rx="9" ry="3" />
+                  <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3" />
+                  <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5" />
+                </svg>
+              </div>
+              <h3 class="about-tech-name">JSON Data Layer</h3>
+              <p class="about-tech-desc">
+                14 JSON files totaling 16MB. The largest is players.json at
+                6.0MB (1,248 records). Every match, every player, every nation —
+                all structured data, fetched client-side and cached in appState.
+              </p>
+              <div class="about-tech-stats">
+                <span>14 files</span>
+                <span>~520,000 lines</span>
+              </div>
+            </div>
+            <div class="about-tech-card">
+              <div class="about-tech-icon" aria-hidden="true">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <rect x="3" y="3" width="18" height="18" rx="2" />
+                  <path d="M3 9h18M3 15h18M9 3v18M15 3v18" />
+                </svg>
+              </div>
+              <h3 class="about-tech-name">Inline SVG</h3>
+              <p class="about-tech-desc">
+                All icons, pitch graphics, flag elements, and decorative
+                illustrations are inline SVG — zero external image dependencies
+                for UI components. Player images use API-Sports CDN URLs with
+                initials-fallback generation.
+              </p>
+              <div class="about-tech-stats">
+                <span>0 icon fonts</span>
+                <span>100% inline</span>
+              </div>
+            </div>
+            <div class="about-tech-card">
+              <div class="about-tech-icon" aria-hidden="true">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <path d="M12 2L2 7l10 5 10-5-10-5z" />
+                  <path d="M2 17l10 5 10-5M2 12l10 5 10-5" />
+                </svg>
+              </div>
+              <h3 class="about-tech-name">AI-Native Tooling</h3>
+              <p class="about-tech-desc">
+                Claude (data architecture, complex logic), Cursor (file
+                manipulation, refactoring), Windsurf (rapid iteration), and a
+                two-stage prompting strategy: research first, then generate.
+                This isn't AI writing the code — it's AI amplifying output.
+              </p>
+              <div class="about-tech-stats">
+                <span>4 AI tools</span>
+                <span>2-stage prompts</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ════════════════════════════════════════════════════════════
+           7. THE ARCHITECTURE — How it works
+           ════════════════════════════════════════════════════════════ -->
+      <section class="section about-architecture" id="about-architecture">
+        <div class="container">
+          <div class="section-header">
+            <p class="section-eyebrow">Under the Hood</p>
+            <h2 class="section-title">How It Works</h2>
+            <p class="section-subtitle">
+              The architecture is simple by design — and that simplicity is what
+              makes it resilient.
+            </p>
+          </div>
+          <p class="about-arch-intro">
+            Pitch26 uses a centralized <strong>appState</strong> pattern. When a
+            page loads, <code>main.js</code> fetches the core JSON data files
+            once, stores them in a global <code>appState</code> object, and
+            every other script on the page reads from that shared state. No
+            duplicate fetches. No race conditions. No state management library.
+          </p>
+          <div class="about-arch-diagram">
+            <div class="about-arch-layer about-arch-layer--data">
+              <div class="about-arch-layer-label">Data Layer</div>
+              <div class="about-arch-layer-items">
+                <span class="about-arch-item">nation_archive_merged.json</span>
+                <span class="about-arch-item">players.json</span>
+                <span class="about-arch-item">results.json</span>
+                <span class="about-arch-item">results_index.json</span>
+                <span class="about-arch-item">flags.json</span>
+                <span class="about-arch-item">+ 9 Fan Zone data files</span>
+              </div>
+            </div>
+            <div class="about-arch-connector" aria-hidden="true">
+              <svg
+                viewBox="0 0 24 40"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2">
+                <line x1="12" y1="0" x2="12" y2="35" />
+                <polyline points="6 30 12 36 18 30" />
+              </svg>
+            </div>
+            <div class="about-arch-layer about-arch-layer--state">
+              <div class="about-arch-layer-label">appState (main.js)</div>
+              <div class="about-arch-layer-items">
+                <span class="about-arch-item">appState.nations → 48 teams</span>
+                <span class="about-arch-item"
+                  >appState.players → 1,248 records</span
+                >
+                <span class="about-arch-item"
+                  >appState.initialized → boolean</span
+                >
+              </div>
+            </div>
+            <div class="about-arch-connector" aria-hidden="true">
+              <svg
+                viewBox="0 0 24 40"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2">
+                <line x1="12" y1="0" x2="12" y2="35" />
+                <polyline points="6 30 12 36 18 30" />
+              </svg>
+            </div>
+            <div class="about-arch-layer about-arch-layer--view">
+              <div class="about-arch-layer-label">View Layer (Page JS)</div>
+              <div class="about-arch-layer-items">
+                <span class="about-arch-item">encyclopedia.js</span>
+                <span class="about-arch-item">results.js</span>
+                <span class="about-arch-item">fanzone-core.js</span>
+                <span class="about-arch-item">trivia.js</span>
+                <span class="about-arch-item">simulator.js</span>
+                <span class="about-arch-item">+ 16 more scripts</span>
+              </div>
+            </div>
+            <div class="about-arch-connector" aria-hidden="true">
+              <svg
+                viewBox="0 0 24 40"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2">
+                <line x1="12" y1="0" x2="12" y2="35" />
+                <polyline points="6 30 12 36 18 30" />
+              </svg>
+            </div>
+            <div class="about-arch-layer about-arch-layer--render">
+              <div class="about-arch-layer-label">Rendered HTML</div>
+              <div class="about-arch-layer-items">
+                <span class="about-arch-item">18 pages · 100% client-side</span>
+              </div>
+            </div>
+          </div>
+          <div class="about-arch-patterns">
+            <h3 class="about-arch-patterns-title">Key Patterns</h3>
+            <div class="about-arch-patterns-list">
+              <div class="about-arch-pattern">
+                <h4>appState Singleton</h4>
+                <p>
+                  <code>main.js</code> initializes a global
+                  <code>appState</code> object by fetching JSON data once. All
+                  page scripts read from this shared state instead of making
+                  duplicate network requests. A <code>initialized</code> flag
+                  prevents redundant fetches.
+                </p>
+              </div>
+              <div class="about-arch-pattern">
+                <h4>FZ Core API</h4>
+                <p>
+                  <code>fanzone-core.js</code> exposes a single
+                  <code>FZ</code> global object with methods like
+                  <code>getProfile()</code>, <code>addXP()</code>,
+                  <code>recordGameScore()</code>,
+                  <code>checkAchievements()</code>, and
+                  <code>applyNationTheme()</code>. Every Fan Zone page depends
+                  on this API — it's the progression engine.
+                </p>
+              </div>
+              <div class="about-arch-pattern">
+                <h4>localStorage Persistence</h4>
+                <p>
+                  All user progress — XP, level, game scores, collected cards,
+                  unlocked achievements, settings, nation theme — is stored in
+                  localStorage under <code>fz_*</code> keys. No server. No
+                  account. No login. Your progress lives in your browser.
+                </p>
+              </div>
+              <div class="about-arch-pattern">
+                <h4>Dynamic Nation Theming</h4>
+                <p>
+                  Selecting a nation in Settings overrides CSS custom properties
+                  (<code>--page-accent</code>, <code>--page-accent-2</code>,
+                  <code>--page-accent-soft</code>) on the
+                  <code>&lt;body&gt;</code> element. Every Fan Zone page
+                  inherits the nation's color pair — 63 nations, 63 unique color
+                  combinations.
+                </p>
+              </div>
+              <div class="about-arch-pattern">
+                <h4>Two-Stage Prompt Strategy</h4>
+                <p>
+                  Data enrichment uses a research-then-generate pattern: first
+                  prompt gathers and validates data, second prompt structures it
+                  as JSON. This ensures data accuracy without manual entry
+                  across 1,248 player records.
+                </p>
+              </div>
+              <div class="about-arch-pattern">
+                <h4>Inline SVG Everything</h4>
+                <p>
+                  Pitch layouts, icons, flags, decorative elements — all inline
+                  SVG. Zero external icon fonts. Zero image requests for UI
+                  components. The site has no dependency on any CDN for its
+                  visual identity.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ════════════════════════════════════════════════════════════
+           8. THE DESIGN SYSTEM — Visual identity
+           ════════════════════════════════════════════════════════════ -->
+      <section class="section about-design" id="about-design">
+        <div class="container">
+          <div class="section-header">
+            <p class="section-eyebrow">Visual Identity</p>
+            <h2 class="section-title">The Design System</h2>
+            <p class="section-subtitle">
+              One design language. Every page. Every component. Every
+              interaction.
+            </p>
+          </div>
+          <div class="about-design-grid">
+            <div class="about-design-card">
+              <div
+                class="about-design-color-swatch about-design-color-swatch--navy"></div>
+              <h3 class="about-design-card-title">Dark Navy Base</h3>
+              <p class="about-design-card-desc">
+                <code>#0b0f1e</code> — The foundation. Every Fan Zone page,
+                every nation detail, every game interface. Not black — a deep
+                navy that's warm enough to feel premium and cold enough to feel
+                technical.
+              </p>
+            </div>
+            <div class="about-design-card">
+              <div
+                class="about-design-color-swatch about-design-color-swatch--blue"></div>
+              <h3 class="about-design-card-title">Electric Blue</h3>
+              <p class="about-design-card-desc">
+                <code>#00d4ff</code> — The primary accent. Used for links,
+                active states, progress bars, and interactive elements. Bright
+                enough to pop on navy, restrained enough to not overwhelm.
+              </p>
+            </div>
+            <div class="about-design-card">
+              <div
+                class="about-design-color-swatch about-design-color-swatch--amber"></div>
+              <h3 class="about-design-card-title">Floodlight Gold</h3>
+              <p class="about-design-card-desc">
+                <code>#f2b705</code> — The achievement color. Bronze, silver,
+                gold, and legendary tiers all derive from this warm tone.
+                Reserved for rewards, badges, and progression indicators.
+              </p>
+            </div>
+            <div class="about-design-card">
+              <div
+                class="about-design-color-swatch about-design-color-swatch--green"></div>
+              <h3 class="about-design-card-title">Turf Teal</h3>
+              <p class="about-design-card-desc">
+                <code>#2bcf9c</code> — The positive-state color. Used for form
+                ratings, win indicators, and success states. A green that
+                references pitch grass without being a cliché football green.
+              </p>
+            </div>
+            <div class="about-design-card">
+              <div
+                class="about-design-color-swatch about-design-color-swatch--red"></div>
+              <h3 class="about-design-card-title">Torch Red</h3>
+              <p class="about-design-card-desc">
+                <code>#ef4360</code> — The alert color. Used sparingly — for
+                reset buttons, error states, and destructive actions. A red
+                that's vivid without being aggressive.
+              </p>
+            </div>
+            <div class="about-design-card">
+              <div
+                class="about-design-color-swatch about-design-color-swatch--glass"></div>
+              <h3 class="about-design-card-title">Glassmorphism</h3>
+              <p class="about-design-card-desc">
+                <code>backdrop-filter: blur()</code> — The signature effect.
+                Translucent cards with frosted-glass backgrounds, subtle
+                borders, and depth shadows. The nation detail pages and Fan Zone
+                hub both use this layering technique.
+              </p>
+            </div>
+          </div>
+          <div class="about-design-typography">
+            <h3 class="about-design-section-title">Typography</h3>
+            <div class="about-design-type-grid">
+              <div class="about-design-type-card">
+                <div
+                  class="about-design-type-sample about-design-type-sample--display">
+                  Aa
+                </div>
+                <div class="about-design-type-info">
+                  <h4>Anton</h4>
+                  <p>
+                    Display font — used for hero titles, stat values, and
+                    section headers. Condensed, bold, and impossible to ignore.
+                  </p>
+                </div>
+              </div>
+              <div class="about-design-type-card">
+                <div
+                  class="about-design-type-sample about-design-type-sample--heading">
+                  Aa
+                </div>
+                <div class="about-design-type-info">
+                  <h4>Space Grotesk</h4>
+                  <p>
+                    Body and heading font — used for everything else. Modern,
+                    geometric, and readable at every size from 12px labels to
+                    25px subtitles.
+                  </p>
+                </div>
+              </div>
+              <div class="about-design-type-card">
+                <div
+                  class="about-design-type-sample about-design-type-sample--mono">
+                  Aa
+                </div>
+                <div class="about-design-type-info">
+                  <h4>Space Mono</h4>
+                  <p>
+                    Monospace font — used for stats, numbers, labels, and
+                    data-heavy elements. Technical aesthetic that reinforces the
+                    "software product" feel.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="about-design-tokens">
+            <h3 class="about-design-section-title">Design Tokens</h3>
+            <p class="about-design-tokens-desc">
+              Every color, font size, spacing value, and border radius is
+              defined as a CSS custom property in <code>main.css</code>. Change
+              one variable, and the entire site updates. That's the power of a
+              token system — it makes the design system maintainable by a single
+              developer.
+            </p>
+            <div class="about-design-token-grid">
+              <div class="about-design-token">
+                <span class="about-design-token-name">--ink</span>
+                <span class="about-design-token-value">#0b0f1e</span>
+                <span
+                  class="about-design-token-swatch"
+                  style="background: #0b0f1e"></span>
+              </div>
+              <div class="about-design-token">
+                <span class="about-design-token-name">--ink-text</span>
+                <span class="about-design-token-value">#eef1fb</span>
+                <span
+                  class="about-design-token-swatch"
+                  style="background: #eef1fb"></span>
+              </div>
+              <div class="about-design-token">
+                <span class="about-design-token-name">--ink-muted</span>
+                <span class="about-design-token-value">#9aa3c4</span>
+                <span
+                  class="about-design-token-swatch"
+                  style="background: #9aa3c4"></span>
+              </div>
+              <div class="about-design-token">
+                <span class="about-design-token-name">--fwc-amber</span>
+                <span class="about-design-token-value">#f2b705</span>
+                <span
+                  class="about-design-token-swatch"
+                  style="background: #f2b705"></span>
+              </div>
+              <div class="about-design-token">
+                <span class="about-design-token-name">--fwc-sky</span>
+                <span class="about-design-token-value">#4cc9f0</span>
+                <span
+                  class="about-design-token-swatch"
+                  style="background: #4cc9f0"></span>
+              </div>
+              <div class="about-design-token">
+                <span class="about-design-token-name">--fwc-green</span>
+                <span class="about-design-token-value">#2bcf9c</span>
+                <span
+                  class="about-design-token-swatch"
+                  style="background: #2bcf9c"></span>
+              </div>
+              <div class="about-design-token">
+                <span class="about-design-token-name">--fwc-red</span>
+                <span class="about-design-token-value">#ef4360</span>
+                <span
+                  class="about-design-token-swatch"
+                  style="background: #ef4360"></span>
+              </div>
+              <div class="about-design-token">
+                <span class="about-design-token-name">--page-accent</span>
+                <span class="about-design-token-value">dynamic</span>
+                <span
+                  class="about-design-token-swatch about-design-token-swatch--dynamic"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ════════════════════════════════════════════════════════════
+           9. THE FAN ZONE — Games & progression
+           ════════════════════════════════════════════════════════════ -->
+      <section class="section about-fanzone" id="about-fanzone">
+        <div class="container">
+          <div class="section-header">
+            <p class="section-eyebrow">Interactive</p>
+            <h2 class="section-title">The Fan Zone</h2>
+            <p class="section-subtitle">
+              A retro-arcade experience wrapped in a World Cup retrospective.
+              This is where the site stops being a reference and starts being a
+              game.
+            </p>
+          </div>
+          <div class="about-fanzone-intro">
+            <p>
+              The Fan Zone is nine ways to play: six interactive games, a
+              1,248-card collection system, a 15-secret easter egg hunt, and a
+              57-achievement badge chase — plus a stats dashboard and a settings
+              page with dynamic nation theming, all powered by localStorage. No
+              login. No server. No account. Your progress lives in your browser,
+              and it persists across every page.
+            </p>
+          </div>
+          <div class="about-fanzone-games">
+            <h3 class="about-fanzone-section-title">The Games</h3>
+            <div class="about-fanzone-games-grid">
+              <div class="about-fanzone-game-card">
+                <div class="about-fanzone-game-icon">🧠</div>
+                <h4 class="about-fanzone-game-name">Trivia Challenge</h4>
+                <p class="about-fanzone-game-desc">
+                  Multiple-choice questions across 5 categories — Tournament
+                  History, Nations &amp; Squads, Players &amp; Performances,
+                  Matches &amp; Moments, Records &amp; Stats — in four modes:
+                  Classic, Daily, Speed, and Marathon. In-game answer streaks
+                  multiply your points.
+                </p>
+                <div class="about-fanzone-game-stats">
+                  <span>795 lines JS</span>
+                  <span>100 questions</span>
+                </div>
+              </div>
+              <div class="about-fanzone-game-card">
+                <div class="about-fanzone-game-icon">🎮</div>
+                <h4 class="about-fanzone-game-name">Match Simulator</h4>
+                <p class="about-fanzone-game-desc">
+                  Simulate matches between any of the 48 nations using a
+                  form-based rating system. Features xG generation, momentum
+                  shifts, and match commentary. The most complex game at over
+                  4,000 lines of JavaScript.
+                </p>
+                <div class="about-fanzone-game-stats">
+                  <span>4,336 lines JS</span>
+                  <span>1,248 players</span>
+                </div>
+              </div>
+              <div class="about-fanzone-game-card">
+                <div class="about-fanzone-game-icon">🕵️</div>
+                <h4 class="about-fanzone-game-name">Who Am I?</h4>
+                <p class="about-fanzone-game-desc">
+                  Identify players from progressive clues — nation, position,
+                  era, club, tournament stats — across four modes: Classic,
+                  Expert (3 clues max), Daily, and Endurance (20 puzzles). Every
+                  one of the 1,248 players in the archive is a puzzle.
+                </p>
+                <div class="about-fanzone-game-stats">
+                  <span>964 lines JS</span>
+                  <span>1,248 puzzles</span>
+                </div>
+              </div>
+              <div class="about-fanzone-game-card">
+                <div class="about-fanzone-game-icon">⚔️</div>
+                <h4 class="about-fanzone-game-name">Stat Battle</h4>
+                <p class="about-fanzone-game-desc">
+                  Compare two players head-to-head across 20 stat categories —
+                  from tournament goals to market value. Classic is 10 rounds;
+                  Survival is one wrong answer and you&rsquo;re out. Streak
+                  bonuses reward the confident.
+                </p>
+                <div class="about-fanzone-game-stats">
+                  <span>826 lines JS</span>
+                  <span>39,887 lines data</span>
+                </div>
+              </div>
+              <div class="about-fanzone-game-card">
+                <div class="about-fanzone-game-icon">🎯</div>
+                <h4 class="about-fanzone-game-name">Guess the Score</h4>
+                <p class="about-fanzone-game-desc">
+                  Predict scores from all 104 matches of the 2026 tournament.
+                  Points scale with precision — exact scores pay most, correct
+                  results and goal margins still score. Three modes: Classic,
+                  Expert (with hints), and a locked Daily challenge.
+                </p>
+                <div class="about-fanzone-game-stats">
+                  <span>640 lines JS</span>
+                  <span>104 matches</span>
+                </div>
+              </div>
+              <div class="about-fanzone-game-card">
+                <div class="about-fanzone-game-icon">✨</div>
+                <h4 class="about-fanzone-game-name">Personality Quiz</h4>
+                <p class="about-fanzone-game-desc">
+                  Answer 30 questions about your football philosophy and get
+                  matched with the 2026 player who embodies it — one of 112
+                  results, each with a full profile of traits, club, and nation.
+                </p>
+                <div class="about-fanzone-game-stats">
+                  <span>630 lines JS</span>
+                  <span>112 player results</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="about-fanzone-systems">
+            <h3 class="about-fanzone-section-title">Progression Systems</h3>
+            <div class="about-fanzone-systems-grid">
+              <div class="about-fanzone-system">
+                <div class="about-fanzone-system-icon">🃏</div>
+                <h4 class="about-fanzone-system-name">Card Collection</h4>
+                <p class="about-fanzone-system-desc">
+                  1,248 player cards across 5 rarity tiers (Bronze, Silver,
+                  Gold, Rainbow, Diamond). Each card has a unique unlock
+                  condition — play games, unlock achievements, or reach level
+                  milestones. Collected cards are tracked in localStorage with
+                  timestamps.
+                </p>
+              </div>
+              <div class="about-fanzone-system">
+                <div class="about-fanzone-system-icon">🏆</div>
+                <h4 class="about-fanzone-system-name">Achievements</h4>
+                <p class="about-fanzone-system-desc">
+                  57 achievements across 4 tiers (Bronze, Silver, Gold,
+                  Legendary) plus a Platinum "World Champion" tier for 100%
+                  completion. Each achievement tracks live progress with a
+                  3-state rendering system (Locked, In-Progress, Unlocked).
+                </p>
+              </div>
+              <div class="about-fanzone-system">
+                <div class="about-fanzone-system-icon">📊</div>
+                <h4 class="about-fanzone-system-name">Stats Dashboard</h4>
+                <p class="about-fanzone-system-desc">
+                  A composite Fan Zone Score combines XP, level, achievements,
+                  cards, and game diversity into a single metric. The breakdown
+                  shows exactly how each component contributes to the total
+                  score.
+                </p>
+              </div>
+              <div class="about-fanzone-system">
+                <div class="about-fanzone-system-icon">⚙️</div>
+                <h4 class="about-fanzone-system-name">
+                  Settings &amp; Theming
+                </h4>
+                <p class="about-fanzone-system-desc">
+                  Dynamic nation theming lets users pick from 63 color pairs
+                  (one per nation). The selected nation's colors override every
+                  accent across all Fan Zone pages via CSS custom properties.
+                  Includes data export/import and double-confirm reset.
+                </p>
+              </div>
+              <div class="about-fanzone-system">
+                <div class="about-fanzone-system-icon">⚡</div>
+                <h4 class="about-fanzone-system-name">XP &amp; Levels</h4>
+                <p class="about-fanzone-system-desc">
+                  A non-linear leveling system with increasing XP requirements
+                  (5-15% per level). XP is earned from games, achievements, and
+                  card unlocks. Level titles progress from "Substitute" to
+                  "World Champion."
+                </p>
+              </div>
+              <div class="about-fanzone-system">
+                <div class="about-fanzone-system-icon">🔥</div>
+                <h4 class="about-fanzone-system-name">In-Game Streaks</h4>
+                <p class="about-fanzone-system-desc">
+                  Trivia and Stat Battle feature in-game answer streaks —
+                  consecutive correct answers multiply your score. This is
+                  session-based game mechanics, not daily-visit streaks. Pure
+                  gameplay, pure adrenaline.
+                </p>
+              </div>
+              <div class="about-fanzone-system">
+                <div class="about-fanzone-system-icon">🥚</div>
+                <h4 class="about-fanzone-system-name">Easter Egg Hunt</h4>
+                <p class="about-fanzone-system-desc">
+                  15 secrets hidden across the entire site — the Konami code,
+                  time-of-day triggers, comebacks, perfection, and pure
+                  curiosity. Hints stay vague on purpose, and the hub tracks
+                  your hunt with a live progress bar.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ════════════════════════════════════════════════════════════
+           10. THE DATA LAYER — Deep dive
+           ════════════════════════════════════════════════════════════ -->
+      <section class="section about-data" id="about-data">
+        <div class="container">
+          <div class="section-header">
+            <p class="section-eyebrow">Data Engineering</p>
+            <h2 class="section-title">The Data Layer</h2>
+            <p class="section-subtitle">
+              16MB of structured data. No database. No API. Just JSON files and
+              client-side intelligence.
+            </p>
+          </div>
+          <div class="about-data-grid">
+            <div class="about-data-file">
+              <div class="about-data-file-header">
+                <span class="about-data-file-name">players.json</span>
+                <span class="about-data-file-size">5.9 MB</span>
+              </div>
+              <p class="about-data-file-desc">
+                The largest file. 1,248 player records (48 nations × 26
+                players), each with position, shirt number, club, career
+                history, and tournament_2026 stats. Stored as nested arrays per
+                nation, flattened by main.js on load.
+              </p>
+              <div class="about-data-file-meta">
+                <span>209,030 lines</span>
+                <span>1,248 records</span>
+              </div>
+            </div>
+            <div class="about-data-file">
+              <div class="about-data-file-header">
+                <span class="about-data-file-name">results.json</span>
+                <span class="about-data-file-size">3.4 MB</span>
+              </div>
+              <p class="about-data-file-desc">
+                All 104 match results with match_id, slug, round, date, venue,
+                referee, result, xG timeline, momentum, lineups, player ratings,
+                key events, man of the match, post-match analysis, head-to-head,
+                and form guide.
+              </p>
+              <div class="about-data-file-meta">
+                <span>130,009 lines</span>
+                <span>104 matches</span>
+              </div>
+            </div>
+            <div class="about-data-file">
+              <div class="about-data-file-header">
+                <span class="about-data-file-name">fanzone_stats.json</span>
+                <span class="about-data-file-size">1.3 MB</span>
+              </div>
+              <p class="about-data-file-desc">
+                Player statistics for the Fan Zone games — ratings, form scores,
+                and stat categories used by Stat Battle and Who Am I? Each
+                player has position-specific GK stats or outfield stats.
+              </p>
+              <div class="about-data-file-meta">
+                <span>48,210 lines</span>
+                <span>1,248 records</span>
+              </div>
+            </div>
+            <div class="about-data-file">
+              <div class="about-data-file-header">
+                <span class="about-data-file-name"
+                  >nation_archive_merged.json</span
+                >
+                <span class="about-data-file-size">1.1 MB</span>
+              </div>
+              <p class="about-data-file-desc">
+                48 nation records with team_id, slug, TLA, group, FIFA rank,
+                titles, World Cup appearances, best finish, All-Time XI, iconic
+                moments, and Path to 2026 narratives.
+              </p>
+              <div class="about-data-file-meta">
+                <span>20,198 lines</span>
+                <span>48 nations</span>
+              </div>
+            </div>
+            <div class="about-data-file">
+              <div class="about-data-file-header">
+                <span class="about-data-file-name">fanzone_cards.json</span>
+                <span class="about-data-file-size">404 KB</span>
+              </div>
+              <p class="about-data-file-desc">
+                1,248 collectible player cards with ID, player_id, rarity tier
+                (bronze/silver/gold/legendary), card number, flavor text, and
+                unlock condition. Drives the card collection system.
+              </p>
+              <div class="about-data-file-meta">
+                <span>15,555 lines</span>
+                <span>1,248 cards</span>
+              </div>
+            </div>
+            <div class="about-data-file">
+              <div class="about-data-file-header">
+                <span class="about-data-file-name">results_index.json</span>
+                <span class="about-data-file-size">123 KB</span>
+              </div>
+              <p class="about-data-file-desc">
+                Tournament metadata — host countries, venues with capacities,
+                dates, champion, runner-up, third place, and a match index with
+                slug/group/knockout structure for the results page.
+              </p>
+              <div class="about-data-file-meta">
+                <span>4,503 lines</span>
+                <span>15 keys</span>
+              </div>
+            </div>
+          </div>
+          <div class="about-data-pipeline">
+            <h3 class="about-data-pipeline-title">The Data Pipeline</h3>
+            <div class="about-data-pipeline-steps">
+              <div class="about-data-pipeline-step">
+                <div class="about-data-pipeline-num">1</div>
+                <h4>Research</h4>
+                <p>
+                  Tournament data is gathered from multiple sources — official
+                  FIFA records, match reports, and statistical databases. The
+                  two-stage prompting strategy ensures accuracy: first prompt
+                  researches, second prompt generates structured JSON.
+                </p>
+              </div>
+              <div class="about-data-pipeline-step">
+                <div class="about-data-pipeline-num">2</div>
+                <h4>Structure</h4>
+                <p>
+                  Raw data is normalized into JSON schemas. Player records
+                  follow a unified schema with position-based shirt number
+                  ranges. Nations follow a merged archive format with consistent
+                  keys.
+                </p>
+              </div>
+              <div class="about-data-pipeline-step">
+                <div class="about-data-pipeline-num">3</div>
+                <h4>Validate</h4>
+                <p>
+                  Automated checks verify data integrity — unique IDs, correct
+                  position mappings (GK 1-3, DEF 4-8, MID 9-19, FWD 20-26),
+                  squad completeness (26 per nation), and cross-file references.
+                </p>
+              </div>
+              <div class="about-data-pipeline-step">
+                <div class="about-data-pipeline-num">4</div>
+                <h4>Load</h4>
+                <p>
+                  main.js fetches the core JSON files once on page load and
+                  stores them in appState. Page scripts read from this shared
+                  state — no duplicate network requests.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ════════════════════════════════════════════════════════════
+           11. AI-NATIVE WORKFLOW — How AI was used
+           ════════════════════════════════════════════════════════════ -->
+      <section class="section about-ai" id="about-ai">
+        <div class="container">
+          <div class="section-header">
+            <p class="section-eyebrow">Methodology</p>
+            <h2 class="section-title">AI-Native Workflow</h2>
+            <p class="section-subtitle">
+              This site is proof that AI doesn't replace developers — it
+              amplifies them.
+            </p>
+          </div>
+          <div class="about-ai-content">
+            <div class="about-ai-narrative">
+              <p>
+                Pitch26 was built using an <strong>AI-native workflow</strong>
+                — a development methodology where AI tools are integrated into
+                every stage of the process, not just as a code completion tool.
+                This isn't "AI wrote my website." This is "a single developer
+                used AI to operate at the scale of a small product team."
+              </p>
+              <p>
+                The key insight is that AI isn't a monolith. Different AI tools
+                have different strengths, and using the right tool for each task
+                is what makes the workflow effective:
+              </p>
+            </div>
+            <div class="about-ai-tools">
+              <div class="about-ai-tool">
+                <div class="about-ai-tool-icon about-ai-tool-icon--brand">
+                  <img
+                    src="https://cdn.simpleicons.org/anthropic/D4A27F"
+                    alt="Anthropic"
+                    width="32"
+                    height="32"
+                    loading="lazy" />
+                </div>
+                <h4>Claude</h4>
+                <p class="about-ai-tool-role">Architecture &amp; Data</p>
+                <p class="about-ai-tool-desc">
+                  Used for complex logic, data architecture, JSON schema design,
+                  and the two-stage research-then-generate prompting strategy.
+                  Claude's ability to handle large context windows made it ideal
+                  for processing entire JSON files and generating enrichment
+                  across 1,248 player records.
+                </p>
+              </div>
+              <div class="about-ai-tool">
+                <div class="about-ai-tool-icon about-ai-tool-icon--brand">
+                  <img
+                    src="https://cursor.com/favicon.ico"
+                    alt="Cursor"
+                    width="32"
+                    height="32"
+                    loading="lazy"
+                    onerror="
+                      this.style.display = 'none';
+                      this.nextElementSibling.style.display = 'flex';
+                    " />
+                  <span
+                    style="
+                      display: none;
+                      align-items: center;
+                      justify-content: center;
+                      font-family: var(--font-mono, monospace);
+                      font-weight: 700;
+                      font-size: 18px;
+                      color: #5e5bef;
+                    "
+                    >AI</span
+                  >
+                </div>
+                <h4>Cursor</h4>
+                <p class="about-ai-tool-role">File Manipulation</p>
+                <p class="about-ai-tool-desc">
+                  Used for file-level operations — refactoring, multi-file
+                  edits, CSS updates, and rapid iteration on UI components.
+                  Cursor's file-aware context made it ideal for cross-file
+                  consistency changes like updating nav links across 18 pages.
+                </p>
+              </div>
+              <div class="about-ai-tool">
+                <div class="about-ai-tool-icon about-ai-tool-icon--brand">
+                  <img
+                    src="https://windsurf.com/favicon.ico"
+                    alt="Windsurf"
+                    width="32"
+                    height="32"
+                    loading="lazy"
+                    onerror="
+                      this.style.display = 'none';
+                      this.nextElementSibling.style.display = 'flex';
+                    " />
+                  <span
+                    style="
+                      display: none;
+                      align-items: center;
+                      justify-content: center;
+                      font-family: var(--font-mono, monospace);
+                      font-weight: 700;
+                      font-size: 14px;
+                      color: #1e9cd6;
+                    "
+                    >WS</span
+                  >
+                </div>
+                <h4>Windsurf</h4>
+                <p class="about-ai-tool-role">Rapid Iteration</p>
+                <p class="about-ai-tool-desc">
+                  Used for quick prototyping, styling experiments, and
+                  incremental feature development. The flow-state interface
+                  allowed for fast iteration cycles on game logic and CSS
+                  polish.
+                </p>
+              </div>
+              <div class="about-ai-tool">
+                <div class="about-ai-tool-icon about-ai-tool-icon--brand">
+                  <img
+                    src="https://cdn.simpleicons.org/githubcopilot/1F2328"
+                    alt="GitHub Copilot"
+                    width="32"
+                    height="32"
+                    loading="lazy"
+                    onerror="
+                      this.src =
+                        'https://github.githubassets.com/favicons/favicon.svg'
+                    " />
+                </div>
+                <h4>GitHub Copilot</h4>
+                <p class="about-ai-tool-role">Inline Completion</p>
+                <p class="about-ai-tool-desc">
+                  Used for boilerplate generation, repetitive code patterns, and
+                  inline completions during manual editing sessions. Best for
+                  the kind of code that follows obvious patterns but would be
+                  tedious to type.
+                </p>
+              </div>
+            </div>
+            <div class="about-ai-strategy">
+              <h3 class="about-ai-strategy-title">
+                The Two-Stage Prompt Strategy
+              </h3>
+              <p class="about-ai-strategy-desc">
+                Data enrichment across 1,248 player records used a structured
+                two-stage approach to ensure accuracy:
+              </p>
+              <div class="about-ai-strategy-flow">
+                <div class="about-ai-strategy-stage">
+                  <div class="about-ai-strategy-stage-num">Stage 1</div>
+                  <h4>Research</h4>
+                  <p>
+                    Prompt the AI to research a specific nation's 26-man squad —
+                    player names, positions, clubs, and tournament stats. The
+                    output is unstructured text with citations and confidence
+                    levels.
+                  </p>
+                </div>
+                <div class="about-ai-strategy-arrow" aria-hidden="true">
+                  <svg
+                    viewBox="0 0 40 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2">
+                    <line x1="0" y1="12" x2="35" y2="12" />
+                    <polyline points="30 6 36 12 30 18" />
+                  </svg>
+                </div>
+                <div class="about-ai-strategy-stage">
+                  <div class="about-ai-strategy-stage-num">Stage 2</div>
+                  <h4>Generate</h4>
+                  <p>
+                    Feed the research output back into a second prompt that
+                    structures it as JSON matching the unified player schema.
+                    Validation checks catch position mismatches and missing
+                    fields before the data is committed.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ════════════════════════════════════════════════════════════
+           12. THE LESSONS — What was learned
+           ════════════════════════════════════════════════════════════ -->
+      <section class="section about-lessons" id="about-lessons">
+        <div class="container">
+          <div class="section-header">
+            <p class="section-eyebrow">Reflection</p>
+            <h2 class="section-title">Lessons Learned</h2>
+            <p class="section-subtitle">
+              What three months — and shipping seven weeks late and seven weeks
+              better — taught a single developer building a 591,000-line static
+              site.
+            </p>
+          </div>
+          <div class="about-lessons-grid">
+            <div class="about-lesson">
+              <div class="about-lesson-num">01</div>
+              <h3 class="about-lesson-title">Constraints are Features</h3>
+              <p class="about-lesson-text">
+                No framework meant no build step, no dependency hell, no version
+                conflicts. No backend meant no server costs, no API rate limits,
+                no database migrations. Every constraint that seemed like a
+                limitation turned out to be a design decision that made the site
+                faster, simpler, and more portable.
+              </p>
+            </div>
+            <div class="about-lesson">
+              <div class="about-lesson-num">02</div>
+              <h3 class="about-lesson-title">Data Before Design</h3>
+              <p class="about-lesson-text">
+                Starting with the data layer — 48 nations, 1,248 players, 104
+                matches — before building any UI meant every page had real
+                content from day one. No placeholder text. No lorem ipsum. The
+                design served the data, not the other way around.
+              </p>
+            </div>
+            <div class="about-lesson">
+              <div class="about-lesson-num">03</div>
+              <h3 class="about-lesson-title">AI Amplifies, Not Replaces</h3>
+              <p class="about-lesson-text">
+                The AI-native workflow didn't write the site — it amplified a
+                single developer's output by 10×. The two-stage prompting
+                strategy, the modular task decomposition, and the tool-selection
+                discipline are the real skills. AI is a tool. Knowing which tool
+                to use and when is the craft.
+              </p>
+            </div>
+            <div class="about-lesson">
+              <div class="about-lesson-num">04</div>
+              <h3 class="about-lesson-title">Ship When It's Done</h3>
+              <p class="about-lesson-text">
+                The World Cup ended July 19. The site shipped in September —
+                seven weeks after the final, long after the "relevance window"
+                had closed. Giving up would have been the rational move; instead
+                the deadline became an excuse for craft. Shipping an unfinished
+                product on time would've been worse than shipping a finished
+                product late. Software deserves to be completed — not just
+                released.
+              </p>
+            </div>
+            <div class="about-lesson">
+              <div class="about-lesson-num">05</div>
+              <h3 class="about-lesson-title">Scope Kills Projects</h3>
+              <p class="about-lesson-text">
+                The original scope was "a World Cup website." The final scope
+                was 9 ways to play, 1,248 cards, 57 achievements, a progression
+                system, and a design system. Features were added, removed
+                (streaks, voting, fan wall, leaderboard), and re-added. Scope
+                management — knowing what to cut — was more important than
+                knowing what to build.
+              </p>
+            </div>
+            <div class="about-lesson">
+              <div class="about-lesson-num">06</div>
+              <h3 class="about-lesson-title">
+                CSS Custom Properties Changed Everything
+              </h3>
+              <p class="about-lesson-text">
+                The dynamic nation theming system — 63 color pairs that override
+                every accent on every Fan Zone page — works because of CSS
+                custom properties. One <code>setProperty()</code> call on
+                <code>document.body</code> and the entire page transforms. No
+                class toggling. No JavaScript style logic. Just variables doing
+                what variables do.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ════════════════════════════════════════════════════════════
+           13. THE CREATOR — Who built this
+           ════════════════════════════════════════════════════════════ -->
+      <section class="section about-creator" id="about-creator">
+        <div class="container">
+          <div class="section-header">
+            <p class="section-eyebrow">The Person</p>
+            <h2 class="section-title">The Creator</h2>
+            <p class="section-subtitle">
+              One developer. Three months. 591,097 lines. Refused to quit. This
+              is who built it.
+            </p>
+          </div>
+          <div class="about-creator-layout">
+            <!-- ═══ PROFILE CARD ═══ -->
+            <div class="about-creator-photo-card">
+              <div class="about-creator-photo-wrap">
+                <img
+                  src="assets/profilepic.jpeg"
+                  alt="Tadiwa Chopamba — Pitch26 creator"
+                  class="about-creator-photo"
+                  onerror="
+                    this.style.display = 'none';
+                    this.nextElementSibling.style.display = 'flex';
+                  " />
+                <div class="about-creator-photo-fallback" style="display: none">
+                  <span class="about-creator-photo-fallback-initials">TC</span>
+                  <span class="about-creator-photo-fallback-text"
+                    >Add your photo</span
+                  >
+                  <span class="about-creator-photo-fallback-hint"
+                    >assets/profile/tadiwa.jpg</span
+                  >
+                </div>
+                <div class="about-creator-photo-glow" aria-hidden="true"></div>
+              </div>
+              <div class="about-creator-photo-info">
+                <h3 class="about-creator-name">Tadiwa Chopamba</h3>
+                <p class="about-creator-role">AI-Native Developer</p>
+                <p class="about-creator-location">
+                  <svg
+                    width="14"
+                    height="14"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                    <circle cx="12" cy="10" r="3" />
+                  </svg>
+                  Johannesburg, South Africa
+                </p>
+                <div class="about-creator-badges">
+                  <span class="about-creator-badge about-creator-badge--amber"
+                    >BSc CS @ UJ</span
+                  >
+                  <span class="about-creator-badge about-creator-badge--blue"
+                    >Toastmaster</span
+                  >
+                  <span class="about-creator-badge about-creator-badge--green"
+                    >Web Engineer</span
+                  >
+                </div>
+              </div>
+              <div class="about-creator-socials">
+                <a
+                  href="https://www.instagram.com/tadiwachopamba"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="about-creator-social about-creator-social--ig"
+                  aria-label="Instagram @tadiwachopamba">
+                  <svg
+                    width="22"
+                    height="22"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true">
+                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                    <line
+                      x1="17.5"
+                      y1="6.5"
+                      x2="17.51"
+                      y2="6.5"
+                      stroke-width="2.5"
+                      stroke-linecap="round" />
+                  </svg>
+                  <span class="about-creator-social-handle"
+                    >@tadiwachopamba</span
+                  >
+                </a>
+                <a
+                  href="https://github.com/AI-DataWizard"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="about-creator-social about-creator-social--gh"
+                  aria-label="GitHub @AI-DataWizard">
+                  <svg
+                    width="20"
+                    height="20"
+                    fill="currentColor"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true">
+                    <path
+                      d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
+                  </svg>
+                  <span class="about-creator-social-handle">AI-DataWizard</span>
+                </a>
+                <a
+                  href="https://www.linkedin.com/in/tadiwanashe-chopamba-9b80b5289/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="about-creator-social about-creator-social--li"
+                  aria-label="LinkedIn">
+                  <svg
+                    width="20"
+                    height="20"
+                    fill="currentColor"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true">
+                    <path
+                      d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
+                  </svg>
+                  <span class="about-creator-social-handle"
+                    >Tadiwa Chopamba</span
+                  >
+                </a>
+                <a
+                  href="https://ai-datawizard.github.io/Portfolio/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="about-creator-social about-creator-social--pf"
+                  aria-label="Portfolio website">
+                  <svg
+                    width="20"
+                    height="20"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true">
+                    <circle cx="12" cy="12" r="10" />
+                    <line x1="2" y1="12" x2="22" y2="12" />
+                    <path
+                      d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+                  </svg>
+                  <span class="about-creator-social-handle">Portfolio</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- ═══ NARRATIVE + SKILLS ═══ -->
+            <div class="about-creator-content">
+              <div class="about-creator-narrative">
+                <div class="about-creator-quote">
+                  <svg
+                    class="about-creator-quote-mark"
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                    aria-hidden="true">
+                    <path
+                      d="M14.017 21v-7.391c0-2.833.797-5.083 2.39-6.75 1.594-1.667 3.876-2.604 6.848-2.813v3.672c-2.437.208-3.958 1.146-4.562 2.813h4.562V21h-9.238zm-14.017 0v-7.391c0-2.833.797-5.083 2.39-6.75 1.594-1.667 3.877-2.604 6.848-2.813v3.672c-2.437.208-3.958 1.146-4.562 2.813h4.562V21h-9.238z" />
+                  </svg>
+                  <p>
+                    I build software the way most people write essays — start
+                    with a thesis, structure the argument, and refine until it's
+                    worth reading.
+                  </p>
+                </div>
+
+                <div class="about-creator-bio-group">
+                  <p class="about-creator-bio">
+                    Tadiwa is a Computer Science student at the
+                    <span class="about-creator-bio-highlight"
+                      >University of Johannesburg</span
+                    >, specializing in AI-native development and web
+                    engineering. His portfolio rebuild — 104 git commits, rated
+                    from 5.5/10 to 9/10 — taught him that discomfort is the path
+                    to visibility. Pitch26 is the next step: not just a
+                    portfolio, but a
+                    <span class="about-creator-emphasis"
+                      >technical manifesto</span
+                    >.
+                  </p>
+                  <p class="about-creator-bio">
+                    His writing style has been identified as
+                    <span class="about-creator-bio-highlight"
+                      >"Conversational Dramatic Storytelling"</span
+                    >
+                    — a blend of self-deprecating humor, emotional honesty, and
+                    conversational rhythm. He's a
+                    <span class="about-creator-bio-highlight">Toastmaster</span>
+                    who placed 1st at the Area level and 3rd at the Division
+                    level in speech contests. That voice carries into how he
+                    builds software: every feature has a narrative, every
+                    component has a purpose, every line has intention.
+                  </p>
+                </div>
+
+                <div class="about-creator-achievements">
+                  <h4 class="about-creator-achievements-title">Milestones</h4>
+                  <div class="about-creator-achievements-grid">
+                    <div class="about-creator-achievement">
+                      <div class="about-creator-achievement-icon">
+                        <svg
+                          width="20"
+                          height="20"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="1.5"
+                          viewBox="0 0 24 24"
+                          aria-hidden="true">
+                          <path d="M12 2L2 7l10 5 10-5-10-5z" />
+                          <path d="M2 17l10 5 10-5" />
+                        </svg>
+                      </div>
+                      <span class="about-creator-achievement-text"
+                        >592K lines of code</span
+                      >
+                    </div>
+                    <div class="about-creator-achievement">
+                      <div class="about-creator-achievement-icon">
+                        <svg
+                          width="20"
+                          height="20"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="1.5"
+                          viewBox="0 0 24 24"
+                          aria-hidden="true">
+                          <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+                        </svg>
+                      </div>
+                      <span class="about-creator-achievement-text"
+                        >104 git commits (portfolio rebuild)</span
+                      >
+                    </div>
+                    <div class="about-creator-achievement">
+                      <div class="about-creator-achievement-icon">
+                        <svg
+                          width="20"
+                          height="20"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="1.5"
+                          viewBox="0 0 24 24"
+                          aria-hidden="true">
+                          <circle cx="12" cy="8" r="7" />
+                          <polyline
+                            points="8.21 13.89 7 23 12 20 17 23 15.79 13.88" />
+                        </svg>
+                      </div>
+                      <span class="about-creator-achievement-text"
+                        >1st Place — Area Toastmasters</span
+                      >
+                    </div>
+                    <div class="about-creator-achievement">
+                      <div class="about-creator-achievement-icon">
+                        <svg
+                          width="20"
+                          height="20"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="1.5"
+                          viewBox="0 0 24 24"
+                          aria-hidden="true">
+                          <circle cx="12" cy="12" r="10" />
+                          <path d="M12 6v6l4 2" />
+                        </svg>
+                      </div>
+                      <span class="about-creator-achievement-text"
+                        >3rd Place — Division Toastmasters</span
+                      >
+                    </div>
+                    <div class="about-creator-achievement">
+                      <div class="about-creator-achievement-icon">
+                        <svg
+                          width="20"
+                          height="20"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="1.5"
+                          viewBox="0 0 24 24"
+                          aria-hidden="true">
+                          <rect x="2" y="3" width="20" height="14" rx="2" />
+                          <line x1="8" y1="21" x2="16" y2="21" />
+                          <line x1="12" y1="17" x2="12" y2="21" />
+                        </svg>
+                      </div>
+                      <span class="about-creator-achievement-text"
+                        >2 live client sites (BBB Bargaining, JunkWay)</span
+                      >
+                    </div>
+                    <div class="about-creator-achievement">
+                      <div class="about-creator-achievement-icon">
+                        <svg
+                          width="20"
+                          height="20"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="1.5"
+                          viewBox="0 0 24 24"
+                          aria-hidden="true">
+                          <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                          <polyline points="22 4 12 14.01 9 11.01" />
+                        </svg>
+                      </div>
+                      <span class="about-creator-achievement-text"
+                        >10+ certifications</span
+                      >
+                    </div>
+                  </div>
+                </div>
+
+                <div class="about-creator-skills">
+                  <h4 class="about-creator-skills-title">Technical Skills</h4>
+                  <div class="about-creator-skills-grid">
+                    <div class="about-creator-skill">
+                      <span class="about-creator-skill-name"
+                        >Vanilla JavaScript</span
+                      >
+                      <span class="about-creator-skill-bar"
+                        ><span
+                          class="about-creator-skill-fill"
+                          style="width: 95%"></span
+                      ></span>
+                      <span class="about-creator-skill-val">95%</span>
+                    </div>
+                    <div class="about-creator-skill">
+                      <span class="about-creator-skill-name"
+                        >CSS3 / Design Systems</span
+                      >
+                      <span class="about-creator-skill-bar"
+                        ><span
+                          class="about-creator-skill-fill"
+                          style="width: 90%"></span
+                      ></span>
+                      <span class="about-creator-skill-val">90%</span>
+                    </div>
+                    <div class="about-creator-skill">
+                      <span class="about-creator-skill-name"
+                        >Semantic HTML5</span
+                      >
+                      <span class="about-creator-skill-bar"
+                        ><span
+                          class="about-creator-skill-fill"
+                          style="width: 92%"></span
+                      ></span>
+                      <span class="about-creator-skill-val">92%</span>
+                    </div>
+                    <div class="about-creator-skill">
+                      <span class="about-creator-skill-name"
+                        >JSON Data Architecture</span
+                      >
+                      <span class="about-creator-skill-bar"
+                        ><span
+                          class="about-creator-skill-fill"
+                          style="width: 88%"></span
+                      ></span>
+                      <span class="about-creator-skill-val">88%</span>
+                    </div>
+                    <div class="about-creator-skill">
+                      <span class="about-creator-skill-name"
+                        >AI-Native Workflow</span
+                      >
+                      <span class="about-creator-skill-bar"
+                        ><span
+                          class="about-creator-skill-fill"
+                          style="width: 93%"></span
+                      ></span>
+                      <span class="about-creator-skill-val">93%</span>
+                    </div>
+                    <div class="about-creator-skill">
+                      <span class="about-creator-skill-name"
+                        >localStorage Persistence</span
+                      >
+                      <span class="about-creator-skill-bar"
+                        ><span
+                          class="about-creator-skill-fill"
+                          style="width: 85%"></span
+                      ></span>
+                      <span class="about-creator-skill-val">85%</span>
+                    </div>
+                    <div class="about-creator-skill">
+                      <span class="about-creator-skill-name"
+                        >Responsive Design</span
+                      >
+                      <span class="about-creator-skill-bar"
+                        ><span
+                          class="about-creator-skill-fill"
+                          style="width: 87%"></span
+                      ></span>
+                      <span class="about-creator-skill-val">87%</span>
+                    </div>
+                    <div class="about-creator-skill">
+                      <span class="about-creator-skill-name">SVG Graphics</span>
+                      <span class="about-creator-skill-bar"
+                        ><span
+                          class="about-creator-skill-fill"
+                          style="width: 80%"></span
+                      ></span>
+                      <span class="about-creator-skill-val">80%</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ════════════════════════════════════════════════════════════
+           14. CREDITS & DATA SOURCES
+           ════════════════════════════════════════════════════════════ -->
+      <section class="section about-credits" id="about-credits">
+        <div class="container">
+          <div class="section-header">
+            <p class="section-eyebrow">Attribution</p>
+            <h2 class="section-title">Credits &amp; Data Sources</h2>
+            <p class="section-subtitle">
+              Real data from real sources. No Wikipedia scraping. No fabricated
+              stats.
+            </p>
+          </div>
+          <div class="about-credits-grid">
+            <div class="about-credit-item">
+              <div class="about-credit-icon" aria-hidden="true">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5">
+                  <circle cx="12" cy="12" r="10" />
+                  <path
+                    d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+                </svg>
+              </div>
+              <h4 class="about-credit-name">FIFA Official Records</h4>
+              <p class="about-credit-desc">
+                Tournament structure, group assignments, match schedules, and
+                official award winners (Golden Boot, Golden Glove, Golden Ball,
+                Young Player Award).
+              </p>
+            </div>
+            <div class="about-credit-item">
+              <div class="about-credit-icon" aria-hidden="true">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5">
+                  <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+                  <polyline points="9 22 12 18 15 22" />
+                </svg>
+              </div>
+              <h4 class="about-credit-name">API-Sports</h4>
+              <p class="about-credit-desc">
+                Player imagery via API-Sports CDN
+                (<code>media.api-sports.io</code>). Player IDs cross-referenced
+                for image URL generation. Stats verified against official
+                tournament data.
+              </p>
+            </div>
+            <div class="about-credit-item">
+              <div class="about-credit-icon" aria-hidden="true">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5">
+                  <path
+                    d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                  <polyline points="14 2 14 8 20 8" />
+                </svg>
+              </div>
+              <h4 class="about-credit-name">Wikipedia</h4>
+              <p class="about-credit-desc">
+                Player biographical data, career histories, and Wikipedia URLs
+                for the image fallback system. Historical World Cup data for
+                All-Time XI selections and iconic moments.
+              </p>
+            </div>
+            <div class="about-credit-item">
+              <div class="about-credit-icon" aria-hidden="true">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5">
+                  <rect x="2" y="2" width="20" height="20" rx="2" />
+                  <path d="M2 7h20M7 2v20" />
+                </svg>
+              </div>
+              <h4 class="about-credit-name">flagcdn.com</h4>
+              <p class="about-credit-desc">
+                National flag images served via flagcdn.com CDN. Used in the
+                nation directory, squad pages, and match results for visual
+                nation identification.
+              </p>
+            </div>
+            <div class="about-credit-item">
+              <div class="about-credit-icon" aria-hidden="true">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5">
+                  <path d="M12 2L2 7l10 5 10-5-10-5z" />
+                  <path d="M2 17l10 5 10-5" />
+                </svg>
+              </div>
+              <h4 class="about-credit-name">AI Research Tools</h4>
+              <p class="about-credit-desc">
+                Claude (Anthropic) for data architecture and enrichment. Cursor
+                for file manipulation. Windsurf for rapid iteration. The
+                two-stage prompting strategy ensured data accuracy across 1,248
+                player records.
+              </p>
+            </div>
+            <div class="about-credit-item">
+              <div class="about-credit-icon" aria-hidden="true">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5">
+                  <circle cx="12" cy="12" r="10" />
+                  <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+                  <line x1="12" y1="17" x2="12.01" y2="17" />
+                </svg>
+              </div>
+              <h4 class="about-credit-name">Data Accuracy Disclaimer</h4>
+              <p class="about-credit-desc">
+                While every effort has been made to ensure data accuracy through
+                cross-referencing and validation, Pitch26 is an unofficial fan
+                project. Match results, player stats, and historical data may
+                contain minor discrepancies. For official records, consult
+                FIFA.com.
+              </p>
+            </div>
+          </div>
+          <p class="about-credits-disclaimer">
+            Pitch26 is an unofficial fan platform. Not affiliated with or
+            endorsed by FIFA, any national football association, or any
+            commercial entity. All trademarks, logos, and brand names are the
+            property of their respective owners. Player images sourced via
+            API-Sports CDN. Flag images via flagcdn.com.
+          </p>
+        </div>
+      </section>
+
+      <!-- ════════════════════════════════════════════════════════════
+           15. WHAT'S NEXT — Roadmap
+           ════════════════════════════════════════════════════════════ -->
+      <section class="section about-roadmap" id="about-roadmap">
+        <div class="container">
+          <div class="section-header">
+            <p class="section-eyebrow">The Future</p>
+            <h2 class="section-title">What's Next</h2>
+            <p class="section-subtitle">
+              The site is built. The roadmap is about refinement, not features.
+            </p>
+          </div>
+          <div class="about-roadmap-grid">
+            <div class="about-roadmap-phase">
+              <div
+                class="about-roadmap-phase-tag about-roadmap-phase-tag--done">
+                Complete
+              </div>
+              <h3 class="about-roadmap-phase-title">Core Platform</h3>
+              <ul class="about-roadmap-list">
+                <li class="about-roadmap-item about-roadmap-item--done">
+                  48-nation encyclopedia with All-Time XIs
+                </li>
+                <li class="about-roadmap-item about-roadmap-item--done">
+                  1,248 player records with tournament stats
+                </li>
+                <li class="about-roadmap-item about-roadmap-item--done">
+                  104 match results with detailed analytics
+                </li>
+                <li class="about-roadmap-item about-roadmap-item--done">
+                  Fan Zone with 9 ways to play (6 games, cards, eggs)
+                </li>
+                <li class="about-roadmap-item about-roadmap-item--done">
+                  1,248-card collection system
+                </li>
+                <li class="about-roadmap-item about-roadmap-item--done">
+                  57 achievements with 4 tiers + Platinum
+                </li>
+                <li class="about-roadmap-item about-roadmap-item--done">
+                  Dynamic nation theming (63 color pairs)
+                </li>
+                <li class="about-roadmap-item about-roadmap-item--done">
+                  Stats dashboard with Fan Zone Score
+                </li>
+              </ul>
+            </div>
+            <div class="about-roadmap-phase">
+              <div
+                class="about-roadmap-phase-tag about-roadmap-phase-tag--current">
+                In Progress
+              </div>
+              <h3 class="about-roadmap-phase-title">Launch Prep</h3>
+              <ul class="about-roadmap-list">
+                <li class="about-roadmap-item about-roadmap-item--done">
+                  Release notice board &amp; data-accuracy disclaimer
+                </li>
+                <li class="about-roadmap-item about-roadmap-item--done">
+                  About page audit — this page matches the real site
+                </li>
+                <li class="about-roadmap-item about-roadmap-item--done">
+                  Consistent nav &amp; footer across all 18 pages
+                </li>
+                <li class="about-roadmap-item about-roadmap-item--done">
+                  Console &amp; broken-image cleanup across all pages
+                </li>
+                <li class="about-roadmap-item about-roadmap-item--done">
+                  Favicon, meta descriptions &amp; 404 page
+                </li>
+                <li class="about-roadmap-item about-roadmap-item--done">
+                  Pre-launch QA sweep &amp; GitHub Pages deployment
+                </li>
+              </ul>
+            </div>
+            <div class="about-roadmap-phase">
+              <div
+                class="about-roadmap-phase-tag about-roadmap-phase-tag--planned">
+                Planned
+              </div>
+              <h3 class="about-roadmap-phase-title">Post-Launch</h3>
+              <ul class="about-roadmap-list">
+                <li class="about-roadmap-item">
+                  Verification passes on illustrative stats (see
+                  <a href="#data-accuracy">Data &amp; Accuracy</a>)
+                </li>
+                <li class="about-roadmap-item">
+                  Fixes driven by soft-launch feedback
+                </li>
+                <li class="about-roadmap-item">
+                  Structured data (JSON-LD) for SEO
+                </li>
+                <li class="about-roadmap-item">Light Mode Theme</li>
+                <li class="about-roadmap-item">Fan Zone Game Refinement</li>
+                <li class="about-roadmap-item">More mobile optimization</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ════════════════════════════════════════════════════════════
+           16. GET IN TOUCH — Contact
+           ════════════════════════════════════════════════════════════ -->
+      <section class="section about-contact" id="about-contact">
+        <div class="container">
+          <div class="about-contact-inner">
+            <div class="about-contact-text">
+              <p class="section-eyebrow">Connect</p>
+              <h2 class="section-title about-contact-title">Get in Touch</h2>
+              <p class="about-contact-desc">
+                Pitch26 is a portfolio project, not a commercial product. If
+                you're a recruiter, a fellow developer, or just someone who
+                stumbled across this and has thoughts — I'd love to hear from
+                you.
+              </p>
+              <div class="about-contact-buttons">
+                <a
+                  href="https://www.instagram.com/tadiwachopamba"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="about-contact-btn about-contact-btn--primary">
+                  <svg
+                    width="20"
+                    height="20"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true">
+                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                    <line
+                      x1="17.5"
+                      y1="6.5"
+                      x2="17.51"
+                      y2="6.5"
+                      stroke-width="2.5"
+                      stroke-linecap="round" />
+                  </svg>
+                  DM on Instagram
+                </a>
+                <a
+                  href="https://www.linkedin.com/in/tadiwanashe-chopamba-9b80b5289/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="about-contact-btn about-contact-btn--secondary">
+                  <svg
+                    width="20"
+                    height="20"
+                    fill="currentColor"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true">
+                    <path
+                      d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
+                  </svg>
+                  Connect on LinkedIn
+                </a>
+                <a
+                  href="https://ai-datawizard.github.io/Portfolio/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="about-contact-btn about-contact-btn--tertiary">
+                  <svg
+                    width="20"
+                    height="20"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true">
+                    <circle cx="12" cy="12" r="10" />
+                    <line x1="2" y1="12" x2="22" y2="12" />
+                    <path
+                      d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+                  </svg>
+                  Visit My Portfolio
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ============ FOOTER ============ -->
+    <footer class="footer" role="contentinfo">
+      <div class="footer-container">
+        <div class="footer-top">
+          <a href="index.html" class="footer-logo" aria-label="Pitch26 Home"
+            >PITCH26</a
+          >
+          <nav class="footer-links" aria-label="Footer navigation">
+            <a href="encyclopedia.html" class="footer-link">Nations</a>
+            <a href="results.html" class="footer-link">Results</a>
+            <a href="fanzone.html" class="footer-link">Fan Zone</a>
+            <a href="about.html" class="footer-link">About</a>
+          </nav>
+        </div>
+        <p class="footer-disclaimer">
+          Pitch26 is an unofficial fan platform. Not affiliated with or endorsed
+          by FIFA or any national football association.
+        </p>
+        <hr class="footer-divider" />
+        <div class="footer-bottom">
+          <span class="footer-copy">
+            &copy; 2026 Created By
+            <a
+              href="https://ai-datawizard.github.io/Portfolio/"
+              class="footer-author"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Tadiwa Chopamba</a
+            >. All rights reserved.
+          </span>
+          <div class="footer-socials">
+            <a
+              href="https://www.instagram.com/tadiwachopamba"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="social-btn"
+              aria-label="Instagram @tadiwachopamba">
+              <svg
+                width="20"
+                height="20"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                viewBox="0 0 24 24"
+                aria-hidden="true">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                <line
+                  x1="17.5"
+                  y1="6.5"
+                  x2="17.51"
+                  y2="6.5"
+                  stroke-width="2.5"
+                  stroke-linecap="round" />
+              </svg>
+            </a>
+            <a
+              href="https://github.com/AI-DataWizard"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="social-btn"
+              aria-label="GitHub Profile">
+              <svg
+                width="20"
+                height="20"
+                fill="currentColor"
+                viewBox="0 0 24 24"
+                aria-hidden="true">
+                <path
+                  d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
+              </svg>
+            </a>
+            <a
+              href="https://www.linkedin.com/in/tadiwanashe-chopamba-9b80b5289/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="social-btn"
+              aria-label="LinkedIn Profile">
+              <svg
+                width="20"
+                height="20"
+                fill="currentColor"
+                viewBox="0 0 24 24"
+                aria-hidden="true">
+                <path
+                  d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script src="scripts/about.js"></script>
+    <script src="scripts/site-config.js"></script>
+    <script src="scripts/main.js"></script>
+  </body>
+</html>

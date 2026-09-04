@@ -1,0 +1,764 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%0A%20%20%3C%21--%20Pitch26%20favicon%3A%20floodlight-gold%20football%20on%20deep%20navy%20--%3E%0A%20%20%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%230b0f1e%22%2F%3E%0A%20%20%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2221%22%20fill%3D%22none%22%20stroke%3D%22%23f2b705%22%20stroke-width%3D%224%22%2F%3E%0A%20%20%3Cpolygon%20points%3D%2232%2C22.5%2041.5%2C29.4%2037.9%2C40.5%2026.1%2C40.5%2022.5%2C29.4%22%20fill%3D%22%23f2b705%22%2F%3E%0A%3C%2Fsvg%3E%0A" />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="assets/favicons/favicon-32.png" />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="16x16"
+      href="assets/favicons/favicon-16.png" />
+    <link rel="apple-touch-icon" href="assets/favicons/apple-touch-icon.png" />
+    <meta name="theme-color" content="#0b0f1e" />
+
+    <meta name="robots" content="index, follow" />
+    <meta
+      name="description"
+      content="Pitch26 Fan Zone — 6 interactive games, 1,248 player cards, 57 achievements, and personal stats for the 2026 World Cup." />
+    <meta property="og:title" content="Fan Zone — Pitch26" />
+    <meta
+      property="og:description"
+      content="Pitch26 Fan Zone — 6 interactive games, 1,248 player cards, 57 achievements, and personal stats for the 2026 World Cup." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://pitch26.com/fanzone.html" />
+    <title>Fan Zone — Pitch26</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link rel="stylesheet" href="styles/main.css" />
+    <link rel="stylesheet" href="styles/fanzone.css" />
+    <link rel="stylesheet" href="styles/fanzone-hub.css" />
+    <link rel="canonical" href="https://pitch26.com/fanzone.html" />
+  </head>
+  <body>
+    <a href="#main-content" class="skip-to-content">Skip to main content</a>
+
+    <!-- ============ STICKY NAV ============ -->
+    <nav class="nav" role="navigation" aria-label="Main navigation">
+      <div class="nav-container">
+        <a href="index.html" class="nav-logo" aria-label="Pitch26 Home"
+          >PITCH<span class="logo-accent">26</span></a
+        >
+        <button
+          class="nav-toggle"
+          aria-label="Toggle mobile menu"
+          aria-expanded="false">
+          <span aria-hidden="true">☰</span>
+        </button>
+        <ul class="nav-links">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="encyclopedia.html" class="nav-link">Nations</a></li>
+          <li><a href="results.html" class="nav-link">Results</a></li>
+          <li><a href="fanzone.html" class="nav-link active">Fan Zone</a></li>
+          <li><a href="about.html" class="nav-link">About</a></li>
+        </ul>
+        <div class="nav-search">
+          <input
+            type="search"
+            class="nav-search-input"
+            placeholder="Search nations or players…"
+            aria-label="Search nations and players"
+            id="global-search"
+            autocomplete="off" />
+        </div>
+      </div>
+    </nav>
+
+    <main id="main-content" role="main">
+      <!-- ============ HERO ============ -->
+      <section
+        class="section--spotlight"
+        style="padding-top: var(--space-xxl); padding-bottom: var(--space-xxl)">
+        <div class="container">
+          <div class="section-header">
+            <p
+              class="eyebrow"
+              style="
+                color: #f2b705;
+                font-weight: 700;
+                text-transform: uppercase;
+                letter-spacing: 0.08em;
+                margin-bottom: var(--space-sm);
+              ">
+              2026 World Cup Retrospective
+            </p>
+            <h1
+              style="
+                font-family: var(--font-display);
+                font-size: var(--font-size-display);
+                font-weight: 900;
+                color: #f2b705;
+                text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
+                margin: 0 0 var(--space-md);
+                text-align: center;
+                width: 100%;
+                line-height: 1.1;
+              ">
+              FAN ZONE
+            </h1>
+            <p
+              style="
+                color: var(--ink-text);
+                opacity: 0.9;
+                max-width: 600px;
+                margin: 0 auto var(--space-lg);
+                font-size: var(--font-size-large);
+                text-align: center;
+                font-family: var(--font-body);
+                line-height: 1.6;
+              ">
+              6 games. 48 nations. 1,248 players. One archive.
+            </p>
+          </div>
+
+          <!-- Hero Stats Strip -->
+          <div class="fz-hero-stats">
+            <div class="fz-hero-stat">
+              <div class="fz-hero-stat-value" id="fz-stat-games">0</div>
+              <div class="fz-hero-stat-label">Games Played</div>
+            </div>
+            <div class="fz-hero-stat">
+              <div class="fz-hero-stat-value" id="fz-stat-highscore">0</div>
+              <div class="fz-hero-stat-label">Total XP</div>
+            </div>
+            <div class="fz-hero-stat">
+              <div class="fz-hero-stat-value" id="fz-stat-achievements">0</div>
+              <div class="fz-hero-stat-label">Achievements</div>
+            </div>
+            <div class="fz-hero-stat">
+              <div class="fz-hero-stat-value" id="fz-stat-lastplayed">—</div>
+              <div class="fz-hero-stat-label">Last Played</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ DASHBOARD STRIP ============ -->
+      <section id="fz-dashboard" class="section fz-section">
+        <div class="container">
+          <div class="fz-dashboard-strip">
+            <!-- Profile Card -->
+            <div class="fz-profile-card">
+              <div class="fz-profile-header">
+                <div class="fz-profile-avatar" id="fz-profile-avatar">G</div>
+                <div class="fz-profile-info">
+                  <div class="fz-profile-name" id="fz-profile-name">Guest</div>
+                  <div class="fz-profile-rank">
+                    <span class="fz-rank-badge" id="fz-rank-badge">Lv 1</span>
+                    <span class="fz-rank-title" id="fz-rank-title"
+                      >Substitute</span
+                    >
+                  </div>
+                </div>
+              </div>
+              <div class="fz-profile-progress">
+                <div class="fz-progress">
+                  <div
+                    class="fz-progress-fill"
+                    id="fz-level-progress"
+                    style="width: 0%"></div>
+                </div>
+                <div class="fz-profile-progress-text">
+                  <span id="fz-xp-current">0</span> /
+                  <span id="fz-xp-next">100</span> XP
+                </div>
+              </div>
+              <div class="fz-profile-stats">
+                <div class="fz-profile-stat">
+                  <span class="fz-profile-stat-value" id="fz-profile-games"
+                    >0</span
+                  >
+                  <span class="fz-profile-stat-label">Games</span>
+                </div>
+                <div class="fz-profile-stat">
+                  <span class="fz-profile-stat-value" id="fz-profile-cards"
+                    >0</span
+                  >
+                  <span class="fz-profile-stat-label">Cards</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Easter Egg Hunt Card -->
+            <div class="fz-profile-card">
+              <div class="fz-profile-header">
+                <div
+                  class="fz-profile-avatar"
+                  style="
+                    background: linear-gradient(
+                      135deg,
+                      var(--fwc-purple),
+                      #a855f7
+                    );
+                    font-size: 24px;
+                  ">
+                  🥚
+                </div>
+                <div class="fz-profile-info">
+                  <div class="fz-profile-name">Easter Egg Hunt</div>
+                  <div class="fz-profile-rank">
+                    <span class="fz-rank-badge" id="fz-egg-badge">0 / 15</span>
+                    <span class="fz-rank-title">Secrets found</span>
+                  </div>
+                </div>
+              </div>
+              <div class="fz-profile-progress">
+                <div class="fz-progress">
+                  <div
+                    class="fz-progress-fill"
+                    id="fz-egg-bar"
+                    style="width: 0%"></div>
+                </div>
+                <div class="fz-profile-progress-text">
+                  <span id="fz-egg-hint"
+                    >15 secrets are hiding across the Fan Zone</span
+                  >
+                </div>
+              </div>
+              <div class="fz-profile-stats">
+                <div class="fz-profile-stat">
+                  <span class="fz-profile-stat-value" id="fz-egg-found-count"
+                    >0</span
+                  >
+                  <span class="fz-profile-stat-label">Found</span>
+                </div>
+                <div class="fz-profile-stat">
+                  <span class="fz-profile-stat-value">15</span>
+                  <span class="fz-profile-stat-label">Total</span>
+                </div>
+              </div>
+              <a
+                href="fanzone/easter-eggs.html"
+                class="fz-btn fz-btn-sm fz-btn-primary"
+                style="
+                  width: 100%;
+                  justify-content: center;
+                  margin-top: var(--space-md);
+                "
+                >View My Eggs</a
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ FEATURED GAME CAROUSEL ============ -->
+      <section
+        class="section fz-section"
+        style="padding-top: var(--space-lg); padding-bottom: var(--space-lg)">
+        <div class="container">
+          <!-- Featured Game Carousel -->
+          <div
+            class="fz-featured-carousel"
+            id="fz-featured-carousel"
+            aria-label="Featured games carousel">
+            <div class="fz-featured-track"></div>
+            <div class="fz-featured-dots"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ GAMES GRID ============ -->
+      <section class="section fz-section">
+        <div class="container">
+          <h2 class="fz-section-heading">Games</h2>
+          <div class="fz-games-grid" id="fz-games-grid">
+            <!-- Game cards populated by JS for dynamic scores, but links are static -->
+
+            <!-- 1. TRIVIA -->
+            <a
+              href="fanzone/trivia.html"
+              class="fz-game-card"
+              id="fz-card-trivia"
+              style="--card-accent: #f2b705">
+              <div class="fz-game-card-icon">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10" />
+                  <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+                  <line x1="12" y1="17" x2="12.01" y2="17" />
+                </svg>
+              </div>
+              <div class="fz-game-card-title">Trivia Challenge</div>
+              <div class="fz-game-card-desc">
+                100 questions across 5 categories. Pick your difficulty and beat
+                the clock.
+              </div>
+              <div class="fz-game-card-score none" id="fz-score-trivia">
+                Not played yet
+              </div>
+              <div class="fz-game-card-play">
+                <span
+                  class="btn btn-primary"
+                  style="display: inline-flex; align-items: center; gap: 8px">
+                  Play
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    width="16"
+                    height="16">
+                    <polyline points="9 18 15 12 9 6" />
+                  </svg>
+                </span>
+              </div>
+            </a>
+
+            <!-- 2. SIMULATOR -->
+            <a
+              href="fanzone/simulator.html"
+              class="fz-game-card"
+              id="fz-card-simulator"
+              style="--card-accent: #2bcf9c">
+              <div class="fz-game-card-icon">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10" />
+                  <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
+                  <path d="M2 12h20" />
+                </svg>
+              </div>
+              <div class="fz-game-card-title">Match Simulator</div>
+              <div class="fz-game-card-desc">
+                Pick two teams and watch the simulation unfold with live
+                commentary.
+              </div>
+              <div class="fz-game-card-score none" id="fz-score-simulator">
+                Not played yet
+              </div>
+              <div class="fz-game-card-play">
+                <span
+                  class="btn btn-primary"
+                  style="display: inline-flex; align-items: center; gap: 8px">
+                  Play
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    width="16"
+                    height="16">
+                    <polyline points="9 18 15 12 9 6" />
+                  </svg>
+                </span>
+              </div>
+            </a>
+
+            <!-- 3. WHO AM I -->
+            <a
+              href="fanzone/whoami.html"
+              class="fz-game-card"
+              id="fz-card-whoami"
+              style="--card-accent: #a855f7">
+              <div class="fz-game-card-icon">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                  <circle cx="12" cy="7" r="4" />
+                </svg>
+              </div>
+              <div class="fz-game-card-title">Who Am I?</div>
+              <div class="fz-game-card-desc">
+                Guess the player from progressive clues. Fewer clues = more
+                points.
+              </div>
+              <div class="fz-game-card-score none" id="fz-score-whoami">
+                Not played yet
+              </div>
+              <div class="fz-game-card-play">
+                <span
+                  class="btn btn-primary"
+                  style="display: inline-flex; align-items: center; gap: 8px">
+                  Play
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    width="16"
+                    height="16">
+                    <polyline points="9 18 15 12 9 6" />
+                  </svg>
+                </span>
+              </div>
+            </a>
+
+            <!-- 4. STAT BATTLE -->
+            <a
+              href="fanzone/statbattle.html"
+              class="fz-game-card"
+              id="fz-card-statbattle"
+              style="--card-accent: #4cc9f0">
+              <div class="fz-game-card-icon">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <line x1="18" y1="20" x2="18" y2="10" />
+                  <line x1="12" y1="20" x2="12" y2="4" />
+                  <line x1="6" y1="20" x2="6" y2="14" />
+                </svg>
+              </div>
+              <div class="fz-game-card-title">Stat Battle</div>
+              <div class="fz-game-card-desc">
+                Head-to-head player stat comparisons. Who's got the better
+                numbers?
+              </div>
+              <div class="fz-game-card-score none" id="fz-score-statbattle">
+                Not played yet
+              </div>
+              <div class="fz-game-card-play">
+                <span
+                  class="btn btn-primary"
+                  style="display: inline-flex; align-items: center; gap: 8px">
+                  Play
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    width="16"
+                    height="16">
+                    <polyline points="9 18 15 12 9 6" />
+                  </svg>
+                </span>
+              </div>
+            </a>
+
+            <!-- 5. GUESS THE SCORE -->
+            <a
+              href="fanzone/guess-score.html"
+              class="fz-game-card"
+              id="fz-card-guessscore"
+              style="--card-accent: #f97316">
+              <div class="fz-game-card-icon">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <rect x="2" y="3" width="20" height="14" rx="2" />
+                  <path d="M8 21h8M12 17v4" />
+                </svg>
+              </div>
+              <div class="fz-game-card-title">Guess the Score</div>
+              <div class="fz-game-card-desc">
+                Predict the final score of memorable 2026 World Cup matches.
+              </div>
+              <div class="fz-game-card-score none" id="fz-score-guessscore">
+                Not played yet
+              </div>
+              <div class="fz-game-card-play">
+                <span
+                  class="btn btn-primary"
+                  style="display: inline-flex; align-items: center; gap: 8px">
+                  Play
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    width="16"
+                    height="16">
+                    <polyline points="9 18 15 12 9 6" />
+                  </svg>
+                </span>
+              </div>
+            </a>
+
+            <!-- 6. PERSONALITY QUIZ -->
+            <a
+              href="fanzone/quiz.html"
+              class="fz-game-card"
+              id="fz-card-quiz"
+              style="--card-accent: #ef4360">
+              <div class="fz-game-card-icon">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <path
+                    d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4-6.2-4.5-6.2 4.5 2.4-7.4L2 9.4h7.6z" />
+                </svg>
+              </div>
+              <div class="fz-game-card-title">Player Personality Quiz</div>
+              <div class="fz-game-card-desc">
+                Which 2026 World Cup player are you? Answer 10 questions to find
+                out.
+              </div>
+              <div class="fz-game-card-score none" id="fz-score-quiz">
+                Not played yet
+              </div>
+              <div class="fz-game-card-play">
+                <span
+                  class="btn btn-primary"
+                  style="display: inline-flex; align-items: center; gap: 8px">
+                  Play
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    width="16"
+                    height="16">
+                    <polyline points="9 18 15 12 9 6" />
+                  </svg>
+                </span>
+              </div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ FEATURES GRID ============ -->
+      <section class="section fz-section">
+        <div class="container">
+          <h2 class="fz-section-heading">Explore</h2>
+          <div class="fz-features-grid">
+            <a href="fanzone/player-cards.html" class="fz-feature-card">
+              <div class="fz-feature-icon" style="--icon-color: #a855f7">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <rect x="3" y="3" width="18" height="18" rx="2" />
+                  <path d="M9 3v18M15 3v18M3 9h18M3 15h18" />
+                </svg>
+              </div>
+              <div class="fz-feature-title">Player Cards</div>
+              <div class="fz-feature-desc">
+                100 player cards to unlock. Earn them through gameplay.
+              </div>
+              <div class="fz-feature-count" id="fz-collection-count">
+                0 / 1248
+              </div>
+            </a>
+
+            <a href="fanzone/achievements.html" class="fz-feature-card">
+              <div class="fz-feature-icon" style="--icon-color: #f2b705">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6" />
+                  <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18" />
+                  <path d="M4 22h16" />
+                  <path
+                    d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22" />
+                  <path
+                    d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22" />
+                  <path d="M18 2H6v7a6 6 0 0 0 12 0V2z" />
+                </svg>
+              </div>
+              <div class="fz-feature-title">Achievements</div>
+              <div class="fz-feature-desc">
+                57 achievements to unlock across all games.
+              </div>
+              <div class="fz-feature-count" id="fz-achievement-count">
+                0 / 57
+              </div>
+            </a>
+
+            <a href="fanzone/easter-eggs.html" class="fz-feature-card">
+              <div class="fz-feature-icon" style="--icon-color: #e5b805">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <path
+                    d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+                  <circle cx="12" cy="12" r="4" />
+                </svg>
+              </div>
+              <div class="fz-feature-title">Easter Eggs</div>
+              <div class="fz-feature-desc">
+                15 hidden secrets to discover across the Fan Zone.
+              </div>
+              <div class="fz-feature-count" id="fz-egg-count">0 / 15</div>
+            </a>
+
+            <a href="fanzone/stats.html" class="fz-feature-card">
+              <div class="fz-feature-icon" style="--icon-color: #4cc9f0">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <path d="M3 3v18h18" />
+                  <path d="M18 17V9" />
+                  <path d="M13 17V5" />
+                  <path d="M8 17v-3" />
+                </svg>
+              </div>
+              <div class="fz-feature-title">My Stats</div>
+              <div class="fz-feature-desc">
+                Your personal analytics dashboard.
+              </div>
+            </a>
+
+            <a href="fanzone/settings.html" class="fz-feature-card">
+              <div class="fz-feature-icon" style="--icon-color: #8a9bb8">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="3" />
+                  <path
+                    d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" />
+                </svg>
+              </div>
+              <div class="fz-feature-title">Settings</div>
+              <div class="fz-feature-desc">Customize your experience.</div>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ============ FOOTER ============ -->
+    <footer class="footer" role="contentinfo">
+      <div class="footer-container">
+        <div class="footer-top">
+          <a href="index.html" class="footer-logo" aria-label="Pitch26 Home"
+            >PITCH26</a
+          >
+          <nav class="footer-links" aria-label="Footer navigation">
+            <a href="encyclopedia.html" class="footer-link">Nations</a>
+            <a href="results.html" class="footer-link">Results</a>
+            <a href="fanzone.html" class="footer-link">Fan Zone</a>
+            <a href="about.html" class="footer-link">About</a>
+          </nav>
+        </div>
+        <p class="footer-disclaimer">
+          Pitch26 is an unofficial fan platform. Not affiliated with or endorsed
+          by FIFA or any national football association.
+        </p>
+        <hr class="footer-divider" />
+        <div class="footer-bottom">
+          <span class="footer-copy">
+            &copy; 2026 Created By
+            <a
+              href="https://ai-datawizard.github.io/Portfolio/"
+              class="footer-author"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Tadiwa Chopamba</a
+            >. All rights reserved.
+          </span>
+          <div class="footer-socials">
+            <a
+              href="https://www.instagram.com/tadiwachopamba"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="social-btn"
+              aria-label="Instagram @tadiwachopamba">
+              <svg
+                width="20"
+                height="20"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                viewBox="0 0 24 24"
+                aria-hidden="true">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                <line
+                  x1="17.5"
+                  y1="6.5"
+                  x2="17.51"
+                  y2="6.5"
+                  stroke-width="2.5"
+                  stroke-linecap="round" />
+              </svg>
+            </a>
+            <a
+              href="https://github.com/AI-DataWizard"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="social-btn"
+              aria-label="GitHub Profile">
+              <svg
+                width="20"
+                height="20"
+                fill="currentColor"
+                viewBox="0 0 24 24"
+                aria-hidden="true">
+                <path
+                  d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
+              </svg>
+            </a>
+            <a
+              href="https://www.linkedin.com/in/tadiwanashe-chopamba-9b80b5289/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="social-btn"
+              aria-label="LinkedIn Profile">
+              <svg
+                width="20"
+                height="20"
+                fill="currentColor"
+                viewBox="0 0 24 24"
+                aria-hidden="true">
+                <path
+                  d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script src="scripts/fanzone-core.js"></script>
+    <script src="scripts/fanzone-hub.js"></script>
+    <script src="scripts/site-config.js"></script>
+    <script src="scripts/main.js"></script>
+  </body>
+</html>

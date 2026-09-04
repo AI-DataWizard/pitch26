@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <title>404 — Match Not Found — Pitch26</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%0A%20%20%3C%21--%20Pitch26%20favicon%3A%20floodlight-gold%20football%20on%20deep%20navy%20--%3E%0A%20%20%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%230b0f1e%22%2F%3E%0A%20%20%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2221%22%20fill%3D%22none%22%20stroke%3D%22%23f2b705%22%20stroke-width%3D%224%22%2F%3E%0A%20%20%3Cpolygon%20points%3D%2232%2C22.5%2041.5%2C29.4%2037.9%2C40.5%2026.1%2C40.5%2022.5%2C29.4%22%20fill%3D%22%23f2b705%22%2F%3E%0A%3C%2Fsvg%3E%0A" />
+    <style>
+      /* Self-contained by design: this page renders at ANY URL depth,
+         so it must not depend on relative stylesheets or scripts.
+         The root probe below rewrites links at runtime. */
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+
+      :root {
+        --ink: #0b0f1e;
+        --ink-2: #121a30;
+        --ink-line: rgba(233, 238, 255, 0.1);
+        --paper: #f7f1e4;
+        --paper-2: #efe6d2;
+        --paper-line: rgba(185, 175, 155, 0.35);
+        --gold: #f2b705;
+        --red: #ef4360;
+      }
+
+      body {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--ink);
+        font-family: "Space Mono", "Courier New", monospace;
+        padding: 24px;
+      }
+
+      .ticket {
+        width: 100%;
+        max-width: 640px;
+        background: var(--paper);
+        border-radius: 14px;
+        overflow: hidden;
+        box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
+        border: 1px solid var(--paper-line);
+      }
+
+      .ticket-top {
+        padding: 20px 28px 14px;
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        border-bottom: 2px dashed var(--paper-line);
+        font-size: 12px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: #6b6250;
+      }
+
+      .ticket-main { padding: 40px 32px 32px; text-align: center; }
+
+      .big {
+        font-family: "Anton", "Arial Black", sans-serif;
+        font-size: clamp(72px, 18vw, 128px);
+        line-height: 0.95;
+        color: var(--ink);
+        letter-spacing: 0.02em;
+      }
+
+      .headline {
+        font-family: "Anton", "Arial Black", sans-serif;
+        font-size: clamp(20px, 5vw, 30px);
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--red);
+        margin-top: 10px;
+      }
+
+      .detail {
+        margin: 18px auto 0;
+        max-width: 46ch;
+        font-size: 14px;
+        line-height: 1.7;
+        color: #4a4436;
+      }
+
+      .detail code {
+        display: inline-block;
+        padding: 2px 8px;
+        background: var(--ink);
+        color: var(--gold);
+        border-radius: 6px;
+        font-size: 12px;
+        word-break: break-all;
+      }
+
+      .perforation {
+        height: 0;
+        border-top: 2px dashed var(--paper-line);
+        margin: 0;
+        position: relative;
+      }
+
+      .perforation::before,
+      .perforation::after {
+        content: "";
+        position: absolute;
+        top: -11px;
+        width: 22px;
+        height: 22px;
+        border-radius: 50%;
+        background: var(--ink);
+      }
+      .perforation::before { left: -11px; }
+      .perforation::after { right: -11px; }
+
+      .stub {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+        padding: 22px 28px 26px;
+        background: var(--paper-2);
+      }
+
+      .btn {
+        display: inline-block;
+        padding: 12px 22px;
+        border-radius: 8px;
+        font-family: "Space Mono", "Courier New", monospace;
+        font-size: 13px;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        text-decoration: none;
+        border: none;
+        cursor: pointer;
+      }
+
+      .btn-primary { background: var(--ink); color: var(--gold); }
+      .btn-primary:hover { background: var(--ink-2); }
+      .btn-secondary {
+        background: transparent;
+        color: var(--ink);
+        border: 2px solid var(--ink);
+      }
+      .btn-secondary:hover { background: rgba(11, 15, 30, 0.08); }
+
+      .barcode {
+        margin-top: 20px;
+        display: flex;
+        justify-content: center;
+        gap: 3px;
+        height: 34px;
+        align-items: stretch;
+      }
+      .barcode span { background: var(--ink); width: 3px; }
+      .barcode span:nth-child(2n) { width: 1.5px; opacity: 0.85; }
+      .barcode span:nth-child(3n) { width: 5px; }
+      .barcode span:nth-child(7n) { width: 2px; opacity: 0.6; }
+
+      footer {
+        margin-top: 20px;
+        font-size: 11px;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: #8a8172;
+      }
+
+      @media (max-width: 480px) {
+        .ticket-top { font-size: 10px; padding: 16px 18px 12px; }
+        .ticket-main { padding: 32px 20px 24px; }
+        .stub { padding: 18px 16px 22px; }
+        .btn { padding: 12px 16px; font-size: 12px; }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="ticket" role="main">
+      <div class="ticket-top">
+        <span>Pitch26 · Admit One</span>
+        <span>Section 404 · Row 0 · Seat 4</span>
+      </div>
+
+      <div class="ticket-main">
+        <div class="big">404</div>
+        <div class="headline">Match Not Found</div>
+        <p class="detail">
+          The referee has checked the fixtures list and this page isn't on
+          it. Final score: your link 0 — the void 1. The URL that got you
+          here was
+          <code id="bad-url">&nbsp;</code>
+        </p>
+        <div class="barcode" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+        </div>
+        <footer>Retrospective Archive · 2026 World Cup</footer>
+      </div>
+
+      <div class="perforation"></div>
+
+      <nav class="stub" aria-label="Way back">
+        <a id="go-home" class="btn btn-primary" href="/">Back to the Stadium</a>
+        <a id="go-fanzone" class="btn btn-secondary" href="/">Fan Zone</a>
+        <a id="go-results" class="btn btn-secondary" href="/">Results</a>
+      </nav>
+    </main>
+
+    <script>
+      /* Root-agnostic link resolution. GitHub Pages serves this 404 for
+         ANY missing URL at ANY depth, so relative hrefs are unsafe —
+         they resolve against the missing page's path. Instead we probe
+         each ancestor directory for 404.html: only the true site root
+         serves it with a 200. Works unchanged at a domain root, under
+         any project-site prefix (/repo-name/), or inside /docs. */
+      (function () {
+        var bad = document.getElementById("bad-url");
+        if (bad) bad.textContent = " " + location.pathname + " ";
+        var segs = location.pathname.replace(/\/+$/, "").split("/").filter(Boolean);
+        var candidates = [""];
+        for (var i = 0; i < segs.length; i++)
+          candidates.push("/" + segs.slice(0, i + 1).join("/") + "/");
+        function setLinks(root) {
+          document.getElementById("go-home").href = root + "index.html";
+          document.getElementById("go-fanzone").href = root + "fanzone.html";
+          document.getElementById("go-results").href = root + "results.html";
+        }
+        function tryNext(k) {
+          if (k >= candidates.length) { setLinks("/"); return; }
+          fetch(candidates[k] + "404.html", { method: "HEAD" })
+            .then(function (r) { r.ok ? setLinks(candidates[k]) : tryNext(k + 1); })
+            .catch(function () { tryNext(k + 1); });
+        }
+        tryNext(0);
+      })();
+    </script>
+  </body>
+</html>

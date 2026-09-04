@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Pitch26 favicon: floodlight-gold football on deep navy -->
+  <rect width="64" height="64" rx="14" fill="#0b0f1e"/>
+  <circle cx="32" cy="32" r="21" fill="none" stroke="#f2b705" stroke-width="4"/>
+  <polygon points="32,22.5 41.5,29.4 37.9,40.5 26.1,40.5 22.5,29.4" fill="#f2b705"/>
+</svg>

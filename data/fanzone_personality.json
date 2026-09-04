@@ -1,0 +1,3250 @@
+{
+  "game": "Player Personality Quiz",
+  "description": "Answer questions and discover which World Cup 2026 player matches your football personality",
+  "total_questions": 30,
+  "questions_per_quiz": 10,
+  "total_results": 112,
+  "questions": [
+    {
+      "id": "pq_001",
+      "question": "You're 1-0 down at halftime in a critical knockout match. What's your mindset?",
+      "options": [
+        {
+          "text": "We need to attack relentlessly — let's overload their defense!",
+          "traits": {
+            "aggression": 2,
+            "leadership": 1
+          }
+        },
+        {
+          "text": "Stay calm, stick to the tactical plan, trust our preparation.",
+          "traits": {
+            "composure": 2,
+            "tactical": 1
+          }
+        },
+        {
+          "text": "I'm going to take control and personally create the winning goal.",
+          "traits": {
+            "individualism": 2,
+            "flair": 1
+          }
+        },
+        {
+          "text": "Rally the team, lift everyone's spirits, and fight for every ball.",
+          "traits": {
+            "leadership": 2,
+            "aggression": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "pq_002",
+      "question": "It's the World Cup quarter-final penalty shootout. Which slot do you step up for?",
+      "options": [
+        {
+          "text": "First penalty — set the standard and put the pressure on them.",
+          "traits": {
+            "leadership": 2,
+            "aggression": 1
+          }
+        },
+        {
+          "text": "Fifth penalty — I want the ultimate glory of scoring the winning kick.",
+          "traits": {
+            "individualism": 2,
+            "flair": 1
+          }
+        },
+        {
+          "text": "Third penalty — stay steady, pick my spot, and quietly convert.",
+          "traits": {
+            "composure": 2,
+            "tactical": 1
+          }
+        },
+        {
+          "text": "Whenever the manager needs me — I've studied the keeper's stats.",
+          "traits": {
+            "tactical": 2,
+            "composure": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "pq_003",
+      "question": "Team training has just finished, but you feel your performance was off. What's next?",
+      "options": [
+        {
+          "text": "Stay on the pitch for an hour practicing free kicks and volley tricks.",
+          "traits": {
+            "flair": 2,
+            "individualism": 1
+          }
+        },
+        {
+          "text": "Analyze match footage with the video analysts to study tactical errors.",
+          "traits": {
+            "tactical": 2,
+            "composure": 1
+          }
+        },
+        {
+          "text": "Hit the gym for high-intensity power conditioning and sprint drills.",
+          "traits": {
+            "aggression": 2,
+            "leadership": 1
+          }
+        },
+        {
+          "text": "Organize a extra shooting competition with fellow attackers to boost morale.",
+          "traits": {
+            "leadership": 2,
+            "flair": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "pq_004",
+      "question": "Two key teammates get into a heated argument in the tunnel at halftime. How do you intervene?",
+      "options": [
+        {
+          "text": "Step between them immediately and demand focus on the team objective.",
+          "traits": {
+            "leadership": 2,
+            "composure": 1
+          }
+        },
+        {
+          "text": "Let them vent their passion — competitive fire wins tight matches.",
+          "traits": {
+            "aggression": 2,
+            "individualism": 1
+          }
+        },
+        {
+          "text": "De-escalate quietly with calm words and remind them of our tactical shape.",
+          "traits": {
+            "composure": 2,
+            "tactical": 1
+          }
+        },
+        {
+          "text": "Crack a joke to break the tension and reignite energy.",
+          "traits": {
+            "flair": 2,
+            "leadership": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "pq_005",
+      "question": "It's the night before the World Cup Final. What are you doing at 10:00 PM?",
+      "options": [
+        {
+          "text": "Visualizing magical skill moves and dream goal celebrations.",
+          "traits": {
+            "flair": 2,
+            "individualism": 1
+          }
+        },
+        {
+          "text": "Sleeping peacefully — mind totally calm and body fully rested.",
+          "traits": {
+            "composure": 2,
+            "tactical": 1
+          }
+        },
+        {
+          "text": "Reviewing opponent scouting notes for the third time.",
+          "traits": {
+            "tactical": 2,
+            "composure": 1
+          }
+        },
+        {
+          "text": "Giving an inspiring talk to younger teammates in the team lounge.",
+          "traits": {
+            "leadership": 2,
+            "aggression": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "pq_006",
+      "question": "A journalist criticizes your recent tactical discipline in a press conference. How do you reply?",
+      "options": [
+        {
+          "text": "Fire back with confidence — my numbers and game-changing goals speak for themselves.",
+          "traits": {
+            "individualism": 2,
+            "aggression": 1
+          }
+        },
+        {
+          "text": "Politely explain the tactical role given by the coach and move on.",
+          "traits": {
+            "composure": 2,
+            "tactical": 1
+          }
+        },
+        {
+          "text": "Accept constructive criticism, emphasizing that the team's victory is all that matters.",
+          "traits": {
+            "leadership": 2,
+            "composure": 1
+          }
+        },
+        {
+          "text": "Smile, give a witty response, and show off a little swagger.",
+          "traits": {
+            "flair": 2,
+            "individualism": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "pq_007",
+      "question": "Your manager asks you to sacrifice your attacking freedom to mark their star playmaker. Your reaction?",
+      "options": [
+        {
+          "text": "Embrace the challenge — I will physically dominate them and shut them down completely.",
+          "traits": {
+            "aggression": 2,
+            "tactical": 1
+          }
+        },
+        {
+          "text": "Execute the job with tactical precision and absolute discipline.",
+          "traits": {
+            "tactical": 2,
+            "composure": 1
+          }
+        },
+        {
+          "text": "Agree, but look for every opportunity to turn defense into explosive counter-attacks.",
+          "traits": {
+            "flair": 2,
+            "individualism": 1
+          }
+        },
+        {
+          "text": "Lead by example so the whole team sees what sacrifice looks like.",
+          "traits": {
+            "leadership": 2,
+            "tactical": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "pq_008",
+      "question": "VAR awards a controversial 89th-minute penalty against your team. What is your reaction?",
+      "options": [
+        {
+          "text": "Confront the referee passionately to protest the decision.",
+          "traits": {
+            "aggression": 2,
+            "individualism": 1
+          }
+        },
+        {
+          "text": "Gather the team, refocus the goalkeeper, and prepare for the rebound.",
+          "traits": {
+            "leadership": 2,
+            "composure": 1
+          }
+        },
+        {
+          "text": "Maintain complete ice-cold composure and focus on the remaining injury time.",
+          "traits": {
+            "composure": 2,
+            "tactical": 1
+          }
+        },
+        {
+          "text": "Mind-game the penalty taker with subtle gestures before he steps up.",
+          "traits": {
+            "flair": 2,
+            "aggression": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "pq_009",
+      "question": "A massive European club offers a record transfer, but staying guarantees captaincy at home. What do you choose?",
+      "options": [
+        {
+          "text": "Stay and build a legendary legacy as club captain and local hero.",
+          "traits": {
+            "leadership": 2,
+            "composure": 1
+          }
+        },
+        {
+          "text": "Take the move — I want to test my individual genius at the highest level.",
+          "traits": {
+            "individualism": 2,
+            "flair": 1
+          }
+        },
+        {
+          "text": "Analyze which project offers the best tactical fit and silverware potential.",
+          "traits": {
+            "tactical": 2,
+            "composure": 1
+          }
+        },
+        {
+          "text": "Go to the bigger club and fight aggressively to establish dominance.",
+          "traits": {
+            "aggression": 2,
+            "leadership": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "pq_010",
+      "question": "You score an incredible 90th-minute winning goal. How do you celebrate?",
+      "options": [
+        {
+          "text": "Sprint to the corner flag, knee-slide, and point to your name on the shirt.",
+          "traits": {
+            "individualism": 2,
+            "flair": 1
+          }
+        },
+        {
+          "text": "Run straight to the bench and hug the coaching staff and squad.",
+          "traits": {
+            "leadership": 2,
+            "composure": 1
+          }
+        },
+        {
+          "text": "Unleash an intense, roaring celebration towards the ultras in the stands.",
+          "traits": {
+            "aggression": 2,
+            "leadership": 1
+          }
+        },
+        {
+          "text": "Hit a signature acrobatic flip or custom dance move.",
+          "traits": {
+            "flair": 2,
+            "individualism": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "pq_011",
+      "question": "You get a yellow card in the 10th minute of a heated cup tie. How do you adjust?",
+      "options": [
+        {
+          "text": "Adjust positioning carefully to avoid unnecessary physical contact.",
+          "traits": {
+            "tactical": 2,
+            "composure": 1
+          }
+        },
+        {
+          "text": "Remain completely cool — I know exactly how far I can push the limit.",
+          "traits": {
+            "composure": 2,
+            "tactical": 1
+          }
+        },
+        {
+          "text": "Keep up the aggressive intensity, but time my tackles with absolute precision.",
+          "traits": {
+            "aggression": 2,
+            "individualism": 1
+          }
+        },
+        {
+          "text": "Communicate with teammates to cover my zone when I press.",
+          "traits": {
+            "leadership": 2,
+            "tactical": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "pq_012",
+      "question": "An opposing defender is pulling your shirt, stepping on your toes, and talking trash. What do you do?",
+      "options": [
+        {
+          "text": "Flick the ball over his head, leave him behind, and smile.",
+          "traits": {
+            "flair": 2,
+            "individualism": 1
+          }
+        },
+        {
+          "text": "Stand your ground physically and let him know he can't intimidate you.",
+          "traits": {
+            "aggression": 2,
+            "leadership": 1
+          }
+        },
+        {
+          "text": "Ignore him completely — emotional control is the ultimate weapon.",
+          "traits": {
+            "composure": 2,
+            "tactical": 1
+          }
+        },
+        {
+          "text": "Use smart off-the-ball movement to drag him out of position and punish his team.",
+          "traits": {
+            "tactical": 2,
+            "composure": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "pq_013",
+      "question": "Score tied 1-1, 93rd minute. You intercept the ball on the edge of your penalty box. What's your play?",
+      "options": [
+        {
+          "text": "Launch a solo 70-yard dribble past three defenders towards goal.",
+          "traits": {
+            "flair": 2,
+            "individualism": 1
+          }
+        },
+        {
+          "text": "Execute a crisp diagonal pass to launch a structured counter-attack.",
+          "traits": {
+            "tactical": 2,
+            "composure": 1
+          }
+        },
+        {
+          "text": "Drive forward aggressively with power, forcing the opposition to commit fouls.",
+          "traits": {
+            "aggression": 2,
+            "leadership": 1
+          }
+        },
+        {
+          "text": "Hold the ball up calmly, wait for support, and manage game state.",
+          "traits": {
+            "composure": 2,
+            "leadership": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "pq_014",
+      "question": "The captain gets substituted and hands you the captain's armband for the last 20 minutes. What changes?",
+      "options": [
+        {
+          "text": "Organize the backline vocally and direct everyone's positioning.",
+          "traits": {
+            "leadership": 2,
+            "tactical": 1
+          }
+        },
+        {
+          "text": "Raise my energy to 110% to inspire the rest of the team through sheer effort.",
+          "traits": {
+            "aggression": 2,
+            "leadership": 1
+          }
+        },
+        {
+          "text": "Nothing changes — I lead through calm composure and smart decision-making.",
+          "traits": {
+            "composure": 2,
+            "tactical": 1
+          }
+        },
+        {
+          "text": "Take initiative on the ball and create a decisive spark to win the match.",
+          "traits": {
+            "individualism": 2,
+            "flair": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "pq_015",
+      "question": "How do you view off-pitch fashion, social media, and brand sponsorships?",
+      "options": [
+        {
+          "text": "I love expressing my personal style and creating iconic off-pitch moments.",
+          "traits": {
+            "flair": 2,
+            "individualism": 1
+          }
+        },
+        {
+          "text": "A distraction — my sole focus is performance, tactics, and winning.",
+          "traits": {
+            "tactical": 2,
+            "composure": 1
+          }
+        },
+        {
+          "text": "An opportunity to connect with fans and represent my community with pride.",
+          "traits": {
+            "leadership": 2,
+            "composure": 1
+          }
+        },
+        {
+          "text": "I use it to build a formidable brand that reflects my competitive drive.",
+          "traits": {
+            "individualism": 2,
+            "aggression": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "pq_016",
+      "question": "90th minute, 25 yards out, trailing 1-0. Free-kick awarded. What goes down?",
+      "options": [
+        {
+          "text": "Step up and curl an unstoppable shot over the wall into the top corner.",
+          "traits": {
+            "flair": 2,
+            "individualism": 1
+          }
+        },
+        {
+          "text": "Power it through the wall with maximum velocity and fierce aggression.",
+          "traits": {
+            "aggression": 2,
+            "individualism": 1
+          }
+        },
+        {
+          "text": "Execute a clever pre-planned set-piece routine to catch them off guard.",
+          "traits": {
+            "tactical": 2,
+            "composure": 1
+          }
+        },
+        {
+          "text": "Calmly select the best taker on the team based on training data.",
+          "traits": {
+            "composure": 2,
+            "leadership": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "pq_017",
+      "question": "After a painful defeat, social media is flooded with fan backlash. How do you handle it?",
+      "options": [
+        {
+          "text": "Disconnect completely, stay calm, and focus on the next game.",
+          "traits": {
+            "composure": 2,
+            "tactical": 1
+          }
+        },
+        {
+          "text": "Post a strong, passionate message promising the fans we will fight back stronger.",
+          "traits": {
+            "leadership": 2,
+            "aggression": 1
+          }
+        },
+        {
+          "text": "Use the criticism as fuel for high-intensity training sessions.",
+          "traits": {
+            "aggression": 2,
+            "individualism": 1
+          }
+        },
+        {
+          "text": "Review game film quietly to fix specific technical mistakes.",
+          "traits": {
+            "tactical": 2,
+            "composure": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "pq_018",
+      "question": "You haven't scored or assisted in 5 straight games. How do you break the slump?",
+      "options": [
+        {
+          "text": "Keep attempting bold skill moves — confidence breeds breakthroughs.",
+          "traits": {
+            "flair": 2,
+            "individualism": 1
+          }
+        },
+        {
+          "text": "Simplify my game, focus on fundamental defensive press and positioning.",
+          "traits": {
+            "tactical": 2,
+            "composure": 1
+          }
+        },
+        {
+          "text": "Play with extra physical intensity, winning duels and forcing errors.",
+          "traits": {
+            "aggression": 2,
+            "leadership": 1
+          }
+        },
+        {
+          "text": "Trust my proven routine and stay mentally balanced.",
+          "traits": {
+            "composure": 2,
+            "tactical": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "pq_019",
+      "question": "It's a fierce rivalry match with non-stop tackles and intense crowd noise. How do you thrive?",
+      "options": [
+        {
+          "text": "Feed off the hostile energy and unleash aggressive, relentless effort.",
+          "traits": {
+            "aggression": 2,
+            "leadership": 1
+          }
+        },
+        {
+          "text": "Silencing the hostile crowd with a brilliant nutmeg or spectacular skill.",
+          "traits": {
+            "flair": 2,
+            "individualism": 1
+          }
+        },
+        {
+          "text": "Keep a cool head while everyone else loses discipline around you.",
+          "traits": {
+            "composure": 2,
+            "tactical": 1
+          }
+        },
+        {
+          "text": "Ensure the team keeps tactical discipline and doesn't pick up silly red cards.",
+          "traits": {
+            "leadership": 2,
+            "tactical": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "pq_020",
+      "question": "When your playing days are done, how do you want the football world to remember you?",
+      "options": [
+        {
+          "text": "An electrifying artist who brought joy and magic to the pitch.",
+          "traits": {
+            "flair": 2,
+            "individualism": 1
+          }
+        },
+        {
+          "text": "A born winner and leader who lifted trophies and elevated everyone around them.",
+          "traits": {
+            "leadership": 2,
+            "composure": 1
+          }
+        },
+        {
+          "text": "A tactical mastermind with supreme intelligence and vision.",
+          "traits": {
+            "tactical": 2,
+            "composure": 1
+          }
+        },
+        {
+          "text": "A relentless warrior who gave everything and never backed down from a challenge.",
+          "traits": {
+            "aggression": 2,
+            "leadership": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "pq_021",
+      "question": "You've just won the World Cup. The press conference is in 10 minutes. How do you prepare?",
+      "options": [
+        {
+          "text": "Stand at the mic and speak from the heart — this is your moment to inspire millions.",
+          "traits": {
+            "leadership": 2,
+            "flair": 1
+          }
+        },
+        {
+          "text": "Prepare talking points carefully. You want to say the right things and represent your country with class.",
+          "traits": {
+            "composure": 2,
+            "tactical": 1
+          }
+        },
+        {
+          "text": "Skip the prep and just answer questions however you feel. Authenticity over preparation.",
+          "traits": {
+            "individualism": 2,
+            "flair": 1
+          }
+        },
+        {
+          "text": "Make sure every teammate gets credit before you. The team won this, not you.",
+          "traits": {
+            "leadership": 2,
+            "composure": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "pq_022",
+      "question": "Your manager substitutes you in the 60th minute. You felt you were just getting into the game. What's your reaction?",
+      "options": [
+        {
+          "text": "Argue briefly on the sideline, then sit down and sulk. You know you could have changed the game.",
+          "traits": {
+            "aggression": 2,
+            "individualism": 1
+          }
+        },
+        {
+          "text": "Shake the manager's hand, sit down, and analyze what you could have done better.",
+          "traits": {
+            "composure": 2,
+            "tactical": 1
+          }
+        },
+        {
+          "text": "Cheer on your replacement loudly. The team comes first, always.",
+          "traits": {
+            "leadership": 2,
+            "composure": 1
+          }
+        },
+        {
+          "text": "Storm off to the dressing room. You're furious and need to let off steam before anyone sees you.",
+          "traits": {
+            "aggression": 2,
+            "individualism": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "pq_023",
+      "question": "A young teammate is making their World Cup debut and looks terrified in the tunnel. What do you do?",
+      "options": [
+        {
+          "text": "Put your arm around them and tell them a funny story to break the tension.",
+          "traits": {
+            "leadership": 2,
+            "composure": 1
+          }
+        },
+        {
+          "text": "Give them a tactical briefing about their opponent. Knowledge builds confidence.",
+          "traits": {
+            "tactical": 2,
+            "leadership": 1
+          }
+        },
+        {
+          "text": "Tell them to focus on their own game and not worry about the occasion. Simple advice.",
+          "traits": {
+            "composure": 2,
+            "individualism": 1
+          }
+        },
+        {
+          "text": "Hype them up with a passionate speech about representing their country. Emotion over logic.",
+          "traits": {
+            "aggression": 2,
+            "flair": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "pq_024",
+      "question": "The team is at a remote training camp with no internet for a week before the tournament. How do you spend your free time?",
+      "options": [
+        {
+          "text": "Extra gym sessions and recovery work. You'll be the fittest player on the pitch.",
+          "traits": {
+            "aggression": 2,
+            "tactical": 1
+          }
+        },
+        {
+          "text": "Playing cards with teammates, building chemistry. The bond off the pitch matters.",
+          "traits": {
+            "leadership": 2,
+            "composure": 1
+          }
+        },
+        {
+          "text": "Studying opponents on the tactical board with the coaching staff. Preparation is everything.",
+          "traits": {
+            "tactical": 2,
+            "composure": 1
+          }
+        },
+        {
+          "text": "Practicing tricks and skills alone. You want to show the world something they've never seen.",
+          "traits": {
+            "flair": 2,
+            "individualism": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "pq_025",
+      "question": "You discover a teammate has been leaking tactical information to the press. How do you handle it?",
+      "options": [
+        {
+          "text": "Confront them directly in front of the team. This kind of betrayal needs a public reckoning.",
+          "traits": {
+            "aggression": 2,
+            "leadership": 1
+          }
+        },
+        {
+          "text": "Report it privately to the manager. Let them handle it professionally.",
+          "traits": {
+            "tactical": 2,
+            "composure": 1
+          }
+        },
+        {
+          "text": "Talk to the teammate privately to understand why before deciding what to do.",
+          "traits": {
+            "composure": 2,
+            "leadership": 1
+          }
+        },
+        {
+          "text": "Change the tactics yourself so the leaked info is useless. Outsmart the problem.",
+          "traits": {
+            "tactical": 2,
+            "individualism": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "pq_026",
+      "question": "The manager wants to change formation to counter the opposition rather than play to your strengths. Your thoughts?",
+      "options": [
+        {
+          "text": "Trust the manager completely. If they say this gives us the best chance, that's good enough for you.",
+          "traits": {
+            "tactical": 2,
+            "composure": 1
+          }
+        },
+        {
+          "text": "Question it privately. You think your best chance of winning is playing your natural game.",
+          "traits": {
+            "individualism": 2,
+            "flair": 1
+          }
+        },
+        {
+          "text": "Adapt instantly. You can play any role the team needs. That's what makes you valuable.",
+          "traits": {
+            "tactical": 2,
+            "leadership": 1
+          }
+        },
+        {
+          "text": "Argue against it. Great teams impose their style, not react to others'.",
+          "traits": {
+            "aggression": 2,
+            "leadership": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "pq_027",
+      "question": "It's the 120th minute of extra time in the semi-final. You have severe cramps but your team needs you. What do you do?",
+      "options": [
+        {
+          "text": "Stay on the pitch and play through the pain. You'd rather collapse than let your team down.",
+          "traits": {
+            "aggression": 2,
+            "leadership": 2
+          }
+        },
+        {
+          "text": "Signal to the bench for a substitute. The team needs fresh legs, not a liability.",
+          "traits": {
+            "tactical": 2,
+            "composure": 1
+          }
+        },
+        {
+          "text": "Move to a position where you can contribute without running. Smart positioning beats tired legs.",
+          "traits": {
+            "tactical": 2,
+            "individualism": 1
+          }
+        },
+        {
+          "text": "Take a risk — make one last sprint for glory. If you're going out, go out swinging.",
+          "traits": {
+            "individualism": 2,
+            "flair": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "pq_028",
+      "question": "A controversial sponsor offers you a massive deal that conflicts with your team's official sponsor. What's your move?",
+      "options": [
+        {
+          "text": "Decline immediately. Team loyalty comes before personal gain, always.",
+          "traits": {
+            "leadership": 2,
+            "composure": 1
+          }
+        },
+        {
+          "text": "Negotiate. Maybe there's a creative way to make both deals work.",
+          "traits": {
+            "tactical": 2,
+            "individualism": 1
+          }
+        },
+        {
+          "text": "Take the deal. Your career is short and you need to build your personal brand.",
+          "traits": {
+            "individualism": 2,
+            "flair": 1
+          }
+        },
+        {
+          "text": "Ask the senior players what they think. This is a team decision, not just yours.",
+          "traits": {
+            "leadership": 2,
+            "tactical": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "pq_029",
+      "question": "After the tournament, a former teammate criticizes your work rate in their autobiography. How do you respond?",
+      "options": [
+        {
+          "text": "Call them out publicly on social media. They want to talk? Let's talk.",
+          "traits": {
+            "aggression": 2,
+            "individualism": 1
+          }
+        },
+        {
+          "text": "Ignore it entirely. Your performances on the pitch speak for themselves.",
+          "traits": {
+            "composure": 2,
+            "leadership": 1
+          }
+        },
+        {
+          "text": "Reach out privately. If there's a real issue, you want to understand it.",
+          "traits": {
+            "composure": 2,
+            "tactical": 1
+          }
+        },
+        {
+          "text": "Write your own book and tell your side. Two can play at that game.",
+          "traits": {
+            "individualism": 2,
+            "flair": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "pq_030",
+      "question": "You have a clear chance to score a spectacular solo goal, or square it to a teammate for a simple tap-in. What do you do?",
+      "options": [
+        {
+          "text": "Go for glory. The crowd came to see something special, and you're the one to deliver it.",
+          "traits": {
+            "individualism": 2,
+            "flair": 2
+          }
+        },
+        {
+          "text": "Square it. A goal is a goal, and the team's success matters more than your highlight reel.",
+          "traits": {
+            "tactical": 2,
+            "leadership": 1
+          }
+        },
+        {
+          "text": "Take the shot yourself — but only because you know you can score from there. Calculated risk.",
+          "traits": {
+            "individualism": 2,
+            "composure": 1
+          }
+        },
+        {
+          "text": "Scream for the ball. You want the assist credit and the team goal celebration.",
+          "traits": {
+            "leadership": 2,
+            "flair": 1
+          }
+        }
+      ]
+    }
+  ],
+  "results": [
+    {
+      "player_id": 470008,
+      "player_name": "Federico Valverde",
+      "nation": "Uruguay",
+      "headline": "The Relentless Engine",
+      "description": "A born leader. World-class complete midfielder with relentless engine, blistering pace and thunderous long-range shot. Covers every ... You organize, motivate, and drag your team to victories they didn't think possible.",
+      "trait_match": {
+        "aggression": 14,
+        "composure": 14,
+        "leadership": 14,
+        "individualism": 18,
+        "tactical": 18,
+        "flair": 15
+      },
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Federico_Valverde",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/73/Federico_Valverde_2021_%28cropped%29.jpg/330px-Federico_Valverde_2021_%28cropped%29.jpg",
+      "position": "CM",
+      "club": "Real Madrid",
+      "age": 27
+    },
+    {
+      "player_id": 200010,
+      "player_name": "Jamal Musiala",
+      "nation": "Germany",
+      "headline": "The Dribbling Prodigy",
+      "description": "The entertainer. Generational dribbler who glides past players in tight spaces with immaculate close control. Finds half-spaces betwee... Every touch is a statement, every dribble a highlight reel waiting to happen.",
+      "trait_match": {
+        "aggression": 12,
+        "composure": 21,
+        "leadership": 17,
+        "individualism": 21,
+        "tactical": 22,
+        "flair": 23
+      },
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Jamal_Musiala",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/Jamal_Musiala_Ecuador_v_Germany_25_June_2026-174_%28cropped%29.jpg/330px-Jamal_Musiala_Ecuador_v_Germany_25_June_2026-174_%28cropped%29.jpg",
+      "position": "CAM",
+      "club": "Bayern Munich",
+      "age": 23
+    },
+    {
+      "player_id": 420016,
+      "player_name": "Rodri",
+      "nation": "Spain",
+      "headline": "The Midfield Brain",
+      "description": "Calm under pressure, always. World-class holding midfielder who is the brain of the team. Reads game impeccably, breaks up play, and progresses wi... You read the game three steps ahead and make the difficult look easy.",
+      "trait_match": {
+        "aggression": 21,
+        "composure": 19,
+        "leadership": 13,
+        "individualism": 13,
+        "tactical": 21,
+        "flair": 7
+      },
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Rodri_(footballer,_born_1996)",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/Rodri_Argentina_v_Spain_19_July_2026-187_%28cropped%29.jpg/330px-Rodri_Argentina_v_Spain_19_July_2026-187_%28cropped%29.jpg",
+      "position": "CDM",
+      "club": "Manchester City",
+      "age": 30
+    },
+    {
+      "player_id": 330019,
+      "player_name": "Julio Enciso",
+      "nation": "Paraguay",
+      "headline": "The Playmaker",
+      "description": "A solo artist. Right-footed wonderkid who can play 10 or striker. Explosive shot, aggressive dribbling, presses high and scores from... You don't wait for the team — you take matters into your own feet and create your own destiny.",
+      "trait_match": {
+        "aggression": 13,
+        "composure": 21,
+        "leadership": 11,
+        "individualism": 19,
+        "tactical": 22,
+        "flair": 24
+      },
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Julio_Enciso",
+      "position": "CAM",
+      "club": "RC Strasbourg Alsace",
+      "age": 22
+    },
+    {
+      "player_id": 20010,
+      "player_name": "Lionel Messi",
+      "nation": "Argentina",
+      "headline": "The Eternal Genius",
+      "description": "Positioning is your superpower. Right-wing playmaker and all-time great. Left-footed genius who drifts centrally, dictates rhythm, creates and finish... You don't need to be the fastest or strongest — you're always in the right place.",
+      "trait_match": {
+        "aggression": 16,
+        "composure": 16,
+        "leadership": 10,
+        "individualism": 23,
+        "tactical": 10,
+        "flair": 24
+      },
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Lionel_Messi",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Leo_Messi_Argentina_v_Egypt_7_July_2026-1.jpg/330px-Leo_Messi_Argentina_v_Egypt_7_July_2026-1.jpg",
+      "position": "RW",
+      "club": "Inter Miami",
+      "age": 38
+    },
+    {
+      "player_id": 150007,
+      "player_name": "Mohammed Kudus",
+      "nation": "Ghana",
+      "headline": "The Ghanaian Magician",
+      "description": "Unpredictable and brilliant. Explosive left-footed winger with powerful shot, direct dribbling and creativity cutting inside from right. You don't just play football — you perform it.",
+      "trait_match": {
+        "aggression": 20,
+        "composure": 18,
+        "leadership": 15,
+        "individualism": 12,
+        "tactical": 21,
+        "flair": 15
+      },
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Abdul_Fatawu_Issahaku",
+      "position": "CM",
+      "club": "Leicester City FC",
+      "age": 22
+    },
+    {
+      "player_id": 60007,
+      "player_name": "Vinícius Júnior",
+      "nation": "Brazil",
+      "headline": "The Samba Dancer",
+      "description": "Unpredictable and brilliant. World-class left winger with blistering pace, elite take-on success and improved finishing. Thrives in transition and... You don't just play football — you perform it.",
+      "trait_match": {
+        "aggression": 13,
+        "composure": 14,
+        "leadership": 8,
+        "individualism": 22,
+        "tactical": 14,
+        "flair": 25
+      },
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Vinícius_Júnior",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/10/Vin%C3%ADcius_J%C3%BAnior_Brazil_V_Morocco_13_June_2026-207_%28cropped%29.jpg/330px-Vin%C3%ADcius_J%C3%BAnior_Brazil_V_Morocco_13_June_2026-207_%28cropped%29.jpg",
+      "position": "LW",
+      "club": "Real Madrid",
+      "age": 25
+    },
+    {
+      "player_id": 360007,
+      "player_name": "Cristiano Ronaldo",
+      "nation": "Portugal",
+      "headline": "The Ultimate Competitor",
+      "description": "The maverick. Greatest goalscorer of his generation evolving into elite penalty-box finisher. Supreme aerial threat, movement, and ... You play by your own rules and produce moments of genius that no coach could plan for.",
+      "trait_match": {
+        "aggression": 16,
+        "composure": 12,
+        "leadership": 12,
+        "individualism": 17,
+        "tactical": 10,
+        "flair": 14
+      },
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Cristiano_Ronaldo",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/26/Cristiano_Ronaldo_Croatia_v_Portugal_2_July_2026-075_%28cropped%29.jpg/330px-Cristiano_Ronaldo_Croatia_v_Portugal_2_July_2026-075_%28cropped%29.jpg",
+      "position": "ST",
+      "club": "Al-Nassr",
+      "age": 41
+    },
+    {
+      "player_id": 250011,
+      "player_name": "Daizen Maeda",
+      "nation": "Japan",
+      "headline": "The Dribbling Doctor",
+      "description": "Tactical excellence personified. Relentless pressing forward with blistering pace. Works non-stop, runs channels and converts chances through sheer wo... You read formations like a book and adapt in real time.",
+      "trait_match": {
+        "aggression": 13,
+        "composure": 16,
+        "leadership": 12,
+        "individualism": 25,
+        "tactical": 9,
+        "flair": 24
+      },
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Daizen_Maeda",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/Celtic-20240722-018_%28cropped%29.jpg/330px-Celtic-20240722-018_%28cropped%29.jpg",
+      "position": "LW",
+      "club": "Celtic",
+      "age": 28
+    },
+    {
+      "player_id": 270011,
+      "player_name": "Santiago Giménez",
+      "nation": "Mexico",
+      "headline": "The Fox in the Box",
+      "description": "The engine that never quits. Clinical poacher with lethal finishing with both feet and head. Excellent movement off shoulder of last defender and ... Your work rate is superhuman and your commitment is unquestionable.",
+      "trait_match": {
+        "aggression": 19,
+        "composure": 12,
+        "leadership": 10,
+        "individualism": 17,
+        "tactical": 14,
+        "flair": 14
+      },
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Santiago_Giménez",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d8/Santiago_Gim%C3%A9nez.png/330px-Santiago_Gim%C3%A9nez.png",
+      "position": "ST",
+      "club": "AC Milan",
+      "age": 25
+    },
+    {
+      "player_id": 180010,
+      "player_name": "Jude Bellingham",
+      "nation": "England",
+      "headline": "The Galáctico Prodigy",
+      "description": "The heartbeat of the team. Complete attacking midfielder who combines power, technique and clutch goalscoring. Drives forward with ball carrying... When you speak, everyone listens. When you play, everyone follows.",
+      "trait_match": {
+        "aggression": 14,
+        "composure": 19,
+        "leadership": 13,
+        "individualism": 21,
+        "tactical": 22,
+        "flair": 24
+      },
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Jude_Bellingham",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Jude_Bellingham_England_v_Ghana_23_June_2026-061_%28cropped%29.jpg/330px-Jude_Bellingham_England_v_Ghana_23_June_2026-061_%28cropped%29.jpg",
+      "position": "CAM",
+      "club": "Real Madrid",
+      "age": 23
+    },
+    {
+      "player_id": 460010,
+      "player_name": "Christian Pulisic",
+      "nation": "United States",
+      "headline": "The American Dream",
+      "description": "A born leader. Talismanic inverted winger who cuts inside to create and score. Elite dribbling, close control and big-game mentality... You organize, motivate, and drag your team to victories they didn't think possible.",
+      "trait_match": {
+        "aggression": 12,
+        "composure": 13,
+        "leadership": 8,
+        "individualism": 22,
+        "tactical": 14,
+        "flair": 25
+      },
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Christian_Pulisic",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/71/Christian_Pulisic_USMNT_v_Belgium_Mar_28_2026-73_%28cropped%29.jpg/330px-Christian_Pulisic_USMNT_v_Belgium_Mar_28_2026-73_%28cropped%29.jpg",
+      "position": "LW",
+      "club": "AC Milan",
+      "age": 27
+    },
+    {
+      "player_id": 400007,
+      "player_name": "Son Heung-min",
+      "nation": "South Korea",
+      "headline": "The Silent Assassin",
+      "description": "Calm under pressure, always. Two-footed inside forward with explosive pace, elite finishing and intelligent movement. Cuts in from left onto stron... You read the game three steps ahead and make the difficult look easy.",
+      "trait_match": {
+        "aggression": 16,
+        "composure": 21,
+        "leadership": 16,
+        "individualism": 24,
+        "tactical": 16,
+        "flair": 25
+      },
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Son_Heung-min",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b0/BFA_2023_-2_Heung-Min_Son_%28cropped%29.jpg/330px-BFA_2023_-2_Heung-Min_Son_%28cropped%29.jpg",
+      "position": "LW",
+      "club": "LAFC",
+      "age": 33
+    },
+    {
+      "player_id": 190010,
+      "player_name": "Kylian Mbappé",
+      "nation": "France",
+      "headline": "The Lightning Striker",
+      "description": "The maverick. Generational forward who combines blistering pace, intelligent movement and elite finishing. Operates across the fron... You play by your own rules and produce moments of genius that no coach could plan for.",
+      "trait_match": {
+        "aggression": 14,
+        "composure": 17,
+        "leadership": 10,
+        "individualism": 22,
+        "tactical": 15,
+        "flair": 16
+      },
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Kylian_Mbapp%C3%A9",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/95/Kylian_Mbappe_France_v_Senegal_16_June_2026-391_%28cropped%29.jpg/330px-Kylian_Mbappe_France_v_Senegal_16_June_2026-391_%28cropped%29.jpg",
+      "position": "ST",
+      "club": "Real Madrid",
+      "age": 27
+    },
+    {
+      "player_id": 38009,
+      "player_name": "Percy Tau",
+      "nation": "South Africa",
+      "headline": "The South African Spark",
+      "description": "Pure magic with the ball. Complete forward with pace, power and intelligent pressing. Can play central or off left, strong in transitions and l... You create something out of nothing and leave fans breathless.",
+      "trait_match": {
+        "aggression": 14,
+        "composure": 22,
+        "leadership": 15,
+        "individualism": 19,
+        "tactical": 18,
+        "flair": 21
+      },
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Lyle_Foster",
+      "position": "CAM",
+      "club": "Burnley FC",
+      "age": 25
+    },
+    {
+      "player_id": 10007,
+      "player_name": "Riyad Mahrez",
+      "nation": "Algeria",
+      "headline": "The Desert Fox",
+      "description": "Pure magic with the ball. Left-footed inverted right winger who cuts inside to shoot or create. Elite dribbling, close control and vision in fi... You create something out of nothing and leave fans breathless.",
+      "trait_match": {
+        "aggression": 15,
+        "composure": 13,
+        "leadership": 9,
+        "individualism": 25,
+        "tactical": 15,
+        "flair": 25
+      },
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Riyad_Mahrez",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Mahrez_2021.jpg/330px-Mahrez_2021.jpg",
+      "position": "RW",
+      "club": "Al-Ahli",
+      "age": 35
+    },
+    {
+      "player_id": 30022,
+      "player_name": "Jackson Irvine",
+      "nation": "Australia",
+      "headline": "The Aussie Engine",
+      "description": "Built like a tank, plays like one too. Influential box-to-box midfielder and leader, excellent aerial threat from midfield. Right-footed, drives forward wit... You don't just win your battles — you dominate them.",
+      "trait_match": {
+        "aggression": 14,
+        "composure": 18,
+        "leadership": 17,
+        "individualism": 14,
+        "tactical": 21,
+        "flair": 12
+      },
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Jackson_Irvine",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/Jackson_Irvine_Australia_v_USA_19_June_2026-118.jpg/330px-Jackson_Irvine_Australia_v_USA_19_June_2026-118.jpg",
+      "position": "CM",
+      "club": "FC St. Pauli",
+      "age": 33
+    },
+    {
+      "player_id": 300009,
+      "player_name": "Chris Wood",
+      "nation": "New Zealand",
+      "headline": "The Kiwi Target Man",
+      "description": "Fearless and relentless. Classic target man with elite aerial ability and hold-up play. Clinical finisher inside box with both feet and head, ... You bring intensity to every challenge and refuse to back down.",
+      "trait_match": {
+        "aggression": 17,
+        "composure": 18,
+        "leadership": 12,
+        "individualism": 20,
+        "tactical": 10,
+        "flair": 14
+      },
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Chris_Wood_(footballer,_born_1991)",
+      "position": "ST",
+      "club": "Nottingham Forest FC",
+      "age": 34
+    },
+    {
+      "player_id": 440010,
+      "player_name": "Granit Xhaka",
+      "nation": "Switzerland",
+      "headline": "The Field Marshal",
+      "description": "The heartbeat of the team. Deep-lying playmaker and leader who dictates tempo with left-footed diagonals. Combines destructive tackling with eli... When you speak, everyone listens. When you play, everyone follows.",
+      "trait_match": {
+        "aggression": 20,
+        "composure": 13,
+        "leadership": 15,
+        "individualism": 14,
+        "tactical": 20,
+        "flair": 12
+      },
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Granit_Xhaka",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/Granit_Xhaka_%28cropped%29.jpg/330px-Granit_Xhaka_%28cropped%29.jpg",
+      "position": "CDM",
+      "club": "Sunderland",
+      "age": 33
+    },
+    {
+      "player_id": 160008,
+      "player_name": "Moisés Caicedo",
+      "nation": "Ecuador",
+      "headline": "The Enforcer",
+      "description": "Fearless and relentless. World-class holding midfielder, elite ball-winner, press-resistant, covers ground relentlessly and progresses play. You bring intensity to every challenge and refuse to back down.",
+      "trait_match": {
+        "aggression": 19,
+        "composure": 18,
+        "leadership": 13,
+        "individualism": 7,
+        "tactical": 22,
+        "flair": 8
+      },
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Mois%C3%A9s_Caicedo",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Moises_Caicedo_Ecuador_v_Germany_25_June_2026-051_%28cropped%29.jpg/330px-Moises_Caicedo_Ecuador_v_Germany_25_June_2026-051_%28cropped%29.jpg",
+      "position": "CDM",
+      "club": "Chelsea",
+      "age": 24
+    },
+    {
+      "player_id": 41017,
+      "player_name": "Viktor Gyökeres",
+      "nation": "Sweden",
+      "headline": "The Swedish Sensation",
+      "description": "Endless energy, zero excuses. Complete, powerful striker who combines physical dominance, relentless pressing and clinical finishing. Excellent hol... You cover every blade of grass and never stop running for the badge.",
+      "trait_match": {
+        "aggression": 17,
+        "composure": 16,
+        "leadership": 11,
+        "individualism": 20,
+        "tactical": 13,
+        "flair": 14
+      },
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Viktor_Gy%C3%B6keres",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/73/Viktor_Gy%C3%B6keres_2026-06-04_1_%28cropped%29.jpg/330px-Viktor_Gy%C3%B6keres_2026-06-04_1_%28cropped%29.jpg",
+      "position": "ST",
+      "club": "Arsenal FC",
+      "age": 28
+    },
+    {
+      "player_id": 140010,
+      "player_name": "Patrik Schick",
+      "nation": "Czechia",
+      "headline": "The Czech Sniper",
+      "description": "Unpredictable and brilliant. Elite left-footed finisher with exceptional movement, aerial ability at 191cm, and long-range shooting. Clinical insi... You don't just play football — you perform it.",
+      "trait_match": {
+        "aggression": 16,
+        "composure": 14,
+        "leadership": 13,
+        "individualism": 21,
+        "tactical": 16,
+        "flair": 15
+      },
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Patrik_Schick",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/71/2020-03-10_Fu%C3%9Fball%2C_M%C3%A4nner%2C_UEFA_Champions_League_Achtelfinale%2C_RB_Leipzig_-_Tottenham_Hotspur_1DX_3672_by_Stepro.jpg/330px-2020-03-10_Fu%C3%9Fball%2C_M%C3%A4nner%2C_UEFA_Champions_League_Achtelfinale%2C_RB_Leipzig_-_Tottenham_Hotspur_1DX_3672_by_Stepro.jpg",
+      "position": "ST",
+      "club": "Bayer 04 Leverkusen",
+      "age": 30
+    },
+    {
+      "player_id": 130012,
+      "player_name": "Luka Modrić",
+      "nation": "Croatia",
+      "headline": "The Timeless Maestro",
+      "description": "A thinker's footballer. Maestro playmaker who dictates tempo with flawless touch and vision. Press-resistant, creative in tight spaces, and t... You see solutions where others see problems and execute with precision.",
+      "trait_match": {
+        "aggression": 13,
+        "composure": 17,
+        "leadership": 16,
+        "individualism": 15,
+        "tactical": 18,
+        "flair": 18
+      },
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Luka_Modrić",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/80/Luka_Modric_Croatia_v_Portugal_2_July_2026-055.jpg/330px-Luka_Modric_Croatia_v_Portugal_2_July_2026-055.jpg",
+      "position": "CM",
+      "club": "AC Milan",
+      "age": 40
+    },
+    {
+      "player_id": 350029,
+      "player_name": "Salem Al-Dawsari",
+      "nation": "Saudi Arabia",
+      "headline": "The Desert Falcon",
+      "description": "Pure magic with the ball. Iconic left winger and captain, right-footed inverted threat who cuts inside to shoot. Clutch big-game player with ex... You create something out of nothing and leave fans breathless.",
+      "trait_match": {
+        "aggression": 12,
+        "composure": 16,
+        "leadership": 14,
+        "individualism": 21,
+        "tactical": 14,
+        "flair": 25
+      },
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Salem_Al-Dawsari",
+      "position": "LW",
+      "club": "Al-Hilal FC",
+      "age": 34
+    },
+    {
+      "player_id": 430013,
+      "player_name": "Ellyes Skhiri",
+      "nation": "Tunisia",
+      "headline": "The Wall",
+      "description": "Tactical excellence personified. Deep-lying midfield anchor who shields defence with intelligent positioning. Excellent ball-winner, retains possessio... You read formations like a book and adapt in real time.",
+      "trait_match": {
+        "aggression": 18,
+        "composure": 18,
+        "leadership": 16,
+        "individualism": 7,
+        "tactical": 22,
+        "flair": 10
+      },
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Ellyes_Skhiri",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/2021-08-08_FC_Carl_Zeiss_Jena_gegen_1._FC_K%C3%B6ln_%28DFB-Pokal%29_by_Sandro_Halank%E2%80%93182_%28cropped2%29.jpg/330px-2021-08-08_FC_Carl_Zeiss_Jena_gegen_1._FC_K%C3%B6ln_%28DFB-Pokal%29_by_Sandro_Halank%E2%80%93182_%28cropped2%29.jpg",
+      "position": "CDM",
+      "club": "Eintracht Frankfurt",
+      "age": 31
+    },
+    {
+      "player_id": 450008,
+      "player_name": "Arda Güler",
+      "nation": "Turkey",
+      "headline": "The Turkish Wonderkid",
+      "description": "The entertainer. Magical left-footed creator who operates between lines. Elite vision, first touch, and long-range shooting. Drifts ri... Every touch is a statement, every dribble a highlight reel waiting to happen.",
+      "trait_match": {
+        "aggression": 9,
+        "composure": 15,
+        "leadership": 16,
+        "individualism": 22,
+        "tactical": 22,
+        "flair": 20
+      },
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Arda_G%C3%BCler",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9f/Arda_G%C3%BCler_2025.jpg/330px-Arda_G%C3%BCler_2025.jpg",
+      "position": "CAM",
+      "club": "Real Madrid",
+      "age": 21
+    },
+    {
+      "player_id": 390019,
+      "player_name": "Sadio Mané",
+      "nation": "Senegal",
+      "headline": "The Humble Hero",
+      "description": "The heartbeat of the team. Iconic inside forward who cuts in from left onto right foot with explosive pace. Clinical finisher, creative passer a... When you speak, everyone listens. When you play, everyone follows.",
+      "trait_match": {
+        "aggression": 13,
+        "composure": 18,
+        "leadership": 14,
+        "individualism": 25,
+        "tactical": 10,
+        "flair": 25
+      },
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Sadio_Mané",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/92/Sadio_Mane_France_v_Senegal_16_June_2026-450.jpg/330px-Sadio_Mane_France_v_Senegal_16_June_2026-450.jpg",
+      "position": "LW",
+      "club": "Al-Nassr",
+      "age": 34
+    },
+    {
+      "player_id": 50007,
+      "player_name": "Kevin De Bruyne",
+      "nation": "Belgium",
+      "headline": "The Assist King",
+      "description": "Tactical excellence personified. World-class attacking midfielder renowned for elite vision, pinpoint long-range passing and devastating right-footed ... You read formations like a book and adapt in real time.",
+      "trait_match": {
+        "aggression": 13,
+        "composure": 20,
+        "leadership": 11,
+        "individualism": 19,
+        "tactical": 21,
+        "flair": 24
+      },
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Kevin_De_Bruyne",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/40/Kevin_De_Bruyne_USMNT_v_Belgium_Mar_28_2026-64_%28cropped%29.jpg/330px-Kevin_De_Bruyne_USMNT_v_Belgium_Mar_28_2026-64_%28cropped%29.jpg",
+      "position": "CAM",
+      "club": "Napoli",
+      "age": 35
+    },
+    {
+      "player_id": 280002,
+      "player_name": "Achraf Hakimi",
+      "nation": "Morocco",
+      "headline": "The Sprinting Full-Back",
+      "description": "Positioning is your superpower. Explosive overlapping right-back who functions as an extra winger. Uses blistering pace to attack space, cut inside o... You don't need to be the fastest or strongest — you're always in the right place.",
+      "trait_match": {
+        "aggression": 14,
+        "composure": 17,
+        "leadership": 14,
+        "individualism": 14,
+        "tactical": 16,
+        "flair": 16
+      },
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Achraf_Hakimi",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/56/Achraf_Hakimi_Morocco_v_Norway_7_June_2026-16.jpg/330px-Achraf_Hakimi_Morocco_v_Norway_7_June_2026-16.jpg",
+      "position": "RB",
+      "club": "Paris Saint-Germain",
+      "age": 27
+    },
+    {
+      "player_id": 40009,
+      "player_name": "Marcel Sabitzer",
+      "nation": "Austria",
+      "headline": "The Midfield General",
+      "description": "The engine that never quits. Dynamic central midfielder with elite shooting from distance and late arrivals into box. Creative playmaker with 27 i... Your work rate is superhuman and your commitment is unquestionable.",
+      "trait_match": {
+        "aggression": 18,
+        "composure": 14,
+        "leadership": 15,
+        "individualism": 14,
+        "tactical": 18,
+        "flair": 17
+      },
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Marcel_Sabitzer",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Marcel_Sabitzer_2020_%28cropped%29.jpg/330px-Marcel_Sabitzer_2020_%28cropped%29.jpg",
+      "position": "CM",
+      "club": "Borussia Dortmund",
+      "age": 32
+    },
+    {
+      "player_id": 110007,
+      "player_name": "Luis Díaz",
+      "nation": "Colombia",
+      "headline": "The Colombian Cyclone",
+      "description": "Unpredictable and brilliant. Electrifying winger who beats defenders with pace, trickery, and direct running. Cuts inside from the left onto his s... You don't just play football — you perform it.",
+      "trait_match": {
+        "aggression": 15,
+        "composure": 18,
+        "leadership": 8,
+        "individualism": 24,
+        "tactical": 12,
+        "flair": 21
+      },
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Luis_Díaz_(footballer,_born_1997)",
+      "position": "LW",
+      "club": "Bayern Munich",
+      "age": 29
+    },
+    {
+      "player_id": 170010,
+      "player_name": "Mohamed Salah",
+      "nation": "Egypt",
+      "headline": "The Egyptian King",
+      "description": "Calm under pressure, always. World-class left-footed right winger, Egypt's captain and all-time top scorer. Devastating pace, elite finishing with... You read the game three steps ahead and make the difficult look easy.",
+      "trait_match": {
+        "aggression": 12,
+        "composure": 14,
+        "leadership": 12,
+        "individualism": 24,
+        "tactical": 12,
+        "flair": 25
+      },
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Mohamed_Salah",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/Mohamed_Salah_Argentina_v_Egypt_7_July_2026-163_%28cropped%29.jpg/330px-Mohamed_Salah_Argentina_v_Egypt_7_July_2026-163_%28cropped%29.jpg",
+      "position": "RW",
+      "club": "Liverpool",
+      "age": 34
+    },
+    {
+      "player_id": 80019,
+      "player_name": "Alphonso Davies",
+      "nation": "Canada",
+      "headline": "The Canadian Rocket",
+      "description": "Unpredictable and brilliant. Explosive attacking left-back, world-class pace and dribbling. Inverts into midfield, creates overloads and delivers ... You don't just play football — you perform it.",
+      "trait_match": {
+        "aggression": 18,
+        "composure": 14,
+        "leadership": 12,
+        "individualism": 17,
+        "tactical": 14,
+        "flair": 15
+      },
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Alphonso_Davies",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/Alphonso_Davies_Canada_v_Qatar_18_June_2026-007_%28cropped%29.jpg/330px-Alphonso_Davies_Canada_v_Qatar_18_June_2026-007_%28cropped%29.jpg",
+      "position": "LB",
+      "club": "Bayern Munich",
+      "age": 25
+    },
+    {
+      "player_id": 210025,
+      "player_name": "Frantzdy Pierrot",
+      "nation": "Haiti",
+      "headline": "The Executioner",
+      "description": "Built like a tank, plays like one too. Physically imposing 6'4 target man with aerial fortress ability - biggest target in box who bullies defenders. Comfor... You don't just win your battles — you dominate them.",
+      "trait_match": {
+        "aggression": 19,
+        "composure": 14,
+        "leadership": 12,
+        "individualism": 17,
+        "tactical": 15,
+        "flair": 20
+      },
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Frantzdy_Pierrot",
+      "position": "ST",
+      "club": "Çaykur Rizespor",
+      "age": 31
+    },
+    {
+      "player_id": 230009,
+      "player_name": "Mehdi Taremi",
+      "nation": "Iran",
+      "headline": "The Persian Prince",
+      "description": "Calm under pressure, always. Complete striker and target man, 1.87m with brilliant hold-up play, intelligent movement and clinical finishing with ... You read the game three steps ahead and make the difficult look easy.",
+      "trait_match": {
+        "aggression": 17,
+        "composure": 19,
+        "leadership": 11,
+        "individualism": 25,
+        "tactical": 11,
+        "flair": 21
+      },
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Mehdi_Taremi",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/7/74/Iran_-_Japan%2C_AFC_Asian_Cup_2019_42_%28cropped%29.jpg",
+      "position": "ST",
+      "club": "Olympiacos F.C.",
+      "age": 33
+    },
+    {
+      "player_id": 70011,
+      "player_name": "Edin Džeko",
+      "nation": "Bosnia-Herzegovina",
+      "headline": "The Bosnian Diamond",
+      "description": "Captain material. Legendary complete striker, elite aerial ability, intelligent link-up and hold-up play at 193cm. Clinical finisher wi... You lead by example, set the standard, and never let the intensity drop.",
+      "trait_match": {
+        "aggression": 14,
+        "composure": 15,
+        "leadership": 11,
+        "individualism": 17,
+        "tactical": 14,
+        "flair": 19
+      },
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Edin_Džeko",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2c/20150331_2026_AUT_BIH_2177_Edin_D%C5%BEeko_%28cropped%29.jpg/330px-20150331_2026_AUT_BIH_2177_Edin_D%C5%BEeko_%28cropped%29.jpg",
+      "position": "ST",
+      "club": "FC Schalke 04",
+      "age": 40
+    },
+    {
+      "player_id": 310008,
+      "player_name": "Adalberto Carrasquilla",
+      "nation": "Panama",
+      "headline": "The Architect",
+      "description": "Positioning is your superpower. Panama's playmaker, excellent ball retention and progressive passing. Dictates tempo, breaks lines with dribbles and ... You don't need to be the fastest or strongest — you're always in the right place.",
+      "trait_match": {
+        "aggression": 10,
+        "composure": 18,
+        "leadership": 15,
+        "individualism": 22,
+        "tactical": 22,
+        "flair": 25
+      },
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Adalberto_Carrasquilla",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Adalberto_Carrasquilla_England_v_Panama_27_June_26-015.jpg/330px-Adalberto_Carrasquilla_England_v_Panama_27_June_26-015.jpg",
+      "position": "CAM",
+      "club": "Pumas UNAM",
+      "age": 27
+    },
+    {
+      "player_id": 90020,
+      "player_name": "Ryan Mendes",
+      "nation": "Cape Verde Islands",
+      "headline": "The Touchline Tornado",
+      "description": "The heartbeat of the team. Legendary winger and captain, explosive right-sided attacker with direct dribbling and clinical finishing. Leader and... When you speak, everyone listens. When you play, everyone follows.",
+      "trait_match": {
+        "aggression": 16,
+        "composure": 18,
+        "leadership": 11,
+        "individualism": 20,
+        "tactical": 11,
+        "flair": 25
+      },
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Ryan_Mendes",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Ryan_Mendes_Fifa_World_Cup_2026_Cabo_Verde_vs_Saudia_Arabia_%28cropped%29.jpg/330px-Ryan_Mendes_Fifa_World_Cup_2026_Cabo_Verde_vs_Saudia_Arabia_%28cropped%29.jpg",
+      "position": "RW",
+      "club": "Iğdır FK",
+      "age": 36
+    },
+    {
+      "player_id": 100020,
+      "player_name": "Yoane Wissa",
+      "nation": "Congo DR",
+      "headline": "The Target Man",
+      "description": "Self-reliant and dangerous. Versatile forward able to play left winger, 10 or striker. Pace and power, threat in behind, strong pressing. You back yourself in every situation and have the talent to justify it.",
+      "trait_match": {
+        "aggression": 16,
+        "composure": 13,
+        "leadership": 13,
+        "individualism": 24,
+        "tactical": 15,
+        "flair": 21
+      },
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Yoane_Wissa",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/CAN_2023RD_Congo_2-1_Guin%C3%A9e_9939_%28cropped%29.jpg/330px-CAN_2023RD_Congo_2-1_Guin%C3%A9e_9939_%28cropped%29.jpg",
+      "position": "ST",
+      "club": "Newcastle United",
+      "age": 29
+    },
+    {
+      "player_id": 24009,
+      "player_name": "Sébastien Haller",
+      "nation": "Ivory Coast",
+      "headline": "The Comeback King",
+      "description": "Positioning is your superpower. Modern hybrid striker at 1.89m who combines No.9 physique with No.10 technique. Drops deep to link play, carries with... You don't need to be the fastest or strongest — you're always in the right place.",
+      "trait_match": {
+        "aggression": 17,
+        "composure": 12,
+        "leadership": 9,
+        "individualism": 22,
+        "tactical": 15,
+        "flair": 18
+      },
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Ange-Yoan_Bonny",
+      "position": "ST",
+      "club": "Inter Milan",
+      "age": 22
+    },
+    {
+      "player_id": 340011,
+      "player_name": "Akram Afif",
+      "nation": "Qatar",
+      "headline": "The Qatari Star",
+      "description": "Pure magic with the ball. World-class left winger and Qatar's talisman. Elite dribbler, playmaker, and scorer who thrives cutting in from the l... You create something out of nothing and leave fans breathless.",
+      "trait_match": {
+        "aggression": 14,
+        "composure": 18,
+        "leadership": 12,
+        "individualism": 25,
+        "tactical": 10,
+        "flair": 25
+      },
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Akram_Afif",
+      "position": "LW",
+      "club": "Al-Sadd SC",
+      "age": 29
+    },
+    {
+      "player_id": 260010,
+      "player_name": "Mousa Al-Tamari",
+      "nation": "Jordan",
+      "headline": "The Jordanian Jewel",
+      "description": "Unpredictable and brilliant. Left-footed right winger who loves to cut inside and take on defenders. Keeps the ball close, combining rapid pace, t... You don't just play football — you perform it.",
+      "trait_match": {
+        "aggression": 12,
+        "composure": 16,
+        "leadership": 10,
+        "individualism": 25,
+        "tactical": 13,
+        "flair": 23
+      },
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Mousa_Al-Tamari",
+      "position": "RW",
+      "club": "Stade Rennais FC",
+      "age": 29
+    },
+    {
+      "player_id": 220026,
+      "player_name": "Aymen Hussein",
+      "nation": "Iraq",
+      "headline": "The Iraqi Warrior",
+      "description": "The engine that never quits. Towering target man at 188cm, dominant in air and lethal from crosses. Holds up play, brings teammates in and thrives... Your work rate is superhuman and your commitment is unquestionable.",
+      "trait_match": {
+        "aggression": 13,
+        "composure": 17,
+        "leadership": 11,
+        "individualism": 17,
+        "tactical": 13,
+        "flair": 15
+      },
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Aymen_Hussein",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/7/78/4822953_AE7I9053_%28cropped2%29.jpg",
+      "position": "ST",
+      "club": "Al-Karma SC",
+      "age": 30
+    },
+    {
+      "player_id": 480013,
+      "player_name": "Eldor Shomurodov",
+      "nation": "Uzbekistan",
+      "headline": "The Uzbek Tiger",
+      "description": "The heartbeat of the team. Complete centre-forward who stretches defence with runs in behind. Holds up play and clinical inside box. When you speak, everyone listens. When you play, everyone follows.",
+      "trait_match": {
+        "aggression": 13,
+        "composure": 16,
+        "leadership": 9,
+        "individualism": 23,
+        "tactical": 12,
+        "flair": 19
+      },
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Eldor_Shomurodov",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/Eldor_Shomurodov_14_%C4%B0stanbul_Ba%C5%9Fak%C5%9Fehir_FK_20250731_%2810%29_%28cropped%29.jpg/330px-Eldor_Shomurodov_14_%C4%B0stanbul_Ba%C5%9Fak%C5%9Fehir_FK_20250731_%2810%29_%28cropped%29.jpg",
+      "position": "ST",
+      "club": "Istanbul Başakşehir",
+      "age": 30
+    },
+    {
+      "player_id": 290004,
+      "player_name": "Virgil van Dijk",
+      "nation": "Netherlands",
+      "headline": "The Untouchable Wall",
+      "description": "Calm under pressure, always. Dominant, intelligent centre-back who combines physical power with elite positioning. Exceptional aerially, calm in p... You read the game three steps ahead and make the difficult look easy.",
+      "trait_match": {
+        "aggression": 24,
+        "composure": 17,
+        "leadership": 22,
+        "individualism": 10,
+        "tactical": 20,
+        "flair": 8
+      },
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Virgil_van_Dijk",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/20160604_AUT_NED_8876_%28cropped%29.jpg/330px-20160604_AUT_NED_8876_%28cropped%29.jpg",
+      "position": "CB",
+      "club": "Liverpool",
+      "age": 34
+    },
+    {
+      "player_id": 320009,
+      "player_name": "Erling Haaland",
+      "nation": "Norway",
+      "headline": "The Cyborg",
+      "description": "Built like a tank, plays like one too. Generational goalscoring phenomenon combining elite speed, power and ruthless finishing. Devastating in behind and do... You don't just win your battles — you dominate them.",
+      "trait_match": {
+        "aggression": 15,
+        "composure": 15,
+        "leadership": 13,
+        "individualism": 25,
+        "tactical": 11,
+        "flair": 17
+      },
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Erling_Haaland",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/43/Erling_Haaland_Morocco_v_Norway_7_June_2026-51.jpg/330px-Erling_Haaland_Morocco_v_Norway_7_June_2026-51.jpg",
+      "position": "ST",
+      "club": "Manchester City",
+      "age": 25
+    },
+    {
+      "player_id": 37004,
+      "player_name": "Scott McTominay",
+      "nation": "Scotland",
+      "headline": "The Late Arriver",
+      "description": "Built like a tank, plays like one too. Dominant physical midfielder transformed into goal-scoring number 8 at Napoli. 192cm aerial threat, powerful runs bey... You don't just win your battles — you dominate them.",
+      "trait_match": {
+        "aggression": 16,
+        "composure": 14,
+        "leadership": 14,
+        "individualism": 13,
+        "tactical": 16,
+        "flair": 11
+      },
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Scott_McTominay",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/Scott_McTominay_Scotland_v_Bolivia_6_June_2026-41.jpg/330px-Scott_McTominay_Scotland_v_Bolivia_6_June_2026-41.jpg",
+      "position": "CM",
+      "club": "Napoli",
+      "age": 29
+    },
+    {
+      "player_id": 120007,
+      "player_name": "Juninho Bacuna",
+      "nation": "Curaçao",
+      "headline": "The Transition Master",
+      "description": "Endless energy, zero excuses. Versatile box-to-box central midfielder combining defensive aggression with offensive mobility, known for powerful lo... You cover every blade of grass and never stop running for the badge.",
+      "trait_match": {
+        "aggression": 18,
+        "composure": 19,
+        "leadership": 18,
+        "individualism": 14,
+        "tactical": 21,
+        "flair": 13
+      },
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Juninho_Bacuna",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/Juninho_bacuna-1531777726.jpeg/330px-Juninho_bacuna-1531777726.jpeg",
+      "position": "CM",
+      "club": "FC Volendam",
+      "age": 28
+    },
+    {
+      "player_id": 10009,
+      "player_name": "Amine Ferid Gouiri",
+      "nation": "Algeria",
+      "position": "ST",
+      "club": "Olympique de Marseille",
+      "age": 26,
+      "headline": "The Lethal Weapon",
+      "description": "Self-reliant and dangerous. Complete forward comfortable as striker or left winger. Powerful right foot, intelligent movement off shoulder and st... You back yourself in every situation and have the talent to justify it.",
+      "trait_match": {
+        "aggression": 15,
+        "composure": 13,
+        "leadership": 10,
+        "individualism": 17,
+        "tactical": 14,
+        "flair": 14
+      },
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Amine_Gouiri",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/96/Lens_-_Stade_Rennais_%2820-08-2023%29_22.jpg/330px-Lens_-_Stade_Rennais_%2820-08-2023%29_22.jpg"
+    },
+    {
+      "player_id": 20009,
+      "player_name": "Julián Álvarez",
+      "nation": "Argentina",
+      "position": "ST",
+      "club": "Atlético Madrid",
+      "age": 26,
+      "headline": "The Silent Killer",
+      "description": "A solo artist. Complete modern striker. Presses from front, makes darting runs behind, clinical with both feet and links play intell... You don't wait for the team — you take matters into your own feet and create your own destiny.",
+      "trait_match": {
+        "aggression": 13,
+        "composure": 18,
+        "leadership": 13,
+        "individualism": 21,
+        "tactical": 17,
+        "flair": 16
+      },
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Juli%C3%A1n_%C3%81lvarez",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/Julian_Alvarez_Argentina_v_Spain_19_July_2026-052_%28cropped%29.jpg/330px-Julian_Alvarez_Argentina_v_Spain_19_July_2026-052_%28cropped%29.jpg"
+    },
+    {
+      "player_id": 20021,
+      "player_name": "José Manuel López",
+      "nation": "Argentina",
+      "position": "ST",
+      "club": "Palmeiras",
+      "age": 25,
+      "headline": "The Header King",
+      "description": "Self-reliant and dangerous. Physical target striker at 190cm. Left-footed finisher who holds up play, dominates aerially and converts chances in ... You back yourself in every situation and have the talent to justify it.",
+      "trait_match": {
+        "aggression": 17,
+        "composure": 17,
+        "leadership": 12,
+        "individualism": 21,
+        "tactical": 16,
+        "flair": 19
+      },
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Jos%C3%A9_Manuel_L%C3%B3pez_(footballer)"
+    },
+    {
+      "player_id": 30009,
+      "player_name": "Mohamed Toure",
+      "nation": "Australia",
+      "position": "ST",
+      "club": "Norwich City",
+      "age": 22,
+      "headline": "The Tap-In Master",
+      "description": "The maverick. Powerful striker with pace and physicality, excellent at running behind defence. Right-footed finisher who presses ag... You play by your own rules and produce moments of genius that no coach could plan for.",
+      "trait_match": {
+        "aggression": 20,
+        "composure": 15,
+        "leadership": 9,
+        "individualism": 22,
+        "tactical": 13,
+        "flair": 19
+      },
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Mohamed_Toure_(soccer,_born_2004)"
+    },
+    {
+      "player_id": 40007,
+      "player_name": "Marko Arnautovic",
+      "nation": "Austria",
+      "position": "ST",
+      "club": "FK Crvena Zvezda",
+      "age": 37,
+      "headline": "The Comeback Kid",
+      "description": "The maverick. Towering target man with surprising technical finesse. At 192cm holds up play superbly, links with back to goal, powe... You play by your own rules and produce moments of genius that no coach could plan for.",
+      "trait_match": {
+        "aggression": 16,
+        "composure": 16,
+        "leadership": 14,
+        "individualism": 20,
+        "tactical": 16,
+        "flair": 14
+      },
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Marko_Arnautović",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f6/20180610_FIFA_Friendly_Match_Austria_vs._Brazil_Marko_Arnautovi%C4%87_850_1633.jpg/330px-20180610_FIFA_Friendly_Match_Austria_vs._Brazil_Marko_Arnautovi%C4%87_850_1633.jpg"
+    },
+    {
+      "player_id": 50009,
+      "player_name": "Romelu Lukaku",
+      "nation": "Belgium",
+      "position": "ST",
+      "club": "Napoli",
+      "age": 33,
+      "headline": "The Powerhouse",
+      "description": "Self-reliant and dangerous. Left-footed target striker who combines elite physical power, pace and aerial dominance with improved hold-up and lin... You back yourself in every situation and have the talent to justify it.",
+      "trait_match": {
+        "aggression": 20,
+        "composure": 13,
+        "leadership": 15,
+        "individualism": 23,
+        "tactical": 16,
+        "flair": 17
+      },
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Romelu_Lukaku",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/dc/Romelu_Lukaku_2021.jpg/330px-Romelu_Lukaku_2021.jpg"
+    },
+    {
+      "player_id": 50017,
+      "player_name": "Charles De Ketelaere",
+      "nation": "Belgium",
+      "position": "CF",
+      "club": "Atalanta",
+      "age": 25,
+      "headline": "The Shadow Striker",
+      "description": "A solo artist. A 1.92m left-footed attacking midfielder who thrives as second striker or false 9. Elegant close control, progressive... You don't wait for the team — you take matters into your own feet and create your own destiny.",
+      "trait_match": {
+        "aggression": 16,
+        "composure": 15,
+        "leadership": 15,
+        "individualism": 19,
+        "tactical": 11,
+        "flair": 19
+      },
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Charles_De_Ketelaere",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/42/Charles_De_Ketelaere_USMNT_v_Belgium_Mar_28_2026-76_%28cropped%29.jpg/330px-Charles_De_Ketelaere_USMNT_v_Belgium_Mar_28_2026-76_%28cropped%29.jpg"
+    },
+    {
+      "player_id": 70009,
+      "player_name": "Samed Baždar",
+      "nation": "Bosnia-Herzegovina",
+      "position": "ST",
+      "club": "Jagiellonia Białystok",
+      "age": 22,
+      "headline": "The Dark Horse",
+      "description": "Endless energy, zero excuses. Technically gifted striker with excellent movement and finishing. Can drop deep to link play, good left-foot? Right-f... You cover every blade of grass and never stop running for the badge.",
+      "trait_match": {
+        "aggression": 18,
+        "composure": 14,
+        "leadership": 9,
+        "individualism": 19,
+        "tactical": 15,
+        "flair": 16
+      },
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Samed_Baždar"
+    },
+    {
+      "player_id": 60009,
+      "player_name": "Matheus Cunha",
+      "nation": "Brazil",
+      "position": "CF",
+      "club": "Manchester United",
+      "age": 27,
+      "headline": "The Creative Forward",
+      "description": "The engine that never quits. Versatile false-9 who drops deep to link, carries at pace and presses. Combines creativity with finishing. Your work rate is superhuman and your commitment is unquestionable.",
+      "trait_match": {
+        "aggression": 15,
+        "composure": 16,
+        "leadership": 15,
+        "individualism": 25,
+        "tactical": 10,
+        "flair": 17
+      },
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Matheus_Cunha",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/31/Matheus_Cunha_Brazil_V_Morocco_13_June_2026-178_%28cropped%29.jpg/330px-Matheus_Cunha_Brazil_V_Morocco_13_June_2026-178_%28cropped%29.jpg"
+    },
+    {
+      "player_id": 60019,
+      "player_name": "Endrick",
+      "nation": "Brazil",
+      "position": "ST",
+      "club": "Lyon",
+      "age": 19,
+      "headline": "The Next Phenomenon",
+      "description": "The maverick. Explosive young striker with low centre of gravity, power and instinctive finishing. Attacks channels and scores from... You play by your own rules and produce moments of genius that no coach could plan for.",
+      "trait_match": {
+        "aggression": 19,
+        "composure": 14,
+        "leadership": 11,
+        "individualism": 21,
+        "tactical": 10,
+        "flair": 18
+      },
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Endrick_(footballer)",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d6/Team_Brazil_at_2026_FIFA_World_Cup_by_YantsImages_%28Endrick%29.jpg/330px-Team_Brazil_at_2026_FIFA_World_Cup_by_YantsImages_%28Endrick%29.jpg"
+    },
+    {
+      "player_id": 80009,
+      "player_name": "Cyle Larin",
+      "nation": "Canada",
+      "position": "ST",
+      "club": "Southampton FC",
+      "age": 31,
+      "headline": "The Last-Minute Savior",
+      "description": "Endless energy, zero excuses. Physical target man with elite finishing and aerial ability. Strong hold-up play and clinical inside box. You cover every blade of grass and never stop running for the badge.",
+      "trait_match": {
+        "aggression": 17,
+        "composure": 12,
+        "leadership": 13,
+        "individualism": 17,
+        "tactical": 16,
+        "flair": 14
+      },
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Cyle_Larin",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/40/Cyle_Larin_Canada_v_Qatar_18_June_2026-037_%28cropped%29.jpg/330px-Cyle_Larin_Canada_v_Qatar_18_June_2026-037_%28cropped%29.jpg"
+    },
+    {
+      "player_id": 90009,
+      "player_name": "Gilson Benchimol Tavares",
+      "nation": "Cape Verde Islands",
+      "position": "ST",
+      "club": "FC Akron Togliatti",
+      "age": 25,
+      "headline": "The Ice Man",
+      "description": "Self-reliant and dangerous. Physical striker who thrives on crosses and second balls. Strong hold-up and aerial presence. You back yourself in every situation and have the talent to justify it.",
+      "trait_match": {
+        "aggression": 16,
+        "composure": 15,
+        "leadership": 9,
+        "individualism": 17,
+        "tactical": 11,
+        "flair": 15
+      },
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Gilson_Tavares",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8b/Benchimol_2024.jpg/330px-Benchimol_2024.jpg"
+    },
+    {
+      "player_id": 110009,
+      "player_name": "Jhon Córdoba",
+      "nation": "Colombia",
+      "position": "ST",
+      "club": "Krasnodar",
+      "age": 33,
+      "headline": "The Colombian Tank",
+      "description": "Unpredictable and brilliant. Powerful target-man striker who uses strength and speed to dominate centre-backs. Clinical in the box, holds up play,... You don't just play football — you perform it.",
+      "trait_match": {
+        "aggression": 19,
+        "composure": 13,
+        "leadership": 13,
+        "individualism": 24,
+        "tactical": 16,
+        "flair": 17
+      },
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Jhon_Córdoba",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9f/Jhon_C%C3%B3rdoba_2022.jpg/330px-Jhon_C%C3%B3rdoba_2022.jpg"
+    },
+    {
+      "player_id": 110019,
+      "player_name": "Juan Camilo Hernández",
+      "nation": "Colombia",
+      "position": "ST",
+      "club": "Real Betis",
+      "age": 27,
+      "headline": "The Golden Boot Hunter",
+      "description": "Self-reliant and dangerous. Mobile, opportunistic striker who thrives on movement and finishing instinct. Drops deep to link, runs channels, and ... You back yourself in every situation and have the talent to justify it.",
+      "trait_match": {
+        "aggression": 13,
+        "composure": 14,
+        "leadership": 13,
+        "individualism": 18,
+        "tactical": 12,
+        "flair": 17
+      },
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Cucho_Hernández",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9f/Cucho_Hern%C3%A1ndez%2C_Colombia_NT_presidential_send-off%2C_Jun_2026.jpg/330px-Cucho_Hern%C3%A1ndez%2C_Colombia_NT_presidential_send-off%2C_Jun_2026.jpg"
+    },
+    {
+      "player_id": 100017,
+      "player_name": "Cédric Bakambu",
+      "nation": "Congo DR",
+      "position": "ST",
+      "club": "Real Betis",
+      "age": 35,
+      "headline": "The Offside Dodger",
+      "description": "Self-reliant and dangerous. Powerful and quick centre-forward who can play winger. Explosive pace, intelligent movement in behind and clinical fi... You back yourself in every situation and have the talent to justify it.",
+      "trait_match": {
+        "aggression": 18,
+        "composure": 16,
+        "leadership": 10,
+        "individualism": 25,
+        "tactical": 15,
+        "flair": 20
+      },
+      "wikipedia_url": "https://en.wikipedia.org/wiki/C%C3%A9dric_Bakambu",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/C%C3%A9dric_Bakambu_2016_%28cropped%29.jpg/330px-C%C3%A9dric_Bakambu_2016_%28cropped%29.jpg"
+    },
+    {
+      "player_id": 130022,
+      "player_name": "Andrej Kramarić",
+      "nation": "Croatia",
+      "position": "CF",
+      "club": "TSG Hoffenheim",
+      "age": 35,
+      "headline": "The Link-Up Maestro",
+      "description": "The maverick. Intelligent second striker with elite movement and finishing. Drops deep to link play, finds half-spaces, and is Hoff... You play by your own rules and produce moments of genius that no coach could plan for.",
+      "trait_match": {
+        "aggression": 14,
+        "composure": 19,
+        "leadership": 10,
+        "individualism": 20,
+        "tactical": 15,
+        "flair": 15
+      },
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Andrej_Kramarić",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/73/Andrej_Kramaric_Croatia_v_Portugal_2_July_2026-014.jpg/330px-Andrej_Kramaric_Croatia_v_Portugal_2_July_2026-014.jpg"
+    },
+    {
+      "player_id": 130023,
+      "player_name": "Ante Budimir",
+      "nation": "Croatia",
+      "position": "ST",
+      "club": "CA Osasuna",
+      "age": 34,
+      "headline": "The Back-Post Bandit",
+      "description": "Self-reliant and dangerous. Classic target man with aerial dominance and hold-up play. Clinical finisher inside the box and tireless presser. You back yourself in every situation and have the talent to justify it.",
+      "trait_match": {
+        "aggression": 18,
+        "composure": 16,
+        "leadership": 13,
+        "individualism": 22,
+        "tactical": 14,
+        "flair": 17
+      },
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Ante_Budimir",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/81/Ante_Budimir_Croatia_v_Portugal_2_July_2026-034.jpg/330px-Ante_Budimir_Croatia_v_Portugal_2_July_2026-034.jpg"
+    },
+    {
+      "player_id": 120009,
+      "player_name": "Jurgen Locadia",
+      "nation": "Curaçao",
+      "position": "ST",
+      "club": "Miami FC",
+      "age": 32,
+      "headline": "The Curaçao Striker",
+      "description": "The maverick. Powerful right-footed striker who combines raw pace with physical hold-up play. Comfortable starting on left wing to ... You play by your own rules and produce moments of genius that no coach could plan for.",
+      "trait_match": {
+        "aggression": 17,
+        "composure": 17,
+        "leadership": 10,
+        "individualism": 20,
+        "tactical": 11,
+        "flair": 15
+      },
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Jurgen_Locadia",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/J%C3%BCrgen_Locadia%2C_Persepolis_v_Havadar%2C_5_September_2022.jpg/330px-J%C3%BCrgen_Locadia%2C_Persepolis_v_Havadar%2C_5_September_2022.jpg"
+    },
+    {
+      "player_id": 140009,
+      "player_name": "Adam Hložek",
+      "nation": "Czechia",
+      "position": "CF",
+      "club": "TSG 1899 Hoffenheim",
+      "age": 23,
+      "headline": "The Drifting 9",
+      "description": "The maverick. Versatile forward who operates as false 9 or left winger cutting inside. Technical, good link-up, powerful right-foot... You play by your own rules and produce moments of genius that no coach could plan for.",
+      "trait_match": {
+        "aggression": 17,
+        "composure": 15,
+        "leadership": 12,
+        "individualism": 21,
+        "tactical": 13,
+        "flair": 18
+      },
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Adam_Hlo%C5%BEek",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/25/Adam_Hlo%C5%BEek%2C_2022-07-31%2C_Saisoner%C3%B6ffnung_Bayer_04%2C_Leverkusen_%282%29_%28cropped%29.jpg/330px-Adam_Hlo%C5%BEek%2C_2022-07-31%2C_Saisoner%C3%B6ffnung_Bayer_04%2C_Leverkusen_%282%29_%28cropped%29.jpg"
+    },
+    {
+      "player_id": 160002,
+      "player_name": "Jeremy Arévalo",
+      "nation": "Ecuador",
+      "position": "ST",
+      "club": "VfB Stuttgart",
+      "age": 21,
+      "headline": "The Ecuador Striker",
+      "description": "A solo artist. Mobile striker, left-footed, good movement between lines, clinical finisher inside box. You don't wait for the team — you take matters into your own feet and create your own destiny.",
+      "trait_match": {
+        "aggression": 14,
+        "composure": 16,
+        "leadership": 13,
+        "individualism": 17,
+        "tactical": 16,
+        "flair": 15
+      },
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Jeremy_Ar%C3%A9valo",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/65/Jeremy_Arevalo_Cote_D%27Ivoire_v_Ecuador_14_June_2026-44.jpg/330px-Jeremy_Arevalo_Cote_D%27Ivoire_v_Ecuador_14_June_2026-44.jpg"
+    },
+    {
+      "player_id": 170009,
+      "player_name": "Hamza Abdelkarim",
+      "nation": "Egypt",
+      "position": "ST",
+      "club": "Barcelona Atlètic",
+      "age": 18,
+      "headline": "The Egypt Striker",
+      "description": "The maverick. 18-year-old prodigy striker at Barcelona Atlètic, 185cm both-footed finisher. Poacher instinct, excellent movement an... You play by your own rules and produce moments of genius that no coach could plan for.",
+      "trait_match": {
+        "aggression": 17,
+        "composure": 11,
+        "leadership": 14,
+        "individualism": 23,
+        "tactical": 16,
+        "flair": 18
+      },
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Hamza_Abdelkarim",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/13/Hamza_Abdelkarim_Argentina_v_Egypt_7_July_2026-005.jpg/330px-Hamza_Abdelkarim_Argentina_v_Egypt_7_July_2026-005.jpg"
+    },
+    {
+      "player_id": 180009,
+      "player_name": "Harry Kane",
+      "nation": "England",
+      "position": "ST",
+      "club": "Bayern Munich",
+      "age": 32,
+      "headline": "The England Striker",
+      "description": "A solo artist. Complete centre-forward with elite finishing, link-up play and penalty record. Drops deep to create and leads the pre... You don't wait for the team — you take matters into your own feet and create your own destiny.",
+      "trait_match": {
+        "aggression": 19,
+        "composure": 15,
+        "leadership": 11,
+        "individualism": 22,
+        "tactical": 15,
+        "flair": 20
+      },
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Harry_Kane",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Harry_Kane_England_v_Ghana_23_June_2026-219_%28cropped%29.jpg/330px-Harry_Kane_England_v_Ghana_23_June_2026-219_%28cropped%29.jpg"
+    },
+    {
+      "player_id": 180019,
+      "player_name": "Ollie Watkins",
+      "nation": "England",
+      "position": "ST",
+      "club": "Aston Villa",
+      "age": 30,
+      "headline": "The Late Runner",
+      "description": "A solo artist. Hard-working pressing striker with intelligent runs in behind and clinical inside box. Selfless link-up and strong ae... You don't wait for the team — you take matters into your own feet and create your own destiny.",
+      "trait_match": {
+        "aggression": 20,
+        "composure": 15,
+        "leadership": 9,
+        "individualism": 22,
+        "tactical": 18,
+        "flair": 14
+      },
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Ollie_Watkins",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Ollie_Watkins_England_v_Ghana_23_June_2026-035.jpg/330px-Ollie_Watkins_England_v_Ghana_23_June_2026-035.jpg"
+    },
+    {
+      "player_id": 190009,
+      "player_name": "Marcus Thuram",
+      "nation": "France",
+      "position": "ST",
+      "club": "Inter Milan",
+      "age": 28,
+      "headline": "The France Striker",
+      "description": "A solo artist. Modern target striker who links play with back-to-goal hold-up and powerful runs in behind. Clinical inside the box a... You don't wait for the team — you take matters into your own feet and create your own destiny.",
+      "trait_match": {
+        "aggression": 20,
+        "composure": 12,
+        "leadership": 12,
+        "individualism": 17,
+        "tactical": 12,
+        "flair": 19
+      },
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Marcus_Thuram",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/Marcus_Thuram_France_v_Senegal_16_June_2026-261_%28cropped%29.jpg/330px-Marcus_Thuram_France_v_Senegal_16_June_2026-261_%28cropped%29.jpg"
+    },
+    {
+      "player_id": 190022,
+      "player_name": "Jean-Philippe Mateta",
+      "nation": "France",
+      "position": "ST",
+      "club": "Crystal Palace",
+      "age": 28,
+      "headline": "The Crystal Palace Cannon",
+      "description": "The maverick. Physical striker with aerial dominance and poacher instincts. Holds up play effectively and thrives on crosses and se... You play by your own rules and produce moments of genius that no coach could plan for.",
+      "trait_match": {
+        "aggression": 19,
+        "composure": 17,
+        "leadership": 10,
+        "individualism": 22,
+        "tactical": 17,
+        "flair": 17
+      },
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Jean-Philippe_Mateta",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b5/Jean-Philippe_Mateta_France_v_Senegal_16_June_2026-408_%28cropped%29.jpg/330px-Jean-Philippe_Mateta_France_v_Senegal_16_June_2026-408_%28cropped%29.jpg"
+    },
+    {
+      "player_id": 200007,
+      "player_name": "Kai Havertz",
+      "nation": "Germany",
+      "position": "CF",
+      "club": "Arsenal",
+      "age": 27,
+      "headline": "The Space Finder",
+      "description": "The maverick. Elegant false nine who links play with clever movement and soft touch. Intelligent runner who exploits space between ... You play by your own rules and produce moments of genius that no coach could plan for.",
+      "trait_match": {
+        "aggression": 18,
+        "composure": 15,
+        "leadership": 15,
+        "individualism": 20,
+        "tactical": 15,
+        "flair": 21
+      },
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Kai_Havertz",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/76/Kai_Havertz_Ecuador_v_Germany_25_June_2026-118.jpg/330px-Kai_Havertz_Ecuador_v_Germany_25_June_2026-118.jpg"
+    },
+    {
+      "player_id": 200009,
+      "player_name": "Deniz Undav",
+      "nation": "Germany",
+      "position": "ST",
+      "club": "VfB Stuttgart",
+      "age": 29,
+      "headline": "The Germany Striker",
+      "description": "The maverick. Street-footballer striker with low centre of gravity, clever link-up and ruthless finishing inside box. Excellent pen... You play by your own rules and produce moments of genius that no coach could plan for.",
+      "trait_match": {
+        "aggression": 15,
+        "composure": 13,
+        "leadership": 15,
+        "individualism": 18,
+        "tactical": 12,
+        "flair": 16
+      },
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Deniz_Undav",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/Deniz_Undav_Ecuador_v_Germany_25_June_2026-203_%28cropped%29.jpg/330px-Deniz_Undav_Ecuador_v_Germany_25_June_2026-203_%28cropped%29.jpg"
+    },
+    {
+      "player_id": 150009,
+      "player_name": "Jordan Ayew",
+      "nation": "Ghana",
+      "position": "ST",
+      "club": "Free Agent",
+      "age": 34,
+      "headline": "The Ghana Striker",
+      "description": "Fearless and relentless. Veteran forward with intelligent movement, hold-up play and ability to link midfield and attack. You bring intensity to every challenge and refuse to back down.",
+      "trait_match": {
+        "aggression": 16,
+        "composure": 18,
+        "leadership": 12,
+        "individualism": 21,
+        "tactical": 17,
+        "flair": 17
+      },
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Jordan_Ayew",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/Jordan_Ayew_England_v_Ghana_23_June_2026-005.jpg/330px-Jordan_Ayew_England_v_Ghana_23_June_2026-005.jpg"
+    },
+    {
+      "player_id": 210022,
+      "player_name": "Wilson Isidor",
+      "nation": "Haiti",
+      "position": "ST",
+      "club": "Sunderland AFC",
+      "age": 25,
+      "headline": "The Haiti Striker",
+      "description": "The maverick. Mobile and athletic forward who blends explosive pace, sharp dribbling and clinical right-foot finishing. Versatile a... You play by your own rules and produce moments of genius that no coach could plan for.",
+      "trait_match": {
+        "aggression": 21,
+        "composure": 16,
+        "leadership": 13,
+        "individualism": 22,
+        "tactical": 12,
+        "flair": 18
+      },
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Wilson_Isidor",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/38/Wilson_Isidor_2022.jpg/330px-Wilson_Isidor_2022.jpg"
+    },
+    {
+      "player_id": 230011,
+      "player_name": "Ali Alipour",
+      "nation": "Iran",
+      "position": "ST",
+      "club": "Persepolis F.C.",
+      "age": 30,
+      "headline": "The Iran Striker",
+      "description": "The maverick. Traditional centre-forward / poacher, youngest ever scorer in Tehran derby at 19y 185d. Strong penalty-box movement, ... You play by your own rules and produce moments of genius that no coach could plan for.",
+      "trait_match": {
+        "aggression": 20,
+        "composure": 14,
+        "leadership": 10,
+        "individualism": 20,
+        "tactical": 11,
+        "flair": 16
+      },
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Ali_Alipour",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/db/Persepolis_F.C._v_Shahr_Khodro_F.C.%2C_27_February_2020_%2813%29_%28cropped%29.jpg/330px-Persepolis_F.C._v_Shahr_Khodro_F.C.%2C_27_February_2020_%2813%29_%28cropped%29.jpg"
+    },
+    {
+      "player_id": 220024,
+      "player_name": "Mohanad Ali",
+      "nation": "Iraq",
+      "position": "ST",
+      "club": "Dibba Al Fujairah",
+      "age": 26,
+      "headline": "The Iraq Striker",
+      "description": "Endless energy, zero excuses. Classic poacher with instinctive movement inside box and powerful finishing. Holds ball up with strength and links pl... You cover every blade of grass and never stop running for the badge.",
+      "trait_match": {
+        "aggression": 21,
+        "composure": 17,
+        "leadership": 13,
+        "individualism": 22,
+        "tactical": 14,
+        "flair": 20
+      },
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Mohanad_Ali",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Mohanad_Ali.jpg/330px-Mohanad_Ali.jpg"
+    },
+    {
+      "player_id": 24013,
+      "player_name": "Oumar Diakite",
+      "nation": "Ivory Coast",
+      "position": "ST",
+      "club": "Cercle Brugge K.S.V.",
+      "age": 22,
+      "headline": "The Ivory Coast Striker",
+      "description": "Endless energy, zero excuses. Energetic pressing forward with sharp movement off shoulder of last defender. Runs channels relentlessly, links play ... You cover every blade of grass and never stop running for the badge.",
+      "trait_match": {
+        "aggression": 13,
+        "composure": 16,
+        "leadership": 10,
+        "individualism": 19,
+        "tactical": 12,
+        "flair": 17
+      },
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Oumar_Diakit%C3%A9",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/Diakite_asse_sr_2425.png/330px-Diakite_asse_sr_2425.png"
+    },
+    {
+      "player_id": 250006,
+      "player_name": "Shuto Machino",
+      "nation": "Japan",
+      "position": "ST",
+      "club": "Borussia Mönchengladbach",
+      "age": 26,
+      "headline": "The Japan Striker",
+      "description": "Pure magic with the ball. Mobile target man with good link-up play. Clinical inside box with both feet, presses aggressively and attacks crosse... You create something out of nothing and leave fans breathless.",
+      "trait_match": {
+        "aggression": 19,
+        "composure": 16,
+        "leadership": 11,
+        "individualism": 18,
+        "tactical": 16,
+        "flair": 19
+      },
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Shuto_Machino",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2d/2025-04-15_Sh%C5%ABto_Machino.jpg/330px-2025-04-15_Sh%C5%ABto_Machino.jpg"
+    },
+    {
+      "player_id": 250009,
+      "player_name": "Keisuke Goto",
+      "nation": "Japan",
+      "position": "ST",
+      "club": "Sint-Truiden",
+      "age": 21,
+      "headline": "The Young Gun",
+      "description": "Self-reliant and dangerous. Tall poacher with intelligent movement and finishing with both feet. Good at dropping deep to link and attacking spac... You back yourself in every situation and have the talent to justify it.",
+      "trait_match": {
+        "aggression": 13,
+        "composure": 13,
+        "leadership": 13,
+        "individualism": 20,
+        "tactical": 17,
+        "flair": 21
+      },
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Keisuke_Goto"
+    },
+    {
+      "player_id": 260008,
+      "player_name": "Ali Iyad Ali Olwan",
+      "nation": "Jordan",
+      "position": "ST",
+      "club": "Al-Sailiya SC",
+      "age": 26,
+      "headline": "The Jordan Striker",
+      "description": "A warrior on the pitch. Versatile forward who can play as central striker and right winger, right-footed with strong ability to hold up the b... Your physicality and work rate set the tone for the entire team.",
+      "trait_match": {
+        "aggression": 21,
+        "composure": 15,
+        "leadership": 11,
+        "individualism": 24,
+        "tactical": 13,
+        "flair": 20
+      },
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Ali_Olwan",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/5/59/Ali_Olwan.png"
+    },
+    {
+      "player_id": 270009,
+      "player_name": "Raúl Jiménez",
+      "nation": "Mexico",
+      "position": "ST",
+      "club": "Wolverhampton Wanderers",
+      "age": 35,
+      "headline": "The Mexico Striker",
+      "description": "A solo artist. Classic target man with aerial prowess, hold-up play and intelligent movement. Clinical finisher inside box and links... You don't wait for the team — you take matters into your own feet and create your own destiny.",
+      "trait_match": {
+        "aggression": 16,
+        "composure": 17,
+        "leadership": 13,
+        "individualism": 23,
+        "tactical": 16,
+        "flair": 19
+      },
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Raúl_Jiménez",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/de/Ra%C3%BAl_Jim%C3%A9nez_04032026_%281%29.jpg/330px-Ra%C3%BAl_Jim%C3%A9nez_04032026_%281%29.jpg"
+    },
+    {
+      "player_id": 270014,
+      "player_name": "Armando González",
+      "nation": "Mexico",
+      "position": "ST",
+      "club": "Guadalajara",
+      "age": 23,
+      "headline": "The Rising Star",
+      "description": "The maverick. Young mobile striker with good movement, pressing and finishing instinct. Makes smart runs behind and links well in t... You play by your own rules and produce moments of genius that no coach could plan for.",
+      "trait_match": {
+        "aggression": 14,
+        "composure": 17,
+        "leadership": 9,
+        "individualism": 17,
+        "tactical": 12,
+        "flair": 19
+      },
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Armando_González_(footballer)"
+    },
+    {
+      "player_id": 280020,
+      "player_name": "Ayoub El Kaabi",
+      "nation": "Morocco",
+      "position": "ST",
+      "club": "Olympiacos",
+      "age": 32,
+      "headline": "The Morocco Striker",
+      "description": "The maverick. Prolific penalty-box striker with elite movement and aerial prowess. Holds up play, finishes with both feet and head,... You play by your own rules and produce moments of genius that no coach could plan for.",
+      "trait_match": {
+        "aggression": 16,
+        "composure": 13,
+        "leadership": 13,
+        "individualism": 19,
+        "tactical": 12,
+        "flair": 14
+      },
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Ayoub_El_Kaabi",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/33/Ayoub_El_Kaabi_vs_Niger_%28cropped%29.jpg/330px-Ayoub_El_Kaabi_vs_Niger_%28cropped%29.jpg"
+    },
+    {
+      "player_id": 280007,
+      "player_name": "Chemsdine Talbi",
+      "nation": "Morocco",
+      "position": "RW",
+      "club": "Sunderland",
+      "age": 21,
+      "headline": "The Flank Flash",
+      "description": "Self-reliant and dangerous. Direct right winger who attacks space with speed and left-footed cutting inside. Works hard defensively and delivers ... You back yourself in every situation and have the talent to justify it.",
+      "trait_match": {
+        "aggression": 16,
+        "composure": 16,
+        "leadership": 13,
+        "individualism": 25,
+        "tactical": 12,
+        "flair": 21
+      },
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Chemsdine_Talbi",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/Chemsdine_Talbi_Brazil_V_Morocco_13_June_2026-203.jpg/330px-Chemsdine_Talbi_Brazil_V_Morocco_13_June_2026-203.jpg"
+    },
+    {
+      "player_id": 290009,
+      "player_name": "Wout Weghorst",
+      "nation": "Netherlands",
+      "position": "ST",
+      "club": "Ajax",
+      "age": 33,
+      "headline": "The Netherlands Striker",
+      "description": "The maverick. Towering target striker with relentless work rate and aerial dominance. Excellent hold-up, presses from the front and... You play by your own rules and produce moments of genius that no coach could plan for.",
+      "trait_match": {
+        "aggression": 15,
+        "composure": 13,
+        "leadership": 13,
+        "individualism": 19,
+        "tactical": 12,
+        "flair": 15
+      },
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Wout_Weghorst",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/82/Wout_Weghorst_2026_Twente.jpg/330px-Wout_Weghorst_2026_Twente.jpg"
+    },
+    {
+      "player_id": 290010,
+      "player_name": "Memphis Depay",
+      "nation": "Netherlands",
+      "position": "CF",
+      "club": "Corinthians",
+      "age": 32,
+      "headline": "The Unpredictable Force",
+      "description": "Endless energy, zero excuses. Creative forward with flair, power and elite free-kick technique. Drops deep to link play, drifts left to cut inside ... You cover every blade of grass and never stop running for the badge.",
+      "trait_match": {
+        "aggression": 16,
+        "composure": 12,
+        "leadership": 14,
+        "individualism": 23,
+        "tactical": 10,
+        "flair": 22
+      },
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Memphis_Depay",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1c/Memphis_Depay_2019.jpg/330px-Memphis_Depay_2019.jpg"
+    },
+    {
+      "player_id": 300017,
+      "player_name": "Kosta Barbarouses",
+      "nation": "New Zealand",
+      "position": "ST",
+      "club": "Western Sydney Wanderers FC",
+      "age": 36,
+      "headline": "The New Zealand Striker",
+      "description": "Unpredictable and brilliant. Veteran forward with clever movement and instinctive finishing. Can play across front three, finds space in behind an... You don't just play football — you perform it.",
+      "trait_match": {
+        "aggression": 17,
+        "composure": 18,
+        "leadership": 12,
+        "individualism": 22,
+        "tactical": 13,
+        "flair": 21
+      },
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Kosta_Barbarouses",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/61/Kosta_Barbarousas_Training.JPG/330px-Kosta_Barbarousas_Training.JPG"
+    },
+    {
+      "player_id": 320007,
+      "player_name": "Alexander Sørloth",
+      "nation": "Norway",
+      "position": "ST",
+      "club": "Atlético Madrid",
+      "age": 30,
+      "headline": "The Norway Striker",
+      "description": "The maverick. Powerful target man with elite aerial ability and surprisingly delicate touch. Holds up play, links and attacks cross... You play by your own rules and produce moments of genius that no coach could plan for.",
+      "trait_match": {
+        "aggression": 21,
+        "composure": 17,
+        "leadership": 13,
+        "individualism": 18,
+        "tactical": 16,
+        "flair": 18
+      },
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Alexander_S%C3%B8rloth",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fa/Alexander_Sorloth_France_v_Norway_26_June_26-048.jpg/330px-Alexander_Sorloth_France_v_Norway_26_June_26-048.jpg"
+    },
+    {
+      "player_id": 310009,
+      "player_name": "Tomás Rodríguez",
+      "nation": "Panama",
+      "position": "ST",
+      "club": "Deportivo Saprissa",
+      "age": 27,
+      "headline": "The Panama Striker",
+      "description": "Self-reliant and dangerous. Poacher with good movement in box. Clinical finisher, strong with back to goal and links play well. You back yourself in every situation and have the talent to justify it.",
+      "trait_match": {
+        "aggression": 15,
+        "composure": 12,
+        "leadership": 11,
+        "individualism": 21,
+        "tactical": 12,
+        "flair": 15
+      },
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Tom%C3%A1s_Rodr%C3%ADguez"
+    },
+    {
+      "player_id": 330009,
+      "player_name": "Antonio Sanabria",
+      "nation": "Paraguay",
+      "position": "ST",
+      "club": "U.S. Cremonese",
+      "age": 30,
+      "headline": "The Paraguay Striker",
+      "description": "Unpredictable and brilliant. Classic number 9 with intelligent movement. Right-footed poacher who links well, presses and finishes with composure ... You don't just play football — you perform it.",
+      "trait_match": {
+        "aggression": 13,
+        "composure": 13,
+        "leadership": 13,
+        "individualism": 22,
+        "tactical": 16,
+        "flair": 19
+      },
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Antonio_Sanabria",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Antonio_Sanabria%2C_2025_%28cropped%29.jpg/330px-Antonio_Sanabria%2C_2025_%28cropped%29.jpg"
+    },
+    {
+      "player_id": 360009,
+      "player_name": "Gonçalo Ramos",
+      "nation": "Portugal",
+      "position": "ST",
+      "club": "Paris Saint-Germain",
+      "age": 24,
+      "headline": "The Portugal Striker",
+      "description": "Self-reliant and dangerous. Clinical penalty-box striker with explosive movement and aerial power. Lethal finisher on crosses and through balls. You back yourself in every situation and have the talent to justify it.",
+      "trait_match": {
+        "aggression": 19,
+        "composure": 11,
+        "leadership": 15,
+        "individualism": 19,
+        "tactical": 10,
+        "flair": 16
+      },
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Gonçalo_Ramos",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ce/Gon%C3%A7alo_Ramos_USMNT_v_Portugal_Mar_31_2026-32_%28cropped%29.jpg/330px-Gon%C3%A7alo_Ramos_USMNT_v_Portugal_Mar_31_2026-32_%28cropped%29.jpg"
+    },
+    {
+      "player_id": 360011,
+      "player_name": "João Félix",
+      "nation": "Portugal",
+      "position": "CF",
+      "club": "Al-Nassr",
+      "age": 26,
+      "headline": "The Golden Boy",
+      "description": "The maverick. Elegant second striker with sublime technique and vision between lines. Links play, creates overloads, and finishes w... You play by your own rules and produce moments of genius that no coach could plan for.",
+      "trait_match": {
+        "aggression": 15,
+        "composure": 12,
+        "leadership": 13,
+        "individualism": 19,
+        "tactical": 14,
+        "flair": 20
+      },
+      "wikipedia_url": "https://en.wikipedia.org/wiki/João_Félix",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1c/Joao_Felix_Croatia_v_Portugal_2_July_2026-007.jpg/330px-Joao_Felix_Croatia_v_Portugal_2_July_2026-007.jpg"
+    },
+    {
+      "player_id": 340013,
+      "player_name": "Mohammed Muntari",
+      "nation": "Qatar",
+      "position": "ST",
+      "club": "Al-Gharafa SC",
+      "age": 32,
+      "headline": "The Qatar Striker",
+      "description": "Self-reliant and dangerous. Powerful target man standing at 194cm. Wins flick-ons, holds up possession, and scores with his head. You back yourself in every situation and have the talent to justify it.",
+      "trait_match": {
+        "aggression": 16,
+        "composure": 12,
+        "leadership": 9,
+        "individualism": 19,
+        "tactical": 14,
+        "flair": 14
+      },
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Mohammed_Muntari",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/29/Esteghlal_FC_vs_Al-Gharafa_FC%2C_16_September_2024_-_02.jpg/330px-Esteghlal_FC_vs_Al-Gharafa_FC%2C_16_September_2024_-_02.jpg"
+    },
+    {
+      "player_id": 350009,
+      "player_name": "Abdullah Abdulrahman Al-Hamdan",
+      "nation": "Saudi Arabia",
+      "position": "CF",
+      "club": "Al-Nassr FC",
+      "age": 26,
+      "headline": "The Saudi Arabia Striker",
+      "description": "The maverick. False nine and target man hybrid, tall and technical. Links play, holds up ball and makes intelligent runs behind def... You play by your own rules and produce moments of genius that no coach could plan for.",
+      "trait_match": {
+        "aggression": 19,
+        "composure": 19,
+        "leadership": 14,
+        "individualism": 17,
+        "tactical": 14,
+        "flair": 16
+      },
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Abdullah_Al-Hamdan"
+    },
+    {
+      "player_id": 37009,
+      "player_name": "Lyndon Dykes",
+      "nation": "Scotland",
+      "position": "ST",
+      "club": "Birmingham City",
+      "age": 30,
+      "headline": "The Scotland Striker",
+      "description": "The engine that never quits. Traditional target man with elite hold-up and aerial dominance at 188cm. Brings teammates into play, aggressive press... Your work rate is superhuman and your commitment is unquestionable.",
+      "trait_match": {
+        "aggression": 19,
+        "composure": 13,
+        "leadership": 14,
+        "individualism": 17,
+        "tactical": 13,
+        "flair": 17
+      },
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Lyndon_Dykes",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/Lyndon_Dykes_Scotland_v_Bolivia_6_June_2026-65.jpg/330px-Lyndon_Dykes_Scotland_v_Bolivia_6_June_2026-65.jpg"
+    },
+    {
+      "player_id": 390022,
+      "player_name": "Nicolas Jackson",
+      "nation": "Senegal",
+      "position": "ST",
+      "club": "Bayern Munich",
+      "age": 25,
+      "headline": "The Senegal Striker",
+      "description": "The maverick. Mobile striker with intelligent movement, hold-up play and finishing with both feet. Presses aggressively and links w... You play by your own rules and produce moments of genius that no coach could plan for.",
+      "trait_match": {
+        "aggression": 18,
+        "composure": 13,
+        "leadership": 13,
+        "individualism": 21,
+        "tactical": 13,
+        "flair": 20
+      },
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Nicolas_Jackson",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/35/Nicolas_Jackson_France_v_Senegal_16_June_2026-369_%28cropped%29.jpg/330px-Nicolas_Jackson_France_v_Senegal_16_June_2026-369_%28cropped%29.jpg"
+    },
+    {
+      "player_id": 38015,
+      "player_name": "Iqraam Rayners",
+      "nation": "South Africa",
+      "position": "ST",
+      "club": "Mamelodi Sundowns FC",
+      "age": 30,
+      "headline": "The South Africa Striker",
+      "description": "The entertainer. Clinical finisher with intelligent movement and ability to link play. Poacher instinct inside box plus hold-up strength. Every touch is a statement, every dribble a highlight reel waiting to happen.",
+      "trait_match": {
+        "aggression": 15,
+        "composure": 18,
+        "leadership": 15,
+        "individualism": 20,
+        "tactical": 15,
+        "flair": 16
+      },
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Iqraam_Rayners"
+    },
+    {
+      "player_id": 400009,
+      "player_name": "Cho Gue-sung",
+      "nation": "South Korea",
+      "position": "ST",
+      "club": "FC Midtjylland",
+      "age": 28,
+      "headline": "The South Korea Striker",
+      "description": "Endless energy, zero excuses. Physical target man at 188cm dominant in aerial duels and hold-up play. Converted from defensive midfielder, strong p... You cover every blade of grass and never stop running for the badge.",
+      "trait_match": {
+        "aggression": 16,
+        "composure": 11,
+        "leadership": 15,
+        "individualism": 17,
+        "tactical": 19,
+        "flair": 17
+      },
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Cho_Gue-sung",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/191130_%EB%B6%80%EC%82%B0%EC%95%84%EC%9D%B4%ED%8C%8C%ED%81%AC_VS_FC%EC%95%88%EC%96%91_%ED%94%8C%EB%A0%88%EC%9D%B4%EC%98%A4%ED%94%84%2C_%EC%A1%B0%EA%B7%9C%EC%84%B1_2.jpg/330px-191130_%EB%B6%80%EC%82%B0%EC%95%84%EC%9D%B4%ED%8C%8C%ED%81%AC_VS_FC%EC%95%88%EC%96%91_%ED%94%8C%EB%A0%88%EC%9D%B4%EC%98%A4%ED%94%84%2C_%EC%A1%B0%EA%B7%9C%EC%84%B1_2.jpg"
+    },
+    {
+      "player_id": 420007,
+      "player_name": "Ferran Torres",
+      "nation": "Spain",
+      "position": "ST",
+      "club": "Barcelona",
+      "age": 26,
+      "headline": "The Spain Striker",
+      "description": "Self-reliant and dangerous. Versatile forward who can lead the line or play wide. Makes intelligent runs behind, presses intensely and finishes c... You back yourself in every situation and have the talent to justify it.",
+      "trait_match": {
+        "aggression": 19,
+        "composure": 15,
+        "leadership": 11,
+        "individualism": 23,
+        "tactical": 16,
+        "flair": 15
+      },
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Ferran_Torres",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1c/Ferran_Torres_France_v_Spain_7.24.26-237_%28cropped%29.jpg/330px-Ferran_Torres_France_v_Spain_7.24.26-237_%28cropped%29.jpg"
+    },
+    {
+      "player_id": 420021,
+      "player_name": "Mikel Oyarzabal",
+      "nation": "Spain",
+      "position": "ST",
+      "club": "Real Sociedad",
+      "age": 29,
+      "headline": "The Basque Blade",
+      "description": "A solo artist. Intelligent left-footed striker and captain who links play superbly. Clinical finisher, especially in big moments, wi... You don't wait for the team — you take matters into your own feet and create your own destiny.",
+      "trait_match": {
+        "aggression": 14,
+        "composure": 16,
+        "leadership": 14,
+        "individualism": 21,
+        "tactical": 15,
+        "flair": 16
+      },
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Mikel_Oyarzabal",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/Mikel_Oyarzabal_France_v_Spain_7.24.26-161_%28cropped%29.jpg/330px-Mikel_Oyarzabal_France_v_Spain_7.24.26-161_%28cropped%29.jpg"
+    },
+    {
+      "player_id": 41009,
+      "player_name": "Alexander Isak",
+      "nation": "Sweden",
+      "position": "ST",
+      "club": "Liverpool FC",
+      "age": 26,
+      "headline": "The Sweden Striker",
+      "description": "Self-reliant and dangerous. Elegant, tall striker with exceptional technique, dribbling and composure. Can drop deep, carry ball, and finish with... You back yourself in every situation and have the talent to justify it.",
+      "trait_match": {
+        "aggression": 15,
+        "composure": 16,
+        "leadership": 14,
+        "individualism": 24,
+        "tactical": 13,
+        "flair": 19
+      },
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Alexander_Isak",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/32/Alexander_Isak_-_Sweden_-_Greece21_%28cropped%29.jpg/330px-Alexander_Isak_-_Sweden_-_Greece21_%28cropped%29.jpg"
+    },
+    {
+      "player_id": 440018,
+      "player_name": "Cedric Itten",
+      "nation": "Switzerland",
+      "position": "ST",
+      "club": "Fortuna Düsseldorf",
+      "age": 29,
+      "headline": "The Switzerland Striker",
+      "description": "Self-reliant and dangerous. Classic penalty-box striker with elite aerial dominance and poacher instinct. Holds up ball well and finishes with fi... You back yourself in every situation and have the talent to justify it.",
+      "trait_match": {
+        "aggression": 15,
+        "composure": 12,
+        "leadership": 10,
+        "individualism": 23,
+        "tactical": 13,
+        "flair": 15
+      },
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Cedric_Itten",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/3/32/YB_ist_zum_17._Mal_in_der_Klubgeschichte_Schweizer_Meister%21_%28Cedric_Itten%29.jpg"
+    },
+    {
+      "player_id": 430024,
+      "player_name": "Firas Chaouat",
+      "nation": "Tunisia",
+      "position": "ST",
+      "club": "Club Africain",
+      "age": 30,
+      "headline": "The Tunisia Striker",
+      "description": "A solo artist. Traditional target man with aerial prowess and hold-up play. Poacher inside box with powerful heading and clinical fi... You don't wait for the team — you take matters into your own feet and create your own destiny.",
+      "trait_match": {
+        "aggression": 21,
+        "composure": 16,
+        "leadership": 11,
+        "individualism": 23,
+        "tactical": 17,
+        "flair": 16
+      },
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Firas_Chaouat"
+    },
+    {
+      "player_id": 450009,
+      "player_name": "Deniz Gül",
+      "nation": "Turkey",
+      "position": "ST",
+      "club": "FC Porto",
+      "age": 21,
+      "headline": "The Turkey Striker",
+      "description": "A solo artist. Modern target man at 1.92m with surprising pace. Holds up play, links with wingers, and finishes clinically inside th... You don't wait for the team — you take matters into your own feet and create your own destiny.",
+      "trait_match": {
+        "aggression": 16,
+        "composure": 17,
+        "leadership": 15,
+        "individualism": 23,
+        "tactical": 13,
+        "flair": 16
+      },
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Deniz_G%C3%BCl"
+    },
+    {
+      "player_id": 460009,
+      "player_name": "Ricardo Pepi",
+      "nation": "United States",
+      "position": "ST",
+      "club": "PSV Eindhoven",
+      "age": 23,
+      "headline": "The United States Striker",
+      "description": "A solo artist. Clinical poacher with sharp movement inside box and powerful finishing. Holds up play well and attacks crosses with t... You don't wait for the team — you take matters into your own feet and create your own destiny.",
+      "trait_match": {
+        "aggression": 16,
+        "composure": 14,
+        "leadership": 14,
+        "individualism": 21,
+        "tactical": 16,
+        "flair": 19
+      },
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Ricardo_Pepi",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ef/Ricardo_Pepi_Australia_v_USA_19_June_2026-51_%28cropped%29.jpg/330px-Ricardo_Pepi_Australia_v_USA_19_June_2026-51_%28cropped%29.jpg"
+    },
+    {
+      "player_id": 460019,
+      "player_name": "Haji Wright",
+      "nation": "United States",
+      "position": "ST",
+      "club": "Coventry City",
+      "age": 28,
+      "headline": "The American Powerhouse",
+      "description": "The engine that never quits. Powerful versatile forward who can play striker or winger. Holds up ball with strength and finishes with both feet, a... Your work rate is superhuman and your commitment is unquestionable.",
+      "trait_match": {
+        "aggression": 16,
+        "composure": 14,
+        "leadership": 11,
+        "individualism": 19,
+        "tactical": 17,
+        "flair": 14
+      },
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Haji_Wright",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d6/Haji_Wright_Australia_v_USA_19_June_2026-76.jpg/330px-Haji_Wright_Australia_v_USA_19_June_2026-76.jpg"
+    },
+    {
+      "player_id": 470009,
+      "player_name": "Darwin Núñez",
+      "nation": "Uruguay",
+      "position": "ST",
+      "club": "Al-Hilal",
+      "age": 27,
+      "headline": "The Uruguay Striker",
+      "description": "The entertainer. Powerful, right-footed centre-forward with elite acceleration and vertical threat. Relentless presser, excels attacki... Every touch is a statement, every dribble a highlight reel waiting to happen.",
+      "trait_match": {
+        "aggression": 17,
+        "composure": 13,
+        "leadership": 15,
+        "individualism": 25,
+        "tactical": 14,
+        "flair": 17
+      },
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Darwin_N%C3%BA%C3%B1ez",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/11/Darwin_N%C3%BA%C3%B1ez_%28cropped%29.jpg/330px-Darwin_N%C3%BA%C3%B1ez_%28cropped%29.jpg"
+    },
+    {
+      "player_id": 470019,
+      "player_name": "Rodrigo Aguirre",
+      "nation": "Uruguay",
+      "position": "ST",
+      "club": "Tigres UANL",
+      "age": 31,
+      "headline": "The Uruguayan Hitman",
+      "description": "The maverick. Target man with physical presence and aerial ability. Holds up play well, links with wingers and poaches goals inside... You play by your own rules and produce moments of genius that no coach could plan for.",
+      "trait_match": {
+        "aggression": 16,
+        "composure": 15,
+        "leadership": 14,
+        "individualism": 19,
+        "tactical": 12,
+        "flair": 16
+      },
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Rodrigo_Aguirre"
+    },
+    {
+      "player_id": 480016,
+      "player_name": "Igor Sergeev",
+      "nation": "Uzbekistan",
+      "position": "ST",
+      "club": "Persepolis FC",
+      "age": 33,
+      "headline": "The Uzbekistan Striker",
+      "description": "Endless energy, zero excuses. Poacher with excellent positioning and heading. Experienced penalty-box striker who finishes with both feet. You cover every blade of grass and never stop running for the badge.",
+      "trait_match": {
+        "aggression": 15,
+        "composure": 15,
+        "leadership": 15,
+        "individualism": 17,
+        "tactical": 14,
+        "flair": 16
+      },
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Igor_Sergeev",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/00/Igor_Sergeev_Persepolis_v_Sepahan_23_January_2026.jpg/330px-Igor_Sergeev_Persepolis_v_Sepahan_23_January_2026.jpg"
+    }
+  ]
+}

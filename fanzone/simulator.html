@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="../data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%0A%20%20%3C%21--%20Pitch26%20favicon%3A%20floodlight-gold%20football%20on%20deep%20navy%20--%3E%0A%20%20%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%230b0f1e%22%2F%3E%0A%20%20%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2221%22%20fill%3D%22none%22%20stroke%3D%22%23f2b705%22%20stroke-width%3D%224%22%2F%3E%0A%20%20%3Cpolygon%20points%3D%2232%2C22.5%2041.5%2C29.4%2037.9%2C40.5%2026.1%2C40.5%2022.5%2C29.4%22%20fill%3D%22%23f2b705%22%2F%3E%0A%3C%2Fsvg%3E%0A" />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="../assets/favicons/favicon-32.png" />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="16x16"
+      href="../assets/favicons/favicon-16.png" />
+    <link
+      rel="apple-touch-icon"
+      href="../assets/favicons/apple-touch-icon.png" />
+    <meta name="theme-color" content="#0b0f1e" />
+    <meta name="robots" content="index, follow" />
+    <meta
+      name="description"
+      content="Pick two of 48 nations and watch the match unfold with live commentary — quick hits, detailed sims, or a full tournament run in the Pitch26 Match Simulator." />
+
+    <meta name="robots" content="index, follow" />
+    <title>Match Simulator — Fan Zone — Pitch26</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="../styles/main.css" />
+    <link rel="stylesheet" href="../styles/fanzone-games.css" />
+    <link rel="stylesheet" href="../styles/fanzone-simulator.css" />
+    <link rel="canonical" href="https://pitch26.com/fanzone/simulator.html" />
+  </head>
+  <body
+    class="fz-page"
+    style="
+      --page-accent: #2bcf9c;
+      --page-accent-soft: rgba(43, 207, 156, 0.15);
+    ">
+    <!-- ============ SITE NAV ============ -->
+    <nav class="nav" role="navigation" aria-label="Main navigation">
+      <div class="nav-container">
+        <a href="../index.html" class="nav-logo" aria-label="Pitch26 Home"
+          >PITCH<span class="logo-accent">26</span></a
+        >
+        <button
+          class="nav-toggle"
+          aria-label="Toggle mobile menu"
+          aria-expanded="false">
+          <span aria-hidden="true">☰</span>
+        </button>
+        <ul class="nav-links">
+          <li><a href="../index.html" class="nav-link">Home</a></li>
+          <li><a href="../encyclopedia.html" class="nav-link">Nations</a></li>
+          <li><a href="../results.html" class="nav-link">Results</a></li>
+          <li>
+            <a href="../fanzone.html" class="nav-link active">Fan Zone</a>
+          </li>
+          <li><a href="../about.html" class="nav-link">About</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- SUB-NAV -->
+    <nav class="fz-subnav" role="navigation">
+      <a href="../fanzone.html" class="fz-subnav-back">
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round">
+          <polyline points="15 18 9 12 15 6" />
+        </svg>
+        Fan Zone
+      </a>
+      <span class="fz-subnav-title">Match Simulator</span>
+      <span class="fz-subnav-score" data-game="simulator"></span>
+      <span class="fz-subnav-level">
+        <span class="lvl-badge"><span class="lvl-num">1</span></span>
+        <span class="lvl-title">Substitute</span>
+      </span>
+    </nav>
+
+    <!-- HERO -->
+    <header class="fz-hero">
+      <p class="fz-hero-eyebrow">Fan Zone</p>
+      <h1>Match Simulator</h1>
+      <p class="fz-hero-desc">
+        Pick two teams and watch the match simulation unfold with live
+        commentary.
+      </p>
+    </header>
+
+    <!-- MAIN -->
+    <main class="fz-main">
+      <div id="game-container">
+        <!-- ============ SETUP SCREEN ============ -->
+        <div class="fz-sim-setup" id="fz-sim-setup">
+          <div class="fz-setup-label">Choose Mode</div>
+          <div class="fz-sim-mode-grid" id="fz-sim-mode-grid">
+            <button class="fz-sim-mode-btn selected" data-mode="quick">
+              <span class="fz-sim-mode-name">Quick Sim</span>
+              <span class="fz-sim-mode-desc">Instant result</span>
+            </button>
+            <button class="fz-sim-mode-btn" data-mode="detailed">
+              <span class="fz-sim-mode-name">Detailed Sim</span>
+              <span class="fz-sim-mode-desc">Live commentary</span>
+            </button>
+            <button class="fz-sim-mode-btn" data-mode="tournament">
+              <span class="fz-sim-mode-name">Tournament</span>
+              <span class="fz-sim-mode-desc">8-match bracket</span>
+            </button>
+            <button class="fz-sim-mode-btn" data-mode="full-tournament">
+              <span class="fz-sim-mode-name">Full Tournament</span>
+              <span class="fz-sim-mode-desc">104 matches (WC 2026)</span>
+            </button>
+          </div>
+
+          <div id="fz-team-selection">
+            <div class="fz-setup-label">Select Teams</div>
+            <div class="fz-team-pickers">
+              <div class="fz-team-picker">
+                <div class="fz-team-picker-label">Home Team</div>
+                <select class="fz-team-select" id="fz-home-team"></select>
+                <div class="fz-team-info" id="fz-home-info"></div>
+              </div>
+              <div class="fz-vs-divider">VS</div>
+              <div class="fz-team-picker">
+                <div class="fz-team-picker-label">Away Team</div>
+                <select class="fz-team-select" id="fz-away-team"></select>
+                <div class="fz-team-info" id="fz-away-info"></div>
+              </div>
+            </div>
+
+            <div class="fz-prediction">
+              <div class="fz-prediction-label">
+                Predict the winner (optional — earns bonus XP)
+              </div>
+              <div class="fz-prediction-btns">
+                <button class="fz-prediction-btn" id="fz-predict-home">
+                  Home Win
+                </button>
+                <button class="fz-prediction-btn" id="fz-predict-away">
+                  Away Win
+                </button>
+              </div>
+            </div>
+
+            <div class="fz-sim-quick-btns">
+              <button class="fz-sim-quick-btn" id="fz-random-match">
+                🎲 Random Match
+              </button>
+              <button class="fz-sim-quick-btn" id="fz-rivalry">
+                ⚔️ Rivalry Match
+              </button>
+            </div>
+          </div>
+
+          <div id="fz-tournament-selection" style="display: none">
+            <div class="fz-setup-label">Pick Your Nation</div>
+            <div class="fz-team-picker">
+              <select class="fz-team-select" id="fz-tournament-team"></select>
+              <div class="fz-team-info" id="fz-tournament-info"></div>
+            </div>
+          </div>
+
+          <button class="fz-sim-start-btn" id="fz-sim-start">
+            Simulate Match
+          </button>
+          <button
+            class="fz-btn fz-btn-secondary"
+            id="fz-sim-all"
+            style="margin-top: 12px; display: none">
+            Simulate All 104 Matches
+          </button>
+        </div>
+
+        <!-- ============ SCOREBOARD + COMMENTARY ============ -->
+        <div id="fz-sim-game" style="display: none">
+          <div class="fz-scoreboard" id="fz-scoreboard">
+            <div class="fz-scoreboard-main">
+              <div class="fz-scoreboard-team">
+                <div class="fz-scoreboard-team-flag" id="fz-sb-home-flag">
+                  🏴
+                </div>
+                <div class="fz-scoreboard-team-name" id="fz-sb-home-name">
+                  Home
+                </div>
+                <div class="fz-scoreboard-score" id="fz-sb-home-score">0</div>
+              </div>
+              <div class="fz-scoreboard-center">
+                <div class="fz-scoreboard-clock" id="fz-sb-clock">0'</div>
+                <div class="fz-scoreboard-clock-label">Match Time</div>
+              </div>
+              <div class="fz-scoreboard-team">
+                <div class="fz-scoreboard-team-flag" id="fz-sb-away-flag">
+                  🏴
+                </div>
+                <div class="fz-scoreboard-team-name" id="fz-sb-away-name">
+                  Away
+                </div>
+                <div class="fz-scoreboard-score" id="fz-sb-away-score">0</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="fz-commentary-feed" id="fz-commentary-feed"></div>
+          <div class="fz-key-events" id="fz-key-events"></div>
+
+          <div class="fz-match-stats" id="fz-match-stats">
+            <div class="fz-stat-row">
+              <div class="fz-stat-row-header">
+                <span class="fz-stat-row-home" id="fz-stat-home-shots">0</span>
+                <span class="fz-stat-row-label">Shots</span>
+                <span class="fz-stat-row-away" id="fz-stat-away-shots">0</span>
+              </div>
+              <div class="fz-stat-bars">
+                <div class="fz-stat-bar-home" id="fz-bar-home-shots"></div>
+                <div class="fz-stat-bar-away" id="fz-bar-away-shots"></div>
+              </div>
+            </div>
+            <div class="fz-stat-row">
+              <div class="fz-stat-row-header">
+                <span class="fz-stat-row-home" id="fz-stat-home-poss">50%</span>
+                <span class="fz-stat-row-label">Possession</span>
+                <span class="fz-stat-row-away" id="fz-stat-away-poss">50%</span>
+              </div>
+              <div class="fz-stat-bars">
+                <div class="fz-stat-bar-home" id="fz-bar-home-poss"></div>
+                <div class="fz-stat-bar-away" id="fz-bar-away-poss"></div>
+              </div>
+            </div>
+            <div class="fz-stat-row">
+              <div class="fz-stat-row-header">
+                <span class="fz-stat-row-home" id="fz-stat-home-corners"
+                  >0</span
+                >
+                <span class="fz-stat-row-label">Corners</span>
+                <span class="fz-stat-row-away" id="fz-stat-away-corners"
+                  >0</span
+                >
+              </div>
+              <div class="fz-stat-bars">
+                <div class="fz-stat-bar-home" id="fz-bar-home-corners"></div>
+                <div class="fz-stat-bar-away" id="fz-bar-away-corners"></div>
+              </div>
+            </div>
+            <div class="fz-stat-row">
+              <div class="fz-stat-row-header">
+                <span class="fz-stat-row-home" id="fz-stat-home-fouls">0</span>
+                <span class="fz-stat-row-label">Fouls</span>
+                <span class="fz-stat-row-away" id="fz-stat-away-fouls">0</span>
+              </div>
+              <div class="fz-stat-bars">
+                <div class="fz-stat-bar-home" id="fz-bar-home-fouls"></div>
+                <div class="fz-stat-bar-away" id="fz-bar-away-fouls"></div>
+              </div>
+            </div>
+            <div class="fz-stat-row">
+              <div class="fz-stat-row-header">
+                <span class="fz-stat-row-home" id="fz-stat-home-cards">0</span>
+                <span class="fz-stat-row-label">Cards</span>
+                <span class="fz-stat-row-away" id="fz-stat-away-cards">0</span>
+              </div>
+              <div class="fz-stat-bars">
+                <div class="fz-stat-bar-home" id="fz-bar-home-cards"></div>
+                <div class="fz-stat-bar-away" id="fz-bar-away-cards"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ============ TOURNAMENT PROGRESS ============ -->
+        <div class="fz-tournament" id="fz-tournament">
+          <div class="fz-setup-label" style="margin-bottom: var(--space-md)">
+            Tournament Progress — click any match to view details
+          </div>
+          <div class="fz-tournament-bracket" id="fz-tournament-bracket"></div>
+        </div>
+
+        <!-- ============ FULL TOURNAMENT (Detailed) ============ -->
+        <div class="fz-detail-tournament" id="fz-detail-tournament">
+          <div id="fz-detail-groups"></div>
+          <div id="fz-detail-bracket"></div>
+          <div id="fz-detail-stats"></div>
+          <div class="fz-tournament-actions">
+            <button class="fz-btn fz-btn-primary" id="fz-see-full-result">
+              See My Result →
+            </button>
+            <button class="fz-btn fz-btn-secondary" id="fz-view-all-results">
+              View All Match Results
+            </button>
+            <button class="fz-btn fz-btn-ghost" id="fz-back-to-setup">
+              Back to Setup
+            </button>
+          </div>
+        </div>
+
+        <!-- ============ RESULT SCREEN ============ -->
+        <div class="fz-sim-result" id="fz-sim-result">
+          <div class="fz-sim-result-score" id="fz-sim-final-score">0 - 0</div>
+          <div class="fz-sim-result-winner" id="fz-sim-winner">
+            Match Result
+          </div>
+          <!-- Full-tournament team performance overview (populated by simulator.js) -->
+          <div class="fz-sim-summary-wrap" id="fz-sim-tournament-summary"></div>
+          <div class="fz-sim-result-xp" id="fz-sim-xp-breakdown"></div>
+          <div class="fz-sim-result-actions">
+            <button class="fz-btn fz-btn-primary" id="fz-sim-again">
+              Simulate Again
+            </button>
+            <a href="../fanzone.html" class="fz-btn fz-btn-secondary"
+              >Back to Hub</a
+            >
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- ============ FOOTER ============ -->
+    <footer class="footer" role="contentinfo">
+      <div class="footer-container">
+        <div class="footer-top">
+          <a href="../index.html" class="footer-logo" aria-label="Pitch26 Home"
+            >PITCH<span class="logo-accent">26</span></a
+          >
+          <nav class="footer-links" aria-label="Footer navigation">
+            <a href="../encyclopedia.html" class="footer-link">Nations</a>
+            <a href="../results.html" class="footer-link">Results</a>
+            <a href="../fanzone.html" class="footer-link">Fan Zone</a>
+            <a href="../about.html" class="footer-link">About</a>
+          </nav>
+        </div>
+        <p class="footer-disclaimer">
+          Pitch26 is an unofficial fan platform. Not affiliated with or endorsed
+          by FIFA or any national football association.
+        </p>
+        <hr class="footer-divider" />
+        <div class="footer-bottom">
+          <span class="footer-copy">
+            &copy; 2026 Created By
+            <a
+              href="https://ai-datawizard.github.io/Portfolio/"
+              class="footer-author"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Tadiwa Chopamba</a
+            >. All rights reserved.
+          </span>
+          <div class="footer-socials">
+            <a
+              href="https://www.instagram.com/tadiwachopamba"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="social-btn"
+              aria-label="Instagram @tadiwachopamba">
+              <svg
+                width="20"
+                height="20"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                viewBox="0 0 24 24"
+                aria-hidden="true">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                <line
+                  x1="17.5"
+                  y1="6.5"
+                  x2="17.51"
+                  y2="6.5"
+                  stroke-width="2.5"
+                  stroke-linecap="round" />
+              </svg>
+            </a>
+            <a
+              href="https://github.com/AI-DataWizard"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="social-btn"
+              aria-label="GitHub Profile">
+              <svg
+                width="20"
+                height="20"
+                fill="currentColor"
+                viewBox="0 0 24 24"
+                aria-hidden="true">
+                <path
+                  d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
+              </svg>
+            </a>
+            <a
+              href="https://www.linkedin.com/in/tadiwanashe-chopamba-9b80b5289/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="social-btn"
+              aria-label="LinkedIn Profile">
+              <svg
+                width="20"
+                height="20"
+                fill="currentColor"
+                viewBox="0 0 24 24"
+                aria-hidden="true">
+                <path
+                  d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- ============ RESULT CARD MODAL (outside containers to avoid z-index/transform conflicts) ============ -->
+    <div class="fz-result-modal" id="fz-result-modal" style="display: none">
+      <div class="fz-result-modal-backdrop" id="fz-result-modal-backdrop"></div>
+      <div class="fz-result-modal-card">
+        <button
+          class="fz-result-modal-close"
+          id="fz-result-modal-close"
+          aria-label="Close">
+          ✕
+        </button>
+        <div class="fz-result-modal-content" id="fz-result-modal-content"></div>
+      </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="../scripts/fanzone-core.js"></script>
+    <script src="../scripts/simulator.js"></script>
+    <script src="../scripts/site-config.js"></script>
+    <script src="../scripts/main.js"></script>
+  </body>
+</html>

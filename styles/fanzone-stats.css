@@ -1,0 +1,454 @@
+/* ============================================================
+   FANZONE-STATS.CSS
+   My Stats — Full analytics dashboard styles.
+   Uses themed CSS variables (--page-accent, --page-accent-2,
+   --page-accent-soft) from fanzone-games.css / applyNationTheme().
+   ============================================================ */
+
+/* ════════════════════════════════════════════════════════════
+   SECTION SPACING — generous gaps between every section
+   ════════════════════════════════════════════════════════════ */
+.fz-stats-section {
+  margin-bottom: 36px;
+  padding-bottom: 8px;
+}
+
+.fz-stats-section:last-child {
+  margin-bottom: 0;
+}
+
+/* ════════════════════════════════════════════════════════════
+   LEVEL PROGRESSION CARD
+   ════════════════════════════════════════════════════════════ */
+.fz-stats-level-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.fz-stats-level-badge {
+  width: 60px;
+  height: 60px;
+  border-radius: var(--radius-lg, 16px);
+  background: linear-gradient(135deg, var(--page-accent), var(--page-accent-2));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--ink, #0b0f1e);
+  box-shadow: 0 4px 20px var(--page-accent-soft);
+  flex-shrink: 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.fz-stats-level-badge::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.fz-stats-level-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.fz-stats-level-title {
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--ink-text, #eef1fb);
+  margin-bottom: 3px;
+}
+
+.fz-stats-level-xp {
+  font-family: var(--font-mono, monospace);
+  font-size: 13px;
+  color: var(--ink-muted, #9aa3c4);
+}
+
+.fz-stats-level-meta {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  font-size: 12px;
+  font-family: var(--font-mono, monospace);
+  color: var(--ink-muted, #9aa3c4);
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.fz-stats-level-meta span {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.fz-stats-level-meta span::before {
+  content: "▸";
+  color: var(--page-accent);
+  font-size: 10px;
+}
+
+@media (max-width: 480px) {
+  .fz-stats-level-meta {
+    flex-direction: column;
+    gap: 6px;
+  }
+}
+
+/* ════════════════════════════════════════════════════════════
+   FAN ZONE SCORE SECTION — the showpiece
+   ════════════════════════════════════════════════════════════ */
+.fz-stats-score-display {
+  text-align: center;
+  position: relative;
+}
+
+.fz-stats-score-value {
+  font-family: var(--font-display);
+  font-size: clamp(2.75rem, 8vw, 4.5rem);
+  font-weight: 800;
+  background: linear-gradient(135deg, var(--page-accent), var(--page-accent-2));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1;
+  text-shadow: none;
+  filter: drop-shadow(0 4px 20px var(--page-accent-soft));
+}
+
+.fz-stats-score-label {
+  font-family: var(--font-mono, monospace);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--ink-muted, #9aa3c4);
+  margin-top: 8px;
+  margin-bottom: 24px;
+  font-weight: 600;
+}
+
+/* Score breakdown */
+.fz-stats-score-breakdown {
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.fz-stats-breakdown-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 4px 0;
+  transition: background 0.2s;
+  border-radius: var(--radius-sm, 8px);
+  padding-left: 4px;
+  padding-right: 4px;
+}
+
+.fz-stats-breakdown-item:hover {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.fz-stats-breakdown-label {
+  flex-shrink: 0;
+  font-size: 12px;
+  color: var(--ink-muted, #9aa3c4);
+  font-family: var(--font-mono, monospace);
+  min-width: 180px;
+  line-height: 1.4;
+}
+
+@media (max-width: 600px) {
+  .fz-stats-breakdown-label {
+    min-width: 120px;
+    font-size: 10px;
+  }
+}
+
+.fz-stats-breakdown-bar {
+  flex: 1;
+  height: 8px;
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 999px;
+  overflow: hidden;
+  min-width: 40px;
+}
+
+.fz-stats-breakdown-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--page-accent), var(--page-accent-2));
+  border-radius: 999px;
+  min-width: 3px;
+  box-shadow: 0 0 6px var(--page-accent-soft);
+  transition: width 0.5s ease;
+}
+
+.fz-stats-breakdown-val {
+  flex-shrink: 0;
+  font-size: 13px;
+  font-family: var(--font-mono, monospace);
+  font-weight: 700;
+  color: var(--page-accent);
+  min-width: 60px;
+  text-align: right;
+}
+
+@media (max-width: 600px) {
+  .fz-stats-breakdown-val {
+    min-width: 44px;
+    font-size: 11px;
+  }
+}
+
+/* ════════════════════════════════════════════════════════════
+   COLLECTION PROGRESS — extra polish
+   ════════════════════════════════════════════════════════════ */
+.fz-badge-summary {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 12px 0;
+}
+
+.fz-badge-summary:first-child {
+  padding-top: 0;
+}
+
+.fz-badge-summary + .fz-badge-summary {
+  border-top: 1px solid rgba(255, 255, 255, 0.04);
+  padding-top: 16px;
+}
+
+.fz-badge-summary-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-md, 12px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 20px;
+  position: relative;
+}
+
+.fz-badge-summary-icon.ach {
+  background: var(--page-accent-soft);
+  border: 1px solid var(--page-accent);
+  box-shadow: 0 2px 12px var(--page-accent-soft);
+}
+
+.fz-badge-summary-icon.cards {
+  background: color-mix(in srgb, var(--page-accent-2) 15%, transparent);
+  border: 1px solid var(--page-accent-2);
+  box-shadow: 0 2px 12px
+    color-mix(in srgb, var(--page-accent-2) 20%, transparent);
+}
+
+/* Fallback for browsers without color-mix */
+@supports not (background: color-mix(in srgb, red, blue)) {
+  .fz-badge-summary-icon.cards {
+    background: var(--page-accent-soft);
+    border-color: var(--page-accent-2);
+  }
+}
+
+.fz-badge-summary-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.fz-badge-summary-label {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink-text, #eef1fb);
+  margin-bottom: 8px;
+}
+
+/* ════════════════════════════════════════════════════════════
+   GAME PERFORMANCE — polished rows
+   ════════════════════════════════════════════════════════════ */
+.fz-game-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+  transition: background 0.2s;
+  border-radius: var(--radius-sm, 8px);
+  padding-left: 8px;
+  padding-right: 8px;
+}
+
+.fz-game-row:hover {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.fz-game-row:last-child {
+  border-bottom: none;
+}
+
+.fz-game-row-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-md, 12px);
+  background: var(--page-accent-soft);
+  border: 1px solid var(--page-accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  flex-shrink: 0;
+  box-shadow: 0 2px 10px var(--page-accent-soft);
+}
+
+.fz-game-row-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.fz-game-row-name {
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--ink-text, #eef1fb);
+  margin-bottom: 4px;
+}
+
+.fz-game-row-stats {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-family: var(--font-mono, monospace);
+}
+
+.fz-game-row-plays {
+  color: var(--ink-muted, #9aa3c4);
+}
+
+.fz-game-row-plays--empty {
+  font-style: italic;
+  opacity: 0.7;
+}
+
+/* XP as its own pill, clearly separated from the plays count so a
+   long/garbled value can never visually run into other text. */
+.fz-game-row-xp-pill {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 3px;
+  padding: 2px 8px;
+  border-radius: var(--radius-full, 999px);
+  background: var(--page-accent-soft);
+  border: 1px solid var(--page-accent);
+  color: var(--page-accent);
+  font-weight: 700;
+  line-height: 1.6;
+  white-space: nowrap;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.fz-game-row-xp-unit {
+  font-size: 10px;
+  font-weight: 600;
+  opacity: 0.85;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.fz-game-row-high {
+  text-align: right;
+  flex-shrink: 0;
+  padding-left: 8px;
+}
+
+.fz-game-row-high-val {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--page-accent);
+  line-height: 1;
+  filter: drop-shadow(0 0 8px var(--page-accent-soft));
+}
+
+.fz-game-row-high-label {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted, #9aa3c4);
+  font-family: var(--font-mono, monospace);
+  margin-top: 4px;
+}
+
+/* ════════════════════════════════════════════════════════════
+   STAT TILES — extra polish (overrides base fz-stat-tile)
+   ════════════════════════════════════════════════════════════ */
+#fz-stats-overview .fz-stat-tile {
+  padding: 20px 14px;
+}
+
+#fz-stats-overview .fz-stat-tile-value {
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  margin-bottom: 6px;
+}
+
+#fz-stats-overview .fz-stat-tile-sub {
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+/* ════════════════════════════════════════════════════════════
+   RESPONSIVE
+   ════════════════════════════════════════════════════════════ */
+@media (max-width: 767px) {
+  .fz-stats-section {
+    margin-bottom: 28px;
+  }
+
+  .fz-stats-level-badge {
+    width: 48px;
+    height: 48px;
+    font-size: 22px;
+  }
+
+  .fz-game-row-icon {
+    width: 40px;
+    height: 40px;
+    font-size: 20px;
+  }
+
+  .fz-game-row-high-val {
+    font-size: 20px;
+  }
+}
+
+@media (max-width: 380px) {
+  .fz-stats-breakdown-label {
+    min-width: 100px;
+    font-size: 9px;
+  }
+
+  .fz-stats-breakdown-val {
+    min-width: 38px;
+    font-size: 10px;
+  }
+
+  .fz-stats-breakdown-bar {
+    min-width: 24px;
+  }
+}

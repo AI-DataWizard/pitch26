@@ -1,0 +1,544 @@
+/* ============================================================
+   FANZONE-GUESS-SCORE.CSS — Guess the Score game
+   Visual identity: Amber accent (#f59e0b), scoreboard aesthetic
+
+   FIXES APPLIED:
+   1. Replaced non-existent CSS variables (--surface-1, --surface-2,
+      --border, --text-primary, --text-secondary, --text-tertiary)
+      with correct theme tokens (--ink-2, --ink-3, --ink-line,
+      --ink-text, --ink-muted).
+   2. Added fz-sim-start-btn, fz-setup-label, fz-info-box styles
+      that were missing (only defined in other games' CSS files).
+   3. Added fz-gts-flag styles for nation flag images.
+   4. Improved mode button styling with correct theme tokens.
+   ============================================================ */
+
+/* ─── SHARED SETUP ELEMENTS (previously missing) ─── */
+.fz-setup-label {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted, #9aa3c4);
+  margin-bottom: var(--space-sm, 8px);
+  font-weight: 600;
+}
+
+.fz-info-box {
+  background: var(--ink-2, #121a30);
+  border: 1px solid var(--ink-line, rgba(233, 238, 255, 0.1));
+  border-radius: 10px;
+  padding: var(--space-md, 16px);
+  margin-bottom: var(--space-lg, 24px);
+  font-size: 0.9rem;
+  color: var(--ink-muted, #9aa3c4);
+  line-height: 1.6;
+}
+
+.fz-info-box p {
+  margin: 0 0 var(--space-xs, 4px);
+}
+
+.fz-info-box p:last-child {
+  margin-bottom: 0;
+}
+
+.fz-info-box strong {
+  color: var(--ink-text, #eef1fb);
+}
+
+/* ─── START BUTTON (previously unstyled) ─── */
+.fz-sim-start-btn {
+  width: 100%;
+  min-height: 52px;
+  background: var(--page-accent, #f59e0b);
+  color: var(--ink, #0b0f1e);
+  border: none;
+  border-radius: 12px;
+  font-size: 18px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.2s;
+  touch-action: manipulation;
+  margin-top: var(--space-md, 16px);
+  font-family: inherit;
+}
+
+.fz-sim-start-btn:hover {
+  filter: brightness(1.15);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 16px rgba(245, 158, 11, 0.3);
+}
+
+.fz-sim-start-btn:active {
+  transform: scale(0.97);
+}
+
+/* ─── SETUP ─── */
+.fz-gts-setup {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: var(--space-lg, 24px) var(--space-md, 16px);
+}
+
+.fz-gts-mode-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 12px;
+  margin: var(--space-md, 16px) 0;
+}
+
+.fz-gts-mode-btn {
+  background: var(--ink-2, #121a30);
+  border: 2px solid var(--ink-line, rgba(233, 238, 255, 0.1));
+  border-radius: 10px;
+  padding: var(--space-md, 16px) var(--space-sm, 8px);
+  cursor: pointer;
+  transition: all 0.2s;
+  text-align: center;
+  font-family: inherit;
+}
+
+.fz-gts-mode-btn:hover {
+  border-color: var(--page-accent, #f59e0b);
+  background: var(--ink-3, #1a2440);
+  transform: translateY(-1px);
+}
+
+.fz-gts-mode-btn.selected {
+  border-color: var(--page-accent, #f59e0b);
+  background: var(--page-accent-soft, rgba(245, 158, 11, 0.15));
+  box-shadow: 0 0 0 1px var(--page-accent, #f59e0b);
+}
+
+.fz-gts-mode-btn .fz-gts-mode-name {
+  display: block;
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--ink-text, #eef1fb);
+}
+
+.fz-gts-mode-btn .fz-gts-mode-desc {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--ink-muted, #9aa3c4);
+  margin-top: 2px;
+}
+
+/* ─── GAME SCREEN ─── */
+.fz-gts-game {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: var(--space-md, 16px);
+}
+
+.fz-gts-progress {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-md, 16px);
+  font-size: 0.85rem;
+}
+
+.fz-gts-progress-text {
+  color: var(--ink-muted, #9aa3c4);
+  font-weight: 600;
+}
+
+.fz-gts-progress-dots {
+  display: flex;
+  gap: 4px;
+}
+
+.fz-gts-progress-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--ink-line, rgba(233, 238, 255, 0.1));
+  transition: background 0.2s;
+}
+
+.fz-gts-progress-dot.active {
+  background: var(--page-accent, #f59e0b);
+}
+.fz-gts-progress-dot.exact {
+  background: #22c55e;
+}
+.fz-gts-progress-dot.partial {
+  background: var(--page-accent, #f59e0b);
+}
+.fz-gts-progress-dot.wrong {
+  background: #ef4444;
+}
+
+/* ─── MATCH CARD ─── */
+.fz-gts-match-card {
+  background: var(--ink-2, #121a30);
+  border: 2px solid var(--ink-line, rgba(233, 238, 255, 0.1));
+  border-radius: 16px;
+  padding: var(--space-lg, 24px);
+  text-align: center;
+}
+
+.fz-gts-match-round {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--page-accent, #f59e0b);
+  margin-bottom: var(--space-xs, 4px);
+}
+
+.fz-gts-match-context {
+  font-size: 0.88rem;
+  color: var(--ink-muted, #9aa3c4);
+  margin-bottom: var(--space-lg, 24px);
+  line-height: 1.5;
+}
+
+.fz-gts-teams-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-md, 16px);
+  margin-bottom: var(--space-lg, 24px);
+}
+
+.fz-gts-team {
+  flex: 1;
+  text-align: center;
+}
+
+.fz-gts-team-name {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--ink-text, #eef1fb);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.fz-gts-vs {
+  font-size: 0.9rem;
+  color: var(--ink-muted, #9aa3c4);
+  font-weight: 600;
+}
+
+/* ─── NATION FLAGS ─── */
+.fz-gts-flag {
+  width: 28px;
+  height: 20px;
+  border-radius: 2px;
+  object-fit: cover;
+  display: inline-block;
+  vertical-align: middle;
+}
+
+/* ─── SCORE INPUTS ─── */
+.fz-gts-score-inputs {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-lg, 24px);
+  margin: var(--space-lg, 24px) 0;
+}
+
+.fz-gts-score-input-group {
+  text-align: center;
+}
+
+.fz-gts-score-label {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--ink-muted, #9aa3c4);
+  margin-bottom: var(--space-xs, 4px);
+  font-weight: 600;
+}
+
+.fz-gts-score-input {
+  width: 80px;
+  height: 80px;
+  text-align: center;
+  font-size: 2rem;
+  font-weight: 800;
+  border: 3px solid var(--ink-line, rgba(233, 238, 255, 0.1));
+  border-radius: 16px;
+  background: var(--ink, #0b0f1e);
+  color: var(--ink-text, #eef1fb);
+  font-family: inherit;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+  -moz-appearance: textfield;
+}
+
+.fz-gts-score-input::-webkit-outer-spin-button,
+.fz-gts-score-input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.fz-gts-score-input:focus {
+  outline: none;
+  border-color: var(--page-accent, #f59e0b);
+  box-shadow: 0 0 0 3px var(--page-accent-soft, rgba(245, 158, 11, 0.15));
+}
+
+.fz-gts-score-input:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ─── HINT BUTTON ─── */
+.fz-gts-hint-btn {
+  display: inline-block;
+  margin-top: var(--space-md, 16px);
+  padding: 8px 16px;
+  background: var(--ink, #0b0f1e);
+  border: 2px dashed var(--page-accent, #f59e0b);
+  border-radius: 20px;
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--page-accent, #f59e0b);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.fz-gts-hint-btn:hover:not(:disabled) {
+  background: var(--page-accent-soft, rgba(245, 158, 11, 0.15));
+}
+
+.fz-gts-hint-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  border-style: solid;
+}
+
+.fz-gts-hint-display {
+  background: var(--page-accent-soft, rgba(245, 158, 11, 0.15));
+  border-radius: 10px;
+  padding: var(--space-sm, 8px) var(--space-md, 16px);
+  margin-top: var(--space-sm, 8px);
+  font-size: 0.88rem;
+  color: var(--ink-text, #eef1fb);
+  font-style: italic;
+}
+
+/* ─── FEEDBACK ─── */
+.fz-gts-feedback {
+  margin: var(--space-md, 16px) 0;
+  padding: var(--space-md, 16px);
+  border-radius: 12px;
+  text-align: center;
+}
+
+.fz-gts-feedback.exact {
+  background: rgba(34, 197, 94, 0.1);
+  border: 1px solid rgba(34, 197, 94, 0.3);
+}
+
+.fz-gts-feedback.partial {
+  background: var(--page-accent-soft, rgba(245, 158, 11, 0.15));
+  border: 1px solid var(--page-accent, #f59e0b);
+}
+
+.fz-gts-feedback.wrong {
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+.fz-gts-feedback-title {
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin-bottom: var(--space-xs, 4px);
+}
+
+.fz-gts-feedback.exact .fz-gts-feedback-title {
+  color: #22c55e;
+}
+.fz-gts-feedback.partial .fz-gts-feedback-title {
+  color: var(--page-accent, #f59e0b);
+}
+.fz-gts-feedback.wrong .fz-gts-feedback-title {
+  color: #ef4444;
+}
+
+.fz-gts-feedback-actual {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--ink-text, #eef1fb);
+  margin: var(--space-sm, 8px) 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.fz-gts-feedback-detail {
+  font-size: 0.88rem;
+  color: var(--ink-muted, #9aa3c4);
+}
+
+.fz-gts-feedback-fact {
+  font-size: 0.88rem;
+  color: var(--ink-muted, #9aa3c4);
+  font-style: italic;
+  margin-top: var(--space-sm, 8px);
+}
+
+.fz-gts-feedback-points {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-top: var(--space-xs, 4px);
+  color: var(--page-accent, #f59e0b);
+}
+
+/* ─── RESULTS ─── */
+.fz-gts-results {
+  max-width: 500px;
+  margin: 0 auto;
+  text-align: center;
+  padding: var(--space-lg, 24px) var(--space-md, 16px);
+}
+
+.fz-gts-results-score {
+  font-size: 3rem;
+  font-weight: 800;
+  color: var(--page-accent, #f59e0b);
+  margin: var(--space-md, 16px) 0;
+}
+
+.fz-gts-results-breakdown {
+  background: var(--ink-2, #121a30);
+  border: 1px solid var(--ink-line, rgba(233, 238, 255, 0.1));
+  border-radius: 12px;
+  padding: var(--space-md, 16px);
+  margin: var(--space-md, 16px) 0;
+  text-align: left;
+}
+
+.fz-gts-results-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+  font-size: 0.9rem;
+  color: var(--ink-text, #eef1fb);
+  border-bottom: 1px solid var(--ink-line, rgba(233, 238, 255, 0.1));
+}
+
+.fz-gts-results-row:last-child {
+  border-bottom: none;
+  font-weight: 700;
+}
+
+.fz-gts-results-actions {
+  display: flex;
+  gap: var(--space-sm, 8px);
+  justify-content: center;
+  margin-top: var(--space-lg, 24px);
+}
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 640px) {
+  .fz-gts-mode-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .fz-gts-teams-row {
+    flex-direction: column;
+    gap: var(--space-xs, 4px);
+  }
+
+  .fz-gts-team-name {
+    font-size: 1rem;
+  }
+
+  .fz-gts-flag {
+    width: 22px;
+    height: 16px;
+  }
+
+  .fz-gts-score-input {
+    width: 64px;
+    height: 64px;
+    font-size: 1.5rem;
+  }
+
+  .fz-gts-score-inputs {
+    gap: var(--space-md, 16px);
+  }
+}
+
+/* ─── STREAK BADGE ─── */
+.fz-gts-streak-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  background: rgba(245, 158, 11, 0.15);
+  border: 1px solid var(--page-accent, #f97316);
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--page-accent, #f97316);
+  animation: streakPulse 1.5s ease-in-out infinite;
+}
+
+@keyframes streakPulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+/* ─── FEEDBACK STREAK/HINT ─── */
+.fz-gts-feedback-streak {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #f97316;
+  margin-top: 4px;
+}
+
+.fz-gts-feedback-hint {
+  font-size: 0.8rem;
+  color: var(--ink-muted, #9aa3c4);
+  margin-top: 2px;
+}
+
+/* ─── RESULTS STREAK / PERFECT / TOTAL ─── */
+.fz-gts-results-streak {
+  border-bottom: 1px solid var(--ink-line, rgba(233, 238, 255, 0.1));
+  color: #f97316 !important;
+}
+
+.fz-gts-results-perfect {
+  border-bottom: 1px solid var(--ink-line, rgba(233, 238, 255, 0.1));
+  color: #22c55e !important;
+  font-weight: 700;
+}
+
+.fz-gts-results-total {
+  font-weight: 800 !important;
+  font-size: 1.05rem !important;
+  color: var(--page-accent, #f97316) !important;
+  border-top: 2px solid var(--page-accent, #f97316) !important;
+  padding-top: 12px !important;
+  margin-top: 4px;
+}
+
+/* ─── MOBILE: STACK PROGRESS + STREAK ─── */
+@media (max-width: 640px) {
+  .fz-gts-progress {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .fz-gts-streak-badge {
+    font-size: 0.75rem;
+    padding: 3px 8px;
+  }
+}

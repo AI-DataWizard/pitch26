@@ -1,0 +1,425 @@
+<!doctype html>
+<!-- Pitch26 Results v1.3 -->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Pitch26 Results — All 104 World Cup 2026 match results, tournament stats, golden boot, golden glove, knockout bracket, goals of the tournament, team of the tournament, upsets, and more." />
+    <meta name="robots" content="index, follow" />
+    <meta property="og:title" content="Results — Pitch26" />
+    <meta
+      property="og:description"
+      content="Complete 2026 World Cup results, stats, awards, goals, and match-by-match coverage." />
+    <meta property="og:type" content="website" />
+    <title>Results — Pitch26</title>
+
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%0A%20%20%3C%21--%20Pitch26%20favicon%3A%20floodlight-gold%20football%20on%20deep%20navy%20--%3E%0A%20%20%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%230b0f1e%22%2F%3E%0A%20%20%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2221%22%20fill%3D%22none%22%20stroke%3D%22%23f2b705%22%20stroke-width%3D%224%22%2F%3E%0A%20%20%3Cpolygon%20points%3D%2232%2C22.5%2041.5%2C29.4%2037.9%2C40.5%2026.1%2C40.5%2022.5%2C29.4%22%20fill%3D%22%23f2b705%22%2F%3E%0A%3C%2Fsvg%3E%0A" />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="assets/favicons/favicon-32.png" />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="16x16"
+      href="assets/favicons/favicon-16.png" />
+    <link rel="apple-touch-icon" href="assets/favicons/apple-touch-icon.png" />
+    <meta name="theme-color" content="#0b0f1e" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@300..700&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap"
+      rel="stylesheet" />
+
+    <link rel="stylesheet" href="styles/main.css" />
+    <link rel="stylesheet" href="styles/results.css" />
+    <link rel="canonical" href="https://pitch26.com/results.html" />
+  </head>
+  <body>
+    <a href="#main-content" class="skip-to-content">Skip to main content</a>
+
+    <!-- ============ STICKY NAV ============ -->
+    <nav class="nav" role="navigation" aria-label="Main navigation">
+      <div class="nav-container">
+        <a href="index.html" class="nav-logo" aria-label="Pitch26 Home"
+          >PITCH<span class="logo-accent">26</span></a
+        >
+        <button
+          class="nav-toggle"
+          aria-label="Toggle mobile menu"
+          aria-expanded="false">
+          <span aria-hidden="true">☰</span>
+        </button>
+        <ul class="nav-links">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="encyclopedia.html" class="nav-link">Nations</a></li>
+          <li><a href="results.html" class="nav-link active">Results</a></li>
+          <li><a href="fanzone.html" class="nav-link">Fan Zone</a></li>
+          <li><a href="about.html" class="nav-link">About</a></li>
+        </ul>
+        <div class="nav-search">
+          <input
+            type="search"
+            class="nav-search-input"
+            placeholder="Search nations or players…"
+            aria-label="Search nations and players"
+            id="global-search"
+            autocomplete="off" />
+        </div>
+      </div>
+    </nav>
+
+    <!-- ============ MAIN ============ -->
+    <main id="main-content" role="main">
+      <!-- ════ MATCH DETAIL VIEW (shown when ?slug= is present) ════ -->
+      <div id="match-detail-view" style="display: none">
+        <!-- Populated by JS — 9 FotMob-inspired sections -->
+      </div>
+
+      <!-- ════ INDEX VIEW (default — no ?slug= param) ════ -->
+      <div id="results-index-view">
+        <!-- ════ SECTION 1 — HERO ════ -->
+        <section class="section results-hero" id="results-hero">
+          <div class="container">
+            <div class="results-hero-inner">
+              <p class="eyebrow">2026 FIFA World Cup · Retrospective</p>
+              <h1 class="section-title results-hero-title">
+                Tournament Results
+              </h1>
+              <p class="section-subtitle--dark">
+                All 104 matches. Every goal. Every moment. The complete story of
+                the 2026 World Cup.
+              </p>
+              <div class="results-hero-stats" id="hero-stats-strip"></div>
+              <div class="results-hero-podium" id="hero-podium"></div>
+            </div>
+          </div>
+        </section>
+
+        <nav
+          class="results-section-nav"
+          id="results-section-nav"
+          aria-label="Results sections">
+          <div class="results-section-nav-container">
+            <a href="#results-latest" class="results-section-nav-link active"
+              >Results</a
+            >
+            <a href="#results-awards" class="results-section-nav-link"
+              >Awards</a
+            >
+            <a href="#results-stats" class="results-section-nav-link">Stats</a>
+            <a href="#results-goals" class="results-section-nav-link"
+              >Key Moments</a
+            >
+            <a href="#results-groups" class="results-section-nav-link"
+              >Groups</a
+            >
+            <a href="#results-bracket" class="results-section-nav-link"
+              >Knockout</a
+            >
+            <a href="#results-rankings" class="results-section-nav-link"
+              >Rankings</a
+            >
+            <a href="#results-tot" class="results-section-nav-link">Best XI</a>
+            <a href="#results-upsets" class="results-section-nav-link"
+              >Upsets</a
+            >
+            <a href="#results-timeline" class="results-section-nav-link"
+              >Timeline</a
+            >
+            <a href="#results-records" class="results-section-nav-link"
+              >Records</a
+            >
+            <a href="#results-confederations" class="results-section-nav-link"
+              >Confederations</a
+            >
+          </div>
+        </nav>
+
+        <!-- Flag stripe — a rotating ribbon of confederation colors
+             standing in for the 48 nations without using any real
+             flag artwork. See styles/results.css v2.0 notes. -->
+        <div class="flag-stripe" aria-hidden="true"></div>
+
+        <!-- ════ SECTION 2 — LATEST RESULTS ════ -->
+        <section class="section results-latest-section" id="results-latest">
+          <div class="container">
+            <div class="section-header">
+              <p class="eyebrow">Match Results</p>
+              <h2 class="section-title">Latest Results</h2>
+              <p class="section-subtitle--dark">
+                Click any match to view full details — lineups, stats, timeline,
+                and more
+              </p>
+            </div>
+            <div class="latest-results-grid" id="latest-results-grid"></div>
+          </div>
+        </section>
+
+        <!-- ════ SECTION 3 — TOURNAMENT AWARDS ════ -->
+        <section class="section results-awards-section" id="results-awards">
+          <div class="container">
+            <div class="section-header">
+              <p class="eyebrow">Champions of the Tournament</p>
+              <h2 class="section-title">Individual Awards</h2>
+              <p class="section-subtitle--dark">
+                The players who defined the 2026 World Cup — recognised for
+                their brilliance, consistency, and match-winning performances.
+              </p>
+            </div>
+            <div class="awards-grid" id="awards-grid"></div>
+            <div class="awards-tables-wrapper">
+              <div class="awards-table-block">
+                <h3 class="awards-subtitle">Golden Boot Race</h3>
+                <div class="scorers-table" id="golden-boot-table"></div>
+              </div>
+              <div class="awards-table-block">
+                <h3 class="awards-subtitle">Top Assists</h3>
+                <div class="scorers-table" id="top-assists-table"></div>
+              </div>
+              <div class="awards-table-block">
+                <h3 class="awards-subtitle">Top Goalkeepers</h3>
+                <div class="scorers-table" id="top-saves-table"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ════ SECTION 4 — TOURNAMENT STATISTICS ════ -->
+        <section
+          class="section results-stats-section section--ink"
+          id="results-stats">
+          <div class="container">
+            <div class="section-header">
+              <p class="eyebrow">By the Numbers</p>
+              <h2 class="section-title">Tournament Statistics</h2>
+            </div>
+            <div class="stats-grid" id="tournament-stats-grid"></div>
+            <h3 class="awards-subtitle">Round-by-Round Breakdown</h3>
+            <div class="round-stats-table" id="round-stats-table"></div>
+            <h3 class="awards-subtitle">Scoreline Distribution</h3>
+            <div class="scoreline-bars" id="scoreline-bars"></div>
+          </div>
+        </section>
+
+        <!-- ════ SECTION 5 — GOALS OF THE TOURNAMENT ════ -->
+        <section class="section results-goals-section" id="results-goals">
+          <div class="container">
+            <div class="section-header">
+              <p class="eyebrow">Spectacular Strikes</p>
+              <h2 class="section-title">Goals of the Tournament</h2>
+            </div>
+            <div class="goals-grid" id="goals-grid"></div>
+          </div>
+        </section>
+
+        <!-- ════ SECTION 6 — GROUP STAGE ════ -->
+        <section
+          class="section results-groups-section section--ink"
+          id="results-groups">
+          <div class="container">
+            <div class="section-header">
+              <p class="eyebrow">First Phase</p>
+              <h2 class="section-title dark">Group Stage Results</h2>
+            </div>
+            <div class="groups-nav" id="groups-nav"></div>
+            <div class="groups-content" id="groups-content"></div>
+          </div>
+        </section>
+
+        <!-- ════ SECTION 7 — KNOCKOUT BRACKET ════ -->
+        <section class="section results-bracket-section" id="results-bracket">
+          <div class="container">
+            <div class="section-header">
+              <p class="eyebrow">The Road to Glory</p>
+              <h2 class="section-title">Knockout Stage</h2>
+            </div>
+            <div class="bracket-nav" id="bracket-nav"></div>
+            <div class="bracket-content" id="bracket-content"></div>
+          </div>
+        </section>
+
+        <!-- ════ SECTION 8 — POWER RANKINGS ════ -->
+        <section
+          class="section results-rankings-section section--ink"
+          id="results-rankings">
+          <div class="container">
+            <div class="section-header">
+              <p class="eyebrow">Star of the Tournament</p>
+              <h2 class="section-title">Player Power Rankings</h2>
+            </div>
+            <div class="rankings-list" id="rankings-list"></div>
+          </div>
+        </section>
+
+        <!-- ════ SECTION 9 — TEAM OF THE TOURNAMENT ════ -->
+        <section class="section results-tot-section" id="results-tot">
+          <div class="container">
+            <div class="section-header">
+              <p class="eyebrow">Best XI</p>
+              <h2 class="section-title">Team of the Tournament</h2>
+            </div>
+            <div class="tot-formation-display" id="tot-formation-display"></div>
+            <div class="tot-subs" id="tot-subs"></div>
+          </div>
+        </section>
+
+        <!-- ════ SECTION 10 — UPSETS & GIANT KILLINGS ════ -->
+        <section
+          class="section results-upsets-section section--ink"
+          id="results-upsets">
+          <div class="container">
+            <div class="section-header">
+              <p class="eyebrow">Shock Results</p>
+              <h2 class="section-title">Upsets & Giant Killings</h2>
+            </div>
+            <div class="upsets-grid" id="upsets-grid"></div>
+          </div>
+        </section>
+
+        <!-- ════ SECTION 11 — TOURNAMENT TIMELINE ════ -->
+        <section class="section results-timeline-section" id="results-timeline">
+          <div class="container">
+            <div class="section-header">
+              <p class="eyebrow">The Journey</p>
+              <h2 class="section-title">Tournament Timeline</h2>
+            </div>
+            <div class="timeline-track" id="timeline-track"></div>
+          </div>
+        </section>
+
+        <!-- ════ SECTION 12 — RECORDS & MILESTONES ════ -->
+        <section class="section results-records-section" id="results-records">
+          <div class="container">
+            <div class="section-header">
+              <p class="eyebrow">Record Books</p>
+              <h2 class="section-title dark">Records & Milestones</h2>
+            </div>
+            <div class="records-grid" id="records-grid"></div>
+          </div>
+        </section>
+
+        <!-- ════ SECTION 13 — CONFEDERATION PERFORMANCE ════ -->
+        <section
+          class="section results-confederations-section section--ink"
+          id="results-confederations">
+          <div class="container">
+            <div class="section-header">
+              <p class="eyebrow">Global Battle</p>
+              <h2 class="section-title">Confederation Performance</h2>
+            </div>
+            <div class="confederations-grid" id="confederations-grid"></div>
+          </div>
+        </section>
+
+        <!-- Data Freshness Bar -->
+        <div class="data-freshness-bar">
+          <span id="data-freshness" class="data-freshness-badge">Loading…</span>
+        </div>
+      </div>
+    </main>
+
+    <!-- ============ FOOTER ============ -->
+    <footer class="footer" role="contentinfo">
+      <div class="footer-container">
+        <div class="footer-top">
+          <a href="index.html" class="footer-logo" aria-label="Pitch26 Home"
+            >PITCH26</a
+          >
+          <nav class="footer-links" aria-label="Footer navigation">
+            <a href="encyclopedia.html" class="footer-link">Nations</a>
+            <a href="results.html" class="footer-link">Results</a>
+            <a href="fanzone.html" class="footer-link">Fan Zone</a>
+            <a href="about.html" class="footer-link">About</a>
+          </nav>
+        </div>
+        <p class="footer-disclaimer">
+          Pitch26 is an unofficial fan platform. Not affiliated with or endorsed
+          by FIFA or any national football association.
+        </p>
+        <hr class="footer-divider" />
+        <div class="footer-bottom">
+          <span class="footer-copy">
+            &copy; 2026 Created By
+            <a
+              href="https://ai-datawizard.github.io/Portfolio/"
+              class="footer-author"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Tadiwa Chopamba</a
+            >. All rights reserved.
+          </span>
+          <div class="footer-socials">
+            <a
+              href="https://www.instagram.com/tadiwachopamba"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="social-btn"
+              aria-label="Instagram @tadiwachopamba">
+              <svg
+                width="20"
+                height="20"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                viewBox="0 0 24 24"
+                aria-hidden="true">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                <line
+                  x1="17.5"
+                  y1="6.5"
+                  x2="17.51"
+                  y2="6.5"
+                  stroke-width="2.5"
+                  stroke-linecap="round" />
+              </svg>
+            </a>
+            <a
+              href="https://github.com/AI-DataWizard"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="social-btn"
+              aria-label="GitHub Profile">
+              <svg
+                width="20"
+                height="20"
+                fill="currentColor"
+                viewBox="0 0 24 24"
+                aria-hidden="true">
+                <path
+                  d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
+              </svg>
+            </a>
+            <a
+              href="https://www.linkedin.com/in/tadiwanashe-chopamba-9b80b5289/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="social-btn"
+              aria-label="LinkedIn Profile">
+              <svg
+                width="20"
+                height="20"
+                fill="currentColor"
+                viewBox="0 0 24 24"
+                aria-hidden="true">
+                <path
+                  d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script src="scripts/site-config.js"></script>
+    <script src="scripts/main.js"></script>
+    <script src="scripts/results.js"></script>
+  </body>
+</html>

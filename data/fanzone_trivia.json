@@ -1,0 +1,1139 @@
+{
+  "questions": [
+    {
+      "id": "trivia_001",
+      "category": "Tournament History",
+      "difficulty": "easy",
+      "question": "Which country won the 2026 FIFA World Cup?",
+      "options": ["Argentina", "Spain", "France", "England"],
+      "correct_index": 1,
+      "explanation": "Spain defeated Argentina 1-0 in extra time to win their second World Cup title."
+    },
+    {
+      "id": "trivia_002",
+      "category": "Tournament History",
+      "difficulty": "easy",
+      "question": "How many countries hosted the 2026 World Cup?",
+      "options": ["1", "2", "3", "4"],
+      "correct_index": 2,
+      "explanation": "The 2026 World Cup was the first to be hosted across three countries: the USA, Canada, and Mexico."
+    },
+    {
+      "id": "trivia_003",
+      "category": "Tournament History",
+      "difficulty": "easy",
+      "question": "How many teams participated in the 2026 World Cup?",
+      "options": ["32", "36", "48", "64"],
+      "correct_index": 2,
+      "explanation": "The 2026 tournament was the first to feature 48 teams, expanded from the previous 32-team format."
+    },
+    {
+      "id": "trivia_004",
+      "category": "Tournament History",
+      "difficulty": "easy",
+      "question": "On what date was the 2026 World Cup final played?",
+      "options": [
+        "July 4, 2026",
+        "July 14, 2026",
+        "July 19, 2026",
+        "July 21, 2026"
+      ],
+      "correct_index": 2,
+      "explanation": "The final was played on Sunday, July 19, 2026 at MetLife Stadium in New Jersey."
+    },
+    {
+      "id": "trivia_005",
+      "category": "Tournament History",
+      "difficulty": "easy",
+      "question": "Which was the first World Cup to use a Round of 32 in the knockout stage?",
+      "options": [
+        "2014 Brazil",
+        "2018 Russia",
+        "2022 Qatar",
+        "2026 USA/Canada/Mexico"
+      ],
+      "correct_index": 3,
+      "explanation": "The expansion to 48 teams introduced a Round of 32 knockout stage for the first time in World Cup history at the 2026 tournament."
+    },
+    {
+      "id": "trivia_006",
+      "category": "Tournament History",
+      "difficulty": "medium",
+      "question": "How many groups were there in the 2026 World Cup group stage?",
+      "options": [
+        "8 groups of 6",
+        "12 groups of 4",
+        "16 groups of 3",
+        "6 groups of 8"
+      ],
+      "correct_index": 1,
+      "explanation": "The 48 teams were drawn into 12 groups of 4, with the top two from each group plus the 8 best third-place teams advancing."
+    },
+    {
+      "id": "trivia_007",
+      "category": "Tournament History",
+      "difficulty": "medium",
+      "question": "How many total matches were played at the 2026 World Cup?",
+      "options": ["64", "80", "108", "128"],
+      "correct_index": 2,
+      "explanation": "The expanded format brought the total to 108 matches, up from 64 in the 32-team format."
+    },
+    {
+      "id": "trivia_008",
+      "category": "Tournament History",
+      "difficulty": "medium",
+      "question": "Which stadium hosted the 2026 World Cup final?",
+      "options": [
+        "Los Angeles Stadium, Inglewood",
+        "New York New Jersey Stadium, East Rutherford",
+        "Dallas Stadium, Arlington",
+        "Mexico City Stadium, Mexico City"
+      ],
+      "correct_index": 1,
+      "explanation": "The final was staged at the New York New Jersey Stadium in East Rutherford, in front of a tournament-record 82,500 fans."
+    },
+    {
+      "id": "trivia_009",
+      "category": "Tournament History",
+      "difficulty": "medium",
+      "question": "Which four nations made their World Cup debut in 2026?",
+      "options": [
+        "Cape Verde, Curaçao, Jordan, Uzbekistan",
+        "Qatar, Iceland, Panama, Wales",
+        "Slovakia, Bahrain, Madagascar, Comoros",
+        "Kosovo, Guyana, Mozambique, Tajikistan"
+      ],
+      "correct_index": 0,
+      "explanation": "Cape Verde, Curaçao, Jordan, and Uzbekistan all qualified for the World Cup for the first time in 2026."
+    },
+    {
+      "id": "trivia_010",
+      "category": "Tournament History",
+      "difficulty": "medium",
+      "question": "How many host cities staged matches at the 2026 World Cup?",
+      "options": ["11", "13", "16", "20"],
+      "correct_index": 2,
+      "explanation": "16 host cities across the three countries hosted matches — 11 in the USA, 3 in Mexico, and 2 in Canada."
+    },
+    {
+      "id": "trivia_011",
+      "category": "Tournament History",
+      "difficulty": "medium",
+      "question": "What was the final score of the 2026 World Cup final?",
+      "options": [
+        "Spain 2-1 Argentina",
+        "Spain 1-0 Argentina",
+        "Spain 0-0 Argentina (pens)",
+        "Spain 3-1 Argentina"
+      ],
+      "correct_index": 1,
+      "explanation": "Spain won 1-0 in extra time, with Ferran Torres scoring the only goal in the 106th minute against Argentina."
+    },
+    {
+      "id": "trivia_012",
+      "category": "Tournament History",
+      "difficulty": "medium",
+      "question": "Which nation ended co-hosts United States' run at the 2026 World Cup?",
+      "options": [
+        "Belgium (4-1)",
+        "Portugal (2-1)",
+        "Mexico (2-0)",
+        "Morocco (3-0)"
+      ],
+      "correct_index": 0,
+      "explanation": "Belgium thrashed the United States 4-1 in Seattle to knock the co-hosts out in the Round of 16."
+    },
+    {
+      "id": "trivia_013",
+      "category": "Tournament History",
+      "difficulty": "hard",
+      "question": "How many goals were scored in total at the 2026 World Cup?",
+      "options": ["172", "248", "308", "352"],
+      "correct_index": 2,
+      "explanation": "308 goals were scored across 108 matches, setting a new World Cup record for most goals in a tournament."
+    },
+    {
+      "id": "trivia_014",
+      "category": "Tournament History",
+      "difficulty": "hard",
+      "question": "What was the total attendance figure for the 2026 World Cup?",
+      "options": ["3.4 million", "4.6 million", "5.4 million", "6.8 million"],
+      "correct_index": 3,
+      "explanation": "Total attendance was 6,810,966 fans across 108 matches — an average of over 63,000 per game."
+    },
+    {
+      "id": "trivia_015",
+      "category": "Tournament History",
+      "difficulty": "hard",
+      "question": "Which was the smallest nation to ever qualify for a World Cup, debuting in 2026?",
+      "options": ["Cape Verde", "Jordan", "Curaçao", "Uzbekistan"],
+      "correct_index": 2,
+      "explanation": "Curaçao, with a population of roughly 156,000, is the smallest nation ever to qualify for a World Cup — surpassing Iceland (about 350,000), who held the mark in 2018."
+    },
+    {
+      "id": "trivia_016",
+      "category": "Tournament History",
+      "difficulty": "hard",
+      "question": "How did teams qualify from the group stage to the Round of 32?",
+      "options": [
+        "Top 2 from each group only",
+        "Top 2 plus 8 best third-place teams",
+        "Top 3 from each group",
+        "Group winners only"
+      ],
+      "correct_index": 1,
+      "explanation": "The top two from each of the 12 groups plus the 8 best third-place teams (32 total) advanced to the Round of 32."
+    },
+    {
+      "id": "trivia_017",
+      "category": "Tournament History",
+      "difficulty": "hard",
+      "question": "When did the 2026 World Cup begin (first match date)?",
+      "options": [
+        "June 1, 2026",
+        "June 11, 2026",
+        "June 15, 2026",
+        "July 1, 2026"
+      ],
+      "correct_index": 1,
+      "explanation": "The tournament kicked off on June 11, 2026 with the group stage opening matches."
+    },
+    {
+      "id": "trivia_018",
+      "category": "Tournament History",
+      "difficulty": "expert",
+      "question": "Spain's 2026 title was their second World Cup. How many years had passed since their first?",
+      "options": [
+        "12 years (2014)",
+        "16 years (2010)",
+        "20 years (2006)",
+        "24 years (2002)"
+      ],
+      "correct_index": 1,
+      "explanation": "Spain won their first World Cup in 2010 and their second in 2026 — exactly 16 years apart."
+    },
+    {
+      "id": "trivia_019",
+      "category": "Tournament History",
+      "difficulty": "expert",
+      "question": "Which previous World Cup record did the 2026 tournament's 308 goals surpass?",
+      "options": [
+        "171 goals (2014, 64 matches)",
+        "172 goals (2022, 64 matches)",
+        "161 goals (1998, 64 matches)",
+        "146 goals (2018, 64 matches)"
+      ],
+      "correct_index": 1,
+      "explanation": "Qatar 2022 set the record with 172 goals; the 2026 tournament shattered it with 308."
+    },
+    {
+      "id": "trivia_020",
+      "category": "Tournament History",
+      "difficulty": "expert",
+      "question": "Who was named Man of the Match in the 2026 World Cup final?",
+      "options": ["Rodri", "Mikel Oyarzabal", "Unai Simón", "Lamine Yamal"],
+      "correct_index": 1,
+      "explanation": "Oyarzabal was named Man of the Match after scoring the only goal of the final — a 38th-minute strike against Argentina."
+    },
+    {
+      "id": "trivia_021",
+      "category": "Nations & Squads",
+      "difficulty": "easy",
+      "question": "Which nation did Spain defeat in the 2026 World Cup final?",
+      "options": ["France", "England", "Argentina", "Brazil"],
+      "correct_index": 2,
+      "explanation": "Spain beat defending champions Argentina 1-0 in the final."
+    },
+    {
+      "id": "trivia_022",
+      "category": "Nations & Squads",
+      "difficulty": "easy",
+      "question": "Which three countries co-hosted the 2026 World Cup?",
+      "options": [
+        "USA, Canada, Mexico",
+        "USA, Brazil, Argentina",
+        "Mexico, Colombia, USA",
+        "Canada, USA, Costa Rica"
+      ],
+      "correct_index": 0,
+      "explanation": "The United States, Canada, and Mexico co-hosted the tournament — the first across three nations."
+    },
+    {
+      "id": "trivia_023",
+      "category": "Nations & Squads",
+      "difficulty": "easy",
+      "question": "Which nation won the Golden Boot (top scorer) at the 2026 World Cup?",
+      "options": ["Spain", "France", "Argentina", "Norway"],
+      "correct_index": 1,
+      "explanation": "France's Kylian Mbappé won the Golden Boot with 10 goals."
+    },
+    {
+      "id": "trivia_024",
+      "category": "Nations & Squads",
+      "difficulty": "easy",
+      "question": "Which three Mexican cities hosted World Cup matches in 2026?",
+      "options": [
+        "Guadalajara and Monterrey",
+        "Mexico City and Guadalajara",
+        "Mexico City, Guadalajara, and Monterrey",
+        "Puebla and León"
+      ],
+      "correct_index": 2,
+      "explanation": "Mexico hosted matches in three cities: Mexico City, Guadalajara, and Monterrey."
+    },
+    {
+      "id": "trivia_025",
+      "category": "Nations & Squads",
+      "difficulty": "easy",
+      "question": "Which African debutant nation reached the knockout stage at the 2026 World Cup?",
+      "options": ["Curaçao", "Uzbekistan", "Cape Verde", "Jordan"],
+      "correct_index": 2,
+      "explanation": "Cape Verde was the surprise package of the tournament, qualifying from their group to reach the Round of 32."
+    },
+    {
+      "id": "trivia_026",
+      "category": "Nations & Squads",
+      "difficulty": "medium",
+      "question": "Which nation knocked Brazil out of the 2026 World Cup?",
+      "options": ["Argentina", "Norway", "England", "France"],
+      "correct_index": 1,
+      "explanation": "Norway stunned Brazil 2-1 in the Round of 16, with Erling Haaland scoring a late brace."
+    },
+    {
+      "id": "trivia_027",
+      "category": "Nations & Squads",
+      "difficulty": "medium",
+      "question": "Which two Canadian cities hosted 2026 World Cup matches?",
+      "options": [
+        "Toronto and Montreal",
+        "Vancouver and Toronto",
+        "Calgary and Edmonton",
+        "Vancouver and Montreal"
+      ],
+      "correct_index": 1,
+      "explanation": "Vancouver and Toronto were the two Canadian host cities for the 2026 tournament."
+    },
+    {
+      "id": "trivia_028",
+      "category": "Nations & Squads",
+      "difficulty": "medium",
+      "question": "Which nation won the Golden Glove (best goalkeeper) at the 2026 World Cup?",
+      "options": ["Argentina", "Spain", "France", "England"],
+      "correct_index": 1,
+      "explanation": "Spain's Unai Simón won the Golden Glove with 7 clean sheets and only 1 goal conceded in 8 matches."
+    },
+    {
+      "id": "trivia_029",
+      "category": "Nations & Squads",
+      "difficulty": "medium",
+      "question": "Which nation eliminated Germany from the 2026 World Cup?",
+      "options": ["Paraguay (penalties)", "Switzerland", "Belgium", "Morocco"],
+      "correct_index": 0,
+      "explanation": "Paraguay knocked Germany out in the Round of 32, winning 4-3 on penalties after a 1-1 draw."
+    },
+    {
+      "id": "trivia_030",
+      "category": "Nations & Squads",
+      "difficulty": "medium",
+      "question": "Cape Verde drew all three of their group matches yet still advanced. Which eventual champion did they share a group with?",
+      "options": ["Spain", "Argentina", "France", "England"],
+      "correct_index": 0,
+      "explanation": "Cape Verde drew all three Group H games, including one against Spain, finishing second in the group ahead of Uruguay and Saudi Arabia."
+    },
+    {
+      "id": "trivia_031",
+      "category": "Nations & Squads",
+      "difficulty": "medium",
+      "question": "Which nation's goalkeeper set a World Cup clean-sheet record at the 2026 tournament?",
+      "options": [
+        "Argentina (Emiliano Martínez)",
+        "Spain (Unai Simón)",
+        "France (Mike Maignan)",
+        "England (Jordan Pickford)"
+      ],
+      "correct_index": 1,
+      "explanation": "Unai Simón went 519 minutes without conceding, breaking Walter Zenga's record of 517 minutes from 1990."
+    },
+    {
+      "id": "trivia_032",
+      "category": "Nations & Squads",
+      "difficulty": "medium",
+      "question": "Spain conceded how many goals in total across the entire 2026 tournament?",
+      "options": ["3", "2", "1", "0"],
+      "correct_index": 2,
+      "explanation": "Spain conceded just 1 goal in 8 matches — the fewest ever by a World Cup-winning side."
+    },
+    {
+      "id": "trivia_033",
+      "category": "Nations & Squads",
+      "difficulty": "hard",
+      "question": "Which nation won the third-place playoff at the 2026 World Cup?",
+      "options": ["France", "England", "Norway", "Belgium"],
+      "correct_index": 1,
+      "explanation": "England defeated France 6-4 in a high-scoring third-place playoff match."
+    },
+    {
+      "id": "trivia_034",
+      "category": "Nations & Squads",
+      "difficulty": "hard",
+      "question": "Which nation did Argentina narrowly defeat in the Round of 32?",
+      "options": ["Cape Verde", "Australia", "Egypt", "Paraguay"],
+      "correct_index": 0,
+      "explanation": "Argentina squeaked past debutants Cape Verde in the Round of 32 to advance."
+    },
+    {
+      "id": "trivia_035",
+      "category": "Nations & Squads",
+      "difficulty": "hard",
+      "question": "Which nation did Spain beat in the quarter-finals?",
+      "options": ["France", "Belgium", "Portugal", "Morocco"],
+      "correct_index": 1,
+      "explanation": "Spain beat Belgium 2-1 in the quarter-finals."
+    },
+    {
+      "id": "trivia_036",
+      "category": "Nations & Squads",
+      "difficulty": "hard",
+      "question": "Which nation reached its first-ever World Cup quarter-final thanks to a Haaland brace?",
+      "options": ["Denmark", "Norway", "Sweden", "Finland"],
+      "correct_index": 1,
+      "explanation": "Norway stunned Brazil 2-1 in the Round of 16 to reach their first-ever World Cup quarter-final — their previous best was a Round of 16 appearance in 1998."
+    },
+    {
+      "id": "trivia_037",
+      "category": "Nations & Squads",
+      "difficulty": "hard",
+      "question": "Which nation won all three of their group matches without conceding a single goal?",
+      "options": ["Mexico", "Spain", "Argentina", "France"],
+      "correct_index": 0,
+      "explanation": "Mexico won Group A with three wins, six goals scored and none conceded — the only team with a 100% record and a clean sheet in every group game."
+    },
+    {
+      "id": "trivia_038",
+      "category": "Nations & Squads",
+      "difficulty": "expert",
+      "question": "Who was the head coach of Spain during their 2026 World Cup triumph?",
+      "options": [
+        "Luis Enrique",
+        "Luis de la Fuente",
+        "Pep Guardiola",
+        "Xabi Alonso"
+      ],
+      "correct_index": 1,
+      "explanation": "Luis de la Fuente managed Spain to their 2026 World Cup victory, building on their Euro 2024 success."
+    },
+    {
+      "id": "trivia_039",
+      "category": "Nations & Squads",
+      "difficulty": "expert",
+      "question": "Which group did Cape Verde qualify from to reach the knockout stage?",
+      "options": ["Group A", "Group C", "Group D", "Group H"],
+      "correct_index": 3,
+      "explanation": "Cape Verde drew all three of their Group H games — including one against eventual champions Spain — to finish second in the group and reach the knockouts."
+    },
+    {
+      "id": "trivia_040",
+      "category": "Nations & Squads",
+      "difficulty": "expert",
+      "question": "How many clean sheets did Unai Simón keep at the 2026 World Cup?",
+      "options": ["5", "6", "7", "8"],
+      "correct_index": 2,
+      "explanation": "Simón kept 7 clean sheets in 8 matches, with the only goal conceded ending his record streak at 519 minutes."
+    },
+    {
+      "id": "trivia_041",
+      "category": "Players & Performances",
+      "difficulty": "easy",
+      "question": "Who won the Golden Ball (best player) at the 2026 World Cup?",
+      "options": ["Kylian Mbappé", "Lionel Messi", "Rodri", "Ferran Torres"],
+      "correct_index": 2,
+      "explanation": "Spain's Rodri won the Golden Ball as the tournament's best player, beating out Mbappé and Messi."
+    },
+    {
+      "id": "trivia_042",
+      "category": "Players & Performances",
+      "difficulty": "easy",
+      "question": "Who scored the winning goal in the 2026 World Cup final?",
+      "options": [
+        "Lamine Yamal",
+        "Mikel Oyarzabal",
+        "Ferran Torres",
+        "Álvaro Morata"
+      ],
+      "correct_index": 2,
+      "explanation": "Ferran Torres scored the only goal in extra time (106th minute) to give Spain a 1-0 victory over Argentina in the final."
+    },
+    {
+      "id": "trivia_043",
+      "category": "Players & Performances",
+      "difficulty": "easy",
+      "question": "Who won the Best Young Player award at the 2026 World Cup?",
+      "options": [
+        "Lamine Yamal",
+        "Pau Cubarsí",
+        "Jude Bellingham",
+        "Erling Haaland"
+      ],
+      "correct_index": 1,
+      "explanation": "Spain's Pau Cubarsí won the Best Young Player award at just 19 years old, also becoming a World Cup winner."
+    },
+    {
+      "id": "trivia_044",
+      "category": "Players & Performances",
+      "difficulty": "easy",
+      "question": "How many goals did Kylian Mbappé score to win the 2026 Golden Boot?",
+      "options": ["7", "8", "10", "12"],
+      "correct_index": 2,
+      "explanation": "Mbappé scored 10 goals in 8 matches to claim the Golden Boot, becoming the first player to win it back-to-back."
+    },
+    {
+      "id": "trivia_045",
+      "category": "Players & Performances",
+      "difficulty": "easy",
+      "question": "Who was the top scorer for Argentina at the 2026 World Cup with 8 goals?",
+      "options": [
+        "Julián Álvarez",
+        "Lionel Messi",
+        "Lautaro Martínez",
+        "Ángel Di María"
+      ],
+      "correct_index": 1,
+      "explanation": "Lionel Messi scored 8 goals, finishing second in the Golden Boot race behind Mbappé."
+    },
+    {
+      "id": "trivia_046",
+      "category": "Players & Performances",
+      "difficulty": "medium",
+      "question": "Who scored both goals in Norway's 2-1 upset win over Brazil?",
+      "options": [
+        "Alexander Sørloth",
+        "Erling Haaland",
+        "Martin Ødegaard",
+        "Antonio Nusa"
+      ],
+      "correct_index": 1,
+      "explanation": "Erling Haaland scored twice in the final 10 minutes to stun Brazil and send Norway to their first World Cup quarter-final."
+    },
+    {
+      "id": "trivia_047",
+      "category": "Players & Performances",
+      "difficulty": "medium",
+      "question": "Which player became the first man to score in six different World Cups?",
+      "options": [
+        "Lionel Messi",
+        "Cristiano Ronaldo",
+        "Pelé",
+        "Miroslav Klose"
+      ],
+      "correct_index": 1,
+      "explanation": "Cristiano Ronaldo scored at the 2006, 2010, 2014, 2018, 2022 and 2026 tournaments — the first and only player to score in six different World Cups. Lionel Messi has scored in five editions (2006, 2014, 2018, 2022, 2026)."
+    },
+    {
+      "id": "trivia_048",
+      "category": "Players & Performances",
+      "difficulty": "medium",
+      "question": "Which two players scored in Spain's 2-0 semifinal win over France?",
+      "options": [
+        "Yamal and Morata",
+        "Grimaldo and Gavi",
+        "Torres and Rodri",
+        "Oyarzabal and Porro"
+      ],
+      "correct_index": 3,
+      "explanation": "Mikel Oyarzabal scored a penalty in the 22nd minute and Pedro Porro added a second in the 58th as Spain beat France 2-0 in Dallas."
+    },
+    {
+      "id": "trivia_049",
+      "category": "Players & Performances",
+      "difficulty": "medium",
+      "question": "How many goals did Erling Haaland score at the 2026 World Cup?",
+      "options": ["5", "6", "7", "8"],
+      "correct_index": 2,
+      "explanation": "Haaland scored 7 goals, finishing tied for third in the Golden Boot race with Jude Bellingham."
+    },
+    {
+      "id": "trivia_050",
+      "category": "Players & Performances",
+      "difficulty": "medium",
+      "question": "How many saves did Emiliano Martínez make in the 2026 World Cup final?",
+      "options": ["3", "7", "11", "13"],
+      "correct_index": 0,
+      "explanation": "Martínez made 3 saves in the final — Spain managed just 4 shots on target, one of which was the winning goal."
+    },
+    {
+      "id": "trivia_051",
+      "category": "Players & Performances",
+      "difficulty": "medium",
+      "question": "Who was the youngest goalscorer at the 2026 World Cup?",
+      "options": ["Lamine Yamal", "Pau Cubarsí", "Gavi", "Endrick"],
+      "correct_index": 0,
+      "explanation": "Spain's Lamine Yamal, aged 18, was the tournament's youngest goalscorer."
+    },
+    {
+      "id": "trivia_052",
+      "category": "Players & Performances",
+      "difficulty": "medium",
+      "question": "How many total World Cup goals did Cristiano Ronaldo have after the 2026 tournament?",
+      "options": ["8", "9", "11", "13"],
+      "correct_index": 2,
+      "explanation": "Ronaldo entered the 2026 World Cup with 8 career World Cup goals (1 in 2006, 1 in 2010, 1 in 2014, 4 in 2018, 1 in 2022) and added 3 more in 2026, taking his total to 11."
+    },
+    {
+      "id": "trivia_053",
+      "category": "Players & Performances",
+      "difficulty": "hard",
+      "question": "How old was Pau Cubarsí when he won the Best Young Player award and the World Cup?",
+      "options": ["17", "18", "19", "20"],
+      "correct_index": 2,
+      "explanation": "Cubarsí was 19 years old. He made 8 appearances (750 minutes) and helped Spain win the tournament as a starting defender."
+    },
+    {
+      "id": "trivia_054",
+      "category": "Players & Performances",
+      "difficulty": "hard",
+      "question": "How many goals did Jude Bellingham score at the 2026 World Cup?",
+      "options": ["5", "6", "7", "8"],
+      "correct_index": 1,
+      "explanation": "Bellingham scored 6 goals for England, finishing fourth in the Golden Boot race."
+    },
+    {
+      "id": "trivia_055",
+      "category": "Players & Performances",
+      "difficulty": "hard",
+      "question": "Who scored Spain's winning goal in their quarter-final against Belgium?",
+      "options": [
+        "Mikel Oyarzabal",
+        "Mikel Merino",
+        "Lamine Yamal",
+        "Nico Williams"
+      ],
+      "correct_index": 1,
+      "explanation": "Álex Baena put Spain ahead in the 3rd minute, Dodi Lukebakio equalised before half-time, and Mikel Merino hit the 88th-minute winner in Inglewood."
+    },
+    {
+      "id": "trivia_056",
+      "category": "Players & Performances",
+      "difficulty": "hard",
+      "question": "Which player became Portugal's all-time World Cup top scorer at the 2026 tournament?",
+      "options": [
+        "Cristiano Ronaldo (11 goals)",
+        "Eusébio (9 goals)",
+        "Pauleta (9 goals)",
+        "Rafael Leão (7 goals)"
+      ],
+      "correct_index": 0,
+      "explanation": "Eusébio scored 9 World Cup goals for Portugal (all at the 1966 tournament). Ronaldo's career total of 11 made him Portugal's all-time World Cup top scorer in 2026."
+    },
+    {
+      "id": "trivia_057",
+      "category": "Players & Performances",
+      "difficulty": "hard",
+      "question": "Which player recorded the most tackles in a single match at the 2026 tournament (9)?",
+      "options": [
+        "Cristian Romero",
+        "Rodri",
+        "Joshua Kimmich",
+        "Aurélien Tchouaméni"
+      ],
+      "correct_index": 0,
+      "explanation": "Argentina's Cristian Romero made 9 tackles against England — the most by any player in a single match at the tournament."
+    },
+    {
+      "id": "trivia_058",
+      "category": "Players & Performances",
+      "difficulty": "expert",
+      "question": "In which minute did Ferran Torres score the winning goal in the 2026 final?",
+      "options": ["38th minute", "61st minute", "88th minute", "106th minute"],
+      "correct_index": 3,
+      "explanation": "Ferran Torres struck in the 106th minute — the only goal of the final against Argentina."
+    },
+    {
+      "id": "trivia_059",
+      "category": "Players & Performances",
+      "difficulty": "expert",
+      "question": "What was Rodri's pass completion rate in the 2026 final?",
+      "options": ["89%", "92%", "96%", "100%"],
+      "correct_index": 2,
+      "explanation": "Rodri completed 101 of 105 passes in the final (96%), won 80% of his duels, and created two chances en route to winning the Golden Ball."
+    },
+    {
+      "id": "trivia_060",
+      "category": "Players & Performances",
+      "difficulty": "expert",
+      "question": "Kylian Mbappé became the first player to achieve what feat at the 2026 World Cup?",
+      "options": [
+        "Score 10+ goals in a single tournament",
+        "Win back-to-back Golden Boots",
+        "Score in every knockout round",
+        "Score a hat-trick in a semifinal"
+      ],
+      "correct_index": 1,
+      "explanation": "No player in World Cup history had ever won the Golden Boot twice — let alone in consecutive tournaments — before Mbappé won it in 2022 and again in 2026."
+    },
+    {
+      "id": "trivia_061",
+      "category": "Matches & Moments",
+      "difficulty": "easy",
+      "question": "Who did co-hosts Canada beat 1-0 in the Round of 32?",
+      "options": ["South Africa", "Mexico", "Morocco", "Egypt"],
+      "correct_index": 0,
+      "explanation": "Canada edged South Africa 1-0 in Inglewood to reach the Round of 16, where they fell 3-0 to Morocco."
+    },
+    {
+      "id": "trivia_062",
+      "category": "Matches & Moments",
+      "difficulty": "easy",
+      "question": "Which African nation eliminated the Netherlands on penalties in the Round of 32?",
+      "options": ["Morocco", "Egypt", "Algeria", "Senegal"],
+      "correct_index": 0,
+      "explanation": "Morocco knocked the Netherlands out 3-2 on penalties after a 1-1 draw in Guadalupe."
+    },
+    {
+      "id": "trivia_063",
+      "category": "Matches & Moments",
+      "difficulty": "easy",
+      "question": "Which match produced the biggest winning margin of the 2026 World Cup?",
+      "options": [
+        "Germany 7-1 Curaçao",
+        "Spain 3-0 Austria",
+        "France 3-0 Sweden",
+        "Mexico 2-0 Ecuador"
+      ],
+      "correct_index": 0,
+      "explanation": "Germany's 7-1 group-stage demolition of debutants Curaçao was the biggest win of the tournament — a six-goal margin."
+    },
+    {
+      "id": "trivia_064",
+      "category": "Matches & Moments",
+      "difficulty": "easy",
+      "question": "Did the 2026 World Cup final go to extra time?",
+      "options": [
+        "No, it ended in 90 minutes",
+        "Yes — the match went to extra time",
+        "No, it went straight to penalties",
+        "Yes, and it went to penalties too"
+      ],
+      "correct_index": 1,
+      "explanation": "The final was decided in extra time, with Ferran Torres scoring in the 106th minute for a 1-0 Spain win."
+    },
+    {
+      "id": "trivia_065",
+      "category": "Matches & Moments",
+      "difficulty": "easy",
+      "question": "In which city did Spain beat Portugal 1-0 in the Round of 16?",
+      "options": ["Dallas", "Atlanta", "Boston", "Philadelphia"],
+      "correct_index": 0,
+      "explanation": "Mikel Merino's 90th-minute goal gave Spain a 1-0 win over Portugal at the Dallas Stadium."
+    },
+    {
+      "id": "trivia_066",
+      "category": "Matches & Moments",
+      "difficulty": "medium",
+      "question": "What was the score of the Spain vs France semifinal?",
+      "options": ["1-0", "2-0", "2-1", "3-0"],
+      "correct_index": 1,
+      "explanation": "Spain won 2-0 with Oyarzabal scoring from the penalty spot in the 22nd minute and Porro adding a second in the 58th."
+    },
+    {
+      "id": "trivia_067",
+      "category": "Matches & Moments",
+      "difficulty": "medium",
+      "question": "What was the score of the third-place playoff at the 2026 World Cup?",
+      "options": [
+        "England 2-1 France",
+        "England 6-4 France",
+        "France 3-1 England",
+        "England 4-2 France"
+      ],
+      "correct_index": 1,
+      "explanation": "England defeated France 6-4 in a high-scoring third-place playoff, with Bukayo Saka scoring a hat-trick."
+    },
+    {
+      "id": "trivia_068",
+      "category": "Matches & Moments",
+      "difficulty": "medium",
+      "question": "Which two nations played the longest match of the 2026 tournament (125 minutes)?",
+      "options": [
+        "Belgium and Senegal",
+        "Colombia and Switzerland",
+        "Germany and Paraguay",
+        "Argentina and Cape Verde"
+      ],
+      "correct_index": 0,
+      "explanation": "Belgium's Round of 32 tie with Senegal ran to 125 minutes — the longest match of the tournament."
+    },
+    {
+      "id": "trivia_069",
+      "category": "Matches & Moments",
+      "difficulty": "medium",
+      "question": "Which teams played in the Round of 32 match that saw Switzerland advance 2-0?",
+      "options": [
+        "Switzerland vs Morocco",
+        "Switzerland vs Algeria",
+        "Switzerland vs Tunisia",
+        "Switzerland vs Egypt"
+      ],
+      "correct_index": 1,
+      "explanation": "Switzerland defeated Algeria 2-0 in the Round of 32, played in Vancouver, Canada."
+    },
+    {
+      "id": "trivia_070",
+      "category": "Matches & Moments",
+      "difficulty": "medium",
+      "question": "Who scored Spain's goals in their 3-0 Round of 32 win over Austria?",
+      "options": [
+        "Oyarzabal (2) and Porro",
+        "Torres, Yamal and Morata",
+        "Oyarzabal, Porro and Yamal",
+        "Baena, Torres and Rodri"
+      ],
+      "correct_index": 0,
+      "explanation": "Mikel Oyarzabal struck in the 36th and 89th minutes, and Pedro Porro added the third in the 66th minute."
+    },
+    {
+      "id": "trivia_071",
+      "category": "Matches & Moments",
+      "difficulty": "medium",
+      "question": "Who scored the latest goal of the 2026 tournament, in the 125th minute?",
+      "options": [
+        "Youri Tielemans",
+        "Romelu Lukaku",
+        "Erling Haaland",
+        "Lionel Messi"
+      ],
+      "correct_index": 0,
+      "explanation": "Belgium's Youri Tielemans struck in the 125th minute against Senegal — the latest goal of the tournament."
+    },
+    {
+      "id": "trivia_072",
+      "category": "Matches & Moments",
+      "difficulty": "medium",
+      "question": "How did Argentina reach the 2026 World Cup final?",
+      "options": [
+        "Beat England 2-1 in the semifinal",
+        "Beat France 2-1 in the semifinal",
+        "Beat Norway 3-1 in the semifinal",
+        "Beat Spain 1-0 in the semifinal"
+      ],
+      "correct_index": 0,
+      "explanation": "Argentina beat England 2-1 in the semifinal, with Enzo Fernández and Lautaro Martínez scoring late."
+    },
+    {
+      "id": "trivia_073",
+      "category": "Matches & Moments",
+      "difficulty": "hard",
+      "question": "What was the score of the England vs Argentina semifinal?",
+      "options": ["1-0", "2-1", "3-1", "2-0"],
+      "correct_index": 1,
+      "explanation": "Argentina beat England 2-1 in the semifinal to advance to the final against Spain."
+    },
+    {
+      "id": "trivia_074",
+      "category": "Matches & Moments",
+      "difficulty": "hard",
+      "question": "Which two players scored Switzerland's goals in their 2-0 Round of 32 win over Algeria?",
+      "options": [
+        "Elvedi and Xhaka",
+        "Embolo and Ndoye",
+        "Embolo and Xhaka",
+        "Ndoye and Freuler"
+      ],
+      "correct_index": 1,
+      "explanation": "Breel Embolo opened the scoring in the 10th minute and Dan Ndoye added a second in the 46th minute against Algeria in Kansas City."
+    },
+    {
+      "id": "trivia_075",
+      "category": "Matches & Moments",
+      "difficulty": "hard",
+      "question": "Which Round of 16 match was played in Vancouver, Canada?",
+      "options": [
+        "Colombia vs Switzerland (Round of 16)",
+        "Switzerland vs Algeria (Round of 32)",
+        "Norway vs Brazil (Round of 16)",
+        "England vs Norway (Quarter-final)"
+      ],
+      "correct_index": 0,
+      "explanation": "The Round of 16 match between Colombia and Switzerland was staged in Vancouver, ending 0-0 after extra time with Switzerland progressing 4-3 on penalties."
+    },
+    {
+      "id": "trivia_076",
+      "category": "Matches & Moments",
+      "difficulty": "hard",
+      "question": "How many minutes did Erling Haaland take to score his brace against Brazil?",
+      "options": [
+        "Final 5 minutes",
+        "Final 10 minutes",
+        "Final 15 minutes",
+        "Second half only"
+      ],
+      "correct_index": 1,
+      "explanation": "Haaland scored both goals in the final 10 minutes of the match to turn a 1-0 deficit into a 2-1 victory."
+    },
+    {
+      "id": "trivia_077",
+      "category": "Matches & Moments",
+      "difficulty": "hard",
+      "question": "Which nation did Argentina beat 3-1 in the quarter-finals?",
+      "options": ["Switzerland", "Belgium", "England", "Morocco"],
+      "correct_index": 0,
+      "explanation": "Argentina needed extra time to see off Switzerland 3-1 in Kansas City and reach the semi-finals."
+    },
+    {
+      "id": "trivia_078",
+      "category": "Matches & Moments",
+      "difficulty": "expert",
+      "question": "How many knockout matches did Spain play without ever trailing?",
+      "options": ["3", "4", "5", "All 5 knockout matches"],
+      "correct_index": 3,
+      "explanation": "Spain never trailed in any of their 5 knockout matches (R32, R16, QF, SF, Final) — a remarkable feat of defensive dominance."
+    },
+    {
+      "id": "trivia_079",
+      "category": "Matches & Moments",
+      "difficulty": "expert",
+      "question": "Which Round of 32 tie was settled 4-2 on penalties after a 1-1 draw?",
+      "options": [
+        "Egypt vs Australia",
+        "Germany vs Paraguay",
+        "Netherlands vs Morocco",
+        "Colombia vs Switzerland"
+      ],
+      "correct_index": 0,
+      "explanation": "Egypt beat Australia 4-2 on penalties after a 1-1 draw in Dallas — one of four shoot-outs in the tournament."
+    },
+    {
+      "id": "trivia_080",
+      "category": "Matches & Moments",
+      "difficulty": "expert",
+      "question": "Which Round of 32 match saw Portugal come from behind to win 2-1?",
+      "options": [
+        "Portugal vs Switzerland",
+        "Portugal vs Croatia",
+        "Portugal vs Uruguay",
+        "Portugal vs Morocco"
+      ],
+      "correct_index": 1,
+      "explanation": "Portugal came from behind to defeat Croatia 2-1 in the Round of 32, played in Toronto, Canada. Ronaldo scored to set his six-World-Cup record."
+    },
+    {
+      "id": "trivia_081",
+      "category": "Records & Stats",
+      "difficulty": "easy",
+      "question": "Which nation scored the most goals at the 2026 World Cup (20)?",
+      "options": ["France", "Spain", "England", "Argentina"],
+      "correct_index": 0,
+      "explanation": "France's 20 goals in 8 matches (2.5 per game) made them the tournament's most prolific side — though they lost the third-place playoff."
+    },
+    {
+      "id": "trivia_082",
+      "category": "Records & Stats",
+      "difficulty": "easy",
+      "question": "How many own goals were scored at the 2026 World Cup?",
+      "options": ["5", "8", "11", "14"],
+      "correct_index": 3,
+      "explanation": "Fourteen own goals were scored across the tournament's 108 matches."
+    },
+    {
+      "id": "trivia_083",
+      "category": "Records & Stats",
+      "difficulty": "easy",
+      "question": "How many red cards were shown at the 2026 World Cup?",
+      "options": ["15", "20", "24", "31"],
+      "correct_index": 0,
+      "explanation": "Referees showed 15 red cards across the 108 matches."
+    },
+    {
+      "id": "trivia_084",
+      "category": "Records & Stats",
+      "difficulty": "easy",
+      "question": "How many penalties were awarded at the 2026 World Cup?",
+      "options": ["28", "22", "18", "35"],
+      "correct_index": 0,
+      "explanation": "28 penalties were awarded in open play, of which 22 were scored and 6 were missed."
+    },
+    {
+      "id": "trivia_085",
+      "category": "Records & Stats",
+      "difficulty": "easy",
+      "question": "How many hat-tricks were scored at the 2026 World Cup?",
+      "options": ["7", "4", "10", "12"],
+      "correct_index": 1,
+      "explanation": "Four hat-tricks were scored — by Lionel Messi (vs Algeria), Ousmane Dembélé (vs Norway), Bukayo Saka (vs France in the third-place playoff), and Jonathan David (vs Qatar)."
+    },
+    {
+      "id": "trivia_086",
+      "category": "Records & Stats",
+      "difficulty": "medium",
+      "question": "What was the average goals-per-match figure at the 2026 World Cup?",
+      "options": ["2.50", "2.75", "2.85", "3.12"],
+      "correct_index": 2,
+      "explanation": "The 308 goals across 108 matches averaged 2.85 per match."
+    },
+    {
+      "id": "trivia_087",
+      "category": "Records & Stats",
+      "difficulty": "medium",
+      "question": "Which player covered the most ground at the 2026 World Cup (78.4 km)?",
+      "options": [
+        "Jude Bellingham",
+        "Rodri",
+        "Achraf Hakimi",
+        "Federico Valverde"
+      ],
+      "correct_index": 0,
+      "explanation": "England's Jude Bellingham covered 78.4 km across 8 matches — more than any other player at the tournament."
+    },
+    {
+      "id": "trivia_088",
+      "category": "Records & Stats",
+      "difficulty": "medium",
+      "question": "How many minutes did Unai Simón go without conceding before his record streak ended?",
+      "options": ["491 minutes", "507 minutes", "519 minutes", "533 minutes"],
+      "correct_index": 2,
+      "explanation": "Simón's streak ended at 519 consecutive minutes without conceding, surpassing Walter Zenga's previous record of 517."
+    },
+    {
+      "id": "trivia_089",
+      "category": "Records & Stats",
+      "difficulty": "medium",
+      "question": "What was the average attendance per match at the 2026 World Cup?",
+      "options": ["52,000", "58,500", "63,000", "72,300"],
+      "correct_index": 2,
+      "explanation": "Average attendance was 63,064 per match, from a total of 6,810,966 fans across the 108 games."
+    },
+    {
+      "id": "trivia_090",
+      "category": "Records & Stats",
+      "difficulty": "medium",
+      "question": "How many of the three co-host nations reached the knockout stage?",
+      "options": [
+        "All three",
+        "Two — USA and Mexico",
+        "One — Mexico only",
+        "Two — Canada and USA"
+      ],
+      "correct_index": 0,
+      "explanation": "Mexico topped Group A, the USA won Group D, and Canada finished second in Group B — all three co-hosts advanced."
+    },
+    {
+      "id": "trivia_091",
+      "category": "Records & Stats",
+      "difficulty": "medium",
+      "question": "Which scoreline occurred most often at the 2026 World Cup?",
+      "options": ["1-0", "2-1", "2-0", "1-1"],
+      "correct_index": 0,
+      "explanation": "1-0 was the tournament's most common result, occurring 22 times — including in the final itself."
+    },
+    {
+      "id": "trivia_092",
+      "category": "Records & Stats",
+      "difficulty": "medium",
+      "question": "Which France winger set up two goals against Sweden — the most assists in a single 2026 match?",
+      "options": [
+        "Michael Olise",
+        "Ousmane Dembélé",
+        "Kylian Mbappé",
+        "Antoine Griezmann"
+      ],
+      "correct_index": 0,
+      "explanation": "Michael Olise provided two assists in France's 3-0 Round of 32 win over Sweden — and no player recorded three or more assists in a single match at the tournament."
+    },
+    {
+      "id": "trivia_093",
+      "category": "Records & Stats",
+      "difficulty": "hard",
+      "question": "Whose World Cup record for consecutive minutes without conceding did Unai Simón break in 2026?",
+      "options": [
+        "Walter Zenga (Italy, 1990)",
+        "Iker Casillas (Spain, 2010)",
+        "Gianluigi Buffon (Italy, 2006)",
+        "Oliver Kahn (Germany, 2002)"
+      ],
+      "correct_index": 0,
+      "explanation": "Simón went 519 consecutive minutes without conceding, surpassing Walter Zenga's record of 517 straight scoreless minutes set at the 1990 World Cup."
+    },
+    {
+      "id": "trivia_094",
+      "category": "Records & Stats",
+      "difficulty": "hard",
+      "question": "Whose pass completion record did Rodri break at the 2026 World Cup?",
+      "options": [
+        "Xavi Hernández (599, 2010)",
+        "Toni Kroos (612, 2014)",
+        "Andrés Iniesta (580, 2010)",
+        "His own record (638, 2022)"
+      ],
+      "correct_index": 3,
+      "explanation": "Rodri broke his own record of 638 passes from the 2022 World Cup, which had itself surpassed Xavi's 599 from 2010."
+    },
+    {
+      "id": "trivia_095",
+      "category": "Records & Stats",
+      "difficulty": "hard",
+      "question": "Which goalkeeper made 8 saves against Germany — the most in a single match at the 2026 World Cup?",
+      "options": [
+        "Eloy Room (Curaçao)",
+        "Unai Simón (Spain)",
+        "Emiliano Martínez (Argentina)",
+        "Camilo Vargas (Colombia)"
+      ],
+      "correct_index": 0,
+      "explanation": "Curaçao's Eloy Room made 8 saves in the group-stage clash with Germany — the highest single-match save count of the tournament."
+    },
+    {
+      "id": "trivia_096",
+      "category": "Records & Stats",
+      "difficulty": "hard",
+      "question": "What was the occupancy rate of the 2026 World Cup stadiums?",
+      "options": ["92.3%", "96.1%", "99.7%", "100%"],
+      "correct_index": 2,
+      "explanation": "Stadiums ran at 99.7% occupancy across the tournament — the highest rate in World Cup history."
+    },
+    {
+      "id": "trivia_097",
+      "category": "Records & Stats",
+      "difficulty": "hard",
+      "question": "Which match saw the most cards shown at the 2026 World Cup (8 yellows, 3 reds)?",
+      "options": [
+        "Mexico vs South Africa",
+        "Spain vs Argentina",
+        "Brazil vs Norway",
+        "Germany vs Paraguay"
+      ],
+      "correct_index": 0,
+      "explanation": "The group-stage clash between Mexico and South Africa produced 8 yellow cards and 3 reds — the card-fest of the tournament."
+    },
+    {
+      "id": "trivia_098",
+      "category": "Records & Stats",
+      "difficulty": "expert",
+      "question": "How many goals were scored in stoppage time across the 2026 tournament?",
+      "options": ["26", "12", "18", "31"],
+      "correct_index": 0,
+      "explanation": "26 goals came in stoppage time, with another 12 in extra time."
+    },
+    {
+      "id": "trivia_099",
+      "category": "Records & Stats",
+      "difficulty": "expert",
+      "question": "Who previously held the World Cup record for consecutive minutes without conceding, before Unai Simón?",
+      "options": [
+        "Walter Zenga (517 minutes)",
+        "Iker Casillas (476 minutes)",
+        "Gianluigi Buffon (460 minutes)",
+        "Oliver Kahn (450 minutes)"
+      ],
+      "correct_index": 0,
+      "explanation": "Walter Zenga held the record with 517 consecutive minutes without conceding at the 1990 World Cup — Simón passed it with 519 minutes in 2026."
+    },
+    {
+      "id": "trivia_100",
+      "category": "Records & Stats",
+      "difficulty": "expert",
+      "question": "How many of the 108 matches were decided by a penalty shoot-out?",
+      "options": ["2", "3", "4", "6"],
+      "correct_index": 2,
+      "explanation": "Four ties went to shoot-outs: Germany vs Paraguay, Netherlands vs Morocco and Egypt vs Australia (all Round of 32), plus Colombia vs Switzerland (Round of 16)."
+    }
+  ]
+}

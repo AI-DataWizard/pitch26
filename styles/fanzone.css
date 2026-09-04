@@ -1,0 +1,553 @@
+/* ============================================================
+   FANZONE.CSS — Hub page styles for fanzone.html
+   Game/feature pages use fanzone-games.css instead
+   ============================================================ */
+
+/* ─── SECTION BASE ──────────────────────────────────────── */
+.fz-section {
+  padding: var(--space-xxl) var(--space-md);
+  border-top: 1px solid var(--ink-line);
+  background-color: var(--ink);
+  color: var(--ink-text);
+}
+
+/* Override the main.css .section padding-top: 9rem */
+.section.fz-section {
+  padding-top: var(--space-xxl);
+  padding-bottom: var(--space-xxl);
+}
+
+@media (min-width: 768px) {
+  .fz-section {
+    padding: var(--space-xxl) var(--space-lg);
+  }
+}
+
+/* ─── HERO STATS STRIP ─────────────────────────────────── */
+.fz-hero-stats {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-lg);
+  margin-top: var(--space-xl);
+}
+
+.fz-hero-stat {
+  text-align: center;
+  min-width: 100px;
+}
+
+.fz-hero-stat-value {
+  font-family: var(--font-mono);
+  font-size: clamp(1.5rem, 4vw, 2.5rem);
+  font-weight: 700;
+  color: var(--fwc-amber);
+  line-height: 1;
+  margin-bottom: var(--space-xs);
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+}
+
+.fz-hero-stat-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-text);
+  opacity: 0.7;
+}
+
+/* ─── DASHBOARD STRIP ──────────────────────────────────── */
+.fz-dashboard-strip {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-md);
+  margin-bottom: var(--space-lg);
+}
+
+@media (min-width: 768px) {
+  .fz-dashboard-strip {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-lg);
+  }
+}
+
+/* ─── PROFILE CARD ─────────────────────────────────────── */
+.fz-profile-card {
+  background: var(--ink-2);
+  border: 1px solid var(--ink-line);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+}
+
+.fz-profile-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  margin-bottom: var(--space-md);
+}
+
+.fz-profile-avatar {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--fwc-amber), #f97316);
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-heading);
+  font-size: 22px;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.fz-profile-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.fz-profile-name {
+  font-family: var(--font-heading);
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--ink-text) !important;
+  margin-bottom: 2px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.fz-profile-rank {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.fz-rank-badge {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--fwc-amber);
+  background: rgba(242, 183, 5, 0.15);
+  padding: 2px 8px;
+  border-radius: 6px;
+}
+
+.fz-rank-title {
+  font-size: 13px;
+  color: var(--ink-text);
+  opacity: 0.7;
+}
+
+.fz-profile-progress {
+  margin-bottom: var(--space-md);
+}
+
+.fz-progress {
+  width: 100%;
+  height: 8px;
+  background: var(--ink-3, #1a2540);
+  border-radius: 9999px;
+  overflow: hidden;
+  margin-bottom: var(--space-xs);
+}
+
+.fz-progress-fill {
+  height: 100%;
+  background: var(--fwc-amber);
+  border-radius: 9999px;
+  transition: width 0.5s ease;
+}
+
+.fz-profile-progress-text {
+  font-size: 12px;
+  font-family: var(--font-mono);
+  color: var(--ink-text);
+  opacity: 0.7;
+}
+
+.fz-profile-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-sm);
+}
+
+.fz-profile-stat {
+  text-align: center;
+  padding: var(--space-sm);
+  background: var(--ink-3, #1a2540);
+  border-radius: 10px;
+}
+
+.fz-profile-stat-value {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--ink-text) !important;
+}
+
+.fz-profile-stat-label {
+  display: block;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink-text);
+  opacity: 0.6;
+  margin-top: 2px;
+}
+
+/* ─── DAILY CHALLENGE BANNER ───────────────────────────── */
+.fz-daily-banner {
+  background:
+    linear-gradient(135deg, rgba(242, 183, 5, 0.12), rgba(247, 115, 5, 0.06)),
+    var(--ink);
+  border: 1px solid rgba(242, 183, 5, 0.35);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  justify-content: center;
+  box-shadow:
+    inset 0 1px 0 rgba(242, 183, 5, 0.1),
+    0 4px 16px rgba(0, 0, 0, 0.3);
+}
+
+.fz-daily-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-xs);
+}
+
+.fz-daily-title {
+  font-family: var(--font-heading);
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--fwc-amber) !important;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+  letter-spacing: 0.02em;
+}
+
+.fz-daily-desc {
+  font-size: 14px;
+  color: var(--ink-text);
+  opacity: 0.85;
+  line-height: 1.4;
+}
+
+/* ─── SECTION HEADING ──────────────────────────────────── */
+.fz-section-heading {
+  font-family: var(--font-heading);
+  font-size: clamp(1.25rem, 3vw, 1.75rem);
+  font-weight: 800;
+  color: var(--fwc-amber) !important;
+  margin-bottom: var(--space-lg);
+  position: relative;
+  padding-bottom: var(--space-sm);
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.fz-section-heading::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 48px;
+  height: 3px;
+  background: var(--fwc-amber);
+  border-radius: 2px;
+}
+
+/* ─── GAMES GRID ───────────────────────────────────────── */
+.fz-games-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-md);
+  margin-bottom: var(--space-xl);
+}
+
+@media (min-width: 640px) {
+  .fz-games-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 960px) {
+  .fz-games-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* ─── GAME CARD ────────────────────────────────────────── */
+.fz-game-card {
+  background: var(--ink-2, #121a30);
+  border: 1px solid var(--ink-line, rgba(233, 238, 255, 0.1));
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.fz-game-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--card-accent, var(--fwc-amber));
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.fz-game-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--card-accent, var(--fwc-amber));
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+}
+
+.fz-game-card:hover::before {
+  opacity: 1;
+}
+
+.fz-game-card:active {
+  transform: translateY(-2px);
+}
+
+.fz-game-card-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--card-accent, var(--fwc-amber));
+  color: var(--ink, var(--ink));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.fz-game-card-icon svg {
+  width: 24px;
+  height: 24px;
+}
+
+.fz-game-card-title {
+  font-family: var(--font-heading);
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--ink-text, #eef1fb);
+}
+
+.fz-game-card-desc {
+  font-size: 13px;
+  color: var(--ink-muted, var(--ink-muted));
+  line-height: 1.4;
+  flex: 1;
+}
+
+.fz-game-card-score {
+  font-size: 12px;
+  font-family: var(--font-mono);
+  color: var(--ink-muted, var(--ink-muted));
+  padding: 4px 8px;
+  border-radius: 6px;
+  align-self: flex-start;
+}
+
+.fz-game-card-score.none {
+  opacity: 0.5;
+}
+
+.fz-game-card-score.played {
+  color: var(--card-accent, var(--fwc-amber));
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.fz-game-card-play {
+  margin-top: var(--space-xs);
+}
+
+.fz-game-card-play .btn {
+  font-size: 14px;
+  padding: 8px 16px;
+  min-height: 40px;
+}
+
+/* ─── FEATURES GRID ─────────────────────────────────────── */
+.fz-features-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-md);
+}
+
+@media (min-width: 640px) {
+  .fz-features-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 960px) {
+  .fz-features-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* ─── FEATURE CARD ─────────────────────────────────────── */
+.fz-feature-card {
+  background: var(--ink-2, #121a30);
+  border: 1px solid var(--ink-line, rgba(233, 238, 255, 0.1));
+  border-radius: 12px;
+  padding: var(--space-md);
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.fz-feature-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--icon-color, var(--fwc-amber));
+}
+
+.fz-feature-card:active {
+  transform: translateY(0);
+}
+
+.fz-feature-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--icon-color, var(--fwc-amber));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.fz-feature-icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.fz-feature-title {
+  font-family: var(--font-heading);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink-text, #eef1fb);
+}
+
+.fz-feature-desc {
+  font-size: 12px;
+  color: var(--ink-muted, var(--ink-muted));
+  line-height: 1.4;
+  flex: 1;
+}
+
+.fz-feature-count {
+  font-size: 12px;
+  font-family: var(--font-mono);
+  color: var(--icon-color, var(--fwc-amber));
+  align-self: flex-start;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+/* ─── BADGE ─────────────────────────────────────────────── */
+.fz-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  font-size: 10px;
+  font-weight: 700;
+  font-family: var(--font-mono);
+  border-radius: 9999px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.fz-badge--gold {
+  background: rgba(242, 183, 5, 0.15);
+  color: var(--fwc-amber, #f2b705);
+  border: 1px solid rgba(242, 183, 5, 0.3);
+}
+
+/* ─── BUTTONS (reuse from shared) ──────────────────────── */
+.fz-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  min-height: 48px;
+  padding: var(--space-sm) var(--space-lg);
+  font-size: 16px;
+  font-weight: 600;
+  border-radius: 10px;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  touch-action: manipulation;
+  text-decoration: none;
+}
+
+.fz-btn:active {
+  transform: scale(0.97);
+}
+
+.fz-btn-primary {
+  background: var(--fwc-amber, #f2b705);
+  color: var(--ink, var(--ink));
+  border-color: var(--fwc-amber, #f2b705);
+}
+
+.fz-btn-primary:hover {
+  filter: brightness(1.1);
+}
+
+.fz-btn-sm {
+  min-height: 36px;
+  padding: 4px 16px;
+  font-size: 14px;
+  align-self: flex-start;
+  margin-top: var(--space-xs);
+}
+
+.fz-btn-secondary {
+  background: var(--ink-3, #1a2540);
+  color: var(--ink-text, #eef1fb);
+  border-color: var(--ink-line, rgba(233, 238, 255, 0.1));
+}
+
+/* ─── RESPONSIVE TWEAKS ────────────────────────────────── */
+@media (max-width: 380px) {
+  .fz-hero-stats {
+    gap: var(--space-md);
+  }
+  .fz-hero-stat {
+    min-width: 80px;
+  }
+  .fz-profile-stats {
+    gap: 4px;
+  }
+  .fz-profile-stat {
+    padding: var(--space-xs);
+  }
+  .fz-profile-stat-value {
+    font-size: 16px;
+  }
+}

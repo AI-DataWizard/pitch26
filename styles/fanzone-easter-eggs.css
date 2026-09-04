@@ -1,0 +1,259 @@
+/* ============================================================
+   FANZONE-EASTER-EGGS.CSS — Easter Egg discovery page
+   ============================================================ */
+
+/* Progress bar */
+.fz-egg-progress-section {
+  margin-bottom: 32px;
+}
+
+.fz-egg-progress-bar {
+  width: 100%;
+  height: 12px;
+  border-radius: 6px;
+  background: var(--bg-elevated, #1a1a2e);
+  overflow: hidden;
+  border: 1px solid var(--border-color, rgba(255, 255, 255, 0.08));
+}
+
+.fz-egg-progress-fill {
+  height: 100%;
+  border-radius: 6px;
+  background: linear-gradient(90deg, #e5b805, #ffd700, #ff9500);
+  transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 0 12px rgba(229, 184, 5, 0.4);
+}
+
+.fz-egg-progress-text {
+  text-align: center;
+  margin-top: 8px;
+  font-size: 0.875rem;
+  color: var(--text-muted, #8892a6);
+  letter-spacing: 0.02em;
+}
+
+/* Section heading */
+.fz-egg-section-heading {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin: 40px 0 16px;
+  color: var(--text-primary, #e0e0e0);
+}
+
+/* Egg grid */
+.fz-egg-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+}
+
+/* Egg card — locked state */
+.fz-egg-card {
+  position: relative;
+  border-radius: 12px;
+  padding: 20px;
+  border: 1px solid var(--border-color, rgba(255, 255, 255, 0.08));
+  background: var(--card-bg, #151528);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.3s ease;
+  overflow: hidden;
+}
+
+.fz-egg-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+}
+
+/* Locked eggs — mysterious */
+.fz-egg-card--locked {
+  border-color: rgba(255, 255, 255, 0.05);
+  background: linear-gradient(135deg, #0d0d1a, #111125);
+}
+
+.fz-egg-card--locked .fz-egg-icon {
+  filter: grayscale(1) brightness(0.5);
+  opacity: 0.5;
+}
+
+.fz-egg-card--locked .fz-egg-title {
+  color: var(--text-muted, #5a5a7a);
+  letter-spacing: 0.05em;
+}
+
+.fz-egg-card--locked .fz-egg-hint {
+  color: var(--text-muted, #4a4a6a);
+  font-style: italic;
+  line-height: 1.5;
+  font-size: 0.8125rem;
+}
+
+/* Unlocked eggs — glowing */
+.fz-egg-card--unlocked {
+  border-color: rgba(229, 184, 5, 0.3);
+  background: linear-gradient(135deg, #1a1505, #1a1208);
+}
+
+.fz-egg-card--unlocked::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #e5b805, #ffd700, #ff9500);
+  border-radius: 12px 12px 0 0;
+}
+
+.fz-egg-card--unlocked .fz-egg-icon {
+  opacity: 1;
+}
+
+.fz-egg-card--unlocked .fz-egg-title {
+  color: #ffd700;
+}
+
+.fz-egg-card--unlocked .fz-egg-detail {
+  color: var(--text-primary, #e0e0e0);
+  line-height: 1.6;
+  font-size: 0.875rem;
+}
+
+.fz-egg-card--unlocked .fz-egg-howto {
+  color: var(--text-muted, #8892a6);
+  font-size: 0.8125rem;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* Egg icon */
+.fz-egg-icon {
+  font-size: 2rem;
+  line-height: 1;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: rgba(229, 184, 5, 0.1);
+}
+
+.fz-egg-card--unlocked .fz-egg-icon {
+  background: rgba(229, 184, 5, 0.2);
+  box-shadow: 0 0 16px rgba(229, 184, 5, 0.3);
+}
+
+/* Egg title */
+.fz-egg-title {
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+/* Egg number badge */
+.fz-egg-number {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  color: var(--text-muted, #5555700);
+  background: rgba(255, 255, 255, 0.05);
+  padding: 2px 8px;
+  border-radius: 8px;
+  letter-spacing: 0.03em;
+}
+
+.fz-egg-card--unlocked .fz-egg-number {
+  color: #ffd700;
+  background: rgba(229, 184, 5, 0.15);
+}
+
+/* Egg status badge */
+.fz-egg-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 8px;
+  margin-bottom: 10px;
+}
+
+.fz-egg-status--locked {
+  color: var(--text-muted, #5a5a7a);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.fz-egg-status--unlocked {
+  color: #4ade80;
+  background: rgba(74, 222, 128, 0.12);
+}
+
+/* Linked achievements grid */
+.fz-egg-linked-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 12px;
+}
+
+.fz-egg-linked-card {
+  border-radius: 10px;
+  padding: 16px;
+  border: 1px solid var(--border-color, rgba(255, 255, 255, 0.08));
+  background: var(--card-bg, #151528);
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  transition: border-color 0.2s ease;
+}
+
+.fz-egg-linked-card--unlocked {
+  border-color: rgba(229, 184, 5, 0.25);
+}
+
+.fz-egg-linked-icon {
+  font-size: 1.5rem;
+  flex-shrink: 0;
+  line-height: 1;
+}
+
+.fz-egg-linked-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.fz-egg-linked-title {
+  font-size: 0.875rem;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.fz-egg-linked-desc {
+  font-size: 0.75rem;
+  color: var(--text-muted, #8892a6);
+  line-height: 1.4;
+}
+
+.fz-egg-linked-tier {
+  display: inline-block;
+  font-size: 0.625rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 2px 8px;
+  border-radius: 6px;
+  margin-top: 6px;
+}
+
+/* Mobile */
+@media (max-width: 640px) {
+  .fz-egg-grid {
+    grid-template-columns: 1fr;
+  }
+  .fz-egg-linked-grid {
+    grid-template-columns: 1fr;
+  }
+}

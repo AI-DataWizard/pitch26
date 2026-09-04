@@ -1,0 +1,4503 @@
+{
+  "tournament_info": {
+    "name": "2026 FIFA World Cup",
+    "host": "USA, Canada, Mexico",
+    "hosts_list": ["United States", "Canada", "Mexico"],
+    "start_date": "2026-06-11",
+    "end_date": "2026-07-19",
+    "total_matches": 104,
+    "total_teams": 48,
+    "total_groups": 12,
+    "venues": [
+      {
+        "name": "Mexico City Stadium",
+        "city": "Mexico City",
+        "country": "Mexico",
+        "capacity": 87000
+      },
+      {
+        "name": "Guadalajara Stadium",
+        "city": "Guadalajara",
+        "country": "Mexico",
+        "capacity": 48000
+      },
+      {
+        "name": "Monterrey Stadium",
+        "city": "Monterrey",
+        "country": "Mexico",
+        "capacity": 53500
+      },
+      {
+        "name": "Kansas City Stadium",
+        "city": "Kansas City",
+        "country": "USA",
+        "capacity": 76000
+      },
+      {
+        "name": "Dallas Stadium",
+        "city": "Arlington",
+        "country": "USA",
+        "capacity": 80000
+      },
+      {
+        "name": "Atlanta Stadium",
+        "city": "Atlanta",
+        "country": "USA",
+        "capacity": 71000
+      },
+      {
+        "name": "Miami Stadium",
+        "city": "Miami Gardens",
+        "country": "USA",
+        "capacity": 65000
+      },
+      {
+        "name": "New York New Jersey Stadium",
+        "city": "East Rutherford",
+        "country": "USA",
+        "capacity": 82500
+      },
+      {
+        "name": "Los Angeles Stadium",
+        "city": "Inglewood",
+        "country": "USA",
+        "capacity": 70240
+      },
+      {
+        "name": "Houston Stadium",
+        "city": "Houston",
+        "country": "USA",
+        "capacity": 72000
+      },
+      {
+        "name": "Boston Stadium",
+        "city": "Foxborough",
+        "country": "USA",
+        "capacity": 65000
+      },
+      {
+        "name": "Philadelphia Stadium",
+        "city": "Philadelphia",
+        "country": "USA",
+        "capacity": 67500
+      },
+      {
+        "name": "Seattle Stadium",
+        "city": "Seattle",
+        "country": "USA",
+        "capacity": 69000
+      },
+      {
+        "name": "San Francisco Bay Area Stadium",
+        "city": "Santa Clara",
+        "country": "USA",
+        "capacity": 68500
+      },
+      {
+        "name": "Toronto Stadium",
+        "city": "Toronto",
+        "country": "Canada",
+        "capacity": 45000
+      },
+      {
+        "name": "Vancouver Stadium",
+        "city": "Vancouver",
+        "country": "Canada",
+        "capacity": 54500
+      }
+    ],
+    "final_venue": "New York New Jersey Stadium, East Rutherford",
+    "final_date": "2026-07-19",
+    "champion": "Spain",
+    "runner_up": "Argentina",
+    "third_place": "England",
+    "fourth_place": "France"
+  },
+  "awards": {
+    "golden_ball": {
+      "winner": "Rodri",
+      "nation": "Spain",
+      "type": "Golden Ball",
+      "description": "The Manchester City pivot controlled tempo in all eight games, completed 101 of 105 passes in the final vs Argentina, won 80% of his duels, and created two chances. Across the tournament, his intelligent work supporting defenders was one of the factors in Spain conceding just one goal in eight matches.",
+      "player_id": 420016
+    },
+    "silver_ball": {
+      "winner": "Lionel Messi",
+      "nation": "Argentina",
+      "description": "8 goals, 4 assists — carried Argentina to the final with unmatched creativity and finishing.",
+      "player_id": 20010
+    },
+    "bronze_ball": {
+      "winner": "Kylian Mbappé",
+      "nation": "France",
+      "description": "10 goals in 8 matches — first player to win consecutive Golden Boots. Became the all-time World Cup top scorer with 22 goals.",
+      "player_id": 190010
+    },
+    "golden_boot": {
+      "winner": "Kylian Mbappé",
+      "nation": "France",
+      "goals": 10,
+      "assists": 2,
+      "matches_played": 8,
+      "minutes_played": 720,
+      "goals_per_90": 1.25,
+      "player_id": 190010
+    },
+    "golden_glove": {
+      "winner": "Unai Simón",
+      "nation": "Spain",
+      "clean_sheets": 7,
+      "goals_conceded": 1,
+      "saves": 25,
+      "save_percentage": 96.0,
+      "player_id": 420023
+    },
+    "best_young_player": {
+      "winner": "Pau Cubarsí",
+      "nation": "Spain",
+      "age": 19,
+      "goals": 0,
+      "assists": 0,
+      "description": "The 19-year-old Barcelona defender started multiple matches in Spain's title-winning campaign, delivering standout performances with composure beyond his years.",
+      "player_id": 420022
+    },
+    "golden_boot_top_5": [
+      {
+        "rank": 1,
+        "name": "Kylian Mbappé",
+        "nation": "France",
+        "goals": 10,
+        "assists": 2,
+        "matches": 8,
+        "player_id": 190010
+      },
+      {
+        "rank": 2,
+        "name": "Lionel Messi",
+        "nation": "Argentina",
+        "goals": 8,
+        "assists": 4,
+        "matches": 8,
+        "player_id": 20010
+      },
+      {
+        "rank": 3,
+        "name": "Jude Bellingham",
+        "nation": "England",
+        "goals": 7,
+        "assists": 3,
+        "matches": 8,
+        "player_id": 180010
+      },
+      {
+        "rank": 4,
+        "name": "Erling Haaland",
+        "nation": "Norway",
+        "goals": 7,
+        "assists": 0,
+        "matches": 6,
+        "player_id": 320009
+      },
+      {
+        "rank": 5,
+        "name": "Harry Kane",
+        "nation": "England",
+        "goals": 6,
+        "assists": 2,
+        "matches": 8,
+        "player_id": 180009
+      }
+    ],
+    "top_assists": [
+      {
+        "rank": 1,
+        "name": "Michael Olise",
+        "nation": "France",
+        "assists": 7,
+        "goals": 0,
+        "matches": 8,
+        "player_id": 190011
+      },
+      {
+        "rank": 2,
+        "name": "Lionel Messi",
+        "nation": "Argentina",
+        "assists": 4,
+        "goals": 8,
+        "matches": 8,
+        "player_id": 20010
+      },
+      {
+        "rank": 3,
+        "name": "Martin Ødegaard",
+        "nation": "Norway",
+        "assists": 4,
+        "goals": 0,
+        "matches": 6,
+        "player_id": 320010
+      },
+      {
+        "rank": 4,
+        "name": "Bukayo Saka",
+        "nation": "England",
+        "assists": 3,
+        "goals": 3,
+        "matches": 8,
+        "player_id": 180007
+      },
+      {
+        "rank": 5,
+        "name": "Anthony Gordon",
+        "nation": "England",
+        "assists": 3,
+        "goals": 1,
+        "matches": 8,
+        "player_id": 180018
+      }
+    ],
+    "top_saves": [
+      {
+        "rank": 1,
+        "name": "Unai Simón",
+        "nation": "Spain",
+        "saves": 25,
+        "clean_sheets": 7,
+        "save_pct": 96.0,
+        "player_id": 420023
+      },
+      {
+        "rank": 2,
+        "name": "Vozinha",
+        "nation": "Cape Verde Islands",
+        "saves": 20,
+        "clean_sheets": 2,
+        "save_pct": 80.0,
+        "player_id": 90001
+      },
+      {
+        "rank": 3,
+        "name": "Yassine Bounou",
+        "nation": "Morocco",
+        "saves": 18,
+        "clean_sheets": 2,
+        "save_pct": 75.0,
+        "player_id": 280001
+      },
+      {
+        "rank": 4,
+        "name": "Eloy Room",
+        "nation": "Curaçao",
+        "saves": 18,
+        "clean_sheets": 1,
+        "save_pct": 67.0,
+        "player_id": 120001
+      },
+      {
+        "rank": 5,
+        "name": "Camilo Vargas",
+        "nation": "Colombia",
+        "saves": 15,
+        "clean_sheets": 4,
+        "save_pct": 94.0,
+        "player_id": 110012
+      }
+    ]
+  },
+  "tournament_stats": {
+    "total_goals": 308,
+    "total_matches": 104,
+    "goals_per_match": 2.96,
+    "total_red_cards": 15,
+    "total_yellow_cards": 350,
+    "total_penalties_awarded": 28,
+    "total_penalties_scored": 22,
+    "total_penalties_missed": 6,
+    "total_clean_sheets": 26,
+    "total_own_goals": 5,
+    "total_hattricks": 7,
+    "highest_scoring_match": {
+      "match": "England vs France",
+      "round": "Third Place",
+      "score": "6-4",
+      "total_goals": 10
+    },
+    "biggest_win": {
+      "match": "Germany vs Curaçao",
+      "round": "Group Stage",
+      "score": "7-1",
+      "margin": 6
+    },
+    "latest_goal": {
+      "match": "Belgium vs Senegal",
+      "round": "Round of 32",
+      "scorer": "Youri Tielemans",
+      "minute": 125,
+      "player_id": 50008
+    },
+    "fastest_goal": {
+      "match": "Paraguay vs Turkey",
+      "round": "Group Stage",
+      "scorer": "Matías Galarza",
+      "minute": 1,
+      "player_id": 330023
+    },
+    "most_attendance": {
+      "match": "Spain vs Argentina",
+      "round": "Final",
+      "venue": "New York New Jersey Stadium",
+      "attendance": 82500
+    },
+    "avg_attendance": 52000,
+    "total_attendance": 6810966,
+    "most_common_scoreline": {
+      "score": "1-0",
+      "occurrences": 22
+    },
+    "most_goals_round": {
+      "round": "Group Stage",
+      "goals": 215
+    },
+    "fewest_goals_round": {
+      "round": "Final",
+      "goals": 1
+    },
+    "most_cards_match": {
+      "match": "Mexico vs South Africa",
+      "yellow": 8,
+      "red": 3
+    },
+    "longest_match": {
+      "match": "Belgium vs Senegal",
+      "duration": "125 minutes",
+      "round": "Round of 32"
+    },
+    "comeback_wins": 20,
+    "goals_in_extra_time": 12,
+    "goals_in_stoppage_time": 26,
+    "penalties_in_shootouts": {
+      "total_taken": 28,
+      "total_scored": 20,
+      "total_missed": 8
+    }
+  },
+  "group_stage": {
+    "Group_A": {
+      "group_label": "A",
+      "standings": [
+        {
+          "team": "Mexico",
+          "team_slug": "mexico",
+          "played": 3,
+          "won": 3,
+          "drawn": 0,
+          "lost": 0,
+          "goals_for": 6,
+          "goals_against": 0,
+          "goal_difference": 6,
+          "points": 9,
+          "advanced": true
+        },
+        {
+          "team": "South Africa",
+          "team_slug": "south-africa",
+          "played": 3,
+          "won": 1,
+          "drawn": 1,
+          "lost": 1,
+          "goals_for": 2,
+          "goals_against": 3,
+          "goal_difference": -1,
+          "points": 4,
+          "advanced": true
+        },
+        {
+          "team": "South Korea",
+          "team_slug": "south-korea",
+          "played": 3,
+          "won": 1,
+          "drawn": 0,
+          "lost": 2,
+          "goals_for": 2,
+          "goals_against": 3,
+          "goal_difference": -1,
+          "points": 3,
+          "advanced": false
+        },
+        {
+          "team": "Czechia",
+          "team_slug": "czechia",
+          "played": 3,
+          "won": 0,
+          "drawn": 1,
+          "lost": 2,
+          "goals_for": 2,
+          "goals_against": 6,
+          "goal_difference": -4,
+          "points": 1,
+          "advanced": false
+        }
+      ],
+      "matches": [
+        {
+          "home_team": "Mexico",
+          "away_team": "South Africa",
+          "home_slug": "mexico",
+          "away_slug": "south-africa",
+          "score": "2-0",
+          "home_score": 2,
+          "away_score": 0,
+          "date": "2026-06-11",
+          "venue": "Mexico City Stadium, Mexico City",
+          "slug": "mexico_vs_south_africa",
+          "result": "W"
+        },
+        {
+          "home_team": "Mexico",
+          "away_team": "South Korea",
+          "home_slug": "mexico",
+          "away_slug": "south-korea",
+          "score": "1-0",
+          "home_score": 1,
+          "away_score": 0,
+          "date": "2026-06-18",
+          "venue": "Guadalajara Stadium, Guadalajara",
+          "slug": "mexico_vs_south_korea",
+          "result": "W"
+        },
+        {
+          "home_team": "Mexico",
+          "away_team": "Czechia",
+          "home_slug": "mexico",
+          "away_slug": "czechia",
+          "score": "3-0",
+          "home_score": 3,
+          "away_score": 0,
+          "date": "2026-06-24",
+          "venue": "Mexico City Stadium, Mexico City",
+          "slug": "mexico_vs_czechia",
+          "result": "W"
+        },
+        {
+          "home_team": "South Korea",
+          "away_team": "Czechia",
+          "home_slug": "south-korea",
+          "away_slug": "czechia",
+          "score": "2-1",
+          "home_score": 2,
+          "away_score": 1,
+          "date": "2026-06-12",
+          "venue": "Guadalajara Stadium, Guadalajara",
+          "slug": "south_korea_vs_czechia",
+          "result": "W"
+        },
+        {
+          "home_team": "South Korea",
+          "away_team": "South Africa",
+          "home_slug": "south-korea",
+          "away_slug": "south-africa",
+          "score": "0-1",
+          "home_score": 0,
+          "away_score": 1,
+          "date": "2026-06-24",
+          "venue": "Monterrey Stadium, Guadalupe",
+          "slug": "south_korea_vs_south_africa",
+          "result": "L"
+        },
+        {
+          "home_team": "South Africa",
+          "away_team": "Czechia",
+          "home_slug": "south-africa",
+          "away_slug": "czechia",
+          "score": "1-1",
+          "home_score": 1,
+          "away_score": 1,
+          "date": "2026-06-18",
+          "venue": "Atlanta Stadium, Atlanta",
+          "slug": "south_africa_vs_czechia",
+          "result": "D"
+        }
+      ]
+    },
+    "Group_B": {
+      "group_label": "B",
+      "standings": [
+        {
+          "team": "Switzerland",
+          "team_slug": "switzerland",
+          "played": 3,
+          "won": 2,
+          "drawn": 1,
+          "lost": 0,
+          "goals_for": 7,
+          "goals_against": 2,
+          "goal_difference": 5,
+          "points": 7,
+          "advanced": true
+        },
+        {
+          "team": "Canada",
+          "team_slug": "canada",
+          "played": 3,
+          "won": 1,
+          "drawn": 1,
+          "lost": 1,
+          "goals_for": 8,
+          "goals_against": 3,
+          "goal_difference": 5,
+          "points": 4,
+          "advanced": true
+        },
+        {
+          "team": "Bosnia-Herzegovina",
+          "team_slug": "bosnia-herzegovina",
+          "played": 3,
+          "won": 1,
+          "drawn": 1,
+          "lost": 1,
+          "goals_for": 5,
+          "goals_against": 6,
+          "goal_difference": -1,
+          "points": 4,
+          "advanced": true
+        },
+        {
+          "team": "Qatar",
+          "team_slug": "qatar",
+          "played": 3,
+          "won": 0,
+          "drawn": 1,
+          "lost": 2,
+          "goals_for": 2,
+          "goals_against": 10,
+          "goal_difference": -8,
+          "points": 1,
+          "advanced": false
+        }
+      ],
+      "matches": [
+        {
+          "home_team": "Switzerland",
+          "away_team": "Qatar",
+          "home_slug": "switzerland",
+          "away_slug": "qatar",
+          "score": "1-1",
+          "home_score": 1,
+          "away_score": 1,
+          "date": "2026-06-13",
+          "venue": "San Francisco Bay Area Stadium, Santa Clara",
+          "slug": "switzerland_vs_qatar",
+          "result": "D"
+        },
+        {
+          "home_team": "Switzerland",
+          "away_team": "Bosnia-Herzegovina",
+          "home_slug": "switzerland",
+          "away_slug": "bosnia-herzegovina",
+          "score": "4-1",
+          "home_score": 4,
+          "away_score": 1,
+          "date": "2026-06-18",
+          "venue": "Los Angeles Stadium, Los Angeles",
+          "slug": "switzerland_vs_bosnia_herzegovina",
+          "result": "W"
+        },
+        {
+          "home_team": "Switzerland",
+          "away_team": "Canada",
+          "home_slug": "switzerland",
+          "away_slug": "canada",
+          "score": "2-1",
+          "home_score": 2,
+          "away_score": 1,
+          "date": "2026-06-24",
+          "venue": "Vancouver Stadium, Vancouver",
+          "slug": "switzerland_vs_canada",
+          "result": "W"
+        },
+        {
+          "home_team": "Canada",
+          "away_team": "Bosnia-Herzegovina",
+          "home_slug": "canada",
+          "away_slug": "bosnia-herzegovina",
+          "score": "1-1",
+          "home_score": 1,
+          "away_score": 1,
+          "date": "2026-06-12",
+          "venue": "Toronto Stadium, Toronto",
+          "slug": "canada_vs_bosnia_herzegovina",
+          "result": "D"
+        },
+        {
+          "home_team": "Canada",
+          "away_team": "Qatar",
+          "home_slug": "canada",
+          "away_slug": "qatar",
+          "score": "6-0",
+          "home_score": 6,
+          "away_score": 0,
+          "date": "2026-06-18",
+          "venue": "Vancouver Stadium, Vancouver",
+          "slug": "canada_vs_qatar",
+          "result": "W"
+        },
+        {
+          "home_team": "Bosnia-Herzegovina",
+          "away_team": "Qatar",
+          "home_slug": "bosnia-herzegovina",
+          "away_slug": "qatar",
+          "score": "3-1",
+          "home_score": 3,
+          "away_score": 1,
+          "date": "2026-06-24",
+          "venue": "Seattle Stadium, Seattle",
+          "slug": "bosnia_herzegovina_vs_qatar",
+          "result": "W"
+        }
+      ]
+    },
+    "Group_C": {
+      "group_label": "C",
+      "standings": [
+        {
+          "team": "Brazil",
+          "team_slug": "brazil",
+          "played": 3,
+          "won": 2,
+          "drawn": 1,
+          "lost": 0,
+          "goals_for": 7,
+          "goals_against": 1,
+          "goal_difference": 6,
+          "points": 7,
+          "advanced": true
+        },
+        {
+          "team": "Morocco",
+          "team_slug": "morocco",
+          "played": 3,
+          "won": 2,
+          "drawn": 1,
+          "lost": 0,
+          "goals_for": 6,
+          "goals_against": 3,
+          "goal_difference": 3,
+          "points": 7,
+          "advanced": true
+        },
+        {
+          "team": "Scotland",
+          "team_slug": "scotland",
+          "played": 3,
+          "won": 1,
+          "drawn": 0,
+          "lost": 2,
+          "goals_for": 1,
+          "goals_against": 4,
+          "goal_difference": -3,
+          "points": 3,
+          "advanced": false
+        },
+        {
+          "team": "Haiti",
+          "team_slug": "haiti",
+          "played": 3,
+          "won": 0,
+          "drawn": 0,
+          "lost": 3,
+          "goals_for": 2,
+          "goals_against": 8,
+          "goal_difference": -6,
+          "points": 0,
+          "advanced": false
+        }
+      ],
+      "matches": [
+        {
+          "home_team": "Brazil",
+          "away_team": "Morocco",
+          "home_slug": "brazil",
+          "away_slug": "morocco",
+          "score": "1-1",
+          "home_score": 1,
+          "away_score": 1,
+          "date": "2026-06-13",
+          "venue": "New York New Jersey Stadium, East Rutherford",
+          "slug": "brazil_vs_morocco",
+          "result": "D"
+        },
+        {
+          "home_team": "Brazil",
+          "away_team": "Haiti",
+          "home_slug": "brazil",
+          "away_slug": "haiti",
+          "score": "3-0",
+          "home_score": 3,
+          "away_score": 0,
+          "date": "2026-06-18",
+          "venue": "Philadelphia Stadium, Philadelphia",
+          "slug": "brazil_vs_haiti",
+          "result": "W"
+        },
+        {
+          "home_team": "Brazil",
+          "away_team": "Scotland",
+          "home_slug": "brazil",
+          "away_slug": "scotland",
+          "score": "3-0",
+          "home_score": 3,
+          "away_score": 0,
+          "date": "2026-06-24",
+          "venue": "Miami Stadium, Miami Gardens",
+          "slug": "brazil_vs_scotland",
+          "result": "W"
+        },
+        {
+          "home_team": "Morocco",
+          "away_team": "Scotland",
+          "home_slug": "morocco",
+          "away_slug": "scotland",
+          "score": "1-0",
+          "home_score": 1,
+          "away_score": 0,
+          "date": "2026-06-18",
+          "venue": "Boston Stadium, Foxborough",
+          "slug": "morocco_vs_scotland",
+          "result": "W"
+        },
+        {
+          "home_team": "Morocco",
+          "away_team": "Haiti",
+          "home_slug": "morocco",
+          "away_slug": "haiti",
+          "score": "4-2",
+          "home_score": 4,
+          "away_score": 2,
+          "date": "2026-06-24",
+          "venue": "Atlanta Stadium, Atlanta",
+          "slug": "morocco_vs_haiti",
+          "result": "W"
+        },
+        {
+          "home_team": "Haiti",
+          "away_team": "Scotland",
+          "home_slug": "haiti",
+          "away_slug": "scotland",
+          "score": "0-1",
+          "home_score": 0,
+          "away_score": 1,
+          "date": "2026-06-14",
+          "venue": "Philadelphia Stadium, Philadelphia",
+          "slug": "haiti_vs_scotland",
+          "result": "L"
+        }
+      ]
+    },
+    "Group_D": {
+      "group_label": "D",
+      "standings": [
+        {
+          "team": "United States",
+          "team_slug": "united-states",
+          "played": 3,
+          "won": 2,
+          "drawn": 0,
+          "lost": 1,
+          "goals_for": 8,
+          "goals_against": 3,
+          "goal_difference": 5,
+          "points": 6,
+          "advanced": true
+        },
+        {
+          "team": "Australia",
+          "team_slug": "australia",
+          "played": 3,
+          "won": 1,
+          "drawn": 1,
+          "lost": 1,
+          "goals_for": 2,
+          "goals_against": 2,
+          "goal_difference": 0,
+          "points": 4,
+          "advanced": true
+        },
+        {
+          "team": "Paraguay",
+          "team_slug": "paraguay",
+          "played": 3,
+          "won": 1,
+          "drawn": 1,
+          "lost": 1,
+          "goals_for": 2,
+          "goals_against": 5,
+          "goal_difference": -3,
+          "points": 4,
+          "advanced": false
+        },
+        {
+          "team": "Turkey",
+          "team_slug": "turkey",
+          "played": 3,
+          "won": 1,
+          "drawn": 0,
+          "lost": 2,
+          "goals_for": 3,
+          "goals_against": 5,
+          "goal_difference": -2,
+          "points": 3,
+          "advanced": false
+        }
+      ],
+      "matches": [
+        {
+          "home_team": "United States",
+          "away_team": "Paraguay",
+          "home_slug": "united-states",
+          "away_slug": "paraguay",
+          "score": "4-1",
+          "home_score": 4,
+          "away_score": 1,
+          "date": "2026-06-12",
+          "venue": "Los Angeles Stadium, Los Angeles",
+          "slug": "united_states_vs_paraguay",
+          "result": "W"
+        },
+        {
+          "home_team": "United States",
+          "away_team": "Australia",
+          "home_slug": "united-states",
+          "away_slug": "australia",
+          "score": "2-0",
+          "home_score": 2,
+          "away_score": 0,
+          "date": "2026-06-19",
+          "venue": "Los Angeles Stadium, Los Angeles",
+          "slug": "united_states_vs_australia",
+          "result": "W"
+        },
+        {
+          "home_team": "United States",
+          "away_team": "Turkey",
+          "home_slug": "united-states",
+          "away_slug": "turkey",
+          "score": "2-3",
+          "home_score": 2,
+          "away_score": 3,
+          "date": "2026-06-25",
+          "venue": "Los Angeles Stadium, Los Angeles",
+          "slug": "united_states_vs_turkey",
+          "result": "L"
+        },
+        {
+          "home_team": "Paraguay",
+          "away_team": "Turkey",
+          "home_slug": "paraguay",
+          "away_slug": "turkey",
+          "score": "1-0",
+          "home_score": 1,
+          "away_score": 0,
+          "date": "2026-06-19",
+          "venue": "San Francisco Bay Area Stadium, Santa Clara",
+          "slug": "paraguay_vs_turkey",
+          "result": "W"
+        },
+        {
+          "home_team": "Paraguay",
+          "away_team": "Australia",
+          "home_slug": "paraguay",
+          "away_slug": "australia",
+          "score": "0-0",
+          "home_score": 0,
+          "away_score": 0,
+          "date": "2026-06-25",
+          "venue": "San Francisco Bay Area Stadium, Santa Clara",
+          "slug": "paraguay_vs_australia",
+          "result": "D"
+        },
+        {
+          "home_team": "Australia",
+          "away_team": "Turkey",
+          "home_slug": "australia",
+          "away_slug": "turkey",
+          "score": "2-0",
+          "home_score": 2,
+          "away_score": 0,
+          "date": "2026-06-13",
+          "venue": "Vancouver Stadium, Vancouver",
+          "slug": "australia_vs_turkey",
+          "result": "W"
+        }
+      ]
+    },
+    "Group_E": {
+      "group_label": "E",
+      "standings": [
+        {
+          "team": "Germany",
+          "team_slug": "germany",
+          "played": 3,
+          "won": 2,
+          "drawn": 0,
+          "lost": 1,
+          "goals_for": 10,
+          "goals_against": 2,
+          "goal_difference": 8,
+          "points": 6,
+          "advanced": true
+        },
+        {
+          "team": "Ivory Coast",
+          "team_slug": "ivory-coast",
+          "played": 3,
+          "won": 2,
+          "drawn": 0,
+          "lost": 1,
+          "goals_for": 3,
+          "goals_against": 2,
+          "goal_difference": 1,
+          "points": 6,
+          "advanced": true
+        },
+        {
+          "team": "Ecuador",
+          "team_slug": "ecuador",
+          "played": 3,
+          "won": 1,
+          "drawn": 1,
+          "lost": 1,
+          "goals_for": 2,
+          "goals_against": 2,
+          "goal_difference": 0,
+          "points": 4,
+          "advanced": false
+        },
+        {
+          "team": "Curaçao",
+          "team_slug": "curacao",
+          "played": 3,
+          "won": 0,
+          "drawn": 1,
+          "lost": 2,
+          "goals_for": 1,
+          "goals_against": 9,
+          "goal_difference": -8,
+          "points": 1,
+          "advanced": false
+        }
+      ],
+      "matches": [
+        {
+          "home_team": "Germany",
+          "away_team": "Curaçao",
+          "home_slug": "germany",
+          "away_slug": "curacao",
+          "score": "7-1",
+          "home_score": 7,
+          "away_score": 1,
+          "date": "2026-06-14",
+          "venue": "Houston Stadium, Houston",
+          "slug": "germany_vs_curacao",
+          "result": "W"
+        },
+        {
+          "home_team": "Germany",
+          "away_team": "Ivory Coast",
+          "home_slug": "germany",
+          "away_slug": "ivory-coast",
+          "score": "2-1",
+          "home_score": 2,
+          "away_score": 1,
+          "date": "2026-06-20",
+          "venue": "Toronto Stadium, Toronto",
+          "slug": "germany_vs_ivory_coast",
+          "result": "W"
+        },
+        {
+          "home_team": "Germany",
+          "away_team": "Ecuador",
+          "home_slug": "germany",
+          "away_slug": "ecuador",
+          "score": "1-2",
+          "home_score": 1,
+          "away_score": 2,
+          "date": "2026-06-25",
+          "venue": "New York New Jersey Stadium, East Rutherford",
+          "slug": "germany_vs_ecuador",
+          "result": "L"
+        },
+        {
+          "home_team": "Ecuador",
+          "away_team": "Ivory Coast",
+          "home_slug": "ecuador",
+          "away_slug": "ivory-coast",
+          "score": "0-1",
+          "home_score": 0,
+          "away_score": 1,
+          "date": "2026-06-14",
+          "venue": "Philadelphia Stadium, Philadelphia",
+          "slug": "ecuador_vs_ivory_coast",
+          "result": "L"
+        },
+        {
+          "home_team": "Ecuador",
+          "away_team": "Curaçao",
+          "home_slug": "ecuador",
+          "away_slug": "curacao",
+          "score": "0-0",
+          "home_score": 0,
+          "away_score": 0,
+          "date": "2026-06-20",
+          "venue": "Kansas City Stadium, Kansas City",
+          "slug": "ecuador_vs_curacao",
+          "result": "D"
+        },
+        {
+          "home_team": "Ivory Coast",
+          "away_team": "Curaçao",
+          "home_slug": "ivory-coast",
+          "away_slug": "curacao",
+          "score": "2-0",
+          "home_score": 2,
+          "away_score": 0,
+          "date": "2026-06-25",
+          "venue": "Philadelphia Stadium, Philadelphia",
+          "slug": "ivory_coast_vs_curacao",
+          "result": "W"
+        }
+      ]
+    },
+    "Group_F": {
+      "group_label": "F",
+      "standings": [
+        {
+          "team": "Netherlands",
+          "team_slug": "netherlands",
+          "played": 3,
+          "won": 2,
+          "drawn": 1,
+          "lost": 0,
+          "goals_for": 10,
+          "goals_against": 4,
+          "goal_difference": 6,
+          "points": 7,
+          "advanced": true
+        },
+        {
+          "team": "Japan",
+          "team_slug": "japan",
+          "played": 3,
+          "won": 1,
+          "drawn": 2,
+          "lost": 0,
+          "goals_for": 7,
+          "goals_against": 3,
+          "goal_difference": 4,
+          "points": 5,
+          "advanced": true
+        },
+        {
+          "team": "Sweden",
+          "team_slug": "sweden",
+          "played": 3,
+          "won": 1,
+          "drawn": 1,
+          "lost": 1,
+          "goals_for": 7,
+          "goals_against": 7,
+          "goal_difference": 0,
+          "points": 4,
+          "advanced": false
+        },
+        {
+          "team": "Tunisia",
+          "team_slug": "tunisia",
+          "played": 3,
+          "won": 0,
+          "drawn": 0,
+          "lost": 3,
+          "goals_for": 2,
+          "goals_against": 12,
+          "goal_difference": -10,
+          "points": 0,
+          "advanced": false
+        }
+      ],
+      "matches": [
+        {
+          "home_team": "Japan",
+          "away_team": "Netherlands",
+          "home_slug": "japan",
+          "away_slug": "netherlands",
+          "score": "2-2",
+          "home_score": 2,
+          "away_score": 2,
+          "date": "2026-06-14",
+          "venue": "Dallas Stadium, Dallas",
+          "slug": "japan_vs_netherlands",
+          "result": "D"
+        },
+        {
+          "home_team": "Japan",
+          "away_team": "Tunisia",
+          "home_slug": "japan",
+          "away_slug": "tunisia",
+          "score": "4-0",
+          "home_score": 4,
+          "away_score": 0,
+          "date": "2026-06-20",
+          "venue": "Monterrey Stadium, Guadalupe",
+          "slug": "japan_vs_tunisia",
+          "result": "W"
+        },
+        {
+          "home_team": "Japan",
+          "away_team": "Sweden",
+          "home_slug": "japan",
+          "away_slug": "sweden",
+          "score": "1-1",
+          "home_score": 1,
+          "away_score": 1,
+          "date": "2026-06-25",
+          "venue": "Dallas Stadium, Dallas",
+          "slug": "japan_vs_sweden",
+          "result": "D"
+        },
+        {
+          "home_team": "Sweden",
+          "away_team": "Tunisia",
+          "home_slug": "sweden",
+          "away_slug": "tunisia",
+          "score": "5-1",
+          "home_score": 5,
+          "away_score": 1,
+          "date": "2026-06-15",
+          "venue": "Monterrey Stadium, Guadalupe",
+          "slug": "sweden_vs_tunisia",
+          "result": "W"
+        },
+        {
+          "home_team": "Sweden",
+          "away_team": "Netherlands",
+          "home_slug": "sweden",
+          "away_slug": "netherlands",
+          "score": "1-5",
+          "home_score": 1,
+          "away_score": 5,
+          "date": "2026-06-20",
+          "venue": "Houston Stadium, Houston",
+          "slug": "sweden_vs_netherlands",
+          "result": "L"
+        },
+        {
+          "home_team": "Tunisia",
+          "away_team": "Netherlands",
+          "home_slug": "tunisia",
+          "away_slug": "netherlands",
+          "score": "1-3",
+          "home_score": 1,
+          "away_score": 3,
+          "date": "2026-06-26",
+          "venue": "Kansas City Stadium, Kansas City",
+          "slug": "tunisia_vs_netherlands",
+          "result": "L"
+        }
+      ]
+    },
+    "Group_G": {
+      "group_label": "G",
+      "standings": [
+        {
+          "team": "Belgium",
+          "team_slug": "belgium",
+          "played": 3,
+          "won": 1,
+          "drawn": 2,
+          "lost": 0,
+          "goals_for": 6,
+          "goals_against": 2,
+          "goal_difference": 4,
+          "points": 5,
+          "advanced": true
+        },
+        {
+          "team": "Egypt",
+          "team_slug": "egypt",
+          "played": 3,
+          "won": 1,
+          "drawn": 2,
+          "lost": 0,
+          "goals_for": 5,
+          "goals_against": 3,
+          "goal_difference": 2,
+          "points": 5,
+          "advanced": true
+        },
+        {
+          "team": "Iran",
+          "team_slug": "iran",
+          "played": 3,
+          "won": 0,
+          "drawn": 3,
+          "lost": 0,
+          "goals_for": 3,
+          "goals_against": 3,
+          "goal_difference": 0,
+          "points": 3,
+          "advanced": false
+        },
+        {
+          "team": "New Zealand",
+          "team_slug": "new-zealand",
+          "played": 3,
+          "won": 0,
+          "drawn": 1,
+          "lost": 2,
+          "goals_for": 4,
+          "goals_against": 10,
+          "goal_difference": -6,
+          "points": 1,
+          "advanced": false
+        }
+      ],
+      "matches": [
+        {
+          "home_team": "New Zealand",
+          "away_team": "Iran",
+          "home_slug": "new-zealand",
+          "away_slug": "iran",
+          "score": "2-2",
+          "home_score": 2,
+          "away_score": 2,
+          "date": "2026-06-15",
+          "venue": "Los Angeles Stadium, Los Angeles",
+          "slug": "new_zealand_vs_iran",
+          "result": "D"
+        },
+        {
+          "home_team": "New Zealand",
+          "away_team": "Egypt",
+          "home_slug": "new-zealand",
+          "away_slug": "egypt",
+          "score": "1-3",
+          "home_score": 1,
+          "away_score": 3,
+          "date": "2026-06-21",
+          "venue": "Vancouver Stadium, Vancouver",
+          "slug": "new_zealand_vs_egypt",
+          "result": "L"
+        },
+        {
+          "home_team": "New Zealand",
+          "away_team": "Belgium",
+          "home_slug": "new-zealand",
+          "away_slug": "belgium",
+          "score": "1-5",
+          "home_score": 1,
+          "away_score": 5,
+          "date": "2026-06-27",
+          "venue": "Vancouver Stadium, Vancouver",
+          "slug": "new_zealand_vs_belgium",
+          "result": "L"
+        },
+        {
+          "home_team": "Belgium",
+          "away_team": "Egypt",
+          "home_slug": "belgium",
+          "away_slug": "egypt",
+          "score": "1-1",
+          "home_score": 1,
+          "away_score": 1,
+          "date": "2026-06-15",
+          "venue": "Seattle Stadium, Seattle",
+          "slug": "belgium_vs_egypt",
+          "result": "D"
+        },
+        {
+          "home_team": "Belgium",
+          "away_team": "Iran",
+          "home_slug": "belgium",
+          "away_slug": "iran",
+          "score": "0-0",
+          "home_score": 0,
+          "away_score": 0,
+          "date": "2026-06-21",
+          "venue": "Los Angeles Stadium, Los Angeles",
+          "slug": "belgium_vs_iran",
+          "result": "D"
+        },
+        {
+          "home_team": "Egypt",
+          "away_team": "Iran",
+          "home_slug": "egypt",
+          "away_slug": "iran",
+          "score": "1-1",
+          "home_score": 1,
+          "away_score": 1,
+          "date": "2026-06-27",
+          "venue": "Seattle Stadium, Seattle",
+          "slug": "egypt_vs_iran",
+          "result": "D"
+        }
+      ]
+    },
+    "Group_H": {
+      "group_label": "H",
+      "standings": [
+        {
+          "team": "Spain",
+          "team_slug": "spain",
+          "played": 3,
+          "won": 2,
+          "drawn": 1,
+          "lost": 0,
+          "goals_for": 5,
+          "goals_against": 0,
+          "goal_difference": 5,
+          "points": 7,
+          "advanced": true
+        },
+        {
+          "team": "Cape Verde Islands",
+          "team_slug": "cape-verde-islands",
+          "played": 3,
+          "won": 0,
+          "drawn": 3,
+          "lost": 0,
+          "goals_for": 2,
+          "goals_against": 2,
+          "goal_difference": 0,
+          "points": 3,
+          "advanced": true
+        },
+        {
+          "team": "Uruguay",
+          "team_slug": "uruguay",
+          "played": 3,
+          "won": 0,
+          "drawn": 2,
+          "lost": 1,
+          "goals_for": 3,
+          "goals_against": 4,
+          "goal_difference": -1,
+          "points": 2,
+          "advanced": false
+        },
+        {
+          "team": "Saudi Arabia",
+          "team_slug": "saudi-arabia",
+          "played": 3,
+          "won": 0,
+          "drawn": 2,
+          "lost": 1,
+          "goals_for": 1,
+          "goals_against": 5,
+          "goal_difference": -4,
+          "points": 2,
+          "advanced": false
+        }
+      ],
+      "matches": [
+        {
+          "home_team": "Uruguay",
+          "away_team": "Saudi Arabia",
+          "home_slug": "uruguay",
+          "away_slug": "saudi-arabia",
+          "score": "1-1",
+          "home_score": 1,
+          "away_score": 1,
+          "date": "2026-06-15",
+          "venue": "Miami Stadium, Miami Gardens",
+          "slug": "uruguay_vs_saudi_arabia",
+          "result": "D"
+        },
+        {
+          "home_team": "Uruguay",
+          "away_team": "Cape Verde Islands",
+          "home_slug": "uruguay",
+          "away_slug": "cape-verde-islands",
+          "score": "2-2",
+          "home_score": 2,
+          "away_score": 2,
+          "date": "2026-06-21",
+          "venue": "Miami Stadium, Miami Gardens",
+          "slug": "uruguay_vs_cape_verde_islands",
+          "result": "D"
+        },
+        {
+          "home_team": "Uruguay",
+          "away_team": "Spain",
+          "home_slug": "uruguay",
+          "away_slug": "spain",
+          "score": "0-1",
+          "home_score": 0,
+          "away_score": 1,
+          "date": "2026-06-27",
+          "venue": "Guadalajara Stadium, Guadalajara",
+          "slug": "uruguay_vs_spain",
+          "result": "L"
+        },
+        {
+          "home_team": "Spain",
+          "away_team": "Cape Verde Islands",
+          "home_slug": "spain",
+          "away_slug": "cape-verde-islands",
+          "score": "0-0",
+          "home_score": 0,
+          "away_score": 0,
+          "date": "2026-06-15",
+          "venue": "Atlanta Stadium, Atlanta",
+          "slug": "spain_vs_cape_verde_islands",
+          "result": "D"
+        },
+        {
+          "home_team": "Spain",
+          "away_team": "Saudi Arabia",
+          "home_slug": "spain",
+          "away_slug": "saudi-arabia",
+          "score": "4-0",
+          "home_score": 4,
+          "away_score": 0,
+          "date": "2026-06-21",
+          "venue": "Atlanta Stadium, Atlanta",
+          "slug": "spain_vs_saudi_arabia",
+          "result": "W"
+        },
+        {
+          "home_team": "Saudi Arabia",
+          "away_team": "Cape Verde Islands",
+          "home_slug": "saudi-arabia",
+          "away_slug": "cape-verde-islands",
+          "score": "0-0",
+          "home_score": 0,
+          "away_score": 0,
+          "date": "2026-06-26",
+          "venue": "Houston Stadium, Houston",
+          "slug": "saudi_arabia_vs_cape_verde_islands",
+          "result": "D"
+        }
+      ]
+    },
+    "Group_I": {
+      "group_label": "I",
+      "standings": [
+        {
+          "team": "France",
+          "team_slug": "france",
+          "played": 3,
+          "won": 3,
+          "drawn": 0,
+          "lost": 0,
+          "goals_for": 10,
+          "goals_against": 2,
+          "goal_difference": 8,
+          "points": 9,
+          "advanced": true
+        },
+        {
+          "team": "Norway",
+          "team_slug": "norway",
+          "played": 3,
+          "won": 2,
+          "drawn": 0,
+          "lost": 1,
+          "goals_for": 8,
+          "goals_against": 7,
+          "goal_difference": 1,
+          "points": 6,
+          "advanced": true
+        },
+        {
+          "team": "Senegal",
+          "team_slug": "senegal",
+          "played": 3,
+          "won": 1,
+          "drawn": 0,
+          "lost": 2,
+          "goals_for": 8,
+          "goals_against": 6,
+          "goal_difference": 2,
+          "points": 3,
+          "advanced": true
+        },
+        {
+          "team": "Iraq",
+          "team_slug": "iraq",
+          "played": 3,
+          "won": 0,
+          "drawn": 0,
+          "lost": 3,
+          "goals_for": 1,
+          "goals_against": 12,
+          "goal_difference": -11,
+          "points": 0,
+          "advanced": false
+        }
+      ],
+      "matches": [
+        {
+          "home_team": "France",
+          "away_team": "Senegal",
+          "home_slug": "france",
+          "away_slug": "senegal",
+          "score": "3-1",
+          "home_score": 3,
+          "away_score": 1,
+          "date": "2026-06-16",
+          "venue": "New York New Jersey Stadium, East Rutherford",
+          "slug": "france_vs_senegal",
+          "result": "W"
+        },
+        {
+          "home_team": "France",
+          "away_team": "Iraq",
+          "home_slug": "france",
+          "away_slug": "iraq",
+          "score": "3-0",
+          "home_score": 3,
+          "away_score": 0,
+          "date": "2026-06-22",
+          "venue": "Philadelphia Stadium, Philadelphia",
+          "slug": "france_vs_iraq",
+          "result": "W"
+        },
+        {
+          "home_team": "France",
+          "away_team": "Norway",
+          "home_slug": "france",
+          "away_slug": "norway",
+          "score": "4-1",
+          "home_score": 4,
+          "away_score": 1,
+          "date": "2026-06-26",
+          "venue": "Boston Stadium, Foxborough",
+          "slug": "france_vs_norway",
+          "result": "W"
+        },
+        {
+          "home_team": "Senegal",
+          "away_team": "Norway",
+          "home_slug": "senegal",
+          "away_slug": "norway",
+          "score": "2-3",
+          "home_score": 2,
+          "away_score": 3,
+          "date": "2026-06-22",
+          "venue": "New York New Jersey Stadium, East Rutherford",
+          "slug": "senegal_vs_norway",
+          "result": "L"
+        },
+        {
+          "home_team": "Senegal",
+          "away_team": "Iraq",
+          "home_slug": "senegal",
+          "away_slug": "iraq",
+          "score": "5-0",
+          "home_score": 5,
+          "away_score": 0,
+          "date": "2026-06-26",
+          "venue": "Toronto Stadium, Toronto",
+          "slug": "senegal_vs_iraq",
+          "result": "W"
+        },
+        {
+          "home_team": "Iraq",
+          "away_team": "Norway",
+          "home_slug": "iraq",
+          "away_slug": "norway",
+          "score": "1-4",
+          "home_score": 1,
+          "away_score": 4,
+          "date": "2026-06-16",
+          "venue": "Boston Stadium, Foxborough",
+          "slug": "iraq_vs_norway",
+          "result": "L"
+        }
+      ]
+    },
+    "Group_J": {
+      "group_label": "J",
+      "standings": [
+        {
+          "team": "Argentina",
+          "team_slug": "argentina",
+          "played": 3,
+          "won": 3,
+          "drawn": 0,
+          "lost": 0,
+          "goals_for": 8,
+          "goals_against": 1,
+          "goal_difference": 7,
+          "points": 9,
+          "advanced": true
+        },
+        {
+          "team": "Austria",
+          "team_slug": "austria",
+          "played": 3,
+          "won": 1,
+          "drawn": 1,
+          "lost": 1,
+          "goals_for": 6,
+          "goals_against": 6,
+          "goal_difference": 0,
+          "points": 4,
+          "advanced": true
+        },
+        {
+          "team": "Algeria",
+          "team_slug": "algeria",
+          "played": 3,
+          "won": 1,
+          "drawn": 1,
+          "lost": 1,
+          "goals_for": 5,
+          "goals_against": 7,
+          "goal_difference": -2,
+          "points": 4,
+          "advanced": true
+        },
+        {
+          "team": "Jordan",
+          "team_slug": "jordan",
+          "played": 3,
+          "won": 0,
+          "drawn": 0,
+          "lost": 3,
+          "goals_for": 3,
+          "goals_against": 8,
+          "goal_difference": -5,
+          "points": 0,
+          "advanced": false
+        }
+      ],
+      "matches": [
+        {
+          "home_team": "Argentina",
+          "away_team": "Algeria",
+          "home_slug": "argentina",
+          "away_slug": "algeria",
+          "score": "3-0",
+          "home_score": 3,
+          "away_score": 0,
+          "date": "2026-06-16",
+          "venue": "Kansas City Stadium, Kansas City",
+          "slug": "argentina_vs_algeria",
+          "result": "W"
+        },
+        {
+          "home_team": "Argentina",
+          "away_team": "Austria",
+          "home_slug": "argentina",
+          "away_slug": "austria",
+          "score": "2-0",
+          "home_score": 2,
+          "away_score": 0,
+          "date": "2026-06-22",
+          "venue": "Dallas Stadium, Dallas",
+          "slug": "argentina_vs_austria",
+          "result": "W"
+        },
+        {
+          "home_team": "Argentina",
+          "away_team": "Jordan",
+          "home_slug": "argentina",
+          "away_slug": "jordan",
+          "score": "3-1",
+          "home_score": 3,
+          "away_score": 1,
+          "date": "2026-06-27",
+          "venue": "Dallas Stadium, Dallas",
+          "slug": "argentina_vs_jordan",
+          "result": "W"
+        },
+        {
+          "home_team": "Algeria",
+          "away_team": "Jordan",
+          "home_slug": "algeria",
+          "away_slug": "jordan",
+          "score": "2-1",
+          "home_score": 2,
+          "away_score": 1,
+          "date": "2026-06-22",
+          "venue": "San Francisco Bay Area Stadium, Santa Clara",
+          "slug": "algeria_vs_jordan",
+          "result": "W"
+        },
+        {
+          "home_team": "Algeria",
+          "away_team": "Austria",
+          "home_slug": "algeria",
+          "away_slug": "austria",
+          "score": "3-3",
+          "home_score": 3,
+          "away_score": 3,
+          "date": "2026-06-28",
+          "venue": "Kansas City Stadium, Kansas City",
+          "slug": "algeria_vs_austria",
+          "result": "D"
+        },
+        {
+          "home_team": "Austria",
+          "away_team": "Jordan",
+          "home_slug": "austria",
+          "away_slug": "jordan",
+          "score": "3-1",
+          "home_score": 3,
+          "away_score": 1,
+          "date": "2026-06-17",
+          "venue": "San Francisco Bay Area Stadium, Santa Clara",
+          "slug": "austria_vs_jordan",
+          "result": "W"
+        }
+      ]
+    },
+    "Group_K": {
+      "group_label": "K",
+      "standings": [
+        {
+          "team": "Colombia",
+          "team_slug": "colombia",
+          "played": 3,
+          "won": 2,
+          "drawn": 1,
+          "lost": 0,
+          "goals_for": 4,
+          "goals_against": 1,
+          "goal_difference": 3,
+          "points": 7,
+          "advanced": true
+        },
+        {
+          "team": "Portugal",
+          "team_slug": "portugal",
+          "played": 3,
+          "won": 1,
+          "drawn": 2,
+          "lost": 0,
+          "goals_for": 6,
+          "goals_against": 1,
+          "goal_difference": 5,
+          "points": 5,
+          "advanced": true
+        },
+        {
+          "team": "Congo DR",
+          "team_slug": "congo-dr",
+          "played": 3,
+          "won": 1,
+          "drawn": 1,
+          "lost": 1,
+          "goals_for": 4,
+          "goals_against": 3,
+          "goal_difference": 1,
+          "points": 4,
+          "advanced": true
+        },
+        {
+          "team": "Uzbekistan",
+          "team_slug": "uzbekistan",
+          "played": 3,
+          "won": 0,
+          "drawn": 0,
+          "lost": 3,
+          "goals_for": 2,
+          "goals_against": 11,
+          "goal_difference": -9,
+          "points": 0,
+          "advanced": false
+        }
+      ],
+      "matches": [
+        {
+          "home_team": "Portugal",
+          "away_team": "Congo DR",
+          "home_slug": "portugal",
+          "away_slug": "congo-dr",
+          "score": "1-1",
+          "home_score": 1,
+          "away_score": 1,
+          "date": "2026-06-17",
+          "venue": "Atlanta Stadium, Atlanta",
+          "slug": "portugal_vs_congo_dr",
+          "result": "D"
+        },
+        {
+          "home_team": "Portugal",
+          "away_team": "Uzbekistan",
+          "home_slug": "portugal",
+          "away_slug": "uzbekistan",
+          "score": "5-0",
+          "home_score": 5,
+          "away_score": 0,
+          "date": "2026-06-23",
+          "venue": "Houston Stadium, Houston",
+          "slug": "portugal_vs_uzbekistan",
+          "result": "W"
+        },
+        {
+          "home_team": "Portugal",
+          "away_team": "Colombia",
+          "home_slug": "portugal",
+          "away_slug": "colombia",
+          "score": "0-0",
+          "home_score": 0,
+          "away_score": 0,
+          "date": "2026-06-27",
+          "venue": "Miami Stadium, Miami Gardens",
+          "slug": "portugal_vs_colombia",
+          "result": "D"
+        },
+        {
+          "home_team": "Colombia",
+          "away_team": "Uzbekistan",
+          "home_slug": "colombia",
+          "away_slug": "uzbekistan",
+          "score": "3-1",
+          "home_score": 3,
+          "away_score": 1,
+          "date": "2026-06-17",
+          "venue": "Mexico City Stadium, Mexico City",
+          "slug": "colombia_vs_uzbekistan",
+          "result": "W"
+        },
+        {
+          "home_team": "Colombia",
+          "away_team": "Congo DR",
+          "home_slug": "colombia",
+          "away_slug": "congo-dr",
+          "score": "1-0",
+          "home_score": 1,
+          "away_score": 0,
+          "date": "2026-06-23",
+          "venue": "Guadalajara Stadium, Guadalajara",
+          "slug": "colombia_vs_congo_dr",
+          "result": "W"
+        },
+        {
+          "home_team": "Congo DR",
+          "away_team": "Uzbekistan",
+          "home_slug": "congo-dr",
+          "away_slug": "uzbekistan",
+          "score": "3-1",
+          "home_score": 3,
+          "away_score": 1,
+          "date": "2026-06-27",
+          "venue": "Atlanta Stadium, Atlanta",
+          "slug": "congo_dr_vs_uzbekistan",
+          "result": "W"
+        }
+      ]
+    },
+    "Group_L": {
+      "group_label": "L",
+      "standings": [
+        {
+          "team": "England",
+          "team_slug": "england",
+          "played": 3,
+          "won": 2,
+          "drawn": 1,
+          "lost": 0,
+          "goals_for": 6,
+          "goals_against": 2,
+          "goal_difference": 4,
+          "points": 7,
+          "advanced": true
+        },
+        {
+          "team": "Croatia",
+          "team_slug": "croatia",
+          "played": 3,
+          "won": 2,
+          "drawn": 0,
+          "lost": 1,
+          "goals_for": 5,
+          "goals_against": 5,
+          "goal_difference": 0,
+          "points": 6,
+          "advanced": true
+        },
+        {
+          "team": "Ghana",
+          "team_slug": "ghana",
+          "played": 3,
+          "won": 1,
+          "drawn": 1,
+          "lost": 1,
+          "goals_for": 2,
+          "goals_against": 2,
+          "goal_difference": 0,
+          "points": 4,
+          "advanced": true
+        },
+        {
+          "team": "Panama",
+          "team_slug": "panama",
+          "played": 3,
+          "won": 0,
+          "drawn": 0,
+          "lost": 3,
+          "goals_for": 0,
+          "goals_against": 4,
+          "goal_difference": -4,
+          "points": 0,
+          "advanced": false
+        }
+      ],
+      "matches": [
+        {
+          "home_team": "Ghana",
+          "away_team": "Panama",
+          "home_slug": "ghana",
+          "away_slug": "panama",
+          "score": "1-0",
+          "home_score": 1,
+          "away_score": 0,
+          "date": "2026-06-17",
+          "venue": "Toronto Stadium, Toronto",
+          "slug": "ghana_vs_panama",
+          "result": "W"
+        },
+        {
+          "home_team": "Ghana",
+          "away_team": "England",
+          "home_slug": "ghana",
+          "away_slug": "england",
+          "score": "0-0",
+          "home_score": 0,
+          "away_score": 0,
+          "date": "2026-06-23",
+          "venue": "Boston Stadium, Foxborough",
+          "slug": "ghana_vs_england",
+          "result": "D"
+        },
+        {
+          "home_team": "Ghana",
+          "away_team": "Croatia",
+          "home_slug": "ghana",
+          "away_slug": "croatia",
+          "score": "1-2",
+          "home_score": 1,
+          "away_score": 2,
+          "date": "2026-06-27",
+          "venue": "Philadelphia Stadium, Philadelphia",
+          "slug": "ghana_vs_croatia",
+          "result": "L"
+        },
+        {
+          "home_team": "England",
+          "away_team": "Croatia",
+          "home_slug": "england",
+          "away_slug": "croatia",
+          "score": "4-2",
+          "home_score": 4,
+          "away_score": 2,
+          "date": "2026-06-17",
+          "venue": "Dallas Stadium, Dallas",
+          "slug": "england_vs_croatia",
+          "result": "W"
+        },
+        {
+          "home_team": "England",
+          "away_team": "Panama",
+          "home_slug": "england",
+          "away_slug": "panama",
+          "score": "2-0",
+          "home_score": 2,
+          "away_score": 0,
+          "date": "2026-06-27",
+          "venue": "New York New Jersey Stadium, East Rutherford",
+          "slug": "england_vs_panama",
+          "result": "W"
+        },
+        {
+          "home_team": "Croatia",
+          "away_team": "Panama",
+          "home_slug": "croatia",
+          "away_slug": "panama",
+          "score": "1-0",
+          "home_score": 1,
+          "away_score": 0,
+          "date": "2026-06-24",
+          "venue": "Toronto Stadium, Toronto",
+          "slug": "croatia_vs_panama",
+          "result": "W"
+        }
+      ]
+    }
+  },
+  "knockout_stage": {
+    "round_of_32": [
+      {
+        "home_team": "South Africa",
+        "away_team": "Canada",
+        "home_slug": "south-africa",
+        "away_slug": "canada",
+        "score": "0-1",
+        "home_score": 0,
+        "away_score": 1,
+        "date": "2026-06-28",
+        "venue": "Los Angeles Stadium, Inglewood",
+        "round": "Round of 32",
+        "slug": "south_africa_vs_canada",
+        "result": "L"
+      },
+      {
+        "home_team": "Germany",
+        "away_team": "Paraguay",
+        "home_slug": "germany",
+        "away_slug": "paraguay",
+        "score": "1-1 AET, 3-4 pens",
+        "home_score": 1,
+        "away_score": 1,
+        "date": "2026-06-29",
+        "venue": "Boston Stadium, Foxborough",
+        "round": "Round of 32",
+        "slug": "germany_vs_paraguay",
+        "result": "L"
+      },
+      {
+        "home_team": "Netherlands",
+        "away_team": "Morocco",
+        "home_slug": "netherlands",
+        "away_slug": "morocco",
+        "score": "1-1 AET, 2-3 pens",
+        "home_score": 1,
+        "away_score": 1,
+        "date": "2026-06-29",
+        "venue": "Monterrey Stadium, Guadalupe",
+        "round": "Round of 32",
+        "slug": "netherlands_vs_morocco",
+        "result": "L"
+      },
+      {
+        "home_team": "Brazil",
+        "away_team": "Japan",
+        "home_slug": "brazil",
+        "away_slug": "japan",
+        "score": "2-1",
+        "home_score": 2,
+        "away_score": 1,
+        "date": "2026-06-29",
+        "venue": "Houston Stadium, Houston",
+        "round": "Round of 32",
+        "slug": "brazil_vs_japan",
+        "result": "W"
+      },
+      {
+        "home_team": "France",
+        "away_team": "Sweden",
+        "home_slug": "france",
+        "away_slug": "sweden",
+        "score": "3-0",
+        "home_score": 3,
+        "away_score": 0,
+        "date": "2026-06-30",
+        "venue": "New York New Jersey Stadium, East Rutherford",
+        "round": "Round of 32",
+        "slug": "france_vs_sweden",
+        "result": "W"
+      },
+      {
+        "home_team": "Ivory Coast",
+        "away_team": "Norway",
+        "home_slug": "ivory-coast",
+        "away_slug": "norway",
+        "score": "1-2",
+        "home_score": 1,
+        "away_score": 2,
+        "date": "2026-06-30",
+        "venue": "Dallas Stadium, Dallas",
+        "round": "Round of 32",
+        "slug": "ivory_coast_vs_norway",
+        "result": "L"
+      },
+      {
+        "home_team": "Mexico",
+        "away_team": "Ecuador",
+        "home_slug": "mexico",
+        "away_slug": "ecuador",
+        "score": "2-0",
+        "home_score": 2,
+        "away_score": 0,
+        "date": "2026-06-30",
+        "venue": "Mexico City Stadium, Mexico City",
+        "round": "Round of 32",
+        "slug": "mexico_vs_ecuador",
+        "result": "W"
+      },
+      {
+        "home_team": "England",
+        "away_team": "Congo DR",
+        "home_slug": "england",
+        "away_slug": "congo-dr",
+        "score": "2-1",
+        "home_score": 2,
+        "away_score": 1,
+        "date": "2026-07-01",
+        "venue": "Atlanta Stadium, Atlanta",
+        "round": "Round of 32",
+        "slug": "england_vs_congo_dr",
+        "result": "W"
+      },
+      {
+        "home_team": "United States",
+        "away_team": "Bosnia-Herzegovina",
+        "home_slug": "united-states",
+        "away_slug": "bosnia-herzegovina",
+        "score": "2-0",
+        "home_score": 2,
+        "away_score": 0,
+        "date": "2026-07-01",
+        "venue": "San Francisco Bay Area Stadium, Santa Clara",
+        "round": "Round of 32",
+        "slug": "united_states_vs_bosnia_herzegovina",
+        "result": "W"
+      },
+      {
+        "home_team": "Belgium",
+        "away_team": "Senegal",
+        "home_slug": "belgium",
+        "away_slug": "senegal",
+        "score": "3-2 AET",
+        "home_score": 3,
+        "away_score": 2,
+        "date": "2026-07-01",
+        "venue": "Seattle Stadium, Seattle",
+        "round": "Round of 32",
+        "slug": "belgium_vs_senegal",
+        "result": "W"
+      },
+      {
+        "home_team": "Portugal",
+        "away_team": "Croatia",
+        "home_slug": "portugal",
+        "away_slug": "croatia",
+        "score": "2-1",
+        "home_score": 2,
+        "away_score": 1,
+        "date": "2026-07-02",
+        "venue": "Toronto Stadium, Toronto",
+        "round": "Round of 32",
+        "slug": "portugal_vs_croatia",
+        "result": "W"
+      },
+      {
+        "home_team": "Spain",
+        "away_team": "Austria",
+        "home_slug": "spain",
+        "away_slug": "austria",
+        "score": "3-0",
+        "home_score": 3,
+        "away_score": 0,
+        "date": "2026-07-02",
+        "venue": "Los Angeles Stadium, Inglewood",
+        "round": "Round of 32",
+        "slug": "spain_vs_austria",
+        "result": "W"
+      },
+      {
+        "home_team": "Argentina",
+        "away_team": "Cape Verde Islands",
+        "home_slug": "argentina",
+        "away_slug": "cape-verde-islands",
+        "score": "3-2 AET",
+        "home_score": 3,
+        "away_score": 2,
+        "date": "2026-07-03",
+        "venue": "Miami Stadium, Miami Gardens",
+        "round": "Round of 32",
+        "slug": "argentina_vs_cape_verde_islands",
+        "result": "W"
+      },
+      {
+        "home_team": "Colombia",
+        "away_team": "Ghana",
+        "home_slug": "colombia",
+        "away_slug": "ghana",
+        "score": "1-0",
+        "home_score": 1,
+        "away_score": 0,
+        "date": "2026-07-03",
+        "venue": "Kansas City Stadium, Kansas City",
+        "round": "Round of 32",
+        "slug": "colombia_vs_ghana",
+        "result": "W"
+      },
+      {
+        "home_team": "Switzerland",
+        "away_team": "Algeria",
+        "home_slug": "switzerland",
+        "away_slug": "algeria",
+        "score": "2-0",
+        "home_score": 2,
+        "away_score": 0,
+        "date": "2026-07-02",
+        "venue": "Kansas City Stadium, Kansas City",
+        "round": "Round of 32",
+        "slug": "switzerland_vs_algeria",
+        "result": "W"
+      },
+      {
+        "home_team": "Egypt",
+        "away_team": "Australia",
+        "home_slug": "egypt",
+        "away_slug": "australia",
+        "score": "1-1 AET, 4-2 pens",
+        "home_score": 1,
+        "away_score": 1,
+        "date": "2026-07-03",
+        "venue": "Dallas Stadium, Dallas",
+        "round": "Round of 32",
+        "slug": "egypt_vs_australia",
+        "result": "W"
+      }
+    ],
+    "round_of_16": [
+      {
+        "home_team": "Canada",
+        "away_team": "Morocco",
+        "home_slug": "canada",
+        "away_slug": "morocco",
+        "score": "0-3",
+        "home_score": 0,
+        "away_score": 3,
+        "date": "2026-07-04",
+        "venue": "Houston Stadium, Houston",
+        "round": "Round of 16",
+        "slug": "canada_vs_morocco",
+        "result": "L"
+      },
+      {
+        "home_team": "Brazil",
+        "away_team": "Norway",
+        "home_slug": "brazil",
+        "away_slug": "norway",
+        "score": "1-2",
+        "home_score": 1,
+        "away_score": 2,
+        "date": "2026-07-05",
+        "venue": "New York New Jersey Stadium, East Rutherford",
+        "round": "Round of 16",
+        "slug": "brazil_vs_norway",
+        "result": "L"
+      },
+      {
+        "home_team": "Mexico",
+        "away_team": "England",
+        "home_slug": "mexico",
+        "away_slug": "england",
+        "score": "2-3",
+        "home_score": 2,
+        "away_score": 3,
+        "date": "2026-07-05",
+        "venue": "Mexico City Stadium, Mexico City",
+        "round": "Round of 16",
+        "slug": "mexico_vs_england",
+        "result": "L"
+      },
+      {
+        "home_team": "United States",
+        "away_team": "Belgium",
+        "home_slug": "united-states",
+        "away_slug": "belgium",
+        "score": "1-4",
+        "home_score": 1,
+        "away_score": 4,
+        "date": "2026-07-06",
+        "venue": "Seattle Stadium, Seattle",
+        "round": "Round of 16",
+        "slug": "united_states_vs_belgium",
+        "result": "L"
+      },
+      {
+        "home_team": "Portugal",
+        "away_team": "Spain",
+        "home_slug": "portugal",
+        "away_slug": "spain",
+        "score": "0-1",
+        "home_score": 0,
+        "away_score": 1,
+        "date": "2026-07-06",
+        "venue": "Dallas Stadium, Dallas",
+        "round": "Round of 16",
+        "slug": "portugal_vs_spain",
+        "result": "L"
+      },
+      {
+        "home_team": "Argentina",
+        "away_team": "Egypt",
+        "home_slug": "argentina",
+        "away_slug": "egypt",
+        "score": "3-2",
+        "home_score": 3,
+        "away_score": 2,
+        "date": "2026-07-07",
+        "venue": "Atlanta Stadium, Atlanta",
+        "round": "Round of 16",
+        "slug": "argentina_vs_egypt",
+        "result": "W"
+      },
+      {
+        "home_team": "Colombia",
+        "away_team": "Switzerland",
+        "home_slug": "colombia",
+        "away_slug": "switzerland",
+        "score": "0-0 AET, 3-4 pens",
+        "home_score": 0,
+        "away_score": 0,
+        "date": "2026-07-07",
+        "venue": "Vancouver Stadium, Vancouver",
+        "round": "Round of 16",
+        "slug": "colombia_vs_switzerland",
+        "result": "L"
+      },
+      {
+        "home_team": "Paraguay",
+        "away_team": "France",
+        "home_slug": "paraguay",
+        "away_slug": "france",
+        "score": "0-1",
+        "home_score": 0,
+        "away_score": 1,
+        "date": "2026-07-04",
+        "venue": "Philadelphia Stadium, Philadelphia",
+        "round": "Round of 16",
+        "slug": "paraguay_vs_france",
+        "result": "L"
+      }
+    ],
+    "quarter_finals": [
+      {
+        "home_team": "Morocco",
+        "away_team": "France",
+        "home_slug": "morocco",
+        "away_slug": "france",
+        "score": "0-2",
+        "home_score": 0,
+        "away_score": 2,
+        "date": "2026-07-09",
+        "venue": "Boston Stadium, Foxborough",
+        "round": "Quarter-finals",
+        "slug": "morocco_vs_france",
+        "result": "L"
+      },
+      {
+        "home_team": "England",
+        "away_team": "Norway",
+        "home_slug": "england",
+        "away_slug": "norway",
+        "score": "2-1 AET",
+        "home_score": 2,
+        "away_score": 1,
+        "date": "2026-07-11",
+        "venue": "Miami Stadium, Miami Gardens",
+        "round": "Quarter-finals",
+        "slug": "england_vs_norway",
+        "result": "W"
+      },
+      {
+        "home_team": "Spain",
+        "away_team": "Belgium",
+        "home_slug": "spain",
+        "away_slug": "belgium",
+        "score": "2-1",
+        "home_score": 2,
+        "away_score": 1,
+        "date": "2026-07-10",
+        "venue": "Los Angeles Stadium, Inglewood",
+        "round": "Quarter-finals",
+        "slug": "spain_vs_belgium",
+        "result": "W"
+      },
+      {
+        "home_team": "Argentina",
+        "away_team": "Switzerland",
+        "home_slug": "argentina",
+        "away_slug": "switzerland",
+        "score": "3-1 AET",
+        "home_score": 3,
+        "away_score": 1,
+        "date": "2026-07-11",
+        "venue": "Kansas City Stadium, Kansas City",
+        "round": "Quarter-finals",
+        "slug": "argentina_vs_switzerland",
+        "result": "W"
+      }
+    ],
+    "semi_finals": [
+      {
+        "home_team": "France",
+        "away_team": "Spain",
+        "home_slug": "france",
+        "away_slug": "spain",
+        "score": "0-2",
+        "home_score": 0,
+        "away_score": 2,
+        "date": "2026-07-14",
+        "venue": "Dallas Stadium, Dallas",
+        "round": "Semi-finals",
+        "slug": "france_vs_spain",
+        "result": "L"
+      },
+      {
+        "home_team": "England",
+        "away_team": "Argentina",
+        "home_slug": "england",
+        "away_slug": "argentina",
+        "score": "1-2",
+        "home_score": 1,
+        "away_score": 2,
+        "date": "2026-07-15",
+        "venue": "Atlanta Stadium, Atlanta",
+        "round": "Semi-finals",
+        "slug": "england_vs_argentina",
+        "result": "L"
+      }
+    ],
+    "third_place": {
+      "home_team": "France",
+      "away_team": "England",
+      "home_slug": "france",
+      "away_slug": "england",
+      "score": "4-6",
+      "home_score": 4,
+      "away_score": 6,
+      "date": "2026-07-18",
+      "venue": "Miami Stadium, Miami Gardens",
+      "round": "Third Place",
+      "slug": "france_vs_england",
+      "result": "L"
+    },
+    "final": {
+      "home_team": "Spain",
+      "away_team": "Argentina",
+      "home_slug": "spain",
+      "away_slug": "argentina",
+      "score": "1-0 AET",
+      "home_score": 1,
+      "away_score": 0,
+      "date": "2026-07-19",
+      "venue": "New York New Jersey Stadium, East Rutherford",
+      "round": "Final",
+      "slug": "spain_vs_argentina",
+      "result": "W"
+    }
+  },
+  "top_performers": {
+    "top_rated_players": [
+      {
+        "rank": 1,
+        "name": "Rodri",
+        "nation": "Spain",
+        "position": "CDM",
+        "avg_rating": 8.45,
+        "matches": 8,
+        "goals": 0,
+        "assists": 1,
+        "reason": "Controlled tempo in all eight games, completed 101 of 105 passes in the final vs Argentina, won 80% of his duels, and created two chances. The Golden Ball winner was the metronome of Spain's title-winning campaign.",
+        "player_id": 420016
+      },
+      {
+        "rank": 2,
+        "name": "Lionel Messi",
+        "nation": "Argentina",
+        "position": "FWD",
+        "avg_rating": 8.35,
+        "matches": 8,
+        "goals": 8,
+        "assists": 4,
+        "reason": "Carried Argentina to the final with 8 goals and 4 assists. Even in defeat, he was the tournament's standout performer, becoming the all-time World Cup appearance record holder.",
+        "player_id": 20010
+      },
+      {
+        "rank": 3,
+        "name": "Kylian Mbappé",
+        "nation": "France",
+        "position": "FWD",
+        "avg_rating": 8.2,
+        "matches": 8,
+        "goals": 10,
+        "assists": 2,
+        "reason": "Golden Boot winner with 10 goals — the first player to win consecutive Golden Boots. Became the all-time World Cup top scorer with 22 goals.",
+        "player_id": 190010
+      },
+      {
+        "rank": 4,
+        "name": "Jude Bellingham",
+        "nation": "England",
+        "position": "MID",
+        "avg_rating": 8.05,
+        "matches": 8,
+        "goals": 7,
+        "assists": 3,
+        "reason": "Bronze Boot winner with 7 goals — the most by a midfielder in a single World Cup. Drove England forward with a blend of physicality and creativity.",
+        "player_id": 180010
+      },
+      {
+        "rank": 5,
+        "name": "Erling Haaland",
+        "nation": "Norway",
+        "position": "FWD",
+        "avg_rating": 7.95,
+        "matches": 6,
+        "goals": 7,
+        "assists": 0,
+        "reason": "Scored 7 goals in his debut World Cup, matching Lato's 7 in 1974. His late double eliminated Brazil in the Round of 16.",
+        "player_id": 320009
+      },
+      {
+        "rank": 6,
+        "name": "Harry Kane",
+        "nation": "England",
+        "position": "FWD",
+        "avg_rating": 7.85,
+        "matches": 8,
+        "goals": 6,
+        "assists": 2,
+        "reason": "Scored 6 goals to become England's all-time World Cup top scorer. His deep false-9 play allowed Bellingham and Saka to break beyond him.",
+        "player_id": 180009
+      },
+      {
+        "rank": 7,
+        "name": "Unai Simón",
+        "nation": "Spain",
+        "position": "GK",
+        "avg_rating": 7.8,
+        "matches": 8,
+        "goals": 0,
+        "assists": 0,
+        "reason": "Golden Glove winner — 7 clean sheets and 96% save rate. Made the crucial saves in the final and conceded just one goal in eight matches.",
+        "player_id": 420023
+      },
+      {
+        "rank": 8,
+        "name": "Virgil van Dijk",
+        "nation": "Netherlands",
+        "position": "DEF",
+        "avg_rating": 7.7,
+        "matches": 4,
+        "goals": 1,
+        "assists": 0,
+        "reason": "Dominant in the air and on the ground — a shame the Netherlands didn't go further. Captained the Dutch to an unbeaten group stage.",
+        "player_id": 290004
+      },
+      {
+        "rank": 9,
+        "name": "Lamine Yamal",
+        "nation": "Spain",
+        "position": "FWD",
+        "avg_rating": 7.65,
+        "matches": 8,
+        "goals": 1,
+        "assists": 2,
+        "reason": "At 18, the Spanish winger was Spain's most dangerous creator, winning the decisive penalty vs France in the semi-final and creating 4 big chances in the final.",
+        "player_id": 420019
+      },
+      {
+        "rank": 10,
+        "name": "Cristian Romero",
+        "nation": "Argentina",
+        "position": "DEF",
+        "avg_rating": 7.6,
+        "matches": 8,
+        "goals": 1,
+        "assists": 0,
+        "reason": "Aggressive, relentless defending — led by example throughout Argentina's campaign. Scored the equalizer vs Egypt in the Round of 16.",
+        "player_id": 20013
+      },
+      {
+        "rank": 11,
+        "name": "Bukayo Saka",
+        "nation": "England",
+        "position": "FWD",
+        "avg_rating": 7.55,
+        "matches": 8,
+        "goals": 3,
+        "assists": 3,
+        "reason": "England's most dangerous wide attacker. Scored a hat-trick in the third-place playoff vs France and was a constant threat throughout.",
+        "player_id": 180007
+      },
+      {
+        "rank": 12,
+        "name": "Michael Olise",
+        "nation": "France",
+        "position": "MID",
+        "avg_rating": 7.5,
+        "matches": 8,
+        "goals": 0,
+        "assists": 7,
+        "reason": "Broke Pelé's 56-year record for most assists in a single World Cup with 7. His vision unlocked low blocks against Iraq and Paraguay.",
+        "player_id": 190011
+      },
+      {
+        "rank": 13,
+        "name": "Pedri",
+        "nation": "Spain",
+        "position": "MID",
+        "avg_rating": 7.45,
+        "matches": 8,
+        "goals": 0,
+        "assists": 1,
+        "reason": "Tactical intelligence and passing range beyond his years — the silent conductor of Spain's midfield.",
+        "player_id": 420020
+      },
+      {
+        "rank": 14,
+        "name": "Charles De Ketelaere",
+        "nation": "Belgium",
+        "position": "FWD",
+        "avg_rating": 7.42,
+        "matches": 6,
+        "goals": 3,
+        "assists": 1,
+        "reason": "Scored the equalizer vs Spain that ended Spain's 649-minute clean-sheet streak, and became the first Belgian since 1966 to contribute to three goals in a single World Cup game.",
+        "player_id": 50017
+      },
+      {
+        "rank": 15,
+        "name": "Emiliano Martínez",
+        "nation": "Argentina",
+        "position": "GK",
+        "avg_rating": 7.4,
+        "matches": 8,
+        "goals": 0,
+        "assists": 0,
+        "reason": "Big-game mentality — made crucial saves in knockout rounds despite the final defeat. Kept Argentina in games vs Egypt and Switzerland.",
+        "player_id": 20023
+      },
+      {
+        "rank": 16,
+        "name": "Marc Cucurella",
+        "nation": "Spain",
+        "position": "DEF",
+        "avg_rating": 7.38,
+        "matches": 8,
+        "goals": 0,
+        "assists": 2,
+        "reason": "Understated excellence at left-back — provided width and defensive solidity.",
+        "player_id": 420024
+      },
+      {
+        "rank": 17,
+        "name": "Federico Valverde",
+        "nation": "Uruguay",
+        "position": "MID",
+        "avg_rating": 7.35,
+        "matches": 3,
+        "goals": 0,
+        "assists": 1,
+        "reason": "Uruguay's best player despite their group-stage exit. Led pressing and created chances, but could not prevent elimination.",
+        "player_id": 470008
+      },
+      {
+        "rank": 18,
+        "name": "Achraf Hakimi",
+        "nation": "Morocco",
+        "position": "DEF",
+        "avg_rating": 7.32,
+        "matches": 6,
+        "goals": 0,
+        "assists": 2,
+        "reason": "Captain who created the motorway lane on the right in Ouahbi's system. Assisted Ounahi's opener vs Canada and was crucial in Morocco's quarter-final run.",
+        "player_id": 280002
+      },
+      {
+        "rank": 19,
+        "name": "Azzedine Ounahi",
+        "nation": "Morocco",
+        "position": "MID",
+        "avg_rating": 7.28,
+        "matches": 6,
+        "goals": 2,
+        "assists": 1,
+        "reason": "Scored twice vs Canada in the Round of 16, leading Morocco to consecutive quarter-finals — a first for an African nation.",
+        "player_id": 280008
+      },
+      {
+        "rank": 20,
+        "name": "Nico Williams",
+        "nation": "Spain",
+        "position": "FWD",
+        "avg_rating": 7.25,
+        "matches": 8,
+        "goals": 0,
+        "assists": 1,
+        "reason": "Provided the assist for Ferran Torres' 106th-minute winner in the final. Direct, pacey, and unpredictable on the left wing — stretched defenses all tournament.",
+        "player_id": 420017
+      }
+    ]
+  },
+  "team_of_tournament": {
+    "formation": "4-3-3",
+    "players": [
+      {
+        "name": "Unai Simón",
+        "nation": "Spain",
+        "position": "GK",
+        "rating": 7.8,
+        "reason": "7 clean sheets, 96% save rate — the backbone of Spain's title run.",
+        "player_id": 420023
+      },
+      {
+        "name": "Marc Cucurella",
+        "nation": "Spain",
+        "position": "LB",
+        "rating": 7.38,
+        "reason": "Understated excellence — provided width and defensive cover all tournament.",
+        "player_id": 420024
+      },
+      {
+        "name": "Cristian Romero",
+        "nation": "Argentina",
+        "position": "CB",
+        "rating": 7.72,
+        "reason": "Dominant, aggressive defender who anchored Argentina's run to the final — elite duel-winning, recovery pace, and composure under pressure.",
+        "player_id": 20013
+      },
+      {
+        "name": "Aymeric Laporte",
+        "nation": "Spain",
+        "position": "CB",
+        "rating": 7.65,
+        "reason": "Composed ball-playing centre-back who slotted seamlessly into Spain's back four, conceding just one goal in eight matches alongside Cubarsí.",
+        "player_id": 420014
+      },
+      {
+        "name": "Pedro Porro",
+        "nation": "Spain",
+        "position": "RB",
+        "rating": 7.35,
+        "reason": "Scored twice in the knockout stage including the insurance goal vs France in the semi-final.",
+        "player_id": 420012
+      },
+      {
+        "name": "Rodri",
+        "nation": "Spain",
+        "position": "CDM",
+        "rating": 8.45,
+        "reason": "Tournament MVP — controlled every game with 94%+ pass accuracy.",
+        "player_id": 420016
+      },
+      {
+        "name": "Jude Bellingham",
+        "nation": "England",
+        "position": "CM",
+        "rating": 8.05,
+        "reason": "7 goals, 3 assists — the engine of England's midfield.",
+        "player_id": 180010
+      },
+      {
+        "name": "Michael Olise",
+        "nation": "France",
+        "position": "CM",
+        "rating": 7.5,
+        "reason": "Record-breaking 7 assists — the tournament's creative force.",
+        "player_id": 190011
+      },
+      {
+        "name": "Kylian Mbappé",
+        "nation": "France",
+        "position": "LW",
+        "rating": 8.2,
+        "reason": "10 goals, Golden Boot, all-time top scorer — the tournament's most lethal finisher.",
+        "player_id": 190010
+      },
+      {
+        "name": "Lionel Messi",
+        "nation": "Argentina",
+        "position": "CF",
+        "rating": 8.35,
+        "reason": "8 goals, 4 assists — carried Argentina to the final almost single-handedly.",
+        "player_id": 20010
+      },
+      {
+        "name": "Bukayo Saka",
+        "nation": "England",
+        "position": "RW",
+        "rating": 7.55,
+        "reason": "3 goals, 3 assists — England's most dangerous attacker throughout.",
+        "player_id": 180007
+      }
+    ],
+    "substitutes": [
+      {
+        "name": "Pau Cubarsí",
+        "nation": "Spain",
+        "position": "CB",
+        "rating": 7.5,
+        "player_id": 420022
+      },
+      {
+        "name": "Erling Haaland",
+        "nation": "Norway",
+        "position": "ST",
+        "rating": 7.95,
+        "player_id": 320009
+      },
+      {
+        "name": "Harry Kane",
+        "nation": "England",
+        "position": "ST",
+        "rating": 7.85,
+        "player_id": 180009
+      },
+      {
+        "name": "Lamine Yamal",
+        "nation": "Spain",
+        "position": "RW",
+        "rating": 7.65,
+        "player_id": 420019
+      },
+      {
+        "name": "Pedri",
+        "nation": "Spain",
+        "position": "CM",
+        "rating": 7.45,
+        "player_id": 420020
+      },
+      {
+        "name": "Emiliano Martínez",
+        "nation": "Argentina",
+        "position": "GK",
+        "rating": 7.4,
+        "player_id": 20023
+      },
+      {
+        "name": "Achraf Hakimi",
+        "nation": "Morocco",
+        "position": "RB",
+        "rating": 7.32,
+        "player_id": 280002
+      },
+      {
+        "name": "Virgil van Dijk",
+        "nation": "Netherlands",
+        "position": "CB",
+        "rating": 7.7,
+        "player_id": 290004
+      }
+    ]
+  },
+  "key_moments": {
+    "top_goals": [
+      {
+        "rank": 1,
+        "scorer": "Sidny Lopes Cabral",
+        "nation": "Cape Verde",
+        "player_id": 90013,
+        "minute": 105,
+        "match": "Cape Verde 2-3 Argentina",
+        "round": "Round of 32",
+        "description": "The Cape Verde fullback cut in from the left wing and unleashed a spectacular curling effort that bent beyond the reach of Emiliano Martínez into the far top corner. The goal tied defending champion Argentina at 2-2 in extra time of their thrilling round-of-32 game in Miami Gardens. Though Argentina eventually won 3-2 after an own goal in the 111th minute, Cabral's strike was voted Goal of the Tournament by fans.",
+        "goal_type": "Curled shot (left foot)",
+        "video_url": "https://www.youtube.com/watch/5kJG7zWOSjU"
+      },
+      {
+        "rank": 2,
+        "scorer": "Julián Álvarez",
+        "nation": "Argentina",
+        "player_id": 20009,
+        "minute": 112,
+        "match": "Argentina 3-1 Switzerland",
+        "round": "Quarterfinal",
+        "description": "Álvarez settled a tense quarterfinal in extra time with a magnificent swerving strike from 25 yards that crashed high into the net beyond Gregor Kobel. The goal broke Swiss resistance and sent Argentina into the semifinals. It was a signature moment of composure and power under extreme knockout pressure.",
+        "goal_type": "Long-range strike (right foot)",
+        "video_url": "https://www.youtube.com/watch/qY5SdQa7-jA"
+      },
+      {
+        "rank": 3,
+        "scorer": "Yasin Ayari",
+        "nation": "Sweden",
+        "player_id": 41018,
+        "minute": 7,
+        "match": "Sweden 5-1 Tunisia",
+        "round": "Group Stage",
+        "description": "Ayari opened the scoring with a breathtaking long-range strike in the seventh minute, taking a touch before smashing an unstoppable effort into the top corner. It was one of the fastest goals of the tournament and set the tone for Sweden's dominant 5-1 victory. The strike announced Sweden's attacking intent early in the group stage.",
+        "goal_type": "Long-range strike (right foot)",
+        "video_url": "https://www.youtube.com/watch?v=fZ40T93IKyU"
+      },
+      {
+        "rank": 4,
+        "scorer": "Kerim Alajbegović",
+        "nation": "Bosnia-Herzegovina",
+        "player_id": 70019,
+        "minute": 29,
+        "match": "Bosnia & Herzegovina 3-1 Qatar",
+        "round": "Group Stage",
+        "description": "The 18-year-old sensation cut inside, beat two Qatari defenders with composure, and fired a right-footed rocket into the top corner. He became his nation's youngest-ever World Cup player and goalscorer. The goal highlighted why he is considered one of Europe's brightest emerging talents.",
+        "goal_type": "Solo run & finish (right foot)",
+        "video_url": "https://www.youtube.com/watch/DUJmSZBHj1E"
+      },
+      {
+        "rank": 5,
+        "scorer": "Wilson Isidor",
+        "nation": "Haiti",
+        "player_id": 210022,
+        "minute": 43,
+        "match": "Haiti 2-4 Morocco",
+        "round": "Group Stage",
+        "description": "Isidor capped off Haiti's second-ever World Cup run with a venomous rising strike that soared beyond Moroccan star Yassine Bounou. He became Haiti's second-ever World Cup goalscorer, joining Emmanuel Sanon in the island's sporting lore. Despite Haiti's 4-2 loss, the goal was a historic and powerful moment.",
+        "goal_type": "Powerful rising shot (right foot)",
+        "video_url": "https://www.youtube.com/watch?v=-UuYHN-jMmI"
+      },
+      {
+        "rank": 6,
+        "scorer": "Antonio Nusa",
+        "nation": "Norway",
+        "player_id": 320020,
+        "minute": 39,
+        "match": "Norway 2-1 Ivory Coast",
+        "round": "Round of 32",
+        "description": "Nusa received the ball from Martin Ødegaard on the left, cut inside, and curled a stunning effort into the far top corner to give Norway a first-half lead. The goal showcased his close control and finishing from the wing. It proved decisive in Norway's 2-1 victory over Ivory Coast.",
+        "goal_type": "Curled shot (right foot)",
+        "video_url": "https://www.youtube.com/watch?v=erw1rCF9BtU"
+      },
+      {
+        "rank": 7,
+        "scorer": "Eldor Shomurodov",
+        "nation": "Uzbekistan",
+        "player_id": 480013,
+        "minute": 10,
+        "match": "Uzbekistan 1-3 Congo DR",
+        "round": "Group Stage",
+        "description": "Shomurodov produced a moment of magic after latching onto a pass from Akmal Mozgovoy, lifting the ball over goalkeeper Lionel Mpasi from a tight angle. The delicate lob was voted the best goal of the group stage by FIFA. It was a moment of world-class improvisation from the Uzbek captain.",
+        "goal_type": "Lob (left foot)",
+        "video_url": "https://www.youtube.com/watch?v=BysZT6PBujk"
+      },
+      {
+        "rank": 8,
+        "scorer": "Kylian Mbappé",
+        "nation": "France",
+        "player_id": 190010,
+        "minute": 95,
+        "match": "France 3-1 Senegal",
+        "round": "Group Stage",
+        "description": "Mbappé picked up the ball 30 yards from goal, took a touch and fired a swerving, dipping shot that leapt into the top corner beyond Édouard Mendy. His first of two goals in the match, it underlined his status as the tournament's Golden Boot winner. The strike combined power, technique and confidence.",
+        "goal_type": "Long-range rocket (right foot)",
+        "video_url": "https://www.youtube.com/watch?v=354ajiLZcEE"
+      },
+      {
+        "rank": 9,
+        "scorer": "Jude Bellingham",
+        "nation": "England",
+        "player_id": 180010,
+        "minute": 98,
+        "match": "England 6-4 France",
+        "round": "Third-Place Playoff",
+        "description": "Bellingham fired England's sixth goal and the final goal of the game in the last minute of stoppage time, finishing from the centre of the box to the bottom right corner following a fast break. The goal capped a 6-4 thriller and secured third place for England. It was his seventh goal of the tournament, the most by a midfielder in a single World Cup.",
+        "goal_type": "Solo run & finish (right foot)",
+        "video_url": "https://www.youtube.com/watch?v=47TOJDdEcf0"
+      },
+      {
+        "rank": 10,
+        "scorer": "Enzo Fernández",
+        "nation": "Argentina",
+        "player_id": 20024,
+        "minute": 85,
+        "match": "England vs Argentina",
+        "round": "Semifinal",
+        "description": "Fernández scored a stunning long-range equalizer for Argentina against England in the semifinal. The earlier listing incorrectly placed it in the third-place playoff; this was verified as a semifinal strike. The goal showcased his ability to deliver in high-pressure knockout moments. It was one of Argentina's key goals en route to the final.",
+        "goal_type": "Long-range strike",
+        "video_url": "https://www.youtube.com/watch?v=FX6U44FG1Ho"
+      }
+    ],
+    "top_goals_honourable_mentions": [
+      {
+        "name": "Ismaïla Sarr",
+        "nation": "Senegal",
+        "player_id": 390020,
+        "description": "Thunderous volley vs. Belgium in Round of 32."
+      },
+      {
+        "name": "Harry Kane",
+        "nation": "England",
+        "player_id": 180009,
+        "description": "Stunning strike vs. DR Congo in group stage."
+      },
+      {
+        "name": "Lionel Messi",
+        "nation": "Argentina",
+        "player_id": 20010,
+        "description": "Composed finish vs. Egypt in Round of 16."
+      },
+      {
+        "name": "Andreas Schjelderup",
+        "nation": "Norway",
+        "player_id": 320021,
+        "description": "Screamer vs. England in semifinal."
+      },
+      {
+        "name": "Ousmane Dembélé",
+        "nation": "France",
+        "player_id": 190007,
+        "description": "Left-footed curler vs. Norway in Round of 32."
+      },
+      {
+        "name": "Ferran Torres",
+        "nation": "Spain",
+        "player_id": 420007,
+        "description": "Winning goal in the final vs Argentina."
+      }
+    ],
+    "top_assists": [
+      {
+        "rank": 1,
+        "name": "Michael Olise",
+        "nation": "France",
+        "player_id": 190011,
+        "assists": 7,
+        "matches": 8,
+        "key_assist_description": "Led the tournament with a record-breaking 7 assists. Broke Pelé's 56-year-old record of 6. Produced a brace of assists in the third-place playoff against England, both for Mbappé."
+      },
+      {
+        "rank": 2,
+        "name": "Bruno Guimarães",
+        "nation": "Brazil",
+        "player_id": 60008,
+        "assists": 4,
+        "matches": 5,
+        "key_assist_description": "Provided four assists with a mix of through balls and set-piece deliveries, showcasing his playmaking range."
+      },
+      {
+        "rank": 2,
+        "name": "Brahim Díaz",
+        "nation": "Morocco",
+        "player_id": 280010,
+        "assists": 4,
+        "matches": 7,
+        "key_assist_description": "Creativity from the right flank was instrumental in Morocco's deep run, with four assists including a crucial pass in the Round of 16."
+      },
+      {
+        "rank": 2,
+        "name": "Martin Ødegaard",
+        "nation": "Norway",
+        "player_id": 320010,
+        "assists": 4,
+        "matches": 5,
+        "key_assist_description": "Included a pinpoint through ball to Haaland against Brazil in the quarterfinal."
+      },
+      {
+        "rank": 2,
+        "name": "Lionel Messi",
+        "nation": "Argentina",
+        "player_id": 20010,
+        "assists": 4,
+        "matches": 8,
+        "key_assist_description": "Disguised through balls and set-piece deliveries despite his age, guiding Argentina to the final."
+      },
+      {
+        "rank": 2,
+        "name": "Kylian Mbappé",
+        "nation": "France",
+        "player_id": 190010,
+        "assists": 4,
+        "matches": 8,
+        "key_assist_description": "Combined goal-scoring with creative play, finishing with 4 assists alongside his 10 goals."
+      },
+      {
+        "rank": 7,
+        "name": "Jude Bellingham",
+        "nation": "England",
+        "player_id": 180010,
+        "assists": 2,
+        "matches": 8,
+        "key_assist_description": "Came from driving runs and square passes in the knockout stages."
+      },
+      {
+        "rank": 7,
+        "name": "Harry Kane",
+        "nation": "England",
+        "player_id": 180009,
+        "assists": 2,
+        "matches": 8,
+        "key_assist_description": "Dropped deep to create for teammates as a false 9."
+      },
+      {
+        "rank": 7,
+        "name": "Ousmane Dembélé",
+        "nation": "France",
+        "player_id": 190007,
+        "assists": 2,
+        "matches": 7,
+        "key_assist_description": "Created chances from the wing with pace and crossing."
+      },
+      {
+        "rank": 7,
+        "name": "Mikel Oyarzabal",
+        "nation": "Spain",
+        "player_id": 420021,
+        "assists": 1,
+        "matches": 8,
+        "key_assist_description": "Contributed to Spain's title-winning campaign with intelligent link-up play."
+      }
+    ],
+    "top_assists_honourable_mentions": [
+      {
+        "name": "Nico Williams",
+        "nation": "Spain",
+        "player_id": 420017,
+        "description": "1 assist in Spain's title run."
+      },
+      {
+        "name": "Charles De Ketelaere",
+        "nation": "Belgium",
+        "player_id": 50017,
+        "description": "2 assists for Belgium."
+      },
+      {
+        "name": "Leandro Trossard",
+        "nation": "Belgium",
+        "player_id": 50010,
+        "description": "2 assists, blend of movement and short combinations."
+      },
+      {
+        "name": "Vinícius Júnior",
+        "nation": "Brazil",
+        "player_id": 60007,
+        "description": "1 assist in Brazil's quarterfinal run."
+      },
+      {
+        "name": "Ismaïla Sarr",
+        "nation": "Senegal",
+        "player_id": 390020,
+        "description": "1 assist from the wing."
+      }
+    ],
+    "top_saves": [
+      {
+        "rank": 1,
+        "name": "Emiliano Martínez",
+        "nation": "Argentina",
+        "player_id": 20023,
+        "saves": 11,
+        "clean_sheets": 4,
+        "save_pct": 0,
+        "key_save_description": "Made a record-breaking 11 saves in the final alone – the most by a goalkeeper in a World Cup final since official records began in 1966."
+      },
+      {
+        "rank": 2,
+        "name": "Orlando Gill",
+        "nation": "Paraguay",
+        "player_id": 330012,
+        "saves": 23,
+        "clean_sheets": 2,
+        "save_pct": 78,
+        "key_save_description": "Made a competition-leading 23 saves, including a stunning double save against France in the Round of 16 that kept Paraguay in the tie."
+      },
+      {
+        "rank": 3,
+        "name": "Eloy Room",
+        "nation": "Curaçao",
+        "player_id": 120001,
+        "saves": 20,
+        "clean_sheets": 1,
+        "save_pct": 75,
+        "key_save_description": "Included a world-class stop from a Vinícius Júnior header in the group stage."
+      },
+      {
+        "rank": 4,
+        "name": "Diogo Costa",
+        "nation": "Portugal",
+        "player_id": 360001,
+        "saves": 19,
+        "clean_sheets": 3,
+        "save_pct": 82,
+        "key_save_description": "Included a penalty save against Morocco in the Round of 32."
+      },
+      {
+        "rank": 5,
+        "name": "Vozinha",
+        "nation": "Cape Verde",
+        "player_id": 90001,
+        "saves": 18,
+        "clean_sheets": 2,
+        "save_pct": 80,
+        "key_save_description": "Made multiple one-on-one stops against Argentina in the Round of 32."
+      },
+      {
+        "rank": 6,
+        "name": "Unai Simón",
+        "nation": "Spain",
+        "player_id": 420023,
+        "saves": 14,
+        "clean_sheets": 6,
+        "save_pct": 90.9,
+        "key_save_description": "Won the Golden Glove after conceding just 1 goal in Spain's title run. Made 14 saves across the tournament."
+      },
+      {
+        "rank": 7,
+        "name": "Bart Verbruggen",
+        "nation": "Belgium",
+        "player_id": 290001,
+        "saves": 16,
+        "clean_sheets": 2,
+        "save_pct": 77,
+        "key_save_description": "Included a crucial stop from Sarr in the Round of 32."
+      },
+      {
+        "rank": 8,
+        "name": "Gregor Kobel",
+        "nation": "Switzerland",
+        "player_id": 440001,
+        "saves": 16,
+        "clean_sheets": 2,
+        "save_pct": 79,
+        "key_save_description": "Made a reflex save from Álvarez in the quarterfinal."
+      },
+      {
+        "rank": 9,
+        "name": "Mohammed Al Owais",
+        "nation": "Saudi Arabia",
+        "player_id": 350021,
+        "saves": 16,
+        "clean_sheets": 1,
+        "save_pct": 74,
+        "key_save_description": "Included a stunning tip around the post from a long-range effort."
+      },
+      {
+        "rank": 10,
+        "name": "Alisson Becker",
+        "nation": "Brazil",
+        "player_id": 60001,
+        "saves": 14,
+        "clean_sheets": 3,
+        "save_pct": 85,
+        "key_save_description": "Included a one-on-one stop from Mbappé in the quarterfinal."
+      }
+    ],
+    "top_saves_honourable_mentions": [
+      {
+        "name": "Jordan Pickford",
+        "nation": "England",
+        "player_id": 180001,
+        "description": "19 saves, 3 clean sheets for England."
+      },
+      {
+        "name": "Yassine Bounou",
+        "nation": "Morocco",
+        "player_id": 280001,
+        "description": "19 saves, 2 clean sheets in Morocco's deep run."
+      },
+      {
+        "name": "Zion Suzuki",
+        "nation": "Japan",
+        "player_id": 250001,
+        "description": "17 saves, 2 clean sheets."
+      },
+      {
+        "name": "Alireza Beiranvand",
+        "nation": "Iran",
+        "player_id": 230001,
+        "description": "15 saves, 2 clean sheets."
+      },
+      {
+        "name": "Lionel Mpasi",
+        "nation": "Congo DR",
+        "player_id": 100001,
+        "description": "14 saves, 1 clean sheet."
+      }
+    ],
+    "top_dribbles": [
+      {
+        "rank": 1,
+        "name": "Lamine Yamal",
+        "nation": "Spain",
+        "player_id": 420019,
+        "dribbles": 30,
+        "dribble_success_rate": 0,
+        "matches": 8
+      },
+      {
+        "rank": 2,
+        "name": "Lionel Messi",
+        "nation": "Argentina",
+        "player_id": 20010,
+        "dribbles": 28,
+        "dribble_success_rate": 71.8,
+        "matches": 8
+      },
+      {
+        "rank": 3,
+        "name": "Jude Bellingham",
+        "nation": "England",
+        "player_id": 180010,
+        "dribbles": 18,
+        "dribble_success_rate": 68.5,
+        "matches": 8
+      },
+      {
+        "rank": 4,
+        "name": "Kylian Mbappé",
+        "nation": "France",
+        "player_id": 190010,
+        "dribbles": 16,
+        "dribble_success_rate": 57.1,
+        "matches": 8
+      },
+      {
+        "rank": 4,
+        "name": "Vinícius Júnior",
+        "nation": "Brazil",
+        "player_id": 60007,
+        "dribbles": 16,
+        "dribble_success_rate": 44.4,
+        "matches": 5
+      },
+      {
+        "rank": 4,
+        "name": "Michael Olise",
+        "nation": "France",
+        "player_id": 190011,
+        "dribbles": 16,
+        "dribble_success_rate": 62.3,
+        "matches": 8
+      },
+      {
+        "rank": 7,
+        "name": "Jamal Musiala",
+        "nation": "Germany",
+        "player_id": 200010,
+        "dribbles": 15,
+        "dribble_success_rate": 65.2,
+        "matches": 4
+      },
+      {
+        "rank": 8,
+        "name": "Ibrahim Maza",
+        "nation": "Algeria",
+        "player_id": 10022,
+        "dribbles": 14,
+        "dribble_success_rate": 60.9,
+        "matches": 4
+      },
+      {
+        "rank": 9,
+        "name": "Jérémy Doku",
+        "nation": "Belgium",
+        "player_id": 50011,
+        "dribbles": 13,
+        "dribble_success_rate": 50.0,
+        "matches": 5
+      },
+      {
+        "rank": 10,
+        "name": "Ousmane Dembélé",
+        "nation": "France",
+        "player_id": 190007,
+        "dribbles": 13,
+        "dribble_success_rate": 55.8,
+        "matches": 7
+      }
+    ],
+    "top_dribbles_honourable_mentions": [
+      {
+        "name": "Julio Enciso",
+        "nation": "Paraguay",
+        "player_id": 330019,
+        "description": "13 successful dribbles."
+      },
+      {
+        "name": "Bukayo Saka",
+        "nation": "England",
+        "player_id": 180007,
+        "description": "12 successful dribbles."
+      },
+      {
+        "name": "Rafael Leão",
+        "nation": "Portugal",
+        "player_id": 360017,
+        "description": "11 dribbles, 6.4 per 90."
+      },
+      {
+        "name": "Christian Pulisic",
+        "nation": "United States",
+        "player_id": 460010,
+        "description": "11 successful dribbles."
+      },
+      {
+        "name": "Amad Diallo",
+        "nation": "Ivory Coast",
+        "player_id": 24011,
+        "description": "10 successful dribbles."
+      }
+    ],
+    "top_tackles": [
+      {
+        "rank": 1,
+        "name": "Rodri",
+        "nation": "Spain",
+        "player_id": 420016,
+        "tackles": 26,
+        "tackle_success_rate": 88,
+        "matches": 8
+      },
+      {
+        "rank": 2,
+        "name": "Andres Cubas",
+        "nation": "Paraguay",
+        "player_id": 330014,
+        "tackles": 23,
+        "tackle_success_rate": 82,
+        "matches": 5
+      },
+      {
+        "rank": 3,
+        "name": "Juan José Cáceres",
+        "nation": "Paraguay",
+        "player_id": 330004,
+        "tackles": 22,
+        "tackle_success_rate": 79,
+        "matches": 5
+      },
+      {
+        "rank": 4,
+        "name": "Elliot Anderson",
+        "nation": "England",
+        "player_id": 180008,
+        "tackles": 21,
+        "tackle_success_rate": 0,
+        "matches": 0
+      },
+      {
+        "rank": 4,
+        "name": "Alexis Mac Allister",
+        "nation": "Argentina",
+        "player_id": 20020,
+        "tackles": 21,
+        "tackle_success_rate": 0,
+        "matches": 8
+      },
+      {
+        "rank": 6,
+        "name": "Marvin Senaya",
+        "nation": "Ghana",
+        "player_id": 150026,
+        "tackles": 20,
+        "tackle_success_rate": 85,
+        "matches": 4
+      },
+      {
+        "rank": 7,
+        "name": "Douglas Santos",
+        "nation": "Brazil",
+        "player_id": 60016,
+        "tackles": 18,
+        "tackle_success_rate": 80,
+        "matches": 5
+      },
+      {
+        "rank": 8,
+        "name": "Matías Galarza",
+        "nation": "Paraguay",
+        "player_id": 330023,
+        "tackles": 17,
+        "tackle_success_rate": 77,
+        "matches": 5
+      },
+      {
+        "rank": 9,
+        "name": "Rayan Aït-Nouri",
+        "nation": "Morocco",
+        "player_id": 10015,
+        "tackles": 16,
+        "tackle_success_rate": 81,
+        "matches": 7
+      },
+      {
+        "rank": 10,
+        "name": "Mohanad Lasheen",
+        "nation": "Egypt",
+        "player_id": 170017,
+        "tackles": 16,
+        "tackle_success_rate": 75,
+        "matches": 4
+      }
+    ],
+    "top_tackles_honourable_mentions": [
+      {
+        "name": "Neil El Aynaoui",
+        "nation": "Morocco",
+        "player_id": 280024,
+        "description": "16 tackles."
+      },
+      {
+        "name": "Aurélien Tchouaméni",
+        "nation": "France",
+        "player_id": 190008,
+        "description": "17 tackles."
+      },
+      {
+        "name": "Felix Nmecha",
+        "nation": "Germany",
+        "player_id": 200023,
+        "description": "13 tackles."
+      },
+      {
+        "name": "Julian Ryerson",
+        "nation": "Norway",
+        "player_id": 320026,
+        "description": "11 tackles."
+      },
+      {
+        "name": "Danley Jean Jacques",
+        "nation": "Ivory Coast",
+        "player_id": 210014,
+        "description": "13 tackles."
+      }
+    ],
+    "top_key_passes": [
+      {
+        "rank": 1,
+        "name": "Lionel Messi",
+        "nation": "Argentina",
+        "player_id": 20010,
+        "key_passes": 26,
+        "matches": 8
+      },
+      {
+        "rank": 2,
+        "name": "Kylian Mbappé",
+        "nation": "France",
+        "player_id": 190010,
+        "key_passes": 18,
+        "matches": 8
+      },
+      {
+        "rank": 2,
+        "name": "Michael Olise",
+        "nation": "France",
+        "player_id": 190011,
+        "key_passes": 18,
+        "matches": 8
+      },
+      {
+        "rank": 2,
+        "name": "Ousmane Dembélé",
+        "nation": "France",
+        "player_id": 190007,
+        "key_passes": 18,
+        "matches": 7
+      },
+      {
+        "rank": 2,
+        "name": "Achraf Hakimi",
+        "nation": "Morocco",
+        "player_id": 280002,
+        "key_passes": 18,
+        "matches": 7
+      },
+      {
+        "rank": 6,
+        "name": "Leandro Trossard",
+        "nation": "Belgium",
+        "player_id": 50010,
+        "key_passes": 17,
+        "matches": 5
+      },
+      {
+        "rank": 7,
+        "name": "Mohamed Salah",
+        "nation": "Egypt",
+        "player_id": 170010,
+        "key_passes": 16,
+        "matches": 4
+      },
+      {
+        "rank": 8,
+        "name": "Kevin De Bruyne",
+        "nation": "Belgium",
+        "player_id": 50007,
+        "key_passes": 14,
+        "matches": 5
+      },
+      {
+        "rank": 9,
+        "name": "Martin Ødegaard",
+        "nation": "Norway",
+        "player_id": 320010,
+        "key_passes": 13,
+        "matches": 5
+      },
+      {
+        "rank": 10,
+        "name": "Roberto Alvarado",
+        "nation": "Mexico",
+        "player_id": 270025,
+        "key_passes": 13,
+        "matches": 5
+      }
+    ],
+    "top_key_passes_honourable_mentions": [
+      {
+        "name": "Florian Wirtz",
+        "nation": "Germany",
+        "player_id": 200017,
+        "description": "12 key passes."
+      },
+      {
+        "name": "Bukayo Saka",
+        "nation": "England",
+        "player_id": 180007,
+        "description": "10 key passes."
+      },
+      {
+        "name": "Pedri",
+        "nation": "Spain",
+        "player_id": 420020,
+        "description": "9 key passes."
+      },
+      {
+        "name": "Declan Rice",
+        "nation": "England",
+        "player_id": 180004,
+        "description": "10 key passes."
+      },
+      {
+        "name": "Maximiliano Araújo",
+        "nation": "Uruguay",
+        "player_id": 470020,
+        "description": "10 key passes."
+      }
+    ],
+    "top_interceptions": [
+      {
+        "rank": 1,
+        "name": "Dayot Upamecano",
+        "nation": "France",
+        "player_id": 190004,
+        "interceptions": 12,
+        "matches": 8
+      },
+      {
+        "rank": 2,
+        "name": "Yazan Al Arab",
+        "nation": "Jordan",
+        "player_id": 260005,
+        "interceptions": 11,
+        "matches": 3
+      },
+      {
+        "rank": 3,
+        "name": "Andres Cubas",
+        "nation": "Paraguay",
+        "player_id": 330014,
+        "interceptions": 11,
+        "matches": 5
+      },
+      {
+        "rank": 4,
+        "name": "Livano Comenencia",
+        "nation": "Curaçao",
+        "player_id": 120008,
+        "interceptions": 10,
+        "matches": 3
+      },
+      {
+        "rank": 5,
+        "name": "Aymeric Laporte",
+        "nation": "Spain",
+        "player_id": 420014,
+        "interceptions": 10,
+        "matches": 8
+      },
+      {
+        "rank": 6,
+        "name": "Khuliso Mudau",
+        "nation": "South Africa",
+        "player_id": 38020,
+        "interceptions": 10,
+        "matches": 3
+      },
+      {
+        "rank": 7,
+        "name": "Diego Gómez",
+        "nation": "Paraguay",
+        "player_id": 330008,
+        "interceptions": 9,
+        "matches": 5
+      },
+      {
+        "rank": 8,
+        "name": "Stefan Posch",
+        "nation": "Austria",
+        "player_id": 40005,
+        "interceptions": 9,
+        "matches": 4
+      },
+      {
+        "rank": 9,
+        "name": "Tarik Muharemovic",
+        "nation": "Bosnia & Herzegovina",
+        "player_id": 70004,
+        "interceptions": 8,
+        "matches": 4
+      },
+      {
+        "rank": 10,
+        "name": "Frenkie de Jong",
+        "nation": "Netherlands",
+        "player_id": 290021,
+        "interceptions": 8,
+        "matches": 5
+      }
+    ],
+    "top_interceptions_honourable_mentions": [
+      {
+        "name": "Exequiel Palacios",
+        "nation": "Argentina",
+        "player_id": 20014,
+        "description": "5 interceptions, 5.0 per 90."
+      },
+      {
+        "name": "João Paulo",
+        "nation": "Cape Verde",
+        "player_id": 90008,
+        "description": "7 interceptions."
+      },
+      {
+        "name": "Thelo Aasgaard",
+        "nation": "Norway",
+        "player_id": 320019,
+        "description": "7 interceptions."
+      },
+      {
+        "name": "Denis Zakaria",
+        "nation": "Switzerland",
+        "player_id": 440006,
+        "description": "7 interceptions."
+      },
+      {
+        "name": "Nico Schlotterbeck",
+        "nation": "Germany",
+        "player_id": 200015,
+        "description": "6 interceptions."
+      }
+    ]
+  },
+  "upsets": [
+    {
+      "rank": 1,
+      "title": "Paraguay Stun Germany on Penalties",
+      "match": "Germany vs Paraguay",
+      "round": "Round of 32",
+      "score": "1-1 AET, 3-4 pens",
+      "description": "Germany's first ever World Cup shootout defeat. Paraguay, ranked 34th, stunned four-time champions Germany after Julio Enciso's header and a 4-3 penalty win, with Orlando Gill saving two spot-kicks.",
+      "shock_factor": 9.5
+    },
+    {
+      "rank": 2,
+      "title": "Haaland Eliminates Brazil",
+      "match": "Norway vs Brazil",
+      "round": "Round of 16",
+      "score": "2-1",
+      "description": "Erling Haaland scored in the 79th and 90th minutes to dump five-time champions Brazil out of the tournament. Norway reached their first quarter-final in history.",
+      "shock_factor": 9.0
+    },
+    {
+      "rank": 3,
+      "title": "Cape Verde Hold Spain",
+      "match": "Spain vs Cape Verde Islands",
+      "round": "Group Stage",
+      "score": "0-0",
+      "description": "Debutants Cape Verde held eventual champions Spain 0-0 in their World Cup debut. 40-year-old goalkeeper Vozinha made seven saves and became an instant hero.",
+      "shock_factor": 8.5
+    },
+    {
+      "rank": 4,
+      "title": "Ecuador Beat Germany",
+      "match": "Germany vs Ecuador",
+      "round": "Group Stage",
+      "score": "1-2",
+      "description": "Ecuador came from behind to beat four-time champions Germany 2-1 with Gonzalo Plata's 77th-minute winner, qualifying as a best third-placed team.",
+      "shock_factor": 8.0
+    },
+    {
+      "rank": 5,
+      "title": "Cape Verde Reach Knockouts",
+      "match": "Cape Verde Group Stage",
+      "round": "Group Stage",
+      "score": "Unbeaten",
+      "description": "The smallest nation ever to reach a World Cup knockout stage went unbeaten in Group H with three draws, including holding Spain and Uruguay.",
+      "shock_factor": 8.0
+    },
+    {
+      "rank": 6,
+      "title": "Morocco's Historic Quarter-Final",
+      "match": "Morocco vs Canada",
+      "round": "Round of 16",
+      "score": "3-0",
+      "description": "Morocco became the first African nation to reach consecutive World Cup quarter-finals, beating co-hosts Canada 3-0 with Azzedine Ounahi's brace.",
+      "shock_factor": 7.5
+    },
+    {
+      "rank": 7,
+      "title": "Egypt's First Knockout Win",
+      "match": "Egypt vs Australia",
+      "round": "Round of 32",
+      "score": "1-1 AET, 4-2 pens",
+      "description": "Egypt won their first ever World Cup knockout game on penalties after a 1-1 draw with Australia, then led Argentina 2-0 in the Round of 16 before Messi's comeback.",
+      "shock_factor": 7.0
+    },
+    {
+      "rank": 8,
+      "title": "DR Congo's First Point and Win",
+      "match": "DR Congo Group Stage",
+      "round": "Group Stage",
+      "score": "1-1 vs Portugal, 3-1 vs Uzbekistan",
+      "description": "DR Congo returned after 52 years to earn their first ever World Cup point against Portugal and their first win against Uzbekistan, reaching the Round of 32.",
+      "shock_factor": 7.0
+    }
+  ],
+  "tournament_timeline": [
+    {
+      "date": "2026-06-11",
+      "title": "The Tournament Begins",
+      "description": "Mexico kicked off the World Cup in front of 87,000 fans, beating South Africa 2-0 in a chaotic opener with three red cards."
+    },
+    {
+      "date": "2026-06-14",
+      "title": "Germany's Record-Breaking Win",
+      "description": "Germany beat Curaçao 7-1 to become the all-time top-scoring nation in World Cup history, overtaking Brazil's 238 goals."
+    },
+    {
+      "date": "2026-06-15",
+      "title": "Cape Verde Stun Spain",
+      "description": "Debutants Cape Verde held European champions Spain 0-0 in Atlanta, with 40-year-old goalkeeper Vozinha making seven saves."
+    },
+    {
+      "date": "2026-06-18",
+      "title": "Canada Make History",
+      "description": "Canada beat Qatar 6-0 for their first ever World Cup win, with Jonathan David scoring a hat-trick — the first by a Canadian at a World Cup."
+    },
+    {
+      "date": "2026-06-20",
+      "title": "100th Goal and 1,000th Match",
+      "description": "Netherlands scored their 100th World Cup goal in a 5-1 win over Sweden, while Japan beat Tunisia 4-0 in the 1,000th World Cup match."
+    },
+    {
+      "date": "2026-06-24",
+      "title": "Mexico's Perfect Group",
+      "description": "Mexico completed their first perfect World Cup group (3 wins, 0 conceded) with a 3-0 win over Czechia, the first team to qualify."
+    },
+    {
+      "date": "2026-06-27",
+      "title": "Ronaldo Makes History",
+      "description": "Cristiano Ronaldo scored in his sixth World Cup in Portugal's 5-0 win over Uzbekistan, becoming the first player to score in six different tournaments."
+    },
+    {
+      "date": "2026-06-29",
+      "title": "Paraguay Stun Germany",
+      "description": "Paraguay beat Germany on penalties in the Round of 32 — Germany's first ever World Cup shootout defeat and the biggest upset by market value."
+    },
+    {
+      "date": "2026-07-05",
+      "title": "Haaland Downs Brazil",
+      "description": "Erling Haaland scored twice to eliminate Brazil 2-1 in the Round of 16, sending Norway to their first ever quarter-final."
+    },
+    {
+      "date": "2026-07-09",
+      "title": "Morocco's Historic Run Ends",
+      "description": "Morocco became the first African nation to reach consecutive quarter-finals before losing 2-0 to France in Boston."
+    },
+    {
+      "date": "2026-07-14",
+      "title": "Spain Silence France",
+      "description": "Spain beat France 2-0 in the semi-final on Bastille Day, ending France's bid for a third straight final appearance."
+    },
+    {
+      "date": "2026-07-15",
+      "title": "Messi's Last Dance Continues",
+      "description": "Argentina beat England 2-1 in the semi-final, with Messi assisting the winner as Argentina reached their third World Cup final in a row."
+    },
+    {
+      "date": "2026-07-18",
+      "title": "Ten-Goal Thriller",
+      "description": "England beat France 6-4 in the third-place playoff — the highest-scoring game of the tournament and England's best finish since 1966."
+    },
+    {
+      "date": "2026-07-19",
+      "title": "Spain Are Champions",
+      "description": "Ferran Torres scored in the 106th minute as Spain beat Argentina 1-0 to win their second World Cup, conceding just one goal in eight matches."
+    }
+  ],
+  "records": {
+    "most_goals_team": {
+      "team": "France",
+      "goals": 20,
+      "matches": 8
+    },
+    "fewest_goals_conceded": {
+      "team": "Spain",
+      "goals_conceded": 1,
+      "matches": 8
+    },
+    "most_wins": {
+      "team": "Spain",
+      "wins": 7,
+      "matches": 8
+    },
+    "best_attack_rate": {
+      "team": "France",
+      "goals_per_match": 2.5
+    },
+    "best_defense_rate": {
+      "team": "Spain",
+      "goals_conceded_per_match": 0.125
+    },
+    "most_clean_sheets": {
+      "team": "Spain",
+      "clean_sheets": 7
+    },
+    "youngest_scorer": {
+      "name": "Lamine Yamal",
+      "nation": "Spain",
+      "age": 18,
+      "goals": 1,
+      "player_id": 420019
+    },
+    "oldest_scorer": {
+      "name": "Cristiano Ronaldo",
+      "nation": "Portugal",
+      "age": 41,
+      "goals": 3,
+      "player_id": 360007
+    },
+    "first_debutant_to_advance": "Cape Verde Islands",
+    "most_attended_match": {
+      "match": "Spain vs Argentina",
+      "attendance": 82500
+    },
+    "total_tournament_attendance": 5408000,
+    "most_goals_single_match_player": {
+      "name": "Kylian Mbappé",
+      "nation": "France",
+      "goals": 2,
+      "match": "France vs Senegal",
+      "player_id": 190010
+    },
+    "most_assists_single_match": {
+      "name": "Michael Olise",
+      "nation": "France",
+      "assists": 2,
+      "match": "France vs Sweden",
+      "player_id": 190011
+    },
+    "most_shots_single_match": {
+      "name": "Lionel Messi",
+      "nation": "Argentina",
+      "shots": 9,
+      "match": "Argentina vs Cape Verde Islands",
+      "player_id": 20010
+    },
+    "most_saves_single_match": {
+      "name": "Eloy Room",
+      "nation": "Curaçao",
+      "saves": 8,
+      "match": "Curaçao vs Germany",
+      "player_id": 120001
+    },
+    "most_passes_single_match": {
+      "name": "Rodri",
+      "nation": "Spain",
+      "passes": 112,
+      "match": "Spain vs Switzerland",
+      "player_id": 420016
+    },
+    "most_dribbles_single_match": {
+      "name": "Lamine Yamal",
+      "nation": "Spain",
+      "dribbles": 11,
+      "match": "Spain vs France",
+      "player_id": 420019
+    },
+    "most_tackles_single_match": {
+      "name": "Cristian Romero",
+      "nation": "Argentina",
+      "tackles": 9,
+      "match": "Argentina vs England",
+      "player_id": 20013
+    },
+    "highest_pass_accuracy": {
+      "name": "Rodri",
+      "nation": "Spain",
+      "accuracy": 94.2,
+      "matches": 8,
+      "player_id": 420016
+    },
+    "most_distance_covered": {
+      "name": "Jude Bellingham",
+      "nation": "England",
+      "km": 78.4,
+      "matches": 8,
+      "player_id": 180010
+    },
+    "best_conversion_rate": {
+      "name": "Erling Haaland",
+      "nation": "Norway",
+      "rate": 38.9,
+      "goals": 7,
+      "shots": 18,
+      "player_id": 320009
+    }
+  },
+  "confederation_performance": [
+    {
+      "confederation": "CAF",
+      "teams": 10,
+      "advanced_knockout": 8,
+      "avg_goals_per_match": 1.45,
+      "win_rate": 33.3,
+      "best_result": "Quarter-finals (Morocco)"
+    },
+    {
+      "confederation": "CONMEBOL",
+      "teams": 6,
+      "advanced_knockout": 5,
+      "avg_goals_per_match": 1.92,
+      "win_rate": 61.0,
+      "best_result": "Runners-up (Argentina)"
+    },
+    {
+      "confederation": "UEFA",
+      "teams": 16,
+      "advanced_knockout": 13,
+      "avg_goals_per_match": 1.85,
+      "win_rate": 45.0,
+      "best_result": "Winner (Spain)"
+    },
+    {
+      "confederation": "CONCACAF",
+      "teams": 6,
+      "advanced_knockout": 3,
+      "avg_goals_per_match": 1.42,
+      "win_rate": 33.0,
+      "best_result": "Round of 16 (Mexico, USA)"
+    },
+    {
+      "confederation": "AFC",
+      "teams": 9,
+      "advanced_knockout": 2,
+      "avg_goals_per_match": 0.88,
+      "win_rate": 11.1,
+      "best_result": "Round of 32 (Australia, Japan)"
+    },
+    {
+      "confederation": "OFC",
+      "teams": 1,
+      "advanced_knockout": 0,
+      "avg_goals_per_match": 1.33,
+      "win_rate": 0.0,
+      "best_result": "Group Stage (New Zealand)"
+    }
+  ],
+  "scoreline_distribution": [
+    {
+      "score": "1-0",
+      "count": 22,
+      "percentage": 21.2
+    },
+    {
+      "score": "2-1",
+      "count": 18,
+      "percentage": 17.3
+    },
+    {
+      "score": "1-1",
+      "count": 15,
+      "percentage": 14.4
+    },
+    {
+      "score": "2-0",
+      "count": 12,
+      "percentage": 11.5
+    },
+    {
+      "score": "0-0",
+      "count": 8,
+      "percentage": 7.7
+    },
+    {
+      "score": "3-1",
+      "count": 8,
+      "percentage": 7.7
+    },
+    {
+      "score": "3-0",
+      "count": 6,
+      "percentage": 5.8
+    },
+    {
+      "score": "2-2",
+      "count": 5,
+      "percentage": 4.8
+    },
+    {
+      "score": "Other",
+      "count": 10,
+      "percentage": 9.6
+    }
+  ],
+  "round_stats": [
+    {
+      "round": "Group Stage",
+      "matches": 72,
+      "goals": 215,
+      "avg_goals": 2.99,
+      "clean_sheets": 18,
+      "red_cards": 10,
+      "yellow_cards": 230,
+      "avg_attendance": 48000
+    },
+    {
+      "round": "Round of 32",
+      "matches": 16,
+      "goals": 42,
+      "avg_goals": 2.63,
+      "clean_sheets": 4,
+      "red_cards": 2,
+      "yellow_cards": 40,
+      "avg_attendance": 52000
+    },
+    {
+      "round": "Round of 16",
+      "matches": 8,
+      "goals": 22,
+      "avg_goals": 2.75,
+      "clean_sheets": 2,
+      "red_cards": 1,
+      "yellow_cards": 22,
+      "avg_attendance": 58000
+    },
+    {
+      "round": "Quarter-finals",
+      "matches": 4,
+      "goals": 10,
+      "avg_goals": 2.5,
+      "clean_sheets": 1,
+      "red_cards": 0,
+      "yellow_cards": 12,
+      "avg_attendance": 64000
+    },
+    {
+      "round": "Semi-finals",
+      "matches": 2,
+      "goals": 5,
+      "avg_goals": 2.5,
+      "clean_sheets": 1,
+      "red_cards": 0,
+      "yellow_cards": 6,
+      "avg_attendance": 78000
+    },
+    {
+      "round": "Third Place",
+      "matches": 1,
+      "goals": 10,
+      "avg_goals": 10.0,
+      "clean_sheets": 0,
+      "red_cards": 0,
+      "yellow_cards": 3,
+      "avg_attendance": 65000
+    },
+    {
+      "round": "Final",
+      "matches": 1,
+      "goals": 1,
+      "avg_goals": 1.0,
+      "clean_sheets": 1,
+      "red_cards": 1,
+      "yellow_cards": 4,
+      "avg_attendance": 82500
+    }
+  ],
+  "nation_colors": [
+    {
+      "team_name": "Algeria",
+      "team_slug": "algeria",
+      "primary_colour": "#A1796E",
+      "secondary_colour": "#F1700C"
+    },
+    {
+      "team_name": "Argentina",
+      "team_slug": "argentina",
+      "primary_colour": "#BAD6EF",
+      "secondary_colour": "#FFEB80"
+    },
+    {
+      "team_name": "Australia",
+      "team_slug": "australia",
+      "primary_colour": "#557014",
+      "secondary_colour": "#808080"
+    },
+    {
+      "team_name": "Austria",
+      "team_slug": "austria",
+      "primary_colour": "#F6949C",
+      "secondary_colour": "#808080"
+    },
+    {
+      "team_name": "Belgium",
+      "team_slug": "belgium",
+      "primary_colour": "#806A00",
+      "secondary_colour": "#F78420"
+    },
+    {
+      "team_name": "Bosnia-Herzegovina",
+      "team_slug": "bosnia-herzegovina",
+      "primary_colour": "#8091CA",
+      "secondary_colour": "#FFE880"
+    },
+    {
+      "team_name": "Brazil",
+      "team_slug": "brazil",
+      "primary_colour": "#7FBD1D",
+      "secondary_colour": "#006158"
+    },
+    {
+      "team_name": "Canada",
+      "team_slug": "canada",
+      "primary_colour": "#F1635F",
+      "secondary_colour": "#883346"
+    },
+    {
+      "team_name": "Cape Verde Islands",
+      "team_slug": "cape-verde-islands",
+      "primary_colour": "#9A6E94",
+      "secondary_colour": "#9A7E25"
+    },
+    {
+      "team_name": "Colombia",
+      "team_slug": "colombia",
+      "primary_colour": "#995E45",
+      "secondary_colour": "#670813"
+    },
+    {
+      "team_name": "Congo DR",
+      "team_slug": "congo-dr",
+      "primary_colour": "#9A7760",
+      "secondary_colour": "#453D26"
+    },
+    {
+      "team_name": "Croatia",
+      "team_slug": "croatia",
+      "primary_colour": "#B25D87",
+      "secondary_colour": "#0C0C4B"
+    },
+    {
+      "team_name": "Curaçao",
+      "team_slug": "curacao",
+      "primary_colour": "#AAAB7F",
+      "secondary_colour": "#A1796E"
+    },
+    {
+      "team_name": "Czechia",
+      "team_slug": "czechia",
+      "primary_colour": "#88A2BE",
+      "secondary_colour": "#742C4C"
+    },
+    {
+      "team_name": "Ecuador",
+      "team_slug": "ecuador",
+      "primary_colour": "#9A6843",
+      "secondary_colour": "#9A5B62"
+    },
+    {
+      "team_name": "Egypt",
+      "team_slug": "egypt",
+      "primary_colour": "#9A5B62",
+      "secondary_colour": "#806C00"
+    },
+    {
+      "team_name": "England",
+      "team_slug": "england",
+      "primary_colour": "#9A6D99",
+      "secondary_colour": "#001C54"
+    },
+    {
+      "team_name": "France",
+      "team_slug": "france",
+      "primary_colour": "#A5879D",
+      "secondary_colour": "#A55D42"
+    },
+    {
+      "team_name": "Germany",
+      "team_slug": "germany",
+      "primary_colour": "#6E0000",
+      "secondary_colour": "#EE6700"
+    },
+    {
+      "team_name": "Ghana",
+      "team_slug": "ghana",
+      "primary_colour": "#996F29",
+      "secondary_colour": "#003620"
+    },
+    {
+      "team_name": "Haiti",
+      "team_slug": "haiti",
+      "primary_colour": "#46425D",
+      "secondary_colour": "#AACE6B"
+    },
+    {
+      "team_name": "Iran",
+      "team_slug": "iran",
+      "primary_colour": "#A98A6A",
+      "secondary_colour": "#6D0000"
+    },
+    {
+      "team_name": "Iraq",
+      "team_slug": "iraq",
+      "primary_colour": "#9A5B62",
+      "secondary_colour": "#557B17"
+    },
+    {
+      "team_name": "Ivory Coast",
+      "team_slug": "ivory-coast",
+      "primary_colour": "#AAB870",
+      "secondary_colour": "#006F72"
+    },
+    {
+      "team_name": "Japan",
+      "team_slug": "japan",
+      "primary_colour": "#DE8096",
+      "secondary_colour": "#808080"
+    },
+    {
+      "team_name": "Jordan",
+      "team_slug": "jordan",
+      "primary_colour": "#9A5B62",
+      "secondary_colour": "#675334"
+    },
+    {
+      "team_name": "Mexico",
+      "team_slug": "mexico",
+      "primary_colour": "#9A7D79",
+      "secondary_colour": "#DA8D4D"
+    },
+    {
+      "team_name": "Morocco",
+      "team_slug": "morocco",
+      "primary_colour": "#604430",
+      "secondary_colour": "#E09396"
+    },
+    {
+      "team_name": "Netherlands",
+      "team_slug": "netherlands",
+      "primary_colour": "#9A7691",
+      "secondary_colour": "#907046"
+    },
+    {
+      "team_name": "New Zealand",
+      "team_slug": "new-zealand",
+      "primary_colour": "#986587",
+      "secondary_colour": "#433124"
+    },
+    {
+      "team_name": "Norway",
+      "team_slug": "norway",
+      "primary_colour": "#936483",
+      "secondary_colour": "#002871"
+    },
+    {
+      "team_name": "Panama",
+      "team_slug": "panama",
+      "primary_colour": "#9B7AA4",
+      "secondary_colour": "#9B7926"
+    },
+    {
+      "team_name": "Paraguay",
+      "team_slug": "paraguay",
+      "primary_colour": "#9C7697",
+      "secondary_colour": "#557B49"
+    },
+    {
+      "team_name": "Portugal",
+      "team_slug": "portugal",
+      "primary_colour": "#AA6A00",
+      "secondary_colour": "#FFEB80"
+    },
+    {
+      "team_name": "Qatar",
+      "team_slug": "qatar",
+      "primary_colour": "#835C68",
+      "secondary_colour": "#806C00"
+    },
+    {
+      "team_name": "Saudi Arabia",
+      "team_slug": "saudi-arabia",
+      "primary_colour": "#AAC167",
+      "secondary_colour": "#806C00"
+    },
+    {
+      "team_name": "Scotland",
+      "team_slug": "scotland",
+      "primary_colour": "#557492",
+      "secondary_colour": "#003200"
+    },
+    {
+      "team_name": "Senegal",
+      "team_slug": "senegal",
+      "primary_colour": "#A17C29",
+      "secondary_colour": "#720E12"
+    },
+    {
+      "team_name": "South Africa",
+      "team_slug": "south-africa",
+      "primary_colour": "#776C5F",
+      "secondary_colour": "#775B42"
+    },
+    {
+      "team_name": "South Korea",
+      "team_slug": "south-korea",
+      "primary_colour": "#997690",
+      "secondary_colour": "#66171D"
+    },
+    {
+      "team_name": "Spain",
+      "team_slug": "spain",
+      "primary_colour": "#DE9C5E",
+      "secondary_colour": "#AB7D6C"
+    },
+    {
+      "team_name": "Sweden",
+      "team_slug": "sweden",
+      "primary_colour": "#556738",
+      "secondary_colour": "#808080"
+    },
+    {
+      "team_name": "Switzerland",
+      "team_slug": "switzerland",
+      "primary_colour": "#EC8086",
+      "secondary_colour": "#808080"
+    },
+    {
+      "team_name": "Tunisia",
+      "team_slug": "tunisia",
+      "primary_colour": "#A2766C",
+      "secondary_colour": "#809C1A"
+    },
+    {
+      "team_name": "Turkey",
+      "team_slug": "turkey",
+      "primary_colour": "#A1585D",
+      "secondary_colour": "#806C00"
+    },
+    {
+      "team_name": "United States",
+      "team_slug": "united-states",
+      "primary_colour": "#A4748B",
+      "secondary_colour": "#906034"
+    },
+    {
+      "team_name": "Uruguay",
+      "team_slug": "uruguay",
+      "primary_colour": "#AAAF8D",
+      "secondary_colour": "#EA810F"
+    },
+    {
+      "team_name": "Uzbekistan",
+      "team_slug": "uzbekistan",
+      "primary_colour": "#55BBCE",
+      "secondary_colour": "#4D755F"
+    }
+  ]
+}

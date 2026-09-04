@@ -1,0 +1,1540 @@
+{
+  "teams": [
+    {
+      "team_id": "algeria",
+      "team_name": "Algeria",
+      "group": "A",
+      "final_position": 17,
+      "rating": {
+        "attack": 66,
+        "midfield": 67,
+        "defense": 70,
+        "goalkeeping": 68,
+        "overall": 70
+      },
+      "key_players": [
+        {
+          "name": "Amine Ferid Gouiri",
+          "role": "finisher",
+          "influence": 8
+        },
+        {
+          "name": "Ibrahim Maza",
+          "role": "playmaker",
+          "influence": 6
+        },
+        {
+          "name": "Samir Sophian Chergui",
+          "role": "defender",
+          "influence": 5
+        }
+      ],
+      "style": "defensive",
+      "form": "D-L-W-L-L"
+    },
+    {
+      "team_id": "argentina",
+      "team_name": "Argentina",
+      "group": "B",
+      "final_position": 2,
+      "rating": {
+        "attack": 80,
+        "midfield": 82,
+        "defense": 84,
+        "goalkeeping": 83,
+        "overall": 85
+      },
+      "key_players": [
+        {
+          "name": "Julián Álvarez",
+          "role": "finisher",
+          "influence": 8
+        },
+        {
+          "name": "Enzo Fernández",
+          "role": "playmaker",
+          "influence": 10
+        },
+        {
+          "name": "Nicolás Otamendi",
+          "role": "defender",
+          "influence": 6
+        }
+      ],
+      "style": "counter",
+      "form": "W-W-L-W-W"
+    },
+    {
+      "team_id": "australia",
+      "team_name": "Australia",
+      "group": "C",
+      "final_position": 33,
+      "rating": {
+        "attack": 64,
+        "midfield": 70,
+        "defense": 70,
+        "goalkeeping": 68,
+        "overall": 68
+      },
+      "key_players": [
+        {
+          "name": "Awer Mabil",
+          "role": "finisher",
+          "influence": 8
+        },
+        {
+          "name": "Ajdin Hrustic",
+          "role": "playmaker",
+          "influence": 8
+        },
+        {
+          "name": "Alessandro Circati",
+          "role": "defender",
+          "influence": 5
+        }
+      ],
+      "style": "possession",
+      "form": "L-L-W-L-D"
+    },
+    {
+      "team_id": "austria",
+      "team_name": "Austria",
+      "group": "D",
+      "final_position": 17,
+      "rating": {
+        "attack": 72,
+        "midfield": 73,
+        "defense": 72,
+        "goalkeeping": 67,
+        "overall": 72
+      },
+      "key_players": [
+        {
+          "name": "Sasa Kalajdzic",
+          "role": "finisher",
+          "influence": 10
+        },
+        {
+          "name": "Patrick Wimmer",
+          "role": "playmaker",
+          "influence": 6
+        },
+        {
+          "name": "Marco Friedl",
+          "role": "defender",
+          "influence": 5
+        }
+      ],
+      "style": "pressing",
+      "form": "D-L-W-L-L"
+    },
+    {
+      "team_id": "belgium",
+      "team_name": "Belgium",
+      "group": "E",
+      "final_position": 5,
+      "rating": {
+        "attack": 83,
+        "midfield": 77,
+        "defense": 76,
+        "goalkeeping": 74,
+        "overall": 79
+      },
+      "key_players": [
+        {
+          "name": "Dodi Lukebakio",
+          "role": "finisher",
+          "influence": 9
+        },
+        {
+          "name": "Axel Witsel",
+          "role": "playmaker",
+          "influence": 7
+        },
+        {
+          "name": "Arthur Theate",
+          "role": "defender",
+          "influence": 8
+        }
+      ],
+      "style": "counter",
+      "form": "W-L-W-W-L"
+    },
+    {
+      "team_id": "bosnia-herzegovina",
+      "team_name": "Bosnia-Herzegovina",
+      "group": "F",
+      "final_position": 33,
+      "rating": {
+        "attack": 54,
+        "midfield": 56,
+        "defense": 58,
+        "goalkeeping": 55,
+        "overall": 57
+      },
+      "key_players": [
+        {
+          "name": "Haris Tabaković",
+          "role": "finisher",
+          "influence": 9
+        },
+        {
+          "name": "Armin Gigović",
+          "role": "playmaker",
+          "influence": 10
+        },
+        {
+          "name": "Tarik Muharemović",
+          "role": "defender",
+          "influence": 6
+        }
+      ],
+      "style": "defensive",
+      "form": "L-W-L-D-L"
+    },
+    {
+      "team_id": "brazil",
+      "team_name": "Brazil",
+      "group": "G",
+      "final_position": 9,
+      "rating": {
+        "attack": 86,
+        "midfield": 89,
+        "defense": 91,
+        "goalkeeping": 85,
+        "overall": 87
+      },
+      "key_players": [
+        {
+          "name": "Luiz Henrique",
+          "role": "finisher",
+          "influence": 7
+        },
+        {
+          "name": "Casemiro",
+          "role": "playmaker",
+          "influence": 6
+        },
+        {
+          "name": "Léo Pereira",
+          "role": "defender",
+          "influence": 8
+        }
+      ],
+      "style": "possession",
+      "form": "W-L-W-W-L"
+    },
+    {
+      "team_id": "canada",
+      "team_name": "Canada",
+      "group": "H",
+      "final_position": 33,
+      "rating": {
+        "attack": 72,
+        "midfield": 70,
+        "defense": 69,
+        "goalkeeping": 66,
+        "overall": 68
+      },
+      "key_players": [
+        {
+          "name": "Promise David",
+          "role": "finisher",
+          "influence": 10
+        },
+        {
+          "name": "Jonathan Osorio",
+          "role": "playmaker",
+          "influence": 7
+        },
+        {
+          "name": "Derek Cornelius",
+          "role": "defender",
+          "influence": 6
+        }
+      ],
+      "style": "pressing",
+      "form": "L-W-L-D-L"
+    },
+    {
+      "team_id": "cape-verde-islands",
+      "team_name": "Cape Verde Islands",
+      "group": "I",
+      "final_position": 17,
+      "rating": {
+        "attack": 58,
+        "midfield": 55,
+        "defense": 56,
+        "goalkeeping": 55,
+        "overall": 55
+      },
+      "key_players": [
+        {
+          "name": "Willy Semedo",
+          "role": "finisher",
+          "influence": 8
+        },
+        {
+          "name": "Yannick Semedo",
+          "role": "playmaker",
+          "influence": 9
+        },
+        {
+          "name": "Edilson Borges (Diney)",
+          "role": "defender",
+          "influence": 5
+        }
+      ],
+      "style": "counter",
+      "form": "L-W-L-D-L"
+    },
+    {
+      "team_id": "colombia",
+      "team_name": "Colombia",
+      "group": "J",
+      "final_position": 33,
+      "rating": {
+        "attack": 82,
+        "midfield": 76,
+        "defense": 72,
+        "goalkeeping": 77,
+        "overall": 76
+      },
+      "key_players": [
+        {
+          "name": "Luis Javier Suárez",
+          "role": "finisher",
+          "influence": 10
+        },
+        {
+          "name": "Juan Fernando Quintero",
+          "role": "playmaker",
+          "influence": 8
+        },
+        {
+          "name": "Daniel Muñoz",
+          "role": "defender",
+          "influence": 5
+        }
+      ],
+      "style": "counter",
+      "form": "D-L-W-L-L"
+    },
+    {
+      "team_id": "congo-dr",
+      "team_name": "Congo Dr",
+      "group": "K",
+      "final_position": 17,
+      "rating": {
+        "attack": 62,
+        "midfield": 57,
+        "defense": 56,
+        "goalkeeping": 57,
+        "overall": 58
+      },
+      "key_players": [
+        {
+          "name": "Yoane Wissa",
+          "role": "finisher",
+          "influence": 8
+        },
+        {
+          "name": "Noah Junior Sadiki",
+          "role": "playmaker",
+          "influence": 6
+        },
+        {
+          "name": "Joris Kayembe Ditu",
+          "role": "defender",
+          "influence": 6
+        }
+      ],
+      "style": "possession",
+      "form": "D-L-W-L-L"
+    },
+    {
+      "team_id": "croatia",
+      "team_name": "Croatia",
+      "group": "L",
+      "final_position": 9,
+      "rating": {
+        "attack": 81,
+        "midfield": 77,
+        "defense": 75,
+        "goalkeeping": 73,
+        "overall": 76
+      },
+      "key_players": [
+        {
+          "name": "Andrej Kramarić",
+          "role": "finisher",
+          "influence": 8
+        },
+        {
+          "name": "Nikola Moro",
+          "role": "playmaker",
+          "influence": 10
+        },
+        {
+          "name": "Joško Gvardiol",
+          "role": "defender",
+          "influence": 7
+        }
+      ],
+      "style": "possession",
+      "form": "W-L-W-W-L"
+    },
+    {
+      "team_id": "curacao",
+      "team_name": "Curaçao",
+      "group": "M",
+      "final_position": 17,
+      "rating": {
+        "attack": 48,
+        "midfield": 50,
+        "defense": 48,
+        "goalkeeping": 47,
+        "overall": 48
+      },
+      "key_players": [
+        {
+          "name": "Jurgen Locadia",
+          "role": "finisher",
+          "influence": 8
+        },
+        {
+          "name": "Tyrese Noslin",
+          "role": "playmaker",
+          "influence": 6
+        },
+        {
+          "name": "Jurien Gaari",
+          "role": "defender",
+          "influence": 8
+        }
+      ],
+      "style": "counter",
+      "form": "L-W-L-D-L"
+    },
+    {
+      "team_id": "czechia",
+      "team_name": "Czechia",
+      "group": "N",
+      "final_position": 33,
+      "rating": {
+        "attack": 68,
+        "midfield": 63,
+        "defense": 67,
+        "goalkeeping": 60,
+        "overall": 63
+      },
+      "key_players": [
+        {
+          "name": "Jan Kuchta",
+          "role": "finisher",
+          "influence": 10
+        },
+        {
+          "name": "Lukáš Provod",
+          "role": "playmaker",
+          "influence": 10
+        },
+        {
+          "name": "Vladimír Coufal",
+          "role": "defender",
+          "influence": 7
+        }
+      ],
+      "style": "pressing",
+      "form": "L-L-W-L-D"
+    },
+    {
+      "team_id": "ecuador",
+      "team_name": "Ecuador",
+      "group": "O",
+      "final_position": 33,
+      "rating": {
+        "attack": 75,
+        "midfield": 72,
+        "defense": 69,
+        "goalkeeping": 70,
+        "overall": 72
+      },
+      "key_players": [
+        {
+          "name": "Kevin Rodríguez",
+          "role": "finisher",
+          "influence": 7
+        },
+        {
+          "name": "Pedro Vite",
+          "role": "playmaker",
+          "influence": 6
+        },
+        {
+          "name": "Pervis Estupiñán",
+          "role": "defender",
+          "influence": 6
+        }
+      ],
+      "style": "possession",
+      "form": "L-W-L-D-L"
+    },
+    {
+      "team_id": "egypt",
+      "team_name": "Egypt",
+      "group": "P",
+      "final_position": 17,
+      "rating": {
+        "attack": 75,
+        "midfield": 67,
+        "defense": 69,
+        "goalkeeping": 66,
+        "overall": 70
+      },
+      "key_players": [
+        {
+          "name": "Hamza Abdelkarim",
+          "role": "finisher",
+          "influence": 9
+        },
+        {
+          "name": "Emam Ashour",
+          "role": "playmaker",
+          "influence": 10
+        },
+        {
+          "name": "Ramy Rabia",
+          "role": "defender",
+          "influence": 7
+        }
+      ],
+      "style": "defensive",
+      "form": "D-L-W-L-L"
+    },
+    {
+      "team_id": "england",
+      "team_name": "England",
+      "group": "Q",
+      "final_position": 3,
+      "rating": {
+        "attack": 86,
+        "midfield": 81,
+        "defense": 86,
+        "goalkeeping": 81,
+        "overall": 83
+      },
+      "key_players": [
+        {
+          "name": "Ivan Toney",
+          "role": "finisher",
+          "influence": 10
+        },
+        {
+          "name": "Eberechi Eze",
+          "role": "playmaker",
+          "influence": 9
+        },
+        {
+          "name": "Marc Guéhi",
+          "role": "defender",
+          "influence": 5
+        }
+      ],
+      "style": "pressing",
+      "form": "W-W-W-L-W"
+    },
+    {
+      "team_id": "france",
+      "team_name": "France",
+      "group": "R",
+      "final_position": 4,
+      "rating": {
+        "attack": 86,
+        "midfield": 85,
+        "defense": 88,
+        "goalkeeping": 80,
+        "overall": 85
+      },
+      "key_players": [
+        {
+          "name": "Marcus Thuram",
+          "role": "finisher",
+          "influence": 7
+        },
+        {
+          "name": "Adrien Rabiot",
+          "role": "playmaker",
+          "influence": 8
+        },
+        {
+          "name": "Lucas Digne",
+          "role": "defender",
+          "influence": 6
+        }
+      ],
+      "style": "counter",
+      "form": "W-W-W-L-W"
+    },
+    {
+      "team_id": "germany",
+      "team_name": "Germany",
+      "group": "S",
+      "final_position": 9,
+      "rating": {
+        "attack": 85,
+        "midfield": 81,
+        "defense": 85,
+        "goalkeeping": 80,
+        "overall": 83
+      },
+      "key_players": [
+        {
+          "name": "Nick Woltemade",
+          "role": "finisher",
+          "influence": 10
+        },
+        {
+          "name": "Pascal Groß",
+          "role": "playmaker",
+          "influence": 6
+        },
+        {
+          "name": "Malick Thiaw",
+          "role": "defender",
+          "influence": 5
+        }
+      ],
+      "style": "pressing",
+      "form": "W-W-L-W-L"
+    },
+    {
+      "team_id": "ghana",
+      "team_name": "Ghana",
+      "group": "T",
+      "final_position": 33,
+      "rating": {
+        "attack": 55,
+        "midfield": 55,
+        "defense": 59,
+        "goalkeeping": 59,
+        "overall": 57
+      },
+      "key_players": [
+        {
+          "name": "Christopher Bonsu Baah",
+          "role": "finisher",
+          "influence": 8
+        },
+        {
+          "name": "Kamaldeen Sulemana",
+          "role": "playmaker",
+          "influence": 9
+        },
+        {
+          "name": "Alidu Seidu",
+          "role": "defender",
+          "influence": 6
+        }
+      ],
+      "style": "possession",
+      "form": "L-L-W-L-D"
+    },
+    {
+      "team_id": "haiti",
+      "team_name": "Haiti",
+      "group": "U",
+      "final_position": 33,
+      "rating": {
+        "attack": 46,
+        "midfield": 49,
+        "defense": 49,
+        "goalkeeping": 46,
+        "overall": 47
+      },
+      "key_players": [
+        {
+          "name": "Frantzdy Pierrot",
+          "role": "finisher",
+          "influence": 10
+        },
+        {
+          "name": "Carl-Fred Sainthe",
+          "role": "playmaker",
+          "influence": 7
+        },
+        {
+          "name": "Jean-Kévin Duverne",
+          "role": "defender",
+          "influence": 6
+        }
+      ],
+      "style": "possession",
+      "form": "L-W-L-D-L"
+    },
+    {
+      "team_id": "iran",
+      "team_name": "Iran",
+      "group": "V",
+      "final_position": 33,
+      "rating": {
+        "attack": 63,
+        "midfield": 65,
+        "defense": 71,
+        "goalkeeping": 71,
+        "overall": 68
+      },
+      "key_players": [
+        {
+          "name": "Shahriyar Moghanlou",
+          "role": "finisher",
+          "influence": 8
+        },
+        {
+          "name": "Saeid Ezatolahi",
+          "role": "playmaker",
+          "influence": 10
+        },
+        {
+          "name": "Ehsan Hajsafi",
+          "role": "defender",
+          "influence": 6
+        }
+      ],
+      "style": "possession",
+      "form": "L-W-L-D-L"
+    },
+    {
+      "team_id": "iraq",
+      "team_name": "Iraq",
+      "group": "W",
+      "final_position": 33,
+      "rating": {
+        "attack": 54,
+        "midfield": 50,
+        "defense": 52,
+        "goalkeeping": 56,
+        "overall": 53
+      },
+      "key_players": [
+        {
+          "name": "Ali Jassim",
+          "role": "finisher",
+          "influence": 7
+        },
+        {
+          "name": "Aimar Sher",
+          "role": "playmaker",
+          "influence": 10
+        },
+        {
+          "name": "Ahmed Maknazi",
+          "role": "defender",
+          "influence": 7
+        }
+      ],
+      "style": "counter",
+      "form": "L-L-W-L-D"
+    },
+    {
+      "team_id": "ivory-coast",
+      "team_name": "Ivory Coast",
+      "group": "X",
+      "final_position": 33,
+      "rating": {
+        "attack": 68,
+        "midfield": 69,
+        "defense": 72,
+        "goalkeeping": 67,
+        "overall": 70
+      },
+      "key_players": [
+        {
+          "name": "Elye Wahi",
+          "role": "finisher",
+          "influence": 10
+        },
+        {
+          "name": "Christ Inao Oulai",
+          "role": "playmaker",
+          "influence": 6
+        },
+        {
+          "name": "Emmanuel Agbadou",
+          "role": "defender",
+          "influence": 8
+        }
+      ],
+      "style": "possession",
+      "form": "D-L-W-L-L"
+    },
+    {
+      "team_id": "japan",
+      "team_name": "Japan",
+      "group": "A",
+      "final_position": 33,
+      "rating": {
+        "attack": 78,
+        "midfield": 71,
+        "defense": 79,
+        "goalkeeping": 73,
+        "overall": 74
+      },
+      "key_players": [
+        {
+          "name": "Keisuke Goto",
+          "role": "finisher",
+          "influence": 9
+        },
+        {
+          "name": "Takefusa Kubo",
+          "role": "playmaker",
+          "influence": 7
+        },
+        {
+          "name": "Ayumu Seko",
+          "role": "defender",
+          "influence": 7
+        }
+      ],
+      "style": "possession",
+      "form": "L-W-L-D-L"
+    },
+    {
+      "team_id": "jordan",
+      "team_name": "Jordan",
+      "group": "B",
+      "final_position": 17,
+      "rating": {
+        "attack": 50,
+        "midfield": 49,
+        "defense": 48,
+        "goalkeeping": 50,
+        "overall": 48
+      },
+      "key_players": [
+        {
+          "name": "Ali Ahmad Ali Azaizeh",
+          "role": "finisher",
+          "influence": 7
+        },
+        {
+          "name": "Nizar Mahmoud Ahmed Al-Rashdan",
+          "role": "playmaker",
+          "influence": 10
+        },
+        {
+          "name": "Mohammad Majed Jamil Abualnadi",
+          "role": "defender",
+          "influence": 5
+        }
+      ],
+      "style": "pressing",
+      "form": "L-W-L-D-L"
+    },
+    {
+      "team_id": "mexico",
+      "team_name": "Mexico",
+      "group": "C",
+      "final_position": 33,
+      "rating": {
+        "attack": 70,
+        "midfield": 78,
+        "defense": 80,
+        "goalkeeping": 71,
+        "overall": 75
+      },
+      "key_players": [
+        {
+          "name": "Santiago Giménez",
+          "role": "finisher",
+          "influence": 9
+        },
+        {
+          "name": "Brian Gutiérrez",
+          "role": "playmaker",
+          "influence": 7
+        },
+        {
+          "name": "Jesús Gallardo",
+          "role": "defender",
+          "influence": 7
+        }
+      ],
+      "style": "pressing",
+      "form": "L-W-L-D-L"
+    },
+    {
+      "team_id": "morocco",
+      "team_name": "Morocco",
+      "group": "D",
+      "final_position": 5,
+      "rating": {
+        "attack": 78,
+        "midfield": 82,
+        "defense": 75,
+        "goalkeeping": 75,
+        "overall": 79
+      },
+      "key_players": [
+        {
+          "name": "Ayoub El Kaabi",
+          "role": "finisher",
+          "influence": 10
+        },
+        {
+          "name": "Neil El Aynaoui",
+          "role": "playmaker",
+          "influence": 8
+        },
+        {
+          "name": "Achraf Hakimi",
+          "role": "defender",
+          "influence": 5
+        }
+      ],
+      "style": "defensive",
+      "form": "W-L-W-W-L"
+    },
+    {
+      "team_id": "netherlands",
+      "team_name": "Netherlands",
+      "group": "E",
+      "final_position": 33,
+      "rating": {
+        "attack": 75,
+        "midfield": 82,
+        "defense": 83,
+        "goalkeeping": 83,
+        "overall": 79
+      },
+      "key_players": [
+        {
+          "name": "Donyell Malen",
+          "role": "finisher",
+          "influence": 10
+        },
+        {
+          "name": "Marten de Roon",
+          "role": "playmaker",
+          "influence": 6
+        },
+        {
+          "name": "Virgil van Dijk",
+          "role": "defender",
+          "influence": 6
+        }
+      ],
+      "style": "possession",
+      "form": "D-L-W-L-L"
+    },
+    {
+      "team_id": "new-zealand",
+      "team_name": "New Zealand",
+      "group": "F",
+      "final_position": 33,
+      "rating": {
+        "attack": 52,
+        "midfield": 50,
+        "defense": 48,
+        "goalkeeping": 50,
+        "overall": 49
+      },
+      "key_players": [
+        {
+          "name": "Elijah Henry Just",
+          "role": "finisher",
+          "influence": 7
+        },
+        {
+          "name": "Alex Rufer",
+          "role": "playmaker",
+          "influence": 8
+        },
+        {
+          "name": "Timothy John Payne",
+          "role": "defender",
+          "influence": 7
+        }
+      ],
+      "style": "counter",
+      "form": "L-W-L-D-L"
+    },
+    {
+      "team_id": "norway",
+      "team_name": "Norway",
+      "group": "G",
+      "final_position": 5,
+      "rating": {
+        "attack": 75,
+        "midfield": 78,
+        "defense": 79,
+        "goalkeeping": 76,
+        "overall": 75
+      },
+      "key_players": [
+        {
+          "name": "Andreas Schjelderup",
+          "role": "finisher",
+          "influence": 8
+        },
+        {
+          "name": "Patrick Berg",
+          "role": "playmaker",
+          "influence": 7
+        },
+        {
+          "name": "David Møller Wolfe",
+          "role": "defender",
+          "influence": 8
+        }
+      ],
+      "style": "counter",
+      "form": "W-W-L-W-L"
+    },
+    {
+      "team_id": "panama",
+      "team_name": "Panama",
+      "group": "H",
+      "final_position": 33,
+      "rating": {
+        "attack": 62,
+        "midfield": 64,
+        "defense": 60,
+        "goalkeeping": 60,
+        "overall": 61
+      },
+      "key_players": [
+        {
+          "name": "Ismael Díaz",
+          "role": "finisher",
+          "influence": 7
+        },
+        {
+          "name": "Yoel Bárcenas",
+          "role": "playmaker",
+          "influence": 6
+        },
+        {
+          "name": "Andrés José Andrade",
+          "role": "defender",
+          "influence": 6
+        }
+      ],
+      "style": "defensive",
+      "form": "L-W-L-D-L"
+    },
+    {
+      "team_id": "paraguay",
+      "team_name": "Paraguay",
+      "group": "I",
+      "final_position": 17,
+      "rating": {
+        "attack": 66,
+        "midfield": 70,
+        "defense": 66,
+        "goalkeeping": 65,
+        "overall": 67
+      },
+      "key_players": [
+        {
+          "name": "Ramón Sosa Acosta",
+          "role": "finisher",
+          "influence": 8
+        },
+        {
+          "name": "Damián Josué Bobadilla Benítez",
+          "role": "playmaker",
+          "influence": 8
+        },
+        {
+          "name": "Ignacio \"Júnior\" Alonso Mujica",
+          "role": "defender",
+          "influence": 5
+        }
+      ],
+      "style": "pressing",
+      "form": "L-L-W-L-D"
+    },
+    {
+      "team_id": "portugal",
+      "team_name": "Portugal",
+      "group": "J",
+      "final_position": 9,
+      "rating": {
+        "attack": 81,
+        "midfield": 82,
+        "defense": 84,
+        "goalkeeping": 80,
+        "overall": 80
+      },
+      "key_players": [
+        {
+          "name": "Cristiano Ronaldo",
+          "role": "finisher",
+          "influence": 7
+        },
+        {
+          "name": "Bernardo Silva",
+          "role": "playmaker",
+          "influence": 7
+        },
+        {
+          "name": "Renato Veiga",
+          "role": "defender",
+          "influence": 5
+        }
+      ],
+      "style": "counter",
+      "form": "W-W-L-W-L"
+    },
+    {
+      "team_id": "qatar",
+      "team_name": "Qatar",
+      "group": "K",
+      "final_position": 33,
+      "rating": {
+        "attack": 55,
+        "midfield": 55,
+        "defense": 58,
+        "goalkeeping": 52,
+        "overall": 55
+      },
+      "key_players": [
+        {
+          "name": "Ahmed Alaa",
+          "role": "finisher",
+          "influence": 8
+        },
+        {
+          "name": "Mohammed Mannai",
+          "role": "playmaker",
+          "influence": 6
+        },
+        {
+          "name": "Boualem Khoukhi",
+          "role": "defender",
+          "influence": 5
+        }
+      ],
+      "style": "counter",
+      "form": "D-L-W-L-L"
+    },
+    {
+      "team_id": "saudi-arabia",
+      "team_name": "Saudi Arabia",
+      "group": "L",
+      "final_position": 33,
+      "rating": {
+        "attack": 57,
+        "midfield": 53,
+        "defense": 57,
+        "goalkeeping": 59,
+        "overall": 56
+      },
+      "key_players": [
+        {
+          "name": "Firas Tariq Nasser Al-Buraikan",
+          "role": "finisher",
+          "influence": 7
+        },
+        {
+          "name": "Musab Fahd Al-Juwayr",
+          "role": "playmaker",
+          "influence": 8
+        },
+        {
+          "name": "Moteb Saad Al-Harbi",
+          "role": "defender",
+          "influence": 7
+        }
+      ],
+      "style": "defensive",
+      "form": "D-L-W-L-L"
+    },
+    {
+      "team_id": "scotland",
+      "team_name": "Scotland",
+      "group": "M",
+      "final_position": 33,
+      "rating": {
+        "attack": 65,
+        "midfield": 66,
+        "defense": 64,
+        "goalkeeping": 67,
+        "overall": 64
+      },
+      "key_players": [
+        {
+          "name": "Ché Adams",
+          "role": "finisher",
+          "influence": 8
+        },
+        {
+          "name": "Kenny McLean",
+          "role": "playmaker",
+          "influence": 9
+        },
+        {
+          "name": "Grant Hanley",
+          "role": "defender",
+          "influence": 7
+        }
+      ],
+      "style": "possession",
+      "form": "L-L-W-L-D"
+    },
+    {
+      "team_id": "senegal",
+      "team_name": "Senegal",
+      "group": "N",
+      "final_position": 33,
+      "rating": {
+        "attack": 74,
+        "midfield": 73,
+        "defense": 77,
+        "goalkeeping": 80,
+        "overall": 75
+      },
+      "key_players": [
+        {
+          "name": "Ibrahim Mbaye",
+          "role": "finisher",
+          "influence": 10
+        },
+        {
+          "name": "Habib Diarra",
+          "role": "playmaker",
+          "influence": 9
+        },
+        {
+          "name": "Abdoulaye Seck",
+          "role": "defender",
+          "influence": 8
+        }
+      ],
+      "style": "pressing",
+      "form": "D-L-W-L-L"
+    },
+    {
+      "team_id": "south-africa",
+      "team_name": "South Africa",
+      "group": "O",
+      "final_position": 33,
+      "rating": {
+        "attack": 57,
+        "midfield": 59,
+        "defense": 59,
+        "goalkeeping": 54,
+        "overall": 58
+      },
+      "key_players": [
+        {
+          "name": "Relebohile Mofokeng",
+          "role": "finisher",
+          "influence": 9
+        },
+        {
+          "name": "Thalente Wandile Mbatha",
+          "role": "playmaker",
+          "influence": 7
+        },
+        {
+          "name": "Aubrey Maphosa Modiba",
+          "role": "defender",
+          "influence": 5
+        }
+      ],
+      "style": "counter",
+      "form": "L-W-L-D-L"
+    },
+    {
+      "team_id": "south-korea",
+      "team_name": "South Korea",
+      "group": "P",
+      "final_position": 33,
+      "rating": {
+        "attack": 72,
+        "midfield": 71,
+        "defense": 65,
+        "goalkeeping": 70,
+        "overall": 68
+      },
+      "key_players": [
+        {
+          "name": "Oh Hyeon-gyu",
+          "role": "finisher",
+          "influence": 8
+        },
+        {
+          "name": "Jens Castrop",
+          "role": "playmaker",
+          "influence": 9
+        },
+        {
+          "name": "Kim Moon-hwan",
+          "role": "defender",
+          "influence": 6
+        }
+      ],
+      "style": "possession",
+      "form": "L-W-L-D-L"
+    },
+    {
+      "team_id": "spain",
+      "team_name": "Spain",
+      "group": "Q",
+      "final_position": 1,
+      "rating": {
+        "attack": 86,
+        "midfield": 83,
+        "defense": 83,
+        "goalkeeping": 88,
+        "overall": 85
+      },
+      "key_players": [
+        {
+          "name": "Lamine Yamal",
+          "role": "finisher",
+          "influence": 7
+        },
+        {
+          "name": "Dani Olmo",
+          "role": "playmaker",
+          "influence": 6
+        },
+        {
+          "name": "Marc Cucurella",
+          "role": "defender",
+          "influence": 6
+        }
+      ],
+      "style": "possession",
+      "form": "W-W-W-W-W"
+    },
+    {
+      "team_id": "sweden",
+      "team_name": "Sweden",
+      "group": "R",
+      "final_position": 33,
+      "rating": {
+        "attack": 70,
+        "midfield": 69,
+        "defense": 72,
+        "goalkeeping": 69,
+        "overall": 68
+      },
+      "key_players": [
+        {
+          "name": "Alexander Bernhardsson",
+          "role": "finisher",
+          "influence": 10
+        },
+        {
+          "name": "Jesper Karlström",
+          "role": "playmaker",
+          "influence": 9
+        },
+        {
+          "name": "Carl Starfelt",
+          "role": "defender",
+          "influence": 7
+        }
+      ],
+      "style": "pressing",
+      "form": "L-W-L-D-L"
+    },
+    {
+      "team_id": "switzerland",
+      "team_name": "Switzerland",
+      "group": "S",
+      "final_position": 5,
+      "rating": {
+        "attack": 79,
+        "midfield": 73,
+        "defense": 75,
+        "goalkeeping": 77,
+        "overall": 75
+      },
+      "key_players": [
+        {
+          "name": "Dan Ndoye",
+          "role": "finisher",
+          "influence": 9
+        },
+        {
+          "name": "Ardon Jashari",
+          "role": "playmaker",
+          "influence": 8
+        },
+        {
+          "name": "Eray Cömert",
+          "role": "defender",
+          "influence": 7
+        }
+      ],
+      "style": "defensive",
+      "form": "L-W-W-L-W"
+    },
+    {
+      "team_id": "tunisia",
+      "team_name": "Tunisia",
+      "group": "T",
+      "final_position": 33,
+      "rating": {
+        "attack": 55,
+        "midfield": 56,
+        "defense": 60,
+        "goalkeeping": 55,
+        "overall": 58
+      },
+      "key_players": [
+        {
+          "name": "Hazem Mastouri",
+          "role": "finisher",
+          "influence": 8
+        },
+        {
+          "name": "Ellyes Skhiri",
+          "role": "playmaker",
+          "influence": 9
+        },
+        {
+          "name": "Moutaz Neffati",
+          "role": "defender",
+          "influence": 7
+        }
+      ],
+      "style": "defensive",
+      "form": "D-L-W-L-L"
+    },
+    {
+      "team_id": "turkey",
+      "team_name": "Turkey",
+      "group": "U",
+      "final_position": 33,
+      "rating": {
+        "attack": 67,
+        "midfield": 70,
+        "defense": 74,
+        "goalkeeping": 73,
+        "overall": 72
+      },
+      "key_players": [
+        {
+          "name": "Kerem Aktürkoğlu",
+          "role": "finisher",
+          "influence": 10
+        },
+        {
+          "name": "İsmail Yüksek",
+          "role": "playmaker",
+          "influence": 6
+        },
+        {
+          "name": "Ozan Kabak",
+          "role": "defender",
+          "influence": 7
+        }
+      ],
+      "style": "pressing",
+      "form": "L-L-W-L-D"
+    },
+    {
+      "team_id": "united-states",
+      "team_name": "United States",
+      "group": "V",
+      "final_position": 33,
+      "rating": {
+        "attack": 77,
+        "midfield": 73,
+        "defense": 75,
+        "goalkeeping": 76,
+        "overall": 75
+      },
+      "key_players": [
+        {
+          "name": "Haji Wright",
+          "role": "finisher",
+          "influence": 7
+        },
+        {
+          "name": "Sebastian Berhalter",
+          "role": "playmaker",
+          "influence": 8
+        },
+        {
+          "name": "Alex Freeman",
+          "role": "defender",
+          "influence": 6
+        }
+      ],
+      "style": "pressing",
+      "form": "L-L-W-L-D"
+    },
+    {
+      "team_id": "uruguay",
+      "team_name": "Uruguay",
+      "group": "W",
+      "final_position": 33,
+      "rating": {
+        "attack": 77,
+        "midfield": 77,
+        "defense": 70,
+        "goalkeeping": 70,
+        "overall": 76
+      },
+      "key_players": [
+        {
+          "name": "Federico Viñas",
+          "role": "finisher",
+          "influence": 8
+        },
+        {
+          "name": "Emiliano Martínez",
+          "role": "playmaker",
+          "influence": 7
+        },
+        {
+          "name": "José María Giménez",
+          "role": "defender",
+          "influence": 7
+        }
+      ],
+      "style": "counter",
+      "form": "L-L-W-L-D"
+    },
+    {
+      "team_id": "uzbekistan",
+      "team_name": "Uzbekistan",
+      "group": "X",
+      "final_position": 33,
+      "rating": {
+        "attack": 59,
+        "midfield": 56,
+        "defense": 58,
+        "goalkeeping": 58,
+        "overall": 57
+      },
+      "key_players": [
+        {
+          "name": "Igor Sergeev",
+          "role": "finisher",
+          "influence": 10
+        },
+        {
+          "name": "Jamshid Iskanderov",
+          "role": "playmaker",
+          "influence": 6
+        },
+        {
+          "name": "Abdulla Abdullaev",
+          "role": "defender",
+          "influence": 5
+        }
+      ],
+      "style": "possession",
+      "form": "D-L-W-L-L"
+    }
+  ]
+}

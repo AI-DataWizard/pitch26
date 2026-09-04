@@ -1,0 +1,843 @@
+/* ============================================================
+   FANZONE-ACHIEVEMENTS.CSS - Trophy Room
+   5-tier system: Bronze → Silver → Gold → Legendary → Platinum
+   ============================================================ */
+
+/* --- OVERVIEW SECTION --- */
+.fz-ach-overview {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--ink-line, rgba(233, 238, 255, 0.1));
+  border-radius: var(--radius-lg, 16px);
+  padding: var(--space-lg, 24px);
+  margin-bottom: var(--space-lg, 24px);
+}
+
+.fz-ach-overview-progress {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xl, 32px);
+  margin-bottom: var(--space-lg, 24px);
+}
+
+.fz-ach-progress-ring-wrap {
+  position: relative;
+  width: 120px;
+  height: 120px;
+  flex-shrink: 0;
+}
+
+.fz-ach-progress-ring {
+  width: 100%;
+  height: 100%;
+}
+
+.fz-ach-ring-fg {
+  transition: stroke-dashoffset 1s ease-out;
+}
+
+.fz-ach-ring-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: var(--font-mono, "Space Mono", monospace);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--page-accent, #f2b705);
+}
+
+.fz-ach-overview-stats {
+  display: flex;
+  gap: var(--space-lg, 24px);
+  flex-wrap: wrap;
+}
+
+.fz-ach-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.fz-ach-stat-val {
+  font-family: var(--font-mono, "Space Mono", monospace);
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--ink-text, #eef1fb);
+  line-height: 1;
+}
+
+.fz-ach-stat-lbl {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted, #9aa3c4);
+}
+
+/* Tier breakdown chips */
+.fz-ach-tier-breakdown {
+  display: flex;
+  gap: var(--space-sm, 8px);
+  flex-wrap: wrap;
+  padding-top: var(--space-md, 16px);
+  border-top: 1px solid var(--ink-line, rgba(233, 238, 255, 0.1));
+}
+
+.fz-ach-tier-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: var(--radius-full, 999px);
+  font-size: 12px;
+  font-weight: 600;
+  font-family: var(--font-body, "Space Grotesk", sans-serif);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  color: var(--ink-muted, #9aa3c4);
+}
+
+.fz-ach-tier-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.fz-ach-tier-chip.tier-bronze .fz-ach-tier-dot {
+  background: #cd7f32;
+}
+.fz-ach-tier-chip.tier-silver .fz-ach-tier-dot {
+  background: #c0c0c0;
+}
+.fz-ach-tier-chip.tier-gold .fz-ach-tier-dot {
+  background: #ffd700;
+}
+.fz-ach-tier-chip.tier-legendary .fz-ach-tier-dot {
+  background: #ff4500;
+  box-shadow: 0 0 6px rgba(255, 69, 0, 0.6);
+}
+.fz-ach-tier-chip.tier-platinum .fz-ach-tier-dot {
+  background: linear-gradient(135deg, #e5e4e2, #ffffff, #a8a8a8);
+  box-shadow: 0 0 8px rgba(229, 228, 226, 0.7);
+}
+
+/* --- FILTER BAR (dark panel) --- */
+.fz-ach-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md, 16px);
+  margin-bottom: var(--space-lg, 24px);
+  background: rgba(11, 15, 30, 0.7);
+  border: 1px solid var(--ink-line, rgba(233, 238, 255, 0.1));
+  border-radius: var(--radius-md, 12px);
+  padding: var(--space-md, 16px);
+}
+
+.fz-ach-filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.fz-ach-filter-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted, #9aa3c4);
+  font-weight: 700;
+}
+
+.fz-ach-filter-chips {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.fz-ach-chip {
+  padding: 6px 14px;
+  border-radius: var(--radius-full, 999px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--ink-muted, #9aa3c4);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  min-height: 36px;
+  display: inline-flex;
+  align-items: center;
+  touch-action: manipulation;
+}
+
+.fz-ach-chip:hover {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.15);
+  color: var(--ink-text, #eef1fb);
+}
+
+.fz-ach-chip.selected {
+  background: var(--page-accent-soft, rgba(242, 183, 5, 0.15));
+  border-color: var(--page-accent, #f2b705);
+  color: var(--page-accent, #f2b705);
+  box-shadow: 0 0 8px rgba(242, 183, 5, 0.2);
+}
+
+/* --- SELECT DROPDOWN: dark background fix ---
+   The <select> element and its <option> children inherit
+   browser default white backgrounds on many browsers/OSes,
+   making the text unreadable against the dark page.
+   We force a dark background on both the select control
+   AND the dropdown options themselves.
+*/
+.fz-ach-filter-select {
+  padding: 8px 12px;
+  border-radius: var(--radius-sm, 8px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(11, 15, 30, 0.9);
+  color: var(--ink-text, #eef1fb);
+  font-size: 13px;
+  font-family: var(--font-body, sans-serif);
+  cursor: pointer;
+  min-height: 36px;
+  outline: none;
+  transition: border-color 0.2s;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%239aa3c4' stroke-width='2'%3e%3cpath d='M6 9l6 6 6-6'/%3e%3c/svg%3e");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  padding-right: 32px;
+}
+
+.fz-ach-filter-select:hover {
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.fz-ach-filter-select:focus-visible {
+  border-color: var(--page-accent, #f2b705);
+  box-shadow: 0 0 0 2px rgba(242, 183, 5, 0.15);
+}
+
+/* Force dark background on dropdown options */
+.fz-ach-filter-select option {
+  background: #0b0f1e;
+  color: #eef1fb;
+  padding: 8px 12px;
+}
+
+/* --- BADGE GRID --- */
+.fz-ach-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: var(--space-md, 16px);
+}
+
+/* --- BADGE CARD: BASE --- */
+.fz-ach-badge {
+  position: relative;
+  background: rgba(255, 255, 255, 0.03);
+  border: 2px solid rgba(255, 255, 255, 0.06);
+  border-radius: var(--radius-md, 12px);
+  padding: var(--space-md, 16px);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: all 0.25s;
+  overflow: hidden;
+}
+
+.fz-ach-badge:hover {
+  background: rgba(255, 255, 255, 0.06);
+  transform: translateY(-3px);
+}
+
+.fz-ach-badge:focus-visible {
+  outline: 2px solid var(--page-accent, #f2b705);
+  outline-offset: 2px;
+}
+
+/* --- UNLOCKED STATES ---
+   Full color + tier-colored border + glow.
+*/
+.fz-ach-badge.unlocked {
+  opacity: 1;
+  filter: none;
+}
+
+.fz-ach-badge.tier-bronze.unlocked {
+  border-color: #cd7f32;
+  box-shadow: 0 0 14px rgba(205, 127, 50, 0.25);
+  background: rgba(205, 127, 50, 0.06);
+}
+.fz-ach-badge.tier-silver.unlocked {
+  border-color: #c0c0c0;
+  box-shadow: 0 0 14px rgba(192, 192, 192, 0.25);
+  background: rgba(192, 192, 192, 0.06);
+}
+.fz-ach-badge.tier-gold.unlocked {
+  border-color: #ffd700;
+  box-shadow: 0 0 18px rgba(255, 215, 0, 0.35);
+  background: rgba(255, 215, 0, 0.06);
+}
+.fz-ach-badge.tier-legendary.unlocked {
+  border-color: #ff4500;
+  box-shadow: 0 0 22px rgba(255, 69, 0, 0.4);
+  background: rgba(255, 69, 0, 0.08);
+  animation: ach-legendary-glow 2.5s ease-in-out infinite;
+}
+
+@keyframes ach-legendary-glow {
+  0%,
+  100% {
+    box-shadow: 0 0 22px rgba(255, 69, 0, 0.3);
+  }
+  50% {
+    box-shadow:
+      0 0 32px rgba(255, 69, 0, 0.6),
+      0 0 50px rgba(255, 69, 0, 0.2);
+  }
+}
+
+.fz-ach-badge.tier-legendary.unlocked::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 69, 0, 0.08),
+    rgba(255, 215, 0, 0.08),
+    rgba(168, 85, 247, 0.08),
+    rgba(76, 201, 240, 0.08)
+  );
+  background-size: 200% 200%;
+  animation: ach-holographic 4s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* --- PLATINUM UNLOCKED: the ultimate tier ---
+   More dramatic than legendary. Multi-color shimmer border,
+   bright glow, and a subtle confetti-like particle overlay.
+   This is the "lifted the World Cup trophy" visual.
+*/
+.fz-ach-badge.tier-platinum.unlocked {
+  border-color: transparent;
+  background:
+    linear-gradient(rgba(11, 15, 30, 0.9), rgba(11, 15, 30, 0.9)) padding-box,
+    linear-gradient(135deg, #ffd700, #e5e4e2, #00d4ff, #ff4500, #ffd700)
+      border-box;
+  border: 3px solid transparent;
+  box-shadow:
+    0 0 24px rgba(229, 228, 226, 0.5),
+    0 0 48px rgba(255, 215, 0, 0.3),
+    inset 0 0 16px rgba(229, 228, 226, 0.05);
+  animation: ach-platinum-shimmer 3s ease-in-out infinite;
+}
+
+@keyframes ach-platinum-shimmer {
+  0%,
+  100% {
+    box-shadow:
+      0 0 24px rgba(229, 228, 226, 0.4),
+      0 0 48px rgba(255, 215, 0, 0.2),
+      inset 0 0 16px rgba(229, 228, 226, 0.05);
+  }
+  50% {
+    box-shadow:
+      0 0 36px rgba(229, 228, 226, 0.7),
+      0 0 72px rgba(255, 215, 0, 0.4),
+      0 0 100px rgba(0, 212, 255, 0.15),
+      inset 0 0 24px rgba(229, 228, 226, 0.08);
+  }
+}
+
+.fz-ach-badge.tier-platinum.unlocked::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 215, 0, 0.06) 0%,
+    rgba(229, 228, 226, 0.04) 25%,
+    rgba(0, 212, 255, 0.06) 50%,
+    rgba(255, 69, 0, 0.04) 75%,
+    rgba(255, 215, 0, 0.06) 100%
+  );
+  background-size: 300% 300%;
+  animation: ach-holographic 3s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.fz-ach-badge.tier-platinum.unlocked::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #ffd700,
+    #e5e4e2,
+    #00d4ff,
+    transparent
+  );
+  animation: ach-platinum-sweep 2s linear infinite;
+  z-index: 0;
+}
+
+@keyframes ach-platinum-sweep {
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(280px);
+    opacity: 0;
+  }
+}
+
+@keyframes ach-holographic {
+  0%,
+  100% {
+    background-position: 0% 0%;
+  }
+  50% {
+    background-position: 100% 100%;
+  }
+}
+
+/* --- IN-PROGRESS STATE ---
+   Partial color — user has some progress but hasn't hit target.
+*/
+.fz-ach-badge.in-progress {
+  opacity: 0.75;
+  filter: none;
+}
+
+.fz-ach-badge.tier-bronze.in-progress {
+  border-color: rgba(205, 127, 50, 0.4);
+  background: rgba(205, 127, 50, 0.03);
+}
+.fz-ach-badge.tier-silver.in-progress {
+  border-color: rgba(192, 192, 192, 0.4);
+  background: rgba(192, 192, 192, 0.03);
+}
+.fz-ach-badge.tier-gold.in-progress {
+  border-color: rgba(255, 215, 0, 0.4);
+  background: rgba(255, 215, 0, 0.03);
+}
+.fz-ach-badge.tier-legendary.in-progress {
+  border-color: rgba(255, 69, 0, 0.4);
+  background: rgba(255, 69, 0, 0.03);
+}
+.fz-ach-badge.tier-platinum.in-progress {
+  border-color: rgba(229, 228, 226, 0.4);
+  background: rgba(229, 228, 226, 0.03);
+}
+
+.fz-ach-badge.in-progress:hover {
+  opacity: 0.9;
+}
+
+/* --- LOCKED STATE ---
+   Fully desaturated — user hasn't started this one.
+*/
+.fz-ach-badge.locked {
+  opacity: 0.45;
+  filter: grayscale(0.8);
+}
+.fz-ach-badge.locked:hover {
+  opacity: 0.65;
+  filter: grayscale(0.4);
+}
+
+/* --- BADGE CONTENT --- */
+.fz-ach-badge > * {
+  position: relative;
+  z-index: 1;
+}
+
+.fz-ach-badge-icon {
+  width: 56px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-size: 26px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 2px solid currentColor;
+  flex-shrink: 0;
+}
+
+.fz-ach-badge.tier-bronze .fz-ach-badge-icon {
+  color: #cd7f32;
+}
+.fz-ach-badge.tier-silver .fz-ach-badge-icon {
+  color: #c0c0c0;
+}
+.fz-ach-badge.tier-gold .fz-ach-badge-icon {
+  color: #ffd700;
+}
+.fz-ach-badge.tier-legendary .fz-ach-badge-icon {
+  color: #ff4500;
+}
+.fz-ach-badge.tier-platinum .fz-ach-badge-icon {
+  color: #e5e4e2;
+  border-width: 3px;
+  background: rgba(229, 228, 226, 0.06);
+}
+
+.fz-ach-badge.locked .fz-ach-badge-icon {
+  border-style: dashed;
+}
+.fz-ach-badge.in-progress .fz-ach-badge-icon {
+  border-style: solid;
+  opacity: 0.8;
+}
+.fz-ach-badge.unlocked .fz-ach-badge-icon {
+  border-style: solid;
+  box-shadow: inset 0 0 8px currentColor;
+}
+
+/* Platinum unlocked icon: special glow */
+.fz-ach-badge.tier-platinum.unlocked .fz-ach-badge-icon {
+  box-shadow:
+    inset 0 0 12px rgba(229, 228, 226, 0.3),
+    0 0 16px rgba(229, 228, 226, 0.4);
+  animation: ach-platinum-icon-pulse 2s ease-in-out infinite;
+}
+
+@keyframes ach-platinum-icon-pulse {
+  0%,
+  100% {
+    box-shadow:
+      inset 0 0 12px rgba(229, 228, 226, 0.2),
+      0 0 16px rgba(229, 228, 226, 0.3);
+  }
+  50% {
+    box-shadow:
+      inset 0 0 16px rgba(229, 228, 226, 0.4),
+      0 0 24px rgba(229, 228, 226, 0.6);
+  }
+}
+
+.fz-ach-badge-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink-text, #eef1fb);
+  line-height: 1.3;
+}
+
+.fz-ach-badge-desc {
+  font-size: 11px;
+  color: var(--ink-muted, #9aa3c4);
+  line-height: 1.4;
+  min-height: 2.2em;
+}
+
+.fz-ach-badge-tier {
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: var(--radius-full, 999px);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.fz-ach-badge.tier-bronze .fz-ach-badge-tier {
+  color: #cd7f32;
+}
+.fz-ach-badge.tier-silver .fz-ach-badge-tier {
+  color: #c0c0c0;
+}
+.fz-ach-badge.tier-gold .fz-ach-badge-tier {
+  color: #ffd700;
+}
+.fz-ach-badge.tier-legendary .fz-ach-badge-tier {
+  color: #ff4500;
+}
+.fz-ach-badge.tier-platinum .fz-ach-badge-tier {
+  color: #e5e4e2;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 215, 0, 0.1),
+    rgba(229, 228, 226, 0.1),
+    rgba(0, 212, 255, 0.1)
+  );
+  text-shadow: 0 0 6px rgba(229, 228, 226, 0.5);
+}
+
+/* --- PROGRESS BAR --- */
+.fz-ach-badge-progress {
+  width: 100%;
+  margin-top: 2px;
+}
+
+.fz-ach-badge-progress-bar {
+  width: 100%;
+  height: 4px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.fz-ach-badge-progress-fill {
+  height: 100%;
+  border-radius: 2px;
+  background: var(--page-accent, #f2b705);
+  transition: width 0.6s ease-out;
+  max-width: 100%;
+}
+
+.fz-ach-badge.tier-bronze .fz-ach-badge-progress-fill {
+  background: #cd7f32;
+}
+.fz-ach-badge.tier-silver .fz-ach-badge-progress-fill {
+  background: #c0c0c0;
+}
+.fz-ach-badge.tier-gold .fz-ach-badge-progress-fill {
+  background: #ffd700;
+}
+.fz-ach-badge.tier-legendary .fz-ach-badge-progress-fill {
+  background: #ff4500;
+}
+.fz-ach-badge.tier-platinum .fz-ach-badge-progress-fill {
+  background: linear-gradient(90deg, #ffd700, #e5e4e2, #00d4ff);
+}
+
+.fz-ach-badge-progress-text {
+  font-size: 10px;
+  font-family: var(--font-mono, monospace);
+  color: var(--ink-muted, #9aa3c4);
+  margin-top: 2px;
+}
+
+.fz-ach-badge-xp {
+  font-size: 10px;
+  font-family: var(--font-mono, monospace);
+  color: var(--page-accent, #f2b705);
+  font-weight: 600;
+}
+
+/* --- NO RESULTS --- */
+.fz-ach-no-results {
+  text-align: center;
+  padding: var(--space-xxl, 48px) var(--space-md, 16px);
+  color: var(--ink-muted, #9aa3c4);
+}
+
+.fz-ach-no-results p {
+  margin-bottom: var(--space-md, 16px);
+  font-size: 15px;
+}
+
+/* --- TOOLTIP MODAL --- */
+.fz-ach-tooltip {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: rgba(11, 15, 30, 0.98);
+  border-top: 2px solid var(--page-accent, #f2b705);
+  border-radius: 20px 20px 0 0;
+  padding: var(--space-lg, 24px) var(--space-lg, 24px) var(--space-xxl, 48px);
+  z-index: 9000;
+  max-height: 70vh;
+  overflow-y: auto;
+  box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.5);
+  animation: ach-slide-up 0.3s ease-out;
+}
+
+.fz-ach-tooltip.tier-platinum {
+  border-top: 3px solid transparent;
+  border-image: linear-gradient(90deg, #ffd700, #e5e4e2, #00d4ff, #ff4500) 1;
+}
+
+@keyframes ach-slide-up {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+.fz-ach-tooltip-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 8999;
+  animation: ach-fade-in 0.2s ease;
+}
+
+@keyframes ach-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.fz-ach-tooltip-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--ink-text, #eef1fb);
+  font-size: 20px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s;
+}
+
+.fz-ach-tooltip-close:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.fz-ach-tooltip-icon {
+  width: 72px;
+  height: 72px;
+  margin: 0 auto var(--space-md, 16px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-size: 36px;
+  border: 3px solid currentColor;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.fz-ach-tooltip-title {
+  font-family: var(--font-display, "Anton", sans-serif);
+  font-size: 24px;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 4px;
+  color: var(--ink-text, #eef1fb);
+}
+
+.fz-ach-tooltip-tier {
+  text-align: center;
+  margin-bottom: var(--space-md, 16px);
+}
+
+.fz-ach-tooltip-tier span {
+  display: inline-block;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: 700;
+  padding: 3px 12px;
+  border-radius: var(--radius-full, 999px);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.fz-ach-tooltip-desc {
+  text-align: center;
+  color: var(--ink-muted, #9aa3c4);
+  font-size: 14px;
+  line-height: 1.5;
+  margin-bottom: var(--space-md, 16px);
+}
+
+.fz-ach-tooltip-meta {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-lg, 24px);
+  flex-wrap: wrap;
+}
+
+.fz-ach-tooltip-meta-item {
+  text-align: center;
+}
+
+.fz-ach-tooltip-meta-label {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted, #9aa3c4);
+  margin-bottom: 2px;
+}
+
+.fz-ach-tooltip-meta-val {
+  font-family: var(--font-mono, monospace);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--page-accent, #f2b705);
+}
+
+/* --- MOBILE --- */
+@media (max-width: 767px) {
+  .fz-ach-overview-progress {
+    flex-direction: column;
+    gap: var(--space-md, 16px);
+    text-align: center;
+    align-items: center;
+  }
+  .fz-ach-overview-stats {
+    justify-content: center;
+    gap: var(--space-md, 16px);
+  }
+  .fz-ach-stat-val {
+    font-size: 22px;
+  }
+  .fz-ach-grid {
+    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+    gap: var(--space-sm, 8px);
+  }
+  .fz-ach-badge {
+    padding: 12px 8px;
+  }
+  .fz-ach-badge-icon {
+    width: 44px;
+    height: 44px;
+    font-size: 20px;
+  }
+  .fz-ach-badge-title {
+    font-size: 11px;
+  }
+  .fz-ach-badge-desc {
+    font-size: 10px;
+  }
+  .fz-ach-filter-chips {
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 4px;
+  }
+  .fz-ach-chip {
+    white-space: nowrap;
+  }
+  .fz-ach-filters {
+    gap: var(--space-sm, 8px);
+    padding: var(--space-sm, 8px) var(--space-md, 16px);
+  }
+  .fz-ach-tier-breakdown {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 380px) {
+  .fz-ach-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
