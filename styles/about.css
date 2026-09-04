@@ -255,9 +255,15 @@
 
 .about-what-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 48px;
   align-items: start;
+}
+
+.about-what-text,
+.about-what-code,
+.about-what-code-extra {
+  min-width: 0;
 }
 
 @media (max-width: 900px) {
@@ -2843,70 +2849,5 @@
   .about-subnav-link {
     padding: 6px 8px;
     font-size: 10px;
-  }
-}
-
-/* ============================================================
-   DATA & ACCURACY — honest disclaimer cards
-   ============================================================ */
-.about-accuracy {
-  padding-top: 56px;
-  padding-bottom: 56px;
-}
-
-.about-accuracy-card {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 18px;
-  max-width: 1200px;
-  margin: 0 auto;
-}
-
-.about-accuracy-item {
-  background: rgba(26, 36, 64, 0.5);
-  border: 1px solid var(--ink-line);
-  border-radius: 12px;
-  padding: 22px 22px 24px;
-  position: relative;
-}
-
-.about-accuracy-item::before {
-  content: "";
-  position: absolute;
-  inset: 0 auto auto 0;
-  width: 100%;
-  height: 3px;
-  border-radius: 12px 12px 0 0;
-  background: linear-gradient(to right, var(--fwc-amber), rgba(242, 183, 5, 0));
-}
-
-.about-accuracy-item-title {
-  font-family: var(--font-heading);
-  font-size: 15px;
-  font-weight: 700;
-  color: var(--ink-text);
-  margin: 0 0 10px;
-}
-
-.about-accuracy-item-text {
-  font-size: 13.5px;
-  line-height: 1.65;
-  color: var(--ink-muted);
-  margin: 0;
-}
-
-.about-accuracy-item-text strong {
-  color: var(--fwc-amber);
-  font-weight: 600;
-}
-
-@media (max-width: 640px) {
-  .about-accuracy {
-    padding-top: 40px;
-    padding-bottom: 40px;
-  }
-
-  .about-accuracy-item {
-    padding: 18px 16px 20px;
   }
 }

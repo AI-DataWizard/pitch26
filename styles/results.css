@@ -3431,7 +3431,12 @@
   font-size: var(--font-size-body);
   color: var(--true-white);
   flex-grow: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
+
 .md-rating-pos {
   font-size: 11px;
   color: var(--ink-muted);
@@ -3731,8 +3736,14 @@
    ============================================ */
 @media (max-width: 768px) {
   .md-score {
-    font-size: 48px;
+    font-family: var(--font-mono);
+    font-weight: 700;
+    font-size: 64px;
+    color: var(--true-white);
+    line-height: 1;
+    white-space: nowrap;
   }
+
   .md-team-block {
     min-width: 100px;
   }
@@ -4538,4 +4549,52 @@
 /* ── H2H section: ensure dark background (backup for dark-bg class) ── */
 .md-section#md-h2h {
   background: linear-gradient(180deg, #0a0e1a 0%, #101535 100%) !important;
+}
+
+@media (max-width: 480px) {
+  .md-rating-row {
+    gap: var(--space-sm);
+    padding: var(--space-sm) var(--space-md);
+  }
+  .md-rating-stat {
+    display: none;
+  }
+  .md-rating-value {
+    min-width: 44px;
+    padding: 4px 8px;
+  }
+  .md-h2h-meeting {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-xs) var(--space-md);
+  }
+  .md-h2h-competition {
+    flex: 1 1 100%;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .md-h2h-result,
+  .md-h2h-winner {
+    flex: 0 0 auto;
+  }
+}
+
+@media (max-width: 450px) {
+  .md-score-display {
+    gap: var(--space-md);
+  }
+  .md-team-block {
+    min-width: 84px;
+  }
+  .md-team-flag {
+    width: 48px;
+    height: 34px;
+  }
+  .md-team-name {
+    font-size: var(--font-size-small);
+  }
+  .md-score {
+    font-size: 40px;
+  }
 }

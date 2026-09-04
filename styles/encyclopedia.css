@@ -88,11 +88,72 @@
 }
 
 /* ============================================
+   ENCYCLOPEDIA PAGE HERO
+   ============================================ */
+.encyclopedia-hero {
+  position: relative;
+  overflow: hidden;
+  padding-top: 7rem;
+  padding-bottom: var(--space-xxl);
+  background: linear-gradient(135deg, #0a0e1a 0%, #101535 40%, #1a2050 100%);
+  border-bottom: 1px solid var(--ink-line);
+}
+.encyclopedia-hero::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background:
+    radial-gradient(
+      ellipse at 25% 20%,
+      rgba(43, 207, 156, 0.08),
+      transparent 60%
+    ),
+    radial-gradient(
+      ellipse at 75% 80%,
+      rgba(242, 183, 5, 0.06),
+      transparent 60%
+    );
+  pointer-events: none;
+}
+.encyclopedia-hero-inner {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+}
+.encyclopedia-hero-inner .eyebrow {
+  color: var(--fwc-green);
+  margin-bottom: var(--space-sm);
+}
+.encyclopedia-hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 700;
+  color: var(--true-white);
+  margin: 0 0 var(--space-md);
+  letter-spacing: 0.02em;
+}
+.encyclopedia-hero-subtitle {
+  font-size: var(--font-size-large);
+  color: var(--ink-muted);
+  max-width: 640px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+/* Make sure hero section clears the main nav when scrolled to */
+#encyclopedia-top {
+  scroll-margin-top: var(--main-nav-height, 72px);
+}
+
+/* ============================================
    IN-PAGE STICKY SECTION NAV
    ============================================ */
 .nation-nav {
   position: sticky;
-  top: 72px;
+  top: var(--main-nav-height, 72px);
   z-index: var(--z-sticky);
   height: 57px;
   flex-shrink: 0;
@@ -1282,7 +1343,7 @@
    ============================================ */
 .encyclopedia-directory-nav {
   position: sticky;
-  top: 72px;
+  top: var(--main-nav-height, 72px);
   z-index: var(--z-sticky);
   height: 57px;
   flex-shrink: 0;
@@ -1350,13 +1411,29 @@
   scroll-margin-top: calc(var(--main-nav-height, 57px) + 57px + 16px);
 }
 
-@media (max-width: 768px) {
+@media (max-width: 767px) {
   .encyclopedia-directory-nav {
-    top: 79px;
+    top: var(--main-nav-height, 78px);
+    height: 52px;
   }
+
   .encyclopedia-directory-nav-link {
     padding: var(--space-sm) var(--space-md);
     font-size: 12px;
+    min-height: 44px;
+  }
+
+  .encyclopedia-hero {
+    padding-top: 5rem;
+    padding-bottom: var(--space-xl);
+  }
+
+  .encyclopedia-hero-title {
+    font-size: clamp(2rem, 8vw, 2.8rem);
+  }
+
+  .encyclopedia-hero-subtitle {
+    font-size: var(--font-size-body);
   }
 }
 
@@ -2712,7 +2789,7 @@
   .rivalries-grid,
   .key-players-grid,
   .records-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .manager-meta {
@@ -2731,8 +2808,23 @@
 }
 
 @media (max-width: 480px) {
+  .legends-grid,
+  .rivalries-grid,
+  .key-players-grid,
+  .records-grid {
+    grid-template-columns: 1fr;
+  }
+  .legend-card,
+  .rivalry-card,
+  .key-player-card,
+  .record-card {
+    min-width: 0;
+  }
+}
+
+@media (max-width: 480px) {
   .tournament-stats-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .records-grid {
