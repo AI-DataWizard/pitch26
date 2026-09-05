@@ -88,6 +88,7 @@ function showGlobalFallback() {
    ============================================ */
 function onAppStateReady() {
   initGlobalSearch();
+  initMobileSearchToggle();
   // Featured nations on homepage (if present)
   if (document.getElementById("featured-nations")) {
     renderFeaturedNations();
@@ -673,6 +674,55 @@ function renderFeaturedNations() {
 /* ============================================
    GLOBAL SEARCH — searches nations + players
    ============================================ */
+/* ============================================
+   MOBILE SEARCH TOGGLE — expands the nav search
+   as a drop panel on phones (search button sits
+   grouped with the hamburger in .nav-actions).
+   ============================================ */
+function initMobileSearchToggle() {
+  const btn = document.querySelector(".nav-search-btn");
+  const wrap = document.querySelector(".nav-search");
+  if (!btn || !wrap) return; // pages without the button stay untouched
+
+  const input = wrap.querySelector(".nav-search-input");
+
+  function closeSearch() {
+    wrap.classList.remove("mobile-open");
+    btn.setAttribute("aria-expanded", "false");
+    const dd = document.getElementById("search-dropdown");
+    if (dd) dd.style.display = "none";
+  }
+
+  btn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    const opening = !wrap.classList.contains("mobile-open");
+    if (opening) {
+      wrap.classList.add("mobile-open");
+      btn.setAttribute("aria-expanded", "true");
+      if (input) {
+        input.value = "";
+        input.focus();
+      }
+    } else {
+      closeSearch();
+    }
+  });
+
+  // tap anywhere else / Esc closes the panel
+  document.addEventListener("click", (e) => {
+    if (
+      wrap.classList.contains("mobile-open") &&
+      !wrap.contains(e.target) &&
+      !btn.contains(e.target)
+    ) {
+      closeSearch();
+    }
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") closeSearch();
+  });
+}
+
 function initGlobalSearch() {
   const input = document.getElementById("global-search");
   if (!input) return;

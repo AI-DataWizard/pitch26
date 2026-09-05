@@ -4798,3 +4798,64 @@ body > * {
 .section-eyebrow {
   color: var(--fwc-amber, #f2b705);
 }
+
+/* ============================================
+   NAV ACTIONS — grouped search + hamburger (v3.7)
+   Keeps the menu button pinned to the right edge
+   on mobile instead of drifting to the middle.
+   ============================================ */
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.nav-search-btn {
+  display: none; /* desktop uses the inline .nav-search input */
+  background: none;
+  border: none;
+  color: var(--ink-text);
+  padding: var(--space-sm);
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-md);
+  transition: color var(--transition-fast);
+}
+
+.nav-search-btn:hover {
+  color: var(--fwc-amber);
+}
+
+/* Mobile search drop panel — the existing #global-search input
+   is revealed as a full-width panel under the sticky nav. */
+@media (max-width: 767px) {
+  .nav-search-btn {
+    display: inline-flex;
+    color: var(--fwc-white);
+  }
+
+  .nav-search.mobile-open {
+    display: flex;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    padding: var(--space-sm) var(--space-md);
+    background: rgba(11, 15, 30, 0.98);
+    border-bottom: 1px solid var(--ink-line);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+    z-index: var(--z-dropdown);
+  }
+
+  .nav-search.mobile-open .nav-search-input {
+    width: 100%;
+    /* 16px stops iOS Safari auto-zooming on focus */
+    font-size: 16px;
+    padding: var(--space-sm) var(--space-md);
+  }
+
+  .nav-search.mobile-open .search-dropdown {
+    max-height: 55vh;
+  }
+}

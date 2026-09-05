@@ -311,8 +311,10 @@
   font-family: var(--font-heading);
   font-weight: 600;
   font-size: var(--font-size-body);
-  color: var(--true-white);
+  /* flex item min-width:auto otherwise pushes the card past the
+     viewport on narrow screens — allow shrink so names wrap */
   min-width: 0;
+  color: var(--true-white);
 }
 .latest-result-team img {
   width: 20px;
@@ -1096,10 +1098,10 @@
 }
 .group-match-teams {
   flex-grow: 1;
+  min-width: 0;
   display: flex;
   align-items: center;
   gap: var(--space-sm);
-  min-width: 0;
 }
 .group-match-team {
   display: flex;
@@ -1204,6 +1206,7 @@
 }
 .bracket-match-teams {
   flex-grow: 1;
+  min-width: 0;
   display: flex;
   flex-direction: column;
   gap: 4px;
@@ -2798,6 +2801,9 @@
   font-size: 64px;
   color: var(--true-white);
   line-height: 1;
+  /* Never let the score wrap — under flex pressure it otherwise
+     collapses to single-character width and stacks vertically. */
+  white-space: nowrap;
 }
 .md-score-ht {
   font-family: var(--font-mono);
@@ -3435,12 +3441,13 @@
   font-size: var(--font-size-body);
   color: var(--true-white);
   flex-grow: 1;
+  /* flex item min-width:auto otherwise forces the whole rating row
+     wider than the viewport — truncate long names instead. */
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-
 .md-rating-pos {
   font-size: 11px;
   color: var(--ink-muted);
@@ -3740,14 +3747,8 @@
    ============================================ */
 @media (max-width: 768px) {
   .md-score {
-    font-family: var(--font-mono);
-    font-weight: 700;
-    font-size: 64px;
-    color: var(--true-white);
-    line-height: 1;
-    white-space: nowrap;
+    font-size: 48px;
   }
-
   .md-team-block {
     min-width: 100px;
   }
@@ -4538,6 +4539,10 @@
 
 .bracket-team-name {
   font-size: 14px;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .bracket-team-row.winner .bracket-team-name {
@@ -4555,7 +4560,13 @@
   background: linear-gradient(180deg, #0a0e1a 0%, #101535 100%) !important;
 }
 
+/* ============================================
+   MD — NARROW MOBILE FIXES (<480px)
+   Fixes horizontal overflow on match-detail
+   pages at 360-450px viewports.
+   ============================================ */
 @media (max-width: 480px) {
+  /* Rating rows: drop the G/A/KP micro-stats, keep shirt + name + rating */
   .md-rating-row {
     gap: var(--space-sm);
     padding: var(--space-sm) var(--space-md);
@@ -4567,6 +4578,8 @@
     min-width: 44px;
     padding: 4px 8px;
   }
+  /* H2H meeting rows: the fixed 100px/1fr/80px/80px grid cannot fit
+     below ~410px — switch to a wrapping flex layout instead */
   .md-h2h-meeting {
     display: flex;
     flex-wrap: wrap;
@@ -4584,7 +4597,31 @@
   }
 }
 
-/* RESULTS INDEX — NARROW MOBILE FIXES (<480px) */
+@media (max-width: 450px) {
+  /* Compact score header so flag + score + flag fits comfortably */
+  .md-score-display {
+    gap: var(--space-md);
+  }
+  .md-team-block {
+    min-width: 84px;
+  }
+  .md-team-flag {
+    width: 48px;
+    height: 34px;
+  }
+  .md-team-name {
+    font-size: var(--font-size-small);
+  }
+  .md-score {
+    font-size: 40px;
+  }
+}
+
+/* ============================================
+   RESULTS INDEX — NARROW MOBILE FIXES (<480px)
+   Latest-result cards / group matches / ranking
+   rows overflow 360-414px viewports.
+   ============================================ */
 @media (max-width: 480px) {
   .latest-result-card {
     padding: var(--space-md);
@@ -4612,21 +4649,52 @@
   }
 }
 
-@media (max-width: 450px) {
-  .md-score-display {
-    gap: var(--space-md);
+/* ============================================
+   KNOCKOUT BRACKET — NARROW MOBILE FIXES (<480px)
+   The date/venue columns + "View" link forced the
+   card ~40px past the viewport, leaking the page.
+   ============================================ */
+@media (max-width: 480px) {
+  .bracket-match {
+    flex-wrap: wrap;
+    gap: var(--space-xs) var(--space-sm);
+    padding: var(--space-md);
   }
-  .md-team-block {
-    min-width: 84px;
+  .bracket-match-meta {
+    min-width: 0;
   }
-  .md-team-flag {
-    width: 48px;
-    height: 34px;
+  .bracket-match-venue {
+    min-width: 0;
+    flex: 1 1 auto;
   }
-  .md-team-name {
-    font-size: var(--font-size-small);
+  .bracket-match-teams {
+    flex: 1 0 100%;
+    order: 3;
+    margin-top: 2px;
   }
-  .md-score {
-    font-size: 40px;
+  .bracket-match-link {
+    margin-left: auto;
+    padding: 6px 10px;
+  }
+}
+
+/* ============================================
+   LATEST RESULTS — ULTRA-NARROW FIXES (<380px)
+   Long single-word team names ("Switzerland")
+   made the card's min-content wider than a
+   320px viewport. Wrap the score under the teams.
+   ============================================ */
+@media (max-width: 380px) {
+  .latest-result-teams {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .latest-result-score {
+    order: 3;
+    flex-basis: 100%;
+    text-align: center;
+  }
+  .latest-result-team {
+    flex: 0 1 auto;
   }
 }
