@@ -4805,7 +4805,14 @@ body > * {
    on mobile instead of drifting to the middle.
    ============================================ */
 .nav-actions {
-  display: flex;
+  /* display:none by default — NOT display:flex — so this wrapper is
+     removed from .nav-container's flex flow entirely on desktop.
+     Otherwise it still counts as a flex item in the space-between
+     layout (even with 0-width, display:none children), and being
+     the LAST item, it claims the "flush right" slot instead of
+     .nav-search — pushing the search box left and reflowing the
+     logo/links gap too. Only becomes flex once mobile shows it. */
+  display: none;
   align-items: center;
   gap: 4px;
 }
@@ -4830,6 +4837,10 @@ body > * {
 /* Mobile search drop panel — the existing #global-search input
    is revealed as a full-width panel under the sticky nav. */
 @media (max-width: 767px) {
+  .nav-actions {
+    display: flex;
+  }
+
   .nav-search-btn {
     display: inline-flex;
     color: var(--fwc-white);
