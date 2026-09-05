@@ -127,7 +127,7 @@
         "Spain 3-1 Argentina"
       ],
       "correct_index": 1,
-      "explanation": "Spain won 1-0, with Mikel Oyarzabal scoring the only goal of the final against Argentina."
+      "explanation": "Spain won 1-0, with Ferran Torres scoring the only goal of the final against Argentina."
     },
     {
       "id": "trivia_012",
@@ -379,7 +379,7 @@
       "question": "Which nation did Argentina narrowly defeat in the Round of 32?",
       "options": ["Cape Verde", "Australia", "Egypt", "Paraguay"],
       "correct_index": 0,
-      "explanation": "Argentina squeaked past debutants Cape Verde in the Round of 32 to advance."
+      "explanation": "Argentina squeaked past debutants Cape Verde in the Round of 32 with a 3-2 victory to advance."
     },
     {
       "id": "trivia_035",
@@ -454,9 +454,9 @@
       "category": "Players & Performances",
       "difficulty": "easy",
       "question": "Who scored the winning goal in the 2026 World Cup final?",
-      "options": ["Lamine Yamal", "Mikel Oyarzabal", "Rodri", "Álvaro Morata"],
-      "correct_index": 1,
-      "explanation": "Oyarzabal's 38th-minute goal gave Spain a 1-0 victory over Argentina in the final."
+      "options": ["Lamine Yamal", "Mikel Oyarzabal", "Rodri", "Ferran Torres"],
+      "correct_index": 3,
+      "explanation": "Ferran Torres's 106th-minute goal gave Spain a 1-0 victory over Argentina in the final."
     },
     {
       "id": "trivia_043",
@@ -530,12 +530,12 @@
       "question": "Which two players scored in Spain's 2-0 semifinal win over France?",
       "options": [
         "Yamal and Morata",
-        "Grimaldo and Gavi",
+        "Oyarzabal and Porro",
         "Torres and Rodri",
         "Oyarzabal and Porro"
       ],
       "correct_index": 1,
-      "explanation": "Alejandro Grimaldo struck in the 4th minute and Gavi added a second in the 66th as Spain beat France 2-0 in Dallas."
+      "explanation": "Mikel Oyarzabal struck in the 22nd minute through a penalty earned by Lamine Yamal and Porro added a second in the 58th as Spain beat France 2-0 in Dallas."
     },
     {
       "id": "trivia_049",
@@ -553,7 +553,7 @@
       "question": "How many saves did Emiliano Martínez make in the 2026 World Cup final?",
       "options": ["3", "7", "11", "13"],
       "correct_index": 0,
-      "explanation": "Martínez made 3 saves in the final — Spain managed just 4 shots on target, one of which was Oyarzabal's goal."
+      "explanation": "Martínez made 3 saves in the final — Spain managed just 4 shots on target, one of which was Torres's goal."
     },
     {
       "id": "trivia_051",
@@ -598,12 +598,12 @@
       "question": "Who scored Spain's winning goal in their quarter-final against Belgium?",
       "options": [
         "Mikel Oyarzabal",
-        "Ferran Torres",
+        "Mikel Merino",
         "Lamine Yamal",
-        "Nico Williams"
+        "Fabian Ruiz"
       ],
       "correct_index": 1,
-      "explanation": "Álex Baena put Spain ahead in the 3rd minute, Dodi Lukebakio equalised before half-time, and Ferran Torres hit the 83rd-minute winner in Inglewood."
+      "explanation": "Fabian Ruiz put Spain ahead in the 30th minute, Charles De Ketelaere equalised before half-time, and Mikel Merino hit the 88th-minute winner in Inglewood."
     },
     {
       "id": "trivia_056",
@@ -637,10 +637,10 @@
       "id": "trivia_058",
       "category": "Players & Performances",
       "difficulty": "expert",
-      "question": "In which minute did Mikel Oyarzabal score the winning goal in the 2026 final?",
+      "question": "In which minute did Ferran Torres score the winning goal in the 2026 final?",
       "options": ["38th minute", "61st minute", "88th minute", "106th minute"],
-      "correct_index": 0,
-      "explanation": "Oyarzabal struck in the 38th minute — the only goal of the final against Argentina."
+      "correct_index": 3,
+      "explanation": "Ferran Torres struck in the 106th minute — the only goal of the final against Argentina."
     },
     {
       "id": "trivia_059",
@@ -718,7 +718,7 @@
       "question": "In which city did Spain beat Portugal 1-0 in the Round of 16?",
       "options": ["Dallas", "Atlanta", "Boston", "Philadelphia"],
       "correct_index": 0,
-      "explanation": "Yeremy Pino's 48th-minute goal gave Spain a 1-0 win over Portugal at the Dallas Stadium."
+      "explanation": "Mikel Merino's 91st-minute goal gave Spain a narrow 1-0 win over Portugal at the Dallas Stadium."
     },
     {
       "id": "trivia_066",
@@ -777,13 +777,13 @@
       "difficulty": "medium",
       "question": "Who scored Spain's goals in their 3-0 Round of 32 win over Austria?",
       "options": [
-        "Mikel Oyarzabal (all three)",
+        "Oyarzabal (Brace) and Porro",
         "Torres, Yamal and Morata",
         "Oyarzabal, Porro and Yamal",
         "Baena, Torres and Rodri"
       ],
       "correct_index": 0,
-      "explanation": "Mikel Oyarzabal struck in the 2nd, 18th and 80th minutes — one of seven hat-tricks scored at the tournament."
+      "explanation": "Mikel Oyarzabal struck in the 36th and 89th minutes, while Porro added a second-half goal ('66)."
     },
     {
       "id": "trivia_071",
@@ -952,8 +952,8 @@
       "difficulty": "easy",
       "question": "How many hat-tricks were scored at the 2026 World Cup?",
       "options": ["7", "4", "10", "12"],
-      "correct_index": 0,
-      "explanation": "Seven hat-tricks were scored — including Mikel Oyarzabal's against Austria in the Round of 32."
+      "correct_index": 1,
+      "explanation": "Four hat-tricks were scored — including Bukayo Saka's against France in the thriller third-place playoff."
     },
     {
       "id": "trivia_086",
