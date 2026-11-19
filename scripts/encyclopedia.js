@@ -1802,10 +1802,10 @@ function updateSquadLink(nationSlug) {
   document
     .querySelectorAll("a[data-squad-link], a.squad-link")
     .forEach((link) => {
-      link.href = `encyclopedia/squad.html?slug=${nationSlug}`;
+      link.href = `encyclopedia.html?slug=${nationSlug}#squad`;
     });
   const btn = document.getElementById("squad-cta-btn");
-  if (btn) btn.href = `encyclopedia/squad.html?slug=${nationSlug}`;
+  if (btn) btn.href = `encyclopedia.html?slug=${nationSlug}#squad`;
 }
 
 /* ============================================
@@ -1853,7 +1853,7 @@ function updatePageContent(nation) {
     const flagUrl = getFlagUrl(nation.team_name, 80);
     const squadCta = document.createElement("a");
     squadCta.className = "nation-squad-cta";
-    squadCta.href = `encyclopedia/squad.html?slug=${squadSlug}`;
+    squadCta.href = `encyclopedia.html?slug=${squadSlug}#squad`;
     squadCta.setAttribute("data-squad-link", "");
     squadCta.setAttribute(
       "aria-label",

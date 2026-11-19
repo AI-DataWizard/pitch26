@@ -275,7 +275,9 @@ function loadSquad(nationSlug) {
   // Update header
   setText("squad-title", `${nation.team_name} Squad`);
   setText("squad-subtitle", "2026 World Cup Roster");
-  document.title = `${nation.team_name} Squad | Pitch26`;
+  /* only rename the document on the old standalone squad page */
+  const squadTitleEl = document.getElementById("squad-title");
+  if (squadTitleEl) document.title = `${nation.team_name} Squad | Pitch26`;
 
   const backLink = document.getElementById("back-to-nation");
   if (backLink) backLink.href = `../encyclopedia.html?slug=${nationSlug}`;
@@ -649,7 +651,7 @@ function renderKeySpotlight(nation, players) {
     // 2. Worse, the link's id came ONLY from the resolved `player`
     //    object (`player?.id || player?.player_id`). So whenever #1
     //    failed to resolve a player, the id fell through to an empty
-    //    string, "View Profile" pointed at `player.html?id=`, and
+    //    string, "View Profile" pointed at `encyclopedia/player.html?id=`, and
     //    player.html's own `parseInt(...) || 1` fallback silently
     //    opened player #1's profile instead — a DIFFERENT, wrong
     //    player, with no error anywhere. That's the "sometimes
@@ -735,7 +737,7 @@ function renderKeySpotlight(nation, players) {
           <div class="spotlight-stat-label">Rating</div>
         </div>
       </div>
-      <a href="player.html?id=${id}" class="spotlight-link"${id === "" ? ' aria-disabled="true" style="opacity:.5;pointer-events:none;"' : ""}>View Profile →</a>
+      <a href="encyclopedia/player.html?id=${id}" class="spotlight-link"${id === "" ? ' aria-disabled="true" style="opacity:.5;pointer-events:none;"' : ""}>View Profile →</a>
     `;
 
     // v3.4: Async-load the real player image for the spotlight card
@@ -969,7 +971,7 @@ function openPlayerModal(player) {
   let physicalHtml = "";
   if (player.height_cm || player.weight_kg) {
     physicalHtml = `
-      <div class="modal-physical-stats" style="display: flex; gap: 15px; margin-top: 10px; font-size: 13px; color: var(--fwc-dark-charcoal); border-top: 1px solid var(--ink-line, rgba(255,255,255,0.1)); padding-top: 10px;">
+      <div class="modal-physical-stats" style="display: flex; gap: 15px; margin-top: 10px; font-size: 13px; color: var(--ink-text); border-top: 1px solid var(--ink-line, rgba(255,255,255,0.1)); padding-top: 10px;">
         ${player.height_cm ? `<span><strong>Height:</strong> ${player.height_cm} cm</span>` : ""}
         ${player.weight_kg ? `<span><strong>Weight:</strong> ${player.weight_kg} kg</span>` : ""}
         ${player.preferred_foot ? `<span><strong>Preferred Foot:</strong> ${player.preferred_foot}</span>` : ""}
@@ -980,8 +982,8 @@ function openPlayerModal(player) {
   let styleHtml = "";
   if (player.playing_style) {
     styleHtml = `
-      <div class="modal-playing-style" style="margin-top: 15px; font-size: 13px; line-height: 1.5; border-top: 1px solid var(--ink-line, rgba(255,255,255,0.1)); padding-top: 10px; color: var(--fwc-dark-charcoal);">
-        <strong style="color: var(--true-white, #fff); display: block; margin-bottom: 4px;">Playing Style</strong>
+      <div class="modal-playing-style" style="margin-top: 15px; font-size: 13px; line-height: 1.5; border-top: 1px solid var(--ink-line, rgba(255,255,255,0.1)); padding-top: 10px; color: var(--ink-text);">
+        <strong class="modal-playing-style-title">Playing Style</strong>
         <p style="margin: 0; font-style: italic;">"${player.playing_style}"</p>
       </div>
     `;
@@ -1021,7 +1023,7 @@ function openPlayerModal(player) {
     ${styleHtml}
 
     <div class="modal-view-profile">
-      <a href="player.html?id=${playerId}">View Full Profile →</a>
+      <a href="encyclopedia/player.html?id=${playerId}">View Full Profile →</a>
     </div>`;
 
   // v3.3: Async-load the real player image for the modal

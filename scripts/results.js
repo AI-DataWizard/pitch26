@@ -349,7 +349,7 @@ function renderMD_Header(match) {
       <div class="md-header-content">
         <div class="md-round-badge">${match.round || "Match"} · ${match.date || ""}</div>
         <div class="md-score-display">
-          <div class="md-team-block">
+          <div class="md-team-block"${natKey(home.name)?` data-nation="${natKey(home.name)}"`:""}>
             <img class="md-team-flag" src="${getFlagUrl(home.name || "", 160)}" alt="${home.name || ""}" loading="lazy" onerror="this.src='https://flagcdn.com/w160/un.png'"/>
             <div class="md-team-name">${home.name || "TBD"}</div>
             <div class="md-team-tla">${home.tla || ""}</div>
@@ -358,13 +358,13 @@ function renderMD_Header(match) {
             <div class="md-score">${home.score ?? 0} - ${away.score ?? 0}</div>
             ${home.score_90 !== undefined ? `<div class="md-score-ht">HT: ${home.score_90 ?? home.score ?? 0}-${away.score_90 ?? away.score ?? 0}</div>` : ""}
           </div>
-          <div class="md-team-block">
+          <div class="md-team-block"${natKey(away.name)?` data-nation="${natKey(away.name)}"`:""}>
             <img class="md-team-flag" src="${getFlagUrl(away.name || "", 160)}" alt="${away.name || ""}" loading="lazy" onerror="this.src='https://flagcdn.com/w160/un.png'"/>
             <div class="md-team-name">${away.name || "TBD"}</div>
             <div class="md-team-tla">${away.tla || ""}</div>
           </div>
         </div>
-        <div class="md-result-badge">${resultBadge}</div>
+        ${p26ScoreBar(home, away)}<div class="md-result-badge">${resultBadge}</div>
         <div class="md-meta-grid">
           <div class="md-meta-item">
             <span class="md-meta-label">Venue</span>
@@ -1032,7 +1032,7 @@ function renderMD_Lineups(match) {
           rating >= 7.5 ? "high" : rating >= 6.5 ? "mid" : "low";
         const lastName = p.name ? p.name.split(" ").pop() : "";
         return `
-        <div class="md-pitch-player md-pitch-player--${group}" style="left:${c.x}%;top:${c.y}%">
+        <div class="md-pitch-player md-pitch-player--${group}" data-nation="${natKey(p.nation) || ""}" style="left:${c.x}%;top:${c.y}%">
           <div class="md-pitch-player-circle">${p.shirt_number || ""}</div>
           <div class="md-pitch-player-name">${playerLink(lastName || p.name || "", p.player_id)}</div>
           <div class="md-pitch-player-rating ${ratingClass}">${rating > 0 ? rating.toFixed(1) : ""}</div>
@@ -1092,7 +1092,7 @@ function renderMD_Lineups(match) {
         <h3 class="md-section-title">Lineups & Formations</h3>
       </div>
       <div class="md-lineups">
-        <div class="md-lineup-team">
+        <div class="md-lineup-team"${natKey(match.home_team?.name||"")?` data-nation="${natKey(match.home_team?.name||"")}"`:""}>
           <div class="md-lineup-team-header">
             <div class="md-lineup-team-name">${flagImg(match.home_team?.name || "", 20)} ${match.home_team?.name || "Home"}</div>
             <div class="md-lineup-formation">${homeLineup.formation || "4-3-3"}</div>
@@ -1101,7 +1101,7 @@ function renderMD_Lineups(match) {
           ${renderPitch(homeLineup, true)}
           ${renderSubs(homeLineup, match)}
         </div>
-        <div class="md-lineup-team">
+        <div class="md-lineup-team"${natKey(match.away_team?.name||"")?` data-nation="${natKey(match.away_team?.name||"")}"`:""}>
           <div class="md-lineup-team-header">
             <div class="md-lineup-team-name">${flagImg(match.away_team?.name || "", 20)} ${match.away_team?.name || "Away"}</div>
             <div class="md-lineup-formation">${awayLineup.formation || "4-3-3"}</div>
@@ -1173,10 +1173,10 @@ function renderMD_Ratings(match) {
       ${
         motm.name
           ? `
-        <div style="margin-bottom: var(--space-lg); padding: var(--space-md) var(--space-lg); background: rgba(242,183,5,0.06); border: 1px solid rgba(242,183,5,0.3); border-radius: var(--radius-md);">
-          <div style="font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--fwc-amber); font-weight: 700; margin-bottom: 4px;">⭐ Player of the Match</div>
-          <div style="font-family: var(--font-heading); font-weight: 700; font-size: var(--font-size-large); color: var(--true-white);">${playerLink(motm.name, motm.player_id)} <span style="color: var(--fwc-amber); font-family: var(--font-mono);">${motm.rating?.toFixed(1) || ""}</span></div>
-          <div style="font-size: var(--font-size-small); color: var(--ink-muted); margin-top: 4px;">${motm.reason || ""}</div>
+        <div class="md-motm">
+          <div class="md-motm-label">⭐ Player of the Match</div>
+          <div class="md-motm-name">${playerLink(motm.name, motm.player_id)} <span class="md-motm-rating">${motm.rating?.toFixed(1) || ""}</span></div>
+          <div class="md-motm-reason">${motm.reason || ""}</div>
         </div>
       `
           : ""
@@ -1455,62 +1455,49 @@ function renderHero() {
 }
 
 /* ── SECTION 2: LATEST RESULTS (NEW) ── */
-function renderLatestResults() {
+function renderLatestResults() { /* p26-phase3 */
   const grid = document.getElementById("latest-results-grid");
   if (!grid) return;
+
   const idx = resultsState.indexData;
   const allMatches = [];
-
-  // Collect final + semi-finals + third place as "latest"
   const ko = idx.knockout_stage || {};
-  if (ko.final) allMatches.push({ ...ko.final, round: "Final" });
-  if (ko.third_place)
-    allMatches.push({ ...ko.third_place, round: "Third Place" });
-  if (ko.semi_finals) {
-    ko.semi_finals.forEach((m) =>
-      allMatches.push({ ...m, round: m.round || "Semi-finals" }),
-    );
-  }
-  // Add a few QF matches
-  if (ko.quarter_finals) {
-    ko.quarter_finals
-      .slice(0, 4)
-      .forEach((m) =>
-        allMatches.push({ ...m, round: m.round || "Quarter-finals" }),
-      );
-  }
+  if (ko.final) allMatches.push(Object.assign({}, ko.final, { round: "Final" }));
+  if (ko.third_place) allMatches.push(Object.assign({}, ko.third_place, { round: "Third Place" }));
+  if (ko.semi_finals) ko.semi_finals.forEach(function (m) { allMatches.push(Object.assign({}, m, { round: m.round || "Semi-finals" })); });
+  if (ko.quarter_finals) ko.quarter_finals.slice(0, 4).forEach(function (m) { allMatches.push(Object.assign({}, m, { round: m.round || "Quarter-finals" })); });
 
-  grid.innerHTML = allMatches
-    .slice(0, 8)
-    .map((m) => {
-      const slug = m.slug || buildMatchSlug(m.home_team, m.away_team);
-      const hs = Number(m.home_score ?? 0);
-      const as_ = Number(m.away_score ?? 0);
-      let scoreText = `${hs}-${as_}`;
-      // Check if score string has AET/Pens suffix — use that as the source of truth
-      const rawScore = m.score || "";
-      if (rawScore.includes("AET")) scoreText += " AET";
-      else if (rawScore.includes("Pens") || rawScore.includes("("))
-        scoreText += " (P)";
-      return `
-      <a class="latest-result-card" href="results.html?slug=${slug}">
-        <div class="latest-result-round">${m.round}</div>
-        <div class="latest-result-teams">
-          <div class="latest-result-team">${flagImg(m.home_team, 20)} ${m.home_team}</div>
-          <div class="latest-result-score">${scoreText}</div>
-          <div class="latest-result-team">${flagImg(m.away_team, 20)} ${m.away_team}</div>
-        </div>
-        <div class="latest-result-meta">
-          <span>${m.date || ""}</span>
-          <span class="latest-result-link">View Details →</span>
-        </div>
-      </a>
-    `;
-    })
-    .join("");
+  function nationKey(n) { return typeof window.P26_NATION_KEY === "function" ? window.P26_NATION_KEY(n) : ""; }
+
+  grid.innerHTML = allMatches.slice(0, 8).map(function (m) {
+    const slug = m.slug || buildMatchSlug(m.home_team, m.away_team);
+    const hs = Number(m.home_score == null ? 0 : m.home_score);
+    const as_ = Number(m.away_score == null ? 0 : m.away_score);
+    const rawScore = m.score || "";
+    const suffix = rawScore.indexOf("AET") > -1 ? "AET" : (rawScore.indexOf("Pens") > -1 || rawScore.indexOf("(") > -1) ? "PENS" : "";
+    const total = hs + as_;
+    let homeWidth = total > 0 ? Math.round(hs / total * 100) : 50;
+    homeWidth = Math.max(12, Math.min(88, homeWidth));
+    const hk = nationKey(m.home_team), ak = nationKey(m.away_team);
+    return '<a class="latest-result-card" href="results.html?slug=' + slug + '">' +
+      '<div class="latest-result-top"><div class="latest-result-round">' + m.round + '</div>' + (suffix ? '<span class="latest-result-suffix">' + suffix + '</span>' : '') + '</div>' +
+      '<div class="latest-result-teams">' +
+        '<div class="latest-result-team' + (hs > as_ ? ' is-winner' : '') + '"' + (hk ? ' data-nation="' + hk + '"' : '') + '>' + flagImg(m.home_team, 24) + '<span class="latest-result-name">' + m.home_team + '</span><span class="latest-result-score">' + hs + '</span></div>' +
+        '<div class="latest-result-team' + (as_ > hs ? ' is-winner' : '') + '"' + (ak ? ' data-nation="' + ak + '"' : '') + '>' + flagImg(m.away_team, 24) + '<span class="latest-result-name">' + m.away_team + '</span><span class="latest-result-score">' + as_ + '</span></div>' +
+      '</div>' +
+      '<div class="latest-result-bar" aria-hidden="true"><span' + (hk ? ' data-nation="' + hk + '"' : '') + ' style="width:' + homeWidth + '%"></span><span' + (ak ? ' data-nation="' + ak + '"' : '') + ' style="width:' + (100 - homeWidth) + '%"></span></div>' +
+      '<div class="latest-result-meta"><span>' + (m.date || '') + (m.kickoff_time ? ' · ' + m.kickoff_time : '') + '</span><span class="latest-result-link">View Details →</span></div>' +
+      '</a>';
+  }).join("");
 }
 
 /* ── SECTION 3: AWARDS — Champion-themed with player images ── */
+/* p26-phase5: resolve a nation name to its accent key (shared with phase 3) */
+function natKey(n) {
+  return typeof window !== "undefined" && typeof window.P26_NATION_KEY === "function"
+    ? window.P26_NATION_KEY(n)
+    : "";
+}
 function renderAwards() {
   const a = resultsState.indexData.awards;
   const grid = document.getElementById("awards-grid");
@@ -1533,11 +1520,13 @@ function renderAwards() {
   };
 
   /* Accent colors per award */
-  const accentColors = {
-    golden_ball: "#f2b705",
-    golden_boot: "#f2b705",
-    golden_glove: "#f2b705",
-    best_young: "#2bcf9c",
+  /* spec 5.3 families: attack amber, playmaking sky, goalkeeping green,
+   young player blue, discipline orange, best team red */
+const awardFamily = {
+    golden_ball: "sky",
+    golden_boot: "amber",
+    golden_glove: "green",
+    best_young: "blue",
   };
 
   var cards = [
@@ -1593,7 +1582,7 @@ function renderAwards() {
 
   grid.innerHTML = cards
     .map(function (c) {
-      var accent = accentColors[c.key] || "#f2b705";
+      var family = awardFamily[c.key] || "amber";
       var img = awardImages[c.key] || "";
       var winner = c.data.winner || c.data.name || "";
       var nation = c.data.nation || "";
@@ -1631,9 +1620,7 @@ function renderAwards() {
         : '<div class="award-card-icon">' + (icons[c.key] || "") + "</div>";
 
       return (
-        '<div class="award-card award-card--champion" style="--award-accent:' +
-        accent +
-        ';">' +
+        '<div class="award-card award-card--champion" data-award="' + family + '">' +
         imgHtml +
         '<div class="award-card-body">' +
         '<div class="award-card-trophy-label">' +
@@ -1642,7 +1629,7 @@ function renderAwards() {
         '<div class="award-card-winner">' +
         playerLink(winner, pid) +
         "</div>" +
-        '<div class="award-card-nation">' +
+        '<div class="award-card-nation"' + (natKey(nation) ? ' data-nation="' + natKey(nation) + '"' : '') + '>' +
         flagImg(nation, 20) +
         " " +
         nation +
@@ -1674,7 +1661,8 @@ function renderScorersTable(id, data, key) {
       if (item.clean_sheets !== undefined) meta.push(`${item.clean_sheets}CS`);
       if (item.save_pct !== undefined) meta.push(`${item.save_pct}%`);
       if (item.matches) meta.push(`${item.matches}m`);
-      return `<div class="scorer-row"><span class="scorer-rank">${item.rank}</span>${flagImg(item.nation, 20)}<span class="scorer-name">${playerLink(item.name, item.player_id)}</span><span class="scorer-stat">${item[key] || 0}</span><span class="scorer-meta">${meta.join(" · ")}</span></div>`;
+      const nk = natKey(item.nation);
+      return `<div class="scorer-row"${nk ? ' data-nation="' + nk + '"' : ''}><span class="scorer-rank">${item.rank}</span>${flagImg(item.nation, 20)}<span class="scorer-name">${playerLink(item.name, item.player_id)}</span><span class="scorer-stat">${item[key] || 0}</span><span class="scorer-meta">${meta.join(" · ")}</span></div>`;
     })
     .join("");
 }
@@ -1751,15 +1739,13 @@ function renderKeyMoments() {
             '">Watch On Youtube</a></div>';
         }
         return (
-          '<div class="goal-card">' +
+          '<div class="goal-card"' + (natKey(g.nation) ? ' data-nation="' + natKey(g.nation) + '"' : "") + ">" +
           '<div class="goal-rank">#' +
           g.rank +
           "</div>" +
-          '<div class="goal-scorer">' +
-          flagImg(g.nation, 20) +
-          " " +
-          playerLink(g.scorer, g.player_id) +
-          "</div>" +
+          '<div class="goal-scorer">' + playerLink(g.scorer, g.player_id) + "</div>" +
+          '<div class="goal-nation"' + (natKey(g.nation) ? ' data-nation="' + natKey(g.nation) + '"' : "") + ">" +
+          flagImg(g.nation, 20) + " " + g.nation + "</div>" +
           '<span class="goal-type">' +
           g.goal_type.replace(/_/g, " ") +
           "</span>" +
@@ -1800,15 +1786,13 @@ function renderKeyMoments() {
             '<div class="goal-video-placeholder">Video coming soon</div>';
         }
         return (
-          '<div class="goal-card">' +
+          '<div class="goal-card"' + (natKey(g.nation) ? ' data-nation="' + natKey(g.nation) + '"' : "") + ">" +
           '<div class="goal-rank">#' +
           g.rank +
           "</div>" +
-          '<div class="goal-scorer">' +
-          flagImg(g.nation, 20) +
-          " " +
-          playerLink(g.scorer, g.player_id) +
-          "</div>" +
+          '<div class="goal-scorer">' + playerLink(g.scorer, g.player_id) + "</div>" +
+          '<div class="goal-nation"' + (natKey(g.nation) ? ' data-nation="' + natKey(g.nation) + '"' : "") + ">" +
+          flagImg(g.nation, 20) + " " + g.nation + "</div>" +
           '<span class="goal-type">' +
           g.goal_type.replace(/_/g, " ") +
           "</span>" +
@@ -1908,7 +1892,7 @@ function renderStatLeaderSection(sectionConfig, items, mentions) {
     var name = item[nameField] || item.name || item.scorer || "Unknown";
     var pid = item.player_id;
 
-    html += '<div class="km-card">';
+    html += '<div class="km-card"' + (natKey(item.nation) ? ' data-nation="' + natKey(item.nation) + '"' : '') + '>';
     html += '<div class="km-rank">#' + (item.rank || "") + "</div>";
     html +=
       '<div class="km-player">' +
@@ -2151,12 +2135,12 @@ function renderBracketContent() {
         </div>
         <div class="bracket-match-venue">${m.venue || ""}</div>
         <div class="bracket-match-teams">
-          <div class="bracket-team-row ${hw ? "winner" : "loser"}">
+          <div class="bracket-team-row ${hw ? "winner" : "loser"}"${natKey(m.home_team) ? ' data-nation="' + natKey(m.home_team) + '"' : ''}>
             ${flagImg(m.home_team, 20)}
-            <span class="bracket-team-name">${m.home_team}</span>
+            <span class="bracket-team-name">${m.home_team}</span>${hw ? '<span class="bracket-win-icon" aria-hidden="true">&#10003;</span>' : ''}
             <span class="bracket-team-score">${m.home_score}</span>
           </div>
-          <div class="bracket-team-row ${aw ? "winner" : "loser"}">
+          <div class="bracket-team-row ${aw ? "winner" : "loser"}"${natKey(m.away_team) ? ' data-nation="' + natKey(m.away_team) + '"' : ''}>
             ${flagImg(m.away_team, 20)}
             <span class="bracket-team-name">${m.away_team}</span>
             <span class="bracket-team-score">${m.away_score}</span>
@@ -2190,7 +2174,7 @@ function renderRankings() {
         <div class="ranking-stat"><div class="ranking-stat-value">${p.goals}</div><div class="ranking-stat-label">Goals</div></div>
         <div class="ranking-stat"><div class="ranking-stat-value">${p.assists}</div><div class="ranking-stat-label">Assists</div></div>
       </div>
-      <div class="ranking-rating">${p.avg_rating.toFixed(2)} ⭐</div>
+      <div class="ranking-rating ${p.avg_rating >= 8 ? "is-high" : p.avg_rating < 7.5 ? "is-low" : ""}"><span class="rr-num">${p.avg_rating.toFixed(2)}</span><span class="rr-star" aria-hidden="true">★</span></div>
       <div class="ranking-reason">${p.reason || ""}</div>
     </div>
   `,
@@ -2352,7 +2336,7 @@ function renderTeamOfTournament() {
         return (
           '<div class="tot-player ' +
           group +
-          '" style="left:' +
+          '" ' + (natKey(p.nation) ? 'data-nation="' + natKey(p.nation) + '" ' : '') + 'style="left:' +
           c.x +
           "%;top:" +
           c.y +
@@ -2959,7 +2943,7 @@ function renderConfederations() {
   grid.innerHTML = confs
     .map(
       (c) => `
-    <div class="confederation-card">
+    <div class="confederation-card" data-conf="${c.confederation}">
       <div class="confederation-name">${c.confederation}</div>
       <div class="confederation-best">${c.best_result}</div>
       <div class="confederation-stats">
@@ -3036,3 +3020,16 @@ document.addEventListener("DOMContentLoaded", async () => {
   await loadResultsData();
   initMobileNav();
 });
+
+/* p26-phase7 */
+
+/* p26-phase8: 10px scoreline bar, split by goals, both segments floored at 12% */
+function p26ScoreBar(h, a) {
+  var hs = Number((h && h.score) || 0), as = Number((a && a.score) || 0), t = hs + as;
+  var w = t > 0 ? Math.round(hs / t * 100) : 50;
+  w = Math.max(12, Math.min(88, w));
+  var hk = natKey(h && h.name), ak = natKey(a && a.name);
+  return '<div class="md-score-bar">' +
+    '<span' + (hk ? ' data-nation="' + hk + '"' : '') + ' style="width:' + w + '%"></span>' +
+    '<span' + (ak ? ' data-nation="' + ak + '"' : '') + ' style="width:' + (100 - w) + '%"></span></div>';
+}

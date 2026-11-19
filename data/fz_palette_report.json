@@ -1,0 +1,1637 @@
+{
+ "generated": "2026-11-18T00:15:43.346Z",
+ "nations": [
+  {
+   "slug": "algeria",
+   "flag": {
+    "primary": "#006633",
+    "secondary": "#D21034"
+   },
+   "light": {
+    "page": "#DDEAE4",
+    "surface": "#DDEAE4",
+    "ink": "#12141A",
+    "accent": "#006633",
+    "lum": 0.8,
+    "chroma": 0.058,
+    "ink_page": 14.91,
+    "ink_surf": 14.91,
+    "muted_page": 5.25,
+    "accent_page": 5.77,
+    "accent_surf": 5.77,
+    "onfill_accent": 7.12
+   },
+   "dark": {
+    "page": "#092A19",
+    "surface": "#0F3221",
+    "ink": "#F4F2EC",
+    "accent": "#91A596",
+    "lum": 0.018,
+    "chroma": 0.777,
+    "ink_page": 13.83,
+    "muted_page": 9.47,
+    "accent_page": 5.94,
+    "accent_surf": 5.39,
+    "onfill_accent": 7.5
+   }
+  },
+  {
+   "slug": "argentina",
+   "flag": {
+    "primary": "#74ACDF",
+    "secondary": "#85340A"
+   },
+   "light": {
+    "page": "#C3DBF1",
+    "surface": "#B5D3EE",
+    "ink": "#12141A",
+    "accent": "#3B5A77",
+    "lum": 0.688,
+    "chroma": 0.191,
+    "ink_page": 12.93,
+    "ink_surf": 11.86,
+    "muted_page": 5.74,
+    "accent_page": 5.04,
+    "accent_surf": 4.62,
+    "onfill_accent": 7.17
+   },
+   "dark": {
+    "page": "#192532",
+    "surface": "#1F2F3F",
+    "ink": "#F4F2EC",
+    "accent": "#8FB9E3",
+    "lum": 0.018,
+    "chroma": 0.508,
+    "ink_page": 13.88,
+    "muted_page": 9.5,
+    "accent_page": 7.53,
+    "accent_surf": 6.65,
+    "onfill_accent": 9.47
+   }
+  },
+  {
+   "slug": "australia",
+   "flag": {
+    "primary": "#012169",
+    "secondary": "#E4002B"
+   },
+   "light": {
+    "page": "#D3D9E5",
+    "surface": "#CAD0E0",
+    "ink": "#12141A",
+    "accent": "#012169",
+    "lum": 0.69,
+    "chroma": 0.078,
+    "ink_page": 12.97,
+    "ink_surf": 11.95,
+    "muted_page": 5.75,
+    "accent_page": 10.4,
+    "accent_surf": 9.58,
+    "onfill_accent": 14.76
+   },
+   "dark": {
+    "page": "#09112E",
+    "surface": "#2D2E37",
+    "ink": "#F4F2EC",
+    "accent": "#A0A2B2",
+    "lum": 0.007,
+    "chroma": 0.795,
+    "ink_page": 16.59,
+    "muted_page": 11.29,
+    "accent_page": 7.37,
+    "accent_surf": 5.34,
+    "onfill_accent": 7.75
+   }
+  },
+  {
+   "slug": "austria",
+   "flag": {
+    "primary": "#C8102E",
+    "secondary": "#C8102E"
+   },
+   "light": {
+    "page": "#F4CED4",
+    "surface": "#F2C5CD",
+    "ink": "#12141A",
+    "accent": "#AE0C27",
+    "lum": 0.682,
+    "chroma": 0.154,
+    "ink_page": 12.84,
+    "ink_surf": 11.98,
+    "muted_page": 5.73,
+    "accent_page": 5.07,
+    "accent_surf": 4.73,
+    "onfill_accent": 7.27
+   },
+   "dark": {
+    "page": "#490C16",
+    "surface": "#5C121E",
+    "ink": "#F4F2EC",
+    "accent": "#D99296",
+    "lum": 0.018,
+    "chroma": 0.829,
+    "ink_page": 13.89,
+    "muted_page": 9.51,
+    "accent_page": 6.3,
+    "accent_surf": 5.46,
+    "onfill_accent": 7.91
+   }
+  },
+  {
+   "slug": "belgium",
+   "flag": {
+    "primary": "#EF3340",
+    "secondary": "#FDDA25"
+   },
+   "light": {
+    "page": "#FBCDD0",
+    "surface": "#FAC2C6",
+    "ink": "#12141A",
+    "accent": "#A62029",
+    "lum": 0.688,
+    "chroma": 0.183,
+    "ink_page": 12.94,
+    "ink_surf": 11.89,
+    "muted_page": 5.74,
+    "accent_page": 5.17,
+    "accent_surf": 4.75,
+    "onfill_accent": 7.35
+   },
+   "dark": {
+    "page": "#461117",
+    "surface": "#58161D",
+    "ink": "#F4F2EC",
+    "accent": "#F28488",
+    "lum": 0.018,
+    "chroma": 0.755,
+    "ink_page": 13.86,
+    "muted_page": 9.49,
+    "accent_page": 6.25,
+    "accent_surf": 5.47,
+    "onfill_accent": 7.88
+   }
+  },
+  {
+   "slug": "bosnia-herzegovina",
+   "flag": {
+    "primary": "#002395",
+    "secondary": "#FECB00"
+   },
+   "light": {
+    "page": "#D2D8EC",
+    "surface": "#C9D1E9",
+    "ink": "#12141A",
+    "accent": "#002395",
+    "lum": 0.69,
+    "chroma": 0.111,
+    "ink_page": 12.97,
+    "ink_surf": 12.04,
+    "muted_page": 5.75,
+    "accent_page": 8.83,
+    "accent_surf": 8.21,
+    "onfill_accent": 12.54
+   },
+   "dark": {
+    "page": "#091141",
+    "surface": "#0F174A",
+    "ink": "#F4F2EC",
+    "accent": "#888BB7",
+    "lum": 0.009,
+    "chroma": 0.857,
+    "ink_page": 16.02,
+    "muted_page": 10.91,
+    "accent_page": 5.48,
+    "accent_surf": 5.17,
+    "onfill_accent": 5.97
+   }
+  },
+  {
+   "slug": "brazil",
+   "flag": {
+    "primary": "#009440",
+    "secondary": "#FFCB00"
+   },
+   "light": {
+    "page": "#B8E1CA",
+    "surface": "#A8DABE",
+    "ink": "#12141A",
+    "accent": "#006529",
+    "lum": 0.685,
+    "chroma": 0.182,
+    "ink_page": 12.9,
+    "ink_surf": 11.81,
+    "muted_page": 5.74,
+    "accent_page": 5.08,
+    "accent_surf": 4.65,
+    "onfill_accent": 7.25
+   },
+   "dark": {
+    "page": "#0A2A17",
+    "surface": "#0D361D",
+    "ink": "#F4F2EC",
+    "accent": "#7DB188",
+    "lum": 0.018,
+    "chroma": 0.756,
+    "ink_page": 13.79,
+    "muted_page": 9.44,
+    "accent_page": 6.28,
+    "accent_surf": 5.49,
+    "onfill_accent": 7.94
+   }
+  },
+  {
+   "slug": "canada",
+   "flag": {
+    "primary": "#FF0000",
+    "secondary": "#FF0000"
+   },
+   "light": {
+    "page": "#FFCACA",
+    "surface": "#FFC1C1",
+    "ink": "#12141A",
+    "accent": "#B50000",
+    "lum": 0.676,
+    "chroma": 0.209,
+    "ink_page": 12.73,
+    "ink_surf": 11.99,
+    "muted_page": 5.53,
+    "accent_page": 4.89,
+    "accent_surf": 4.61,
+    "onfill_accent": 7.07
+   },
+   "dark": {
+    "page": "#4B0B10",
+    "surface": "#5E0E14",
+    "ink": "#F4F2EC",
+    "accent": "#FF7D7D",
+    "lum": 0.018,
+    "chroma": 0.85,
+    "ink_page": 13.83,
+    "muted_page": 9.47,
+    "accent_page": 6.26,
+    "accent_surf": 5.48,
+    "onfill_accent": 7.9
+   }
+  },
+  {
+   "slug": "cape-verde-islands",
+   "flag": {
+    "primary": "#003893",
+    "secondary": "#CF2027"
+   },
+   "light": {
+    "page": "#CCD7E9",
+    "surface": "#C4D1E6",
+    "ink": "#12141A",
+    "accent": "#003893",
+    "lum": 0.674,
+    "chroma": 0.126,
+    "ink_page": 12.69,
+    "ink_surf": 11.91,
+    "muted_page": 5.71,
+    "accent_page": 7.29,
+    "accent_surf": 6.84,
+    "onfill_accent": 10.57
+   },
+   "dark": {
+    "page": "#091840",
+    "surface": "#0F1E49",
+    "ink": "#F4F2EC",
+    "accent": "#888FB6",
+    "lum": 0.011,
+    "chroma": 0.855,
+    "ink_page": 15.37,
+    "muted_page": 10.48,
+    "accent_page": 5.45,
+    "accent_surf": 5.1,
+    "onfill_accent": 6.19
+   }
+  },
+  {
+   "slug": "colombia",
+   "flag": {
+    "primary": "#FFCD00",
+    "secondary": "#003087"
+   },
+   "light": {
+    "page": "#FFE062",
+    "surface": "#FFE063",
+    "ink": "#12141A",
+    "accent": "#775E00",
+    "lum": 0.756,
+    "chroma": 0.616,
+    "ink_page": 14.13,
+    "ink_surf": 14.15,
+    "muted_page": 5.36,
+    "accent_page": 4.75,
+    "accent_surf": 4.76,
+    "onfill_accent": 6.2
+   },
+   "dark": {
+    "page": "#2B2211",
+    "surface": "#382C12",
+    "ink": "#F4F2EC",
+    "accent": "#FFD461",
+    "lum": 0.017,
+    "chroma": 0.61,
+    "ink_page": 13.97,
+    "muted_page": 9.56,
+    "accent_page": 11.04,
+    "accent_surf": 9.63,
+    "onfill_accent": 13.79
+   }
+  },
+  {
+   "slug": "croatia",
+   "flag": {
+    "primary": "#171796",
+    "secondary": "#FF0000"
+   },
+   "light": {
+    "page": "#D4D4EC",
+    "surface": "#CECEE9",
+    "ink": "#12141A",
+    "accent": "#171796",
+    "lum": 0.674,
+    "chroma": 0.099,
+    "ink_page": 12.7,
+    "ink_surf": 11.9,
+    "muted_page": 5.71,
+    "accent_page": 9.06,
+    "accent_surf": 8.49,
+    "onfill_accent": 13.13
+   },
+   "dark": {
+    "page": "#0D0E41",
+    "surface": "#13144A",
+    "ink": "#F4F2EC",
+    "accent": "#A1A1C4",
+    "lum": 0.008,
+    "chroma": 0.795,
+    "ink_page": 16.19,
+    "muted_page": 11.02,
+    "accent_page": 7.29,
+    "accent_surf": 6.89,
+    "onfill_accent": 7.86
+   }
+  },
+  {
+   "slug": "curacao",
+   "flag": {
+    "primary": "#002B7F",
+    "secondary": "#F9E814"
+   },
+   "light": {
+    "page": "#CDD6E6",
+    "surface": "#C6D0E2",
+    "ink": "#12141A",
+    "accent": "#002B7F",
+    "lum": 0.667,
+    "chroma": 0.107,
+    "ink_page": 12.58,
+    "ink_surf": 11.84,
+    "muted_page": 5.69,
+    "accent_page": 8.69,
+    "accent_surf": 8.17,
+    "onfill_accent": 12.71
+   },
+   "dark": {
+    "page": "#091437",
+    "surface": "#0F1A40",
+    "ink": "#F4F2EC",
+    "accent": "#A0A4BA",
+    "lum": 0.008,
+    "chroma": 0.833,
+    "ink_page": 16.07,
+    "muted_page": 10.95,
+    "accent_page": 7.27,
+    "accent_surf": 6.86,
+    "onfill_accent": 7.89
+   }
+  },
+  {
+   "slug": "czechia",
+   "flag": {
+    "primary": "#D7141A",
+    "secondary": "#11457E"
+   },
+   "light": {
+    "page": "#F7D0D1",
+    "surface": "#F5C3C5",
+    "ink": "#12141A",
+    "accent": "#AF0E13",
+    "lum": 0.695,
+    "chroma": 0.158,
+    "ink_page": 13.06,
+    "ink_surf": 11.85,
+    "muted_page": 5.76,
+    "accent_page": 5.15,
+    "accent_surf": 4.67,
+    "onfill_accent": 7.26
+   },
+   "dark": {
+    "page": "#480D12",
+    "surface": "#5B1218",
+    "ink": "#F4F2EC",
+    "accent": "#E39293",
+    "lum": 0.017,
+    "chroma": 0.822,
+    "ink_page": 13.96,
+    "muted_page": 9.56,
+    "accent_page": 6.56,
+    "accent_surf": 5.73,
+    "onfill_accent": 8.2
+   }
+  },
+  {
+   "slug": "congo-dr",
+   "flag": {
+    "primary": "#007FFF",
+    "secondary": "#F7D618"
+   },
+   "light": {
+    "page": "#BADCFF",
+    "surface": "#AAD4FF",
+    "ink": "#12141A",
+    "accent": "#0054AD",
+    "lum": 0.69,
+    "chroma": 0.271,
+    "ink_page": 12.97,
+    "ink_surf": 11.92,
+    "muted_page": 5.75,
+    "accent_page": 5.15,
+    "accent_surf": 4.73,
+    "onfill_accent": 7.31
+   },
+   "dark": {
+    "page": "#0A234A",
+    "surface": "#0D2D5C",
+    "ink": "#F4F2EC",
+    "accent": "#7DA5FF",
+    "lum": 0.018,
+    "chroma": 0.86,
+    "ink_page": 13.86,
+    "muted_page": 9.49,
+    "accent_page": 6.41,
+    "accent_surf": 5.61,
+    "onfill_accent": 8.07
+   }
+  },
+  {
+   "slug": "ecuador",
+   "flag": {
+    "primary": "#ED1C24",
+    "secondary": "#034EA2"
+   },
+   "light": {
+    "page": "#FBCCCE",
+    "surface": "#FAC1C3",
+    "ink": "#12141A",
+    "accent": "#AC1117",
+    "lum": 0.684,
+    "chroma": 0.185,
+    "ink_page": 12.87,
+    "ink_surf": 11.81,
+    "muted_page": 5.73,
+    "accent_page": 5.15,
+    "accent_surf": 4.73,
+    "onfill_accent": 7.37
+   },
+   "dark": {
+    "page": "#4A0E13",
+    "surface": "#5C1218",
+    "ink": "#F4F2EC",
+    "accent": "#F18081",
+    "lum": 0.018,
+    "chroma": 0.814,
+    "ink_page": 13.81,
+    "muted_page": 9.46,
+    "accent_page": 5.99,
+    "accent_surf": 5.22,
+    "onfill_accent": 7.56
+   }
+  },
+  {
+   "slug": "egypt",
+   "flag": {
+    "primary": "#CE1126",
+    "secondary": "#CE1126"
+   },
+   "light": {
+    "page": "#F8DFE2",
+    "surface": "#F8DFE2",
+    "ink": "#12141A",
+    "accent": "#C91025",
+    "lum": 0.783,
+    "chroma": 0.102,
+    "ink_page": 14.6,
+    "ink_surf": 14.6,
+    "muted_page": 5.22,
+    "accent_page": 4.63,
+    "accent_surf": 4.63,
+    "onfill_accent": 5.84
+   },
+   "dark": {
+    "page": "#490D14",
+    "surface": "#5C121B",
+    "ink": "#F4F2EC",
+    "accent": "#DD9294",
+    "lum": 0.018,
+    "chroma": 0.828,
+    "ink_page": 13.89,
+    "muted_page": 9.51,
+    "accent_page": 6.38,
+    "accent_surf": 5.54,
+    "onfill_accent": 8.02
+   }
+  },
+  {
+   "slug": "england",
+   "flag": {
+    "primary": "#C8102E",
+    "secondary": "#C8102E"
+   },
+   "light": {
+    "page": "#F8DFE3",
+    "surface": "#F8DFE3",
+    "ink": "#12141A",
+    "accent": "#C8102E",
+    "lum": 0.781,
+    "chroma": 0.1,
+    "ink_page": 14.57,
+    "ink_surf": 14.57,
+    "muted_page": 5.22,
+    "accent_page": 4.66,
+    "accent_surf": 4.66,
+    "onfill_accent": 5.88
+   },
+   "dark": {
+    "page": "#490C16",
+    "surface": "#5C121E",
+    "ink": "#F4F2EC",
+    "accent": "#D99296",
+    "lum": 0.018,
+    "chroma": 0.829,
+    "ink_page": 13.89,
+    "muted_page": 9.51,
+    "accent_page": 6.3,
+    "accent_surf": 5.46,
+    "onfill_accent": 7.91
+   }
+  },
+  {
+   "slug": "france",
+   "flag": {
+    "primary": "#CE1126",
+    "secondary": "#002654"
+   },
+   "light": {
+    "page": "#F5CED2",
+    "surface": "#F3C5CA",
+    "ink": "#12141A",
+    "accent": "#AF0D1F",
+    "lum": 0.681,
+    "chroma": 0.159,
+    "ink_page": 12.82,
+    "ink_surf": 11.94,
+    "muted_page": 5.73,
+    "accent_page": 5.03,
+    "accent_surf": 4.68,
+    "onfill_accent": 7.22
+   },
+   "dark": {
+    "page": "#490D14",
+    "surface": "#5C121B",
+    "ink": "#F4F2EC",
+    "accent": "#DD9294",
+    "lum": 0.018,
+    "chroma": 0.828,
+    "ink_page": 13.89,
+    "muted_page": 9.51,
+    "accent_page": 6.38,
+    "accent_surf": 5.54,
+    "onfill_accent": 8.02
+   }
+  },
+  {
+   "slug": "germany",
+   "flag": {
+    "primary": "#DD0000",
+    "secondary": "#FFCE00"
+   },
+   "light": {
+    "page": "#F8CDCD",
+    "surface": "#F7C3C3",
+    "ink": "#12141A",
+    "accent": "#B40000",
+    "lum": 0.678,
+    "chroma": 0.176,
+    "ink_page": 12.77,
+    "ink_surf": 11.86,
+    "muted_page": 5.72,
+    "accent_page": 4.96,
+    "accent_surf": 4.61,
+    "onfill_accent": 7.15
+   },
+   "dark": {
+    "page": "#4A0B10",
+    "surface": "#5D0F15",
+    "ink": "#F4F2EC",
+    "accent": "#E68888",
+    "lum": 0.017,
+    "chroma": 0.853,
+    "ink_page": 13.9,
+    "muted_page": 9.51,
+    "accent_page": 6.1,
+    "accent_surf": 5.31,
+    "onfill_accent": 7.66
+   }
+  },
+  {
+   "slug": "ghana",
+   "flag": {
+    "primary": "#006B3F",
+    "secondary": "#FCD116"
+   },
+   "light": {
+    "page": "#C5DDD3",
+    "surface": "#B9D6CA",
+    "ink": "#12141A",
+    "accent": "#00633A",
+    "lum": 0.683,
+    "chroma": 0.111,
+    "ink_page": 12.86,
+    "ink_surf": 11.88,
+    "muted_page": 5.73,
+    "accent_page": 5.12,
+    "accent_surf": 4.73,
+    "onfill_accent": 7.33
+   },
+   "dark": {
+    "page": "#0A2A1C",
+    "surface": "#0F3425",
+    "ink": "#F4F2EC",
+    "accent": "#91A799",
+    "lum": 0.018,
+    "chroma": 0.77,
+    "ink_page": 13.85,
+    "muted_page": 9.48,
+    "accent_page": 6.07,
+    "accent_surf": 5.33,
+    "onfill_accent": 7.65
+   }
+  },
+  {
+   "slug": "haiti",
+   "flag": {
+    "primary": "#D21034",
+    "secondary": "#00209F"
+   },
+   "light": {
+    "page": "#F6CDD4",
+    "surface": "#F3C2CB",
+    "ink": "#12141A",
+    "accent": "#AF0B2A",
+    "lum": 0.678,
+    "chroma": 0.166,
+    "ink_page": 12.77,
+    "ink_surf": 11.74,
+    "muted_page": 5.72,
+    "accent_page": 5.02,
+    "accent_surf": 4.62,
+    "onfill_accent": 7.24
+   },
+   "dark": {
+    "page": "#490C17",
+    "surface": "#5B111E",
+    "ink": "#F4F2EC",
+    "accent": "#E09297",
+    "lum": 0.017,
+    "chroma": 0.829,
+    "ink_page": 13.93,
+    "muted_page": 9.53,
+    "accent_page": 6.47,
+    "accent_surf": 5.63,
+    "onfill_accent": 8.11
+   }
+  },
+  {
+   "slug": "iran",
+   "flag": {
+    "primary": "#DA0000",
+    "secondary": "#239F40"
+   },
+   "light": {
+    "page": "#F8CCCC",
+    "surface": "#F6C3C3",
+    "ink": "#12141A",
+    "accent": "#B10000",
+    "lum": 0.672,
+    "chroma": 0.178,
+    "ink_page": 12.66,
+    "ink_surf": 11.82,
+    "muted_page": 5.7,
+    "accent_page": 5.02,
+    "accent_surf": 4.68,
+    "onfill_accent": 7.29
+   },
+   "dark": {
+    "page": "#4C0B10",
+    "surface": "#5C0F15",
+    "ink": "#F4F2EC",
+    "accent": "#E59191",
+    "lum": 0.018,
+    "chroma": 0.856,
+    "ink_page": 13.81,
+    "muted_page": 9.45,
+    "accent_page": 6.48,
+    "accent_surf": 5.73,
+    "onfill_accent": 8.19
+   }
+  },
+  {
+   "slug": "iraq",
+   "flag": {
+    "primary": "#CD1125",
+    "secondary": "#017B3D"
+   },
+   "light": {
+    "page": "#F8DFE1",
+    "surface": "#F8DFE2",
+    "ink": "#12141A",
+    "accent": "#C81024",
+    "lum": 0.781,
+    "chroma": 0.103,
+    "ink_page": 14.57,
+    "ink_surf": 14.58,
+    "muted_page": 5.22,
+    "accent_page": 4.66,
+    "accent_surf": 4.66,
+    "onfill_accent": 5.89
+   },
+   "dark": {
+    "page": "#490D14",
+    "surface": "#5C121B",
+    "ink": "#F4F2EC",
+    "accent": "#DD9294",
+    "lum": 0.017,
+    "chroma": 0.827,
+    "ink_page": 13.92,
+    "muted_page": 9.53,
+    "accent_page": 6.38,
+    "accent_surf": 5.55,
+    "onfill_accent": 8
+   }
+  },
+  {
+   "slug": "ivory-coast",
+   "flag": {
+    "primary": "#009E60",
+    "secondary": "#F77F00"
+   },
+   "light": {
+    "page": "#B2E2CF",
+    "surface": "#A2DCC5",
+    "ink": "#12141A",
+    "accent": "#00653B",
+    "lum": 0.682,
+    "chroma": 0.212,
+    "ink_page": 12.83,
+    "ink_surf": 11.85,
+    "muted_page": 5.73,
+    "accent_page": 5.03,
+    "accent_surf": 4.65,
+    "onfill_accent": 7.22
+   },
+   "dark": {
+    "page": "#0A291C",
+    "surface": "#0D3424",
+    "ink": "#F4F2EC",
+    "accent": "#71B38C",
+    "lum": 0.018,
+    "chroma": 0.749,
+    "ink_page": 13.86,
+    "muted_page": 9.49,
+    "accent_page": 6.29,
+    "accent_surf": 5.52,
+    "onfill_accent": 7.92
+   }
+  },
+  {
+   "slug": "japan",
+   "flag": {
+    "primary": "#BC002D",
+    "secondary": "#BC002D"
+   },
+   "light": {
+    "page": "#F6DDE3",
+    "surface": "#F6DDE3",
+    "ink": "#12141A",
+    "accent": "#BC002D",
+    "lum": 0.767,
+    "chroma": 0.103,
+    "ink_page": 14.33,
+    "ink_surf": 14.3,
+    "muted_page": 5.38,
+    "accent_page": 5.15,
+    "accent_surf": 5.14,
+    "onfill_accent": 6.61
+   },
+   "dark": {
+    "page": "#4B0A17",
+    "surface": "#5B101F",
+    "ink": "#F4F2EC",
+    "accent": "#D29195",
+    "lum": 0.018,
+    "chroma": 0.859,
+    "ink_page": 13.85,
+    "muted_page": 9.48,
+    "accent_page": 6.07,
+    "accent_surf": 5.33,
+    "onfill_accent": 7.65
+   }
+  },
+  {
+   "slug": "jordan",
+   "flag": {
+    "primary": "#007A3D",
+    "secondary": "#CE1126"
+   },
+   "light": {
+    "page": "#DDEDE5",
+    "surface": "#DDEDE5",
+    "ink": "#12141A",
+    "accent": "#00773B",
+    "lum": 0.816,
+    "chroma": 0.069,
+    "ink_page": 15.19,
+    "ink_surf": 15.17,
+    "muted_page": 5.28,
+    "accent_page": 4.67,
+    "accent_surf": 4.67,
+    "onfill_accent": 5.66
+   },
+   "dark": {
+    "page": "#0A2919",
+    "surface": "#0E3521",
+    "ink": "#F4F2EC",
+    "accent": "#91AE99",
+    "lum": 0.017,
+    "chroma": 0.758,
+    "ink_page": 13.94,
+    "muted_page": 9.54,
+    "accent_page": 6.47,
+    "accent_surf": 5.64,
+    "onfill_accent": 8.1
+   }
+  },
+  {
+   "slug": "mexico",
+   "flag": {
+    "primary": "#CE1126",
+    "secondary": "#006847"
+   },
+   "light": {
+    "page": "#F5CFD3",
+    "surface": "#F3C4C9",
+    "ink": "#12141A",
+    "accent": "#AF0D1F",
+    "lum": 0.687,
+    "chroma": 0.156,
+    "ink_page": 12.91,
+    "ink_surf": 11.88,
+    "muted_page": 5.74,
+    "accent_page": 5.07,
+    "accent_surf": 4.66,
+    "onfill_accent": 7.22
+   },
+   "dark": {
+    "page": "#490D14",
+    "surface": "#5C121B",
+    "ink": "#F4F2EC",
+    "accent": "#DD9294",
+    "lum": 0.018,
+    "chroma": 0.828,
+    "ink_page": 13.89,
+    "muted_page": 9.51,
+    "accent_page": 6.38,
+    "accent_surf": 5.54,
+    "onfill_accent": 8.02
+   }
+  },
+  {
+   "slug": "morocco",
+   "flag": {
+    "primary": "#C1272D",
+    "secondary": "#C1272D"
+   },
+   "light": {
+    "page": "#F2D1D2",
+    "surface": "#EEC5C7",
+    "ink": "#12141A",
+    "accent": "#A82126",
+    "lum": 0.69,
+    "chroma": 0.136,
+    "ink_page": 12.98,
+    "ink_surf": 11.79,
+    "muted_page": 5.75,
+    "accent_page": 5.09,
+    "accent_surf": 4.63,
+    "onfill_accent": 7.22
+   },
+   "dark": {
+    "page": "#461116",
+    "surface": "#56171D",
+    "ink": "#F4F2EC",
+    "accent": "#D59495",
+    "lum": 0.018,
+    "chroma": 0.761,
+    "ink_page": 13.86,
+    "muted_page": 9.49,
+    "accent_page": 6.3,
+    "accent_surf": 5.56,
+    "onfill_accent": 7.93
+   }
+  },
+  {
+   "slug": "netherlands",
+   "flag": {
+    "primary": "#21468B",
+    "secondary": "#AE1C28"
+   },
+   "light": {
+    "page": "#D1D9E7",
+    "surface": "#C6CFE1",
+    "ink": "#12141A",
+    "accent": "#21468B",
+    "lum": 0.691,
+    "chroma": 0.094,
+    "ink_page": 12.98,
+    "ink_surf": 11.76,
+    "muted_page": 5.75,
+    "accent_page": 6.4,
+    "accent_surf": 5.8,
+    "onfill_accent": 9.08
+   },
+   "dark": {
+    "page": "#101E3D",
+    "surface": "#162445",
+    "ink": "#F4F2EC",
+    "accent": "#8B93B1",
+    "lum": 0.014,
+    "chroma": 0.733,
+    "ink_page": 14.73,
+    "muted_page": 10.06,
+    "accent_page": 5.42,
+    "accent_surf": 5.04,
+    "onfill_accent": 6.42
+   }
+  },
+  {
+   "slug": "new-zealand",
+   "flag": {
+    "primary": "#012169",
+    "secondary": "#C8102E"
+   },
+   "light": {
+    "page": "#D2D8E5",
+    "surface": "#C7CEDE",
+    "ink": "#12141A",
+    "accent": "#012169",
+    "lum": 0.684,
+    "chroma": 0.08,
+    "ink_page": 12.86,
+    "ink_surf": 11.71,
+    "muted_page": 5.73,
+    "accent_page": 10.31,
+    "accent_surf": 9.38,
+    "onfill_accent": 14.76
+   },
+   "dark": {
+    "page": "#09112E",
+    "surface": "#2D2E37",
+    "ink": "#F4F2EC",
+    "accent": "#A0A2B2",
+    "lum": 0.007,
+    "chroma": 0.795,
+    "ink_page": 16.59,
+    "muted_page": 11.29,
+    "accent_page": 7.37,
+    "accent_surf": 5.34,
+    "onfill_accent": 7.75
+   }
+  },
+  {
+   "slug": "norway",
+   "flag": {
+    "primary": "#BA0C2F",
+    "secondary": "#00205B"
+   },
+   "light": {
+    "page": "#F1CFD6",
+    "surface": "#EEC5CD",
+    "ink": "#12141A",
+    "accent": "#AE0A2B",
+    "lum": 0.682,
+    "chroma": 0.143,
+    "ink_page": 12.84,
+    "ink_surf": 11.83,
+    "muted_page": 5.73,
+    "accent_page": 5.1,
+    "accent_surf": 4.7,
+    "onfill_accent": 7.32
+   },
+   "dark": {
+    "page": "#4A0C17",
+    "surface": "#5A121F",
+    "ink": "#F4F2EC",
+    "accent": "#D19296",
+    "lum": 0.018,
+    "chroma": 0.837,
+    "ink_page": 13.85,
+    "muted_page": 9.48,
+    "accent_page": 6.07,
+    "accent_surf": 5.33,
+    "onfill_accent": 7.65
+   }
+  },
+  {
+   "slug": "panama",
+   "flag": {
+    "primary": "#DA121A",
+    "secondary": "#072357"
+   },
+   "light": {
+    "page": "#FADFE0",
+    "surface": "#FADFE0",
+    "ink": "#12141A",
+    "accent": "#C70F17",
+    "lum": 0.785,
+    "chroma": 0.108,
+    "ink_page": 14.63,
+    "ink_surf": 14.63,
+    "muted_page": 5.23,
+    "accent_page": 4.75,
+    "accent_surf": 4.75,
+    "onfill_accent": 5.98
+   },
+   "dark": {
+    "page": "#490D12",
+    "surface": "#5C1118",
+    "ink": "#F4F2EC",
+    "accent": "#E4898A",
+    "lum": 0.018,
+    "chroma": 0.828,
+    "ink_page": 13.89,
+    "muted_page": 9.51,
+    "accent_page": 6.1,
+    "accent_surf": 5.31,
+    "onfill_accent": 7.66
+   }
+  },
+  {
+   "slug": "paraguay",
+   "flag": {
+    "primary": "#0038A8",
+    "secondary": "#D52B1E"
+   },
+   "light": {
+    "page": "#CCD7EE",
+    "surface": "#C2CFEA",
+    "ink": "#12141A",
+    "accent": "#0038A8",
+    "lum": 0.676,
+    "chroma": 0.142,
+    "ink_page": 12.74,
+    "ink_surf": 11.77,
+    "muted_page": 5.71,
+    "accent_page": 6.82,
+    "accent_surf": 6.3,
+    "onfill_accent": 9.85
+   },
+   "dark": {
+    "page": "#091849",
+    "surface": "#0F1E53",
+    "ink": "#F4F2EC",
+    "accent": "#888FC2",
+    "lum": 0.012,
+    "chroma": 0.874,
+    "ink_page": 15.08,
+    "muted_page": 10.29,
+    "accent_page": 5.44,
+    "accent_surf": 5.07,
+    "onfill_accent": 6.29
+   }
+  },
+  {
+   "slug": "portugal",
+   "flag": {
+    "primary": "#FF0000",
+    "secondary": "#006600"
+   },
+   "light": {
+    "page": "#FFC9C9",
+    "surface": "#FFC2C2",
+    "ink": "#12141A",
+    "accent": "#B50000",
+    "lum": 0.673,
+    "chroma": 0.212,
+    "ink_page": 12.67,
+    "ink_surf": 12.03,
+    "muted_page": 5.53,
+    "accent_page": 4.87,
+    "accent_surf": 4.62,
+    "onfill_accent": 7.07
+   },
+   "dark": {
+    "page": "#4B0B10",
+    "surface": "#5E0E14",
+    "ink": "#F4F2EC",
+    "accent": "#FF7D7D",
+    "lum": 0.018,
+    "chroma": 0.85,
+    "ink_page": 13.83,
+    "muted_page": 9.47,
+    "accent_page": 6.26,
+    "accent_surf": 5.48,
+    "onfill_accent": 7.9
+   }
+  },
+  {
+   "slug": "qatar",
+   "flag": {
+    "primary": "#8A1538",
+    "secondary": "#8A1538"
+   },
+   "light": {
+    "page": "#E7D0D7",
+    "surface": "#E4C9D1",
+    "ink": "#12141A",
+    "accent": "#8A1538",
+    "lum": 0.668,
+    "chroma": 0.103,
+    "ink_page": 12.59,
+    "ink_surf": 11.92,
+    "muted_page": 5.51,
+    "accent_page": 6.4,
+    "accent_surf": 6.06,
+    "onfill_accent": 9.35
+   },
+   "dark": {
+    "page": "#3B0E1B",
+    "surface": "#431322",
+    "ink": "#F4F2EC",
+    "accent": "#B1898F",
+    "lum": 0.013,
+    "chroma": 0.767,
+    "ink_page": 14.86,
+    "muted_page": 10.15,
+    "accent_page": 5.43,
+    "accent_surf": 5.05,
+    "onfill_accent": 6.37
+   }
+  },
+  {
+   "slug": "saudi-arabia",
+   "flag": {
+    "primary": "#005430",
+    "secondary": "#005430"
+   },
+   "light": {
+    "page": "#DCE8E3",
+    "surface": "#DDE8E3",
+    "ink": "#12141A",
+    "accent": "#005430",
+    "lum": 0.784,
+    "chroma": 0.049,
+    "ink_page": 14.63,
+    "ink_surf": 14.66,
+    "muted_page": 5.23,
+    "accent_page": 7.22,
+    "accent_surf": 7.24,
+    "onfill_accent": 9.09
+   },
+   "dark": {
+    "page": "#092419",
+    "surface": "#0F2A20",
+    "ink": "#F4F2EC",
+    "accent": "#88988D",
+    "lum": 0.014,
+    "chroma": 0.74,
+    "ink_page": 14.74,
+    "muted_page": 10.07,
+    "accent_page": 5.42,
+    "accent_surf": 5.04,
+    "onfill_accent": 6.42
+   }
+  },
+  {
+   "slug": "scotland",
+   "flag": {
+    "primary": "#005EB8",
+    "secondary": "#005EB8"
+   },
+   "light": {
+    "page": "#C7DCEF",
+    "surface": "#BAD3EC",
+    "ink": "#12141A",
+    "accent": "#0057AC",
+    "lum": 0.693,
+    "chroma": 0.169,
+    "ink_page": 13.04,
+    "ink_surf": 11.97,
+    "muted_page": 5.76,
+    "accent_page": 5.01,
+    "accent_surf": 4.6,
+    "onfill_accent": 7.08
+   },
+   "dark": {
+    "page": "#0A2348",
+    "surface": "#0F2D58",
+    "ink": "#F4F2EC",
+    "accent": "#91A2CF",
+    "lum": 0.018,
+    "chroma": 0.866,
+    "ink_page": 13.87,
+    "muted_page": 9.5,
+    "accent_page": 6.15,
+    "accent_surf": 5.41,
+    "onfill_accent": 7.73
+   }
+  },
+  {
+   "slug": "senegal",
+   "flag": {
+    "primary": "#E31B23",
+    "secondary": "#00853F"
+   },
+   "light": {
+    "page": "#F9CFD1",
+    "surface": "#F8C4C6",
+    "ink": "#12141A",
+    "accent": "#B11219",
+    "lum": 0.693,
+    "chroma": 0.17,
+    "ink_page": 13.02,
+    "ink_surf": 11.96,
+    "muted_page": 5.76,
+    "accent_page": 5.02,
+    "accent_surf": 4.61,
+    "onfill_accent": 7.09
+   },
+   "dark": {
+    "page": "#480E13",
+    "surface": "#5B1219",
+    "ink": "#F4F2EC",
+    "accent": "#EA8A8B",
+    "lum": 0.017,
+    "chroma": 0.811,
+    "ink_page": 13.91,
+    "muted_page": 9.52,
+    "accent_page": 6.31,
+    "accent_surf": 5.52,
+    "onfill_accent": 7.92
+   }
+  },
+  {
+   "slug": "south-africa",
+   "flag": {
+    "primary": "#E03C31",
+    "secondary": "#001489"
+   },
+   "light": {
+    "page": "#F7D0CD",
+    "surface": "#F6C4C1",
+    "ink": "#12141A",
+    "accent": "#A22921",
+    "lum": 0.693,
+    "chroma": 0.171,
+    "ink_page": 13.02,
+    "ink_surf": 11.92,
+    "muted_page": 5.76,
+    "accent_page": 5.15,
+    "accent_surf": 4.72,
+    "onfill_accent": 7.29
+   },
+   "dark": {
+    "page": "#431315",
+    "surface": "#54191B",
+    "ink": "#F4F2EC",
+    "accent": "#E78784",
+    "lum": 0.017,
+    "chroma": 0.713,
+    "ink_page": 13.94,
+    "muted_page": 9.54,
+    "accent_page": 6.08,
+    "accent_surf": 5.33,
+    "onfill_accent": 7.61
+   }
+  },
+  {
+   "slug": "south-korea",
+   "flag": {
+    "primary": "#CD2E3A",
+    "secondary": "#0047A0"
+   },
+   "light": {
+    "page": "#F8E3E4",
+    "surface": "#F8E3E5",
+    "ink": "#12141A",
+    "accent": "#BF2A36",
+    "lum": 0.805,
+    "chroma": 0.086,
+    "ink_page": 14.99,
+    "ink_surf": 15,
+    "muted_page": 5.26,
+    "accent_page": 4.73,
+    "accent_surf": 4.73,
+    "onfill_accent": 5.81
+   },
+   "dark": {
+    "page": "#451218",
+    "surface": "#56171F",
+    "ink": "#F4F2EC",
+    "accent": "#DB8D90",
+    "lum": 0.017,
+    "chroma": 0.745,
+    "ink_page": 13.92,
+    "muted_page": 9.53,
+    "accent_page": 6.09,
+    "accent_surf": 5.31,
+    "onfill_accent": 7.64
+   }
+  },
+  {
+   "slug": "spain",
+   "flag": {
+    "primary": "#AD1519",
+    "secondary": "#9F7E00"
+   },
+   "light": {
+    "page": "#EFD1D2",
+    "surface": "#EBC6C7",
+    "ink": "#12141A",
+    "accent": "#AD1519",
+    "lum": 0.688,
+    "chroma": 0.124,
+    "ink_page": 12.93,
+    "ink_surf": 11.82,
+    "muted_page": 5.74,
+    "accent_page": 5.09,
+    "accent_surf": 4.65,
+    "onfill_accent": 7.25
+   },
+   "dark": {
+    "page": "#480E12",
+    "surface": "#54131A",
+    "ink": "#F4F2EC",
+    "accent": "#C5898A",
+    "lum": 0.017,
+    "chroma": 0.812,
+    "ink_page": 13.9,
+    "muted_page": 9.52,
+    "accent_page": 5.44,
+    "accent_surf": 4.94,
+    "onfill_accent": 6.83
+   }
+  },
+  {
+   "slug": "sweden",
+   "flag": {
+    "primary": "#005293",
+    "secondary": "#FECB00"
+   },
+   "light": {
+    "page": "#C8DAE8",
+    "surface": "#BFD3E4",
+    "ink": "#12141A",
+    "accent": "#005293",
+    "lum": 0.68,
+    "chroma": 0.137,
+    "ink_page": 12.8,
+    "ink_surf": 12,
+    "muted_page": 5.72,
+    "accent_page": 5.55,
+    "accent_surf": 5.21,
+    "onfill_accent": 7.99
+   },
+   "dark": {
+    "page": "#092340",
+    "surface": "#0F2949",
+    "ink": "#F4F2EC",
+    "accent": "#8897B6",
+    "lum": 0.016,
+    "chroma": 0.855,
+    "ink_page": 14.17,
+    "muted_page": 9.69,
+    "accent_page": 5.39,
+    "accent_surf": 4.98,
+    "onfill_accent": 6.64
+   }
+  },
+  {
+   "slug": "switzerland",
+   "flag": {
+    "primary": "#FF0000",
+    "secondary": "#FF0000"
+   },
+   "light": {
+    "page": "#FFCACA",
+    "surface": "#FFC1C1",
+    "ink": "#12141A",
+    "accent": "#B10000",
+    "lum": 0.678,
+    "chroma": 0.208,
+    "ink_page": 12.76,
+    "ink_surf": 11.97,
+    "muted_page": 5.72,
+    "accent_page": 5.07,
+    "accent_surf": 4.76,
+    "onfill_accent": 7.31
+   },
+   "dark": {
+    "page": "#4B0B10",
+    "surface": "#5E0E14",
+    "ink": "#F4F2EC",
+    "accent": "#FF7D7D",
+    "lum": 0.018,
+    "chroma": 0.85,
+    "ink_page": 13.83,
+    "muted_page": 9.47,
+    "accent_page": 6.26,
+    "accent_surf": 5.48,
+    "onfill_accent": 7.9
+   }
+  },
+  {
+   "slug": "tunisia",
+   "flag": {
+    "primary": "#E70013",
+    "secondary": "#E70013"
+   },
+   "light": {
+    "page": "#FACCD0",
+    "surface": "#F9C1C6",
+    "ink": "#12141A",
+    "accent": "#B0000C",
+    "lum": 0.682,
+    "chroma": 0.184,
+    "ink_page": 12.84,
+    "ink_surf": 11.82,
+    "muted_page": 5.73,
+    "accent_page": 5.15,
+    "accent_surf": 4.74,
+    "onfill_accent": 7.39
+   },
+   "dark": {
+    "page": "#4A0B11",
+    "surface": "#5C0F16",
+    "ink": "#F4F2EC",
+    "accent": "#ED8889",
+    "lum": 0.017,
+    "chroma": 0.849,
+    "ink_page": 13.95,
+    "muted_page": 9.55,
+    "accent_page": 6.31,
+    "accent_surf": 5.52,
+    "onfill_accent": 7.89
+   }
+  },
+  {
+   "slug": "turkey",
+   "flag": {
+    "primary": "#E30A17",
+    "secondary": "#E30A17"
+   },
+   "light": {
+    "page": "#F9CBCE",
+    "surface": "#F8C3C7",
+    "ink": "#12141A",
+    "accent": "#B1060F",
+    "lum": 0.676,
+    "chroma": 0.183,
+    "ink_page": 12.72,
+    "ink_surf": 11.98,
+    "muted_page": 5.53,
+    "accent_page": 5.02,
+    "accent_surf": 4.73,
+    "onfill_accent": 7.27
+   },
+   "dark": {
+    "page": "#4A0C12",
+    "surface": "#5D1017",
+    "ink": "#F4F2EC",
+    "accent": "#EA8889",
+    "lum": 0.018,
+    "chroma": 0.841,
+    "ink_page": 13.85,
+    "muted_page": 9.48,
+    "accent_page": 6.21,
+    "accent_surf": 5.41,
+    "onfill_accent": 7.83
+   }
+  },
+  {
+   "slug": "united-states",
+   "flag": {
+    "primary": "#B31942",
+    "secondary": "#0A3161"
+   },
+   "light": {
+    "page": "#EFCED7",
+    "surface": "#ECC5CF",
+    "ink": "#12141A",
+    "accent": "#A7173D",
+    "lum": 0.676,
+    "chroma": 0.136,
+    "ink_page": 12.72,
+    "ink_surf": 11.75,
+    "muted_page": 5.71,
+    "accent_page": 5.13,
+    "accent_surf": 4.74,
+    "onfill_accent": 7.42
+   },
+   "dark": {
+    "page": "#470E1D",
+    "surface": "#571426",
+    "ink": "#F4F2EC",
+    "accent": "#CC939A",
+    "lum": 0.017,
+    "chroma": 0.799,
+    "ink_page": 13.91,
+    "muted_page": 9.52,
+    "accent_page": 6.08,
+    "accent_surf": 5.34,
+    "onfill_accent": 7.62
+   }
+  },
+  {
+   "slug": "uruguay",
+   "flag": {
+    "primary": "#0038A8",
+    "secondary": "#7B3F00"
+   },
+   "light": {
+    "page": "#DCE4F3",
+    "surface": "#DDE4F3",
+    "ink": "#12141A",
+    "accent": "#0038A8",
+    "lum": 0.773,
+    "chroma": 0.094,
+    "ink_page": 14.42,
+    "ink_surf": 14.45,
+    "muted_page": 5.2,
+    "accent_page": 7.72,
+    "accent_surf": 7.73,
+    "onfill_accent": 9.85
+   },
+   "dark": {
+    "page": "#091849",
+    "surface": "#0F1E53",
+    "ink": "#F4F2EC",
+    "accent": "#888FC2",
+    "lum": 0.012,
+    "chroma": 0.874,
+    "ink_page": 15.08,
+    "muted_page": 10.29,
+    "accent_page": 5.44,
+    "accent_surf": 5.07,
+    "onfill_accent": 6.29
+   }
+  },
+  {
+   "slug": "uzbekistan",
+   "flag": {
+    "primary": "#308738",
+    "secondary": "#3081F7"
+   },
+   "light": {
+    "page": "#C4DDC7",
+    "surface": "#BAD7BD",
+    "ink": "#12141A",
+    "accent": "#216327",
+    "lum": 0.677,
+    "chroma": 0.111,
+    "ink_page": 12.74,
+    "ink_surf": 11.87,
+    "muted_page": 5.71,
+    "accent_page": 5.06,
+    "accent_surf": 4.71,
+    "onfill_accent": 7.31
+   },
+   "dark": {
+    "page": "#102916",
+    "surface": "#16341D",
+    "ink": "#F4F2EC",
+    "accent": "#8DAF8F",
+    "lum": 0.017,
+    "chroma": 0.597,
+    "ink_page": 13.93,
+    "muted_page": 9.53,
+    "accent_page": 6.43,
+    "accent_surf": 5.63,
+    "onfill_accent": 8.06
+   }
+  }
+ ]
+}

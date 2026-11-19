@@ -1,0 +1,69 @@
+{
+  "measured_at": "2026-11-09T15:34:52.403Z",
+  "measured_by": "scripts/baseline.js",
+  "scope": {
+    "html_total": 19,
+    "css_files": 22,
+    "css_lines": 32601,
+    "js_repo": 28,
+    "js_in_scripts": 27,
+    "js_outside_scripts": [
+      "data/release_notes.js"
+    ],
+    "json_in_data": 14,
+    "json_in_docs": 0,
+    "bytes_data": 16107994,
+    "bytes_styles": 742707,
+    "bytes_repo": 22868049
+  },
+  "data_sizes_kb": {
+    "fanzone_achievements.json": 17,
+    "fanzone_cards.json": 403,
+    "fanzone_guessthescore.json": 43,
+    "fanzone_personality.json": 125,
+    "fanzone_simulator.json": 32,
+    "fanzone_statbattle.json": 1131,
+    "fanzone_stats.json": 1373,
+    "fanzone_trivia.json": 45,
+    "fanzone_whoami.json": 1796,
+    "flags.json": 7,
+    "nation_archive_merged.json": 1074,
+    "players.json": 6078,
+    "results.json": 3481,
+    "results_index.json": 123
+  },
+  "colour_literals": {
+    "hex_occurrences": 1465,
+    "hex_unique_case_insensitive": 183,
+    "rgba_occurrences": 1255,
+    "custom_properties": 293,
+    "var_uses": 5887
+  },
+  "players": {
+    "total": 1248,
+    "declared_total": 1248,
+    "squads": 48,
+    "per_squad": 26,
+    "image_field": "wikipedia_image_url",
+    "with_image": 906,
+    "without_image": 342,
+    "thumb_330px": 869,
+    "no_width_token": 37
+  },
+  "social": {
+    "og_tags": 5,
+    "twitter_tags": 3,
+    "canonical": true,
+    "og_image": true
+  },
+  "analytics": {
+    "cloudflare": false,
+    "google": false,
+    "plausible": false
+  },
+  "pwa": {
+    "sw_js": false,
+    "manifest_json": false,
+    "manifest_webmanifest": false
+  }
+}

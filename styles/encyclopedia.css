@@ -10,32 +10,25 @@
    SHARED SECTION LAYOUT
    ============================================ */
 :root {
-  /* Fallback only — encyclopedia.js measures the real .nav and
-     overwrites this before paint. 74px matches the real desktop/
-     laptop main-nav height (main.css .nav is padding+content driven,
-     not a fixed height, so it's not the 57px this used to assume). */
-  --main-nav-height: 57px;
-
-  /* ── Floodlight Almanac dark theme tokens ── */
-  --ink: #0b0f1e;
-  --ink-2: #111530;
-  --ink-3: #1a1f3a;
-  /* --ink-line: for DARK surfaces (white at 10% opacity) */
-  --ink-line: rgba(255, 255, 255, 0.1);
-  --ink-muted: #8a92a8;
-  --ink-text: #e0e4f0;
-  --paper: #f5f5f0;
-  /* --paper-line: for LIGHT/paper surfaces (black at 8% opacity) */
-  /* Previously undefined — caused invisible borders on the roster table */
-  --paper-line: rgba(0, 0, 0, 0.08);
-  --paper-line-strong: rgba(0, 0, 0, 0.15);
-  --true-white: #ffffff;
-  --fwc-sky: #00d4ff;
+  /* structural tokens: identical in both themes */
   --font-display: "Anton", "Arial Narrow", sans-serif;
   --font-heading: "Space Grotesk", "Arial Narrow", sans-serif;
   --font-body: "Space Grotesk", Arial, Helvetica, sans-serif;
   --font-mono: "Space Mono", "Courier New", monospace;
-  /* ── Nation color defaults (overridden by JS) ── */
+}
+
+:root:not([data-theme="light"]) {
+  --ink: #0b0f1e;
+  --ink-2: #111530;
+  --ink-3: #1a1f3a;
+  --ink-line: rgba(255, 255, 255, 0.1);
+  --ink-muted: #8a92a8;
+  --ink-text: #e0e4f0;
+  --paper: #f5f5f0;
+  --paper-line: rgba(0, 0, 0, 0.08);
+  --paper-line-strong: rgba(0, 0, 0, 0.15);
+  --true-white: #ffffff;
+  --fwc-sky: #00d4ff;
   --nation-primary: #e61d25;
   --nation-secondary: #f5a623;
 }
@@ -88,72 +81,13 @@
 }
 
 /* ============================================
-   ENCYCLOPEDIA PAGE HERO
-   ============================================ */
-.encyclopedia-hero {
-  position: relative;
-  overflow: hidden;
-  padding-top: 7rem;
-  padding-bottom: var(--space-xxl);
-  background: linear-gradient(135deg, #0a0e1a 0%, #101535 40%, #1a2050 100%);
-  border-bottom: 1px solid var(--ink-line);
-}
-.encyclopedia-hero::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background:
-    radial-gradient(
-      ellipse at 25% 20%,
-      rgba(43, 207, 156, 0.08),
-      transparent 60%
-    ),
-    radial-gradient(
-      ellipse at 75% 80%,
-      rgba(242, 183, 5, 0.06),
-      transparent 60%
-    );
-  pointer-events: none;
-}
-.encyclopedia-hero-inner {
-  position: relative;
-  z-index: 1;
-  text-align: center;
-}
-.encyclopedia-hero-inner .eyebrow {
-  color: var(--fwc-green);
-  margin-bottom: var(--space-sm);
-}
-.encyclopedia-hero-title {
-  font-family: var(--font-display);
-  font-size: clamp(2.5rem, 5vw, 4rem);
-  font-weight: 700;
-  color: var(--true-white);
-  margin: 0 0 var(--space-md);
-  letter-spacing: 0.02em;
-}
-.encyclopedia-hero-subtitle {
-  font-size: var(--font-size-large);
-  color: var(--ink-muted);
-  max-width: 640px;
-  margin: 0 auto;
-  line-height: 1.6;
-}
-
-/* Make sure hero section clears the main nav when scrolled to */
-#encyclopedia-top {
-  scroll-margin-top: var(--main-nav-height, 72px);
-}
-
-/* ============================================
    IN-PAGE STICKY SECTION NAV
    ============================================ */
 .nation-nav {
   position: sticky;
-  top: var(--main-nav-height, 72px);
+  /* sit flush under the main nav: JS keeps --main-nav-height in sync
+     with the real .nav height, so there is no seam or gap */
+  top: var(--main-nav-height, 74px);
   z-index: var(--z-sticky);
   height: 57px;
   flex-shrink: 0;
@@ -895,6 +829,7 @@
 }
 
 .moments-carousel {
+  background: transparent;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1343,7 +1278,7 @@
    ============================================ */
 .encyclopedia-directory-nav {
   position: sticky;
-  top: var(--main-nav-height, 72px);
+  top: 72px;
   z-index: var(--z-sticky);
   height: 57px;
   flex-shrink: 0;
@@ -1411,29 +1346,13 @@
   scroll-margin-top: calc(var(--main-nav-height, 57px) + 57px + 16px);
 }
 
-@media (max-width: 767px) {
+@media (max-width: 768px) {
   .encyclopedia-directory-nav {
-    top: var(--main-nav-height, 78px);
-    height: 52px;
+    top: 79px;
   }
-
   .encyclopedia-directory-nav-link {
     padding: var(--space-sm) var(--space-md);
     font-size: 12px;
-    min-height: 44px;
-  }
-
-  .encyclopedia-hero {
-    padding-top: 5rem;
-    padding-bottom: var(--space-xl);
-  }
-
-  .encyclopedia-hero-title {
-    font-size: clamp(2rem, 8vw, 2.8rem);
-  }
-
-  .encyclopedia-hero-subtitle {
-    font-size: var(--font-size-body);
   }
 }
 
@@ -1511,19 +1430,19 @@
 }
 
 .directory-extra-5 {
-  background: var(--ink, #0b0f1e);
+  background: var(--ink, var(--ink));
 }
 .directory-extra-6 {
-  background: var(--ink-2, #121a30);
+  background: var(--ink-2, var(--ink-2));
 }
 .directory-extra-7 {
-  background: var(--ink, #0b0f1e);
+  background: var(--ink, var(--ink));
 }
 .directory-extra-8 {
-  background: var(--ink-2, #121a30);
+  background: var(--ink-2, var(--ink-2));
 }
 .directory-extra-9 {
-  background: var(--ink, #0b0f1e);
+  background: var(--ink, var(--ink));
 }
 
 /* ── Confederation pills ── */
@@ -2778,7 +2697,7 @@
    ============================================ */
 @media (max-width: 768px) {
   .tournament-summary-card {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .tournament-matches-grid {
@@ -2808,23 +2727,8 @@
 }
 
 @media (max-width: 480px) {
-  .legends-grid,
-  .rivalries-grid,
-  .key-players-grid,
-  .records-grid {
-    grid-template-columns: 1fr;
-  }
-  .legend-card,
-  .rivalry-card,
-  .key-player-card,
-  .record-card {
-    min-width: 0;
-  }
-}
-
-@media (max-width: 480px) {
   .tournament-stats-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(2, 1fr);
   }
 
   .records-grid {
@@ -2909,6 +2813,26 @@
   filter: drop-shadow(
     0 0 8px color-mix(in srgb, var(--nation-primary) 40%, transparent)
   );
+}
+
+/* ============================================
+   SLUG PAGE — NARROW MOBILE FIXES (<480px)
+   Card min-content (~206px) cannot fit two
+   columns below ~460px — stack to one column.
+   ============================================ */
+@media (max-width: 480px) {
+  .legends-grid,
+  .rivalries-grid,
+  .key-players-grid,
+  .records-grid {
+    grid-template-columns: 1fr;
+  }
+  .legend-card,
+  .rivalry-card,
+  .key-player-card,
+  .record-card {
+    min-width: 0;
+  }
 }
 
 /* Nation-colored stat strip in hero */
@@ -3149,7 +3073,7 @@
   font-weight: 700;
   font-size: 12px;
   text-anchor: middle;
-  fill: var(--fwc-white, #fff);
+  fill: var(--fwc-white, var(--true-white));
 }
 
 .predicted-xi-display {
@@ -3193,7 +3117,7 @@
 
 @media (max-width: 768px) {
   .nation-nav {
-    top: 80.5px;
+    top: var(--main-nav-height, 78px);
   }
   .analysis-two-columns {
     grid-template-columns: 1fr;
@@ -3381,8 +3305,8 @@ main {
   height: 3px;
   background: linear-gradient(
     90deg,
-    var(--fwc-amber, #f2b705),
-    var(--fwc-sky, #4cc9f0)
+    var(--fwc-amber, var(--fwc-amber)),
+    var(--fwc-sky, var(--fwc-sky))
   );
   opacity: 0;
   transition: opacity 0.3s;
@@ -3405,7 +3329,7 @@ main {
   font-family: var(--font-display, "Anton", sans-serif);
   font-size: clamp(1.4rem, 3.5vw, 2rem);
   font-weight: 900;
-  color: var(--ink-text, #eef1fb);
+  color: var(--ink-text, var(--ink-text));
   line-height: 1.1;
   margin-bottom: 6px;
   letter-spacing: -0.01em;
@@ -3416,7 +3340,7 @@ main {
   font-size: 11px;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  color: var(--ink-muted, #9aa3c4);
+  color: var(--ink-muted, var(--ink-muted));
   font-weight: 600;
 }
 
@@ -3440,11 +3364,11 @@ main {
   background: rgba(255, 255, 255, 0.04);
   border: 1px solid var(--ink-line, rgba(233, 238, 255, 0.08));
   font-size: 13px;
-  color: var(--ink-text, #eef1fb);
+  color: var(--ink-text, var(--ink-text));
 }
 
 .tour-dash-chip strong {
-  color: var(--fwc-amber, #f2b705);
+  color: var(--fwc-amber, var(--fwc-amber));
   font-family: var(--font-mono, monospace);
 }
 
@@ -3499,7 +3423,12 @@ main {
   left: 0;
   right: 0;
   height: 4px;
-  background: linear-gradient(90deg, #f2b705, #ffd700, #f2b705);
+  background: linear-gradient(
+    90deg,
+    var(--fwc-amber),
+    #ffd700,
+    var(--fwc-amber)
+  );
   opacity: 0;
   transition: opacity 0.3s;
 }
@@ -3539,7 +3468,7 @@ main {
   font-family: var(--font-heading, "Space Grotesk", sans-serif);
   font-size: 15px;
   font-weight: 700;
-  color: var(--ink-text, #eef1fb);
+  color: var(--ink-text, var(--ink-text));
   margin-bottom: 6px;
 }
 
@@ -3557,13 +3486,13 @@ main {
 .champion-card-years {
   font-family: var(--font-mono, monospace);
   font-size: 11px;
-  color: var(--fwc-amber, #f2b705);
+  color: var(--fwc-amber, var(--fwc-amber));
   font-weight: 600;
 }
 
 .champion-card-current {
   font-size: 10px;
-  color: var(--ink-muted, #9aa3c4);
+  color: var(--ink-muted, var(--ink-muted));
   margin-top: 4px;
 }
 
@@ -3610,7 +3539,7 @@ main {
   left: 0;
   width: 3px;
   height: 100%;
-  background: var(--accent, var(--fwc-amber, #f2b705));
+  background: var(--accent, var(--fwc-amber, var(--fwc-amber)));
   opacity: 0;
   transition: opacity 0.3s;
 }
@@ -3639,19 +3568,19 @@ main {
 }
 
 .storyline-card-badge--debut {
-  color: var(--fwc-green, #2bcf9c);
+  color: var(--fwc-green, var(--fwc-green));
   background: rgba(43, 207, 156, 0.08);
   border: 1px solid rgba(43, 207, 156, 0.15);
 }
 
 .storyline-card-badge--underdog {
-  color: var(--fwc-sky, #4cc9f0);
+  color: var(--fwc-sky, var(--fwc-sky));
   background: rgba(76, 201, 240, 0.08);
   border: 1px solid rgba(76, 201, 240, 0.15);
 }
 
 .storyline-card-badge--comeback {
-  color: var(--fwc-amber, #f2b705);
+  color: var(--fwc-amber, var(--fwc-amber));
   background: rgba(242, 183, 5, 0.08);
   border: 1px solid rgba(242, 183, 5, 0.15);
 }
@@ -3674,14 +3603,14 @@ main {
   font-family: var(--font-heading, "Space Grotesk", sans-serif);
   font-size: 16px;
   font-weight: 700;
-  color: var(--ink-text, #eef1fb);
+  color: var(--ink-text, var(--ink-text));
   margin-bottom: 8px;
 }
 
 .storyline-card-text {
   font-size: 13px;
   line-height: 1.6;
-  color: var(--ink-muted, #9aa3c4);
+  color: var(--ink-muted, var(--ink-muted));
   margin-bottom: 12px;
 }
 
@@ -3690,12 +3619,12 @@ main {
   gap: 12px;
   font-family: var(--font-mono, monospace);
   font-size: 11px;
-  color: var(--ink-muted, #9aa3c4);
+  color: var(--ink-muted, var(--ink-muted));
   margin-top: auto;
 }
 
 .storyline-card-meta span strong {
-  color: var(--fwc-amber, #f2b705);
+  color: var(--fwc-amber, var(--fwc-amber));
 }
 
 /* ════════════════════════════════════════════════════════════
@@ -3755,7 +3684,7 @@ main {
   font-family: var(--font-display, "Anton", sans-serif);
   font-size: 14px;
   font-weight: 900;
-  color: var(--ink-muted, #9aa3c4);
+  color: var(--ink-muted, var(--ink-muted));
   opacity: 0.5;
 }
 
@@ -3765,7 +3694,7 @@ main {
   border-radius: 50%;
   object-fit: cover;
   margin-bottom: 10px;
-  border: 2px solid var(--fwc-amber, #f2b705);
+  border: 2px solid var(--fwc-amber, var(--fwc-amber));
 }
 
 .star-power-photo-fallback {
@@ -3775,8 +3704,8 @@ main {
   margin-bottom: 10px;
   background: linear-gradient(
     135deg,
-    var(--fwc-amber, #f2b705),
-    var(--fwc-sky, #4cc9f0)
+    var(--fwc-amber, var(--fwc-amber)),
+    var(--fwc-sky, var(--fwc-sky))
   );
   display: flex;
   align-items: center;
@@ -3784,21 +3713,21 @@ main {
   font-family: var(--font-display, sans-serif);
   font-size: 20px;
   font-weight: 900;
-  color: var(--ink, #0b0f1e);
+  color: var(--ink, var(--ink));
 }
 
 .star-power-name {
   font-family: var(--font-heading, "Space Grotesk", sans-serif);
   font-size: 13px;
   font-weight: 700;
-  color: var(--ink-text, #eef1fb);
+  color: var(--ink-text, var(--ink-text));
   margin-bottom: 4px;
   line-height: 1.3;
 }
 
 .star-power-nation {
   font-size: 11px;
-  color: var(--ink-muted, #9aa3c4);
+  color: var(--ink-muted, var(--ink-muted));
   margin-bottom: 8px;
 }
 
@@ -3811,14 +3740,14 @@ main {
   font-family: var(--font-mono, monospace);
   font-size: 12px;
   font-weight: 700;
-  color: var(--fwc-amber, #f2b705);
+  color: var(--fwc-amber, var(--fwc-amber));
   background: rgba(242, 183, 5, 0.1);
   border: 1px solid rgba(242, 183, 5, 0.15);
 }
 
 .star-power-pos {
   font-size: 10px;
-  color: var(--ink-muted, #9aa3c4);
+  color: var(--ink-muted, var(--ink-muted));
   margin-top: 4px;
   font-family: var(--font-mono, monospace);
 }
@@ -3860,7 +3789,7 @@ main {
   left: 0;
   right: 0;
   height: 4px;
-  background: var(--accent, var(--fwc-amber, #f2b705));
+  background: var(--accent, var(--fwc-amber, var(--fwc-amber)));
 }
 
 .host-spotlight-card:hover {
@@ -3883,7 +3812,7 @@ main {
   font-family: var(--font-heading, "Space Grotesk", sans-serif);
   font-size: 20px;
   font-weight: 700;
-  color: var(--ink-text, #eef1fb);
+  color: var(--ink-text, var(--ink-text));
   margin-bottom: 6px;
 }
 
@@ -3892,7 +3821,7 @@ main {
   font-size: 11px;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  color: var(--fwc-amber, #f2b705);
+  color: var(--fwc-amber, var(--fwc-amber));
   font-weight: 700;
   margin-bottom: 16px;
 }
@@ -3912,12 +3841,12 @@ main {
   font-family: var(--font-display, "Anton", sans-serif);
   font-size: 1.5rem;
   font-weight: 900;
-  color: var(--ink-text, #eef1fb);
+  color: var(--ink-text, var(--ink-text));
 }
 
 .host-spotlight-stat-label {
   font-size: 10px;
-  color: var(--ink-muted, #9aa3c4);
+  color: var(--ink-muted, var(--ink-muted));
   font-family: var(--font-mono, monospace);
   text-transform: uppercase;
 }
@@ -3925,14 +3854,14 @@ main {
 .host-spotlight-detail {
   font-size: 13px;
   line-height: 1.6;
-  color: var(--ink-muted, #9aa3c4);
+  color: var(--ink-muted, var(--ink-muted));
   margin-bottom: 16px;
 }
 
 .host-spotlight-link {
   font-size: 13px;
   font-weight: 700;
-  color: var(--fwc-amber, #f2b705);
+  color: var(--fwc-amber, var(--fwc-amber));
   transition: transform 0.2s;
   display: inline-block;
 }
@@ -3968,4 +3897,245 @@ main {
   .host-spotlight-stats {
     gap: 16px;
   }
+}
+
+/* ============================================
+   ICONIC MOMENTS — cinematic card
+   The year is a stroked watermark, the title is the hero, and the
+   score sits in its own amber chip. Works on dark and light because
+   every colour comes from the block below plus the light overrides.
+   ============================================ */
+.nation-moments .carousel-viewport {
+  border-radius: 22px;
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.45);
+}
+.nation-moments .carousel-track {
+  counter-reset: moment;
+}
+
+.moment-card {
+  position: relative;
+  background:
+    radial-gradient(
+      115% 85% at 100% 0%,
+      rgba(242, 183, 5, 0.16),
+      transparent 58%
+    ),
+    linear-gradient(165deg, #16203a 0%, #0b0f1e 62%, #150c14 100%);
+  border: 1px solid rgba(242, 183, 5, 0.18);
+  border-radius: 22px;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
+  counter-increment: moment;
+  isolation: isolate;
+}
+.moment-card::after {
+  content: counter(moment, decimal-leading-zero) " / 05";
+  position: absolute;
+  top: 20px;
+  right: 26px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  color: rgba(238, 241, 251, 0.42);
+}
+.moment-card-accent {
+  height: 5px;
+  background: linear-gradient(
+    90deg,
+    var(--fwc-red),
+    var(--fwc-amber) 55%,
+    var(--fwc-sky)
+  );
+}
+.moment-card-body {
+  padding: 44px 46px 38px;
+  position: relative;
+  z-index: 1;
+}
+
+.moment-year {
+  font-family: var(--font-display);
+  font-size: 88px;
+  font-weight: 800;
+  line-height: 0.82;
+  letter-spacing: -0.04em;
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(242, 183, 5, 0.55);
+  margin-bottom: 6px;
+}
+.moment-title {
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  color: #ffffff;
+  margin-bottom: 18px;
+}
+.moment-description {
+  font-size: 15.5px;
+  line-height: 1.8;
+  color: rgba(238, 241, 251, 0.84);
+  margin-bottom: 26px;
+  max-width: 62ch;
+}
+.moment-details {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(242, 183, 5, 0.22);
+  flex-wrap: wrap;
+}
+.moment-opponent {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(238, 241, 251, 0.62);
+}
+.moment-score {
+  font-family: var(--font-mono);
+  font-weight: 800;
+  font-size: 26px;
+  padding: 4px 16px;
+  border-radius: 999px;
+  background: rgba(242, 183, 5, 0.14);
+  border: 1px solid rgba(242, 183, 5, 0.4);
+  color: var(--fwc-amber);
+}
+
+.nation-moments .carousel-btn {
+  width: 52px;
+  height: 52px;
+  background: rgba(11, 15, 30, 0.72);
+  border: 1px solid rgba(242, 183, 5, 0.32);
+  color: var(--fwc-amber);
+  backdrop-filter: blur(8px);
+}
+.nation-moments .carousel-btn:hover {
+  background: var(--fwc-amber);
+  color: #0b0f1e;
+  border-color: var(--fwc-amber);
+}
+.nation-moments .carousel-dot {
+  background: rgba(238, 241, 251, 0.26);
+}
+.nation-moments .carousel-dot.active {
+  background: var(--fwc-amber);
+}
+
+@media (max-width: 640px) {
+  .moment-card-body {
+    padding: 30px 24px 26px;
+  }
+  .moment-year {
+    font-size: 62px;
+  }
+  .moment-title {
+    font-size: 24px;
+  }
+}
+
+/* the roster moved here from squad.css, which assumed its own page palette.
+   Bind it to the theme tokens so it reads in both modes. */
+.roster-table td {
+  color: var(--ink-text);
+}
+.roster-table .player-cell-name {
+  color: var(--ink-text);
+}
+.roster-table .player-cell-number {
+  color: var(--ink-muted);
+}
+.roster-table th {
+  color: var(--ink-muted);
+}
+
+/* amber CTA reads with dark type in both themes */
+.path-cta .btn {
+  color: #141a2b;
+}
+
+/* roster surfaces follow the theme instead of squad.css's fixed paper */
+.roster-table {
+  background: var(--ink-2);
+}
+.roster-table th {
+  background: var(--ink-3);
+}
+.roster-table td {
+  background: transparent;
+}
+.roster-table tbody tr:hover {
+  background: var(--ink-3);
+}
+
+/* squad.css painted the roster rows with fixed paper colours; strip those so
+   the table inherits the themed surface above */
+.roster-table thead,
+.roster-table tbody,
+.roster-table tbody tr,
+.roster-table tbody td,
+.roster-table tbody th {
+  background: transparent;
+  background-image: none;
+}
+.roster-table tbody tr:nth-child(even) {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+/* outrank squad.css, which is the last sheet on the page */
+.nation-roster .roster-table {
+  background: var(--ink-2);
+}
+.nation-roster .roster-table thead th {
+  background: var(--ink-3);
+  color: var(--ink-muted);
+  border-bottom-color: var(--ink-line);
+}
+.nation-roster .roster-table tbody tr,
+.nation-roster .roster-table tbody td {
+  background: transparent;
+  color: var(--ink-text);
+  border-bottom-color: var(--ink-line);
+}
+.nation-roster .roster-table tbody tr:hover,
+.nation-roster .roster-table tbody tr:hover td {
+  background: var(--ink-3);
+}
+.nation-roster .roster-table .player-cell-name {
+  color: var(--ink-text);
+}
+.nation-roster .roster-table .player-cell-number {
+  color: var(--ink-muted);
+}
+#path .path-cta .btn {
+  color: #141a2b;
+  background-color: #f2b705;
+  border-color: #f2b705;
+}
+
+.nation-roster .roster-table .col-sticky {
+  background: var(--ink-2);
+}
+#path [data-squad-link] {
+  color: #141a2b;
+  background-color: #f2b705;
+  border-color: #f2b705;
+}
+
+/* main.css paints .moments-carousel with a fixed grey slab; on the slug page
+   the poster should float on the section surface instead */
+.nation-moments .moments-carousel {
+  background-color: transparent;
+  box-shadow: none;
+  min-height: 0;
+}
+
+/* structural tokens lifted out of the palette block: same in both themes */
+:root {
+  --main-nav-height: 57px;
 }

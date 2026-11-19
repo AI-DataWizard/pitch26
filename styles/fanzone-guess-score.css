@@ -18,19 +18,19 @@
   font-size: 12px;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: var(--ink-muted, #9aa3c4);
+  color: var(--ink-muted, var(--ink-muted));
   margin-bottom: var(--space-sm, 8px);
   font-weight: 600;
 }
 
 .fz-info-box {
-  background: var(--ink-2, #121a30);
+  background: var(--ink-2, var(--ink-2));
   border: 1px solid var(--ink-line, rgba(233, 238, 255, 0.1));
   border-radius: 10px;
   padding: var(--space-md, 16px);
   margin-bottom: var(--space-lg, 24px);
   font-size: 0.9rem;
-  color: var(--ink-muted, #9aa3c4);
+  color: var(--ink-muted, var(--ink-muted));
   line-height: 1.6;
 }
 
@@ -43,7 +43,7 @@
 }
 
 .fz-info-box strong {
-  color: var(--ink-text, #eef1fb);
+  color: var(--ink-text, var(--ink-text));
 }
 
 /* ─── START BUTTON (previously unstyled) ─── */
@@ -51,7 +51,7 @@
   width: 100%;
   min-height: 52px;
   background: var(--page-accent, #f59e0b);
-  color: var(--ink, #0b0f1e);
+  color: var(--ink, var(--ink));
   border: none;
   border-radius: 12px;
   font-size: 18px;
@@ -88,7 +88,7 @@
 }
 
 .fz-gts-mode-btn {
-  background: var(--ink-2, #121a30);
+  background: var(--ink-2, var(--ink-2));
   border: 2px solid var(--ink-line, rgba(233, 238, 255, 0.1));
   border-radius: 10px;
   padding: var(--space-md, 16px) var(--space-sm, 8px);
@@ -114,13 +114,13 @@
   display: block;
   font-weight: 700;
   font-size: 0.95rem;
-  color: var(--ink-text, #eef1fb);
+  color: var(--ink-text, var(--ink-text));
 }
 
 .fz-gts-mode-btn .fz-gts-mode-desc {
   display: block;
   font-size: 0.8rem;
-  color: var(--ink-muted, #9aa3c4);
+  color: var(--ink-muted, var(--ink-muted));
   margin-top: 2px;
 }
 
@@ -140,7 +140,7 @@
 }
 
 .fz-gts-progress-text {
-  color: var(--ink-muted, #9aa3c4);
+  color: var(--ink-muted, var(--ink-muted));
   font-weight: 600;
 }
 
@@ -172,7 +172,7 @@
 
 /* ─── MATCH CARD ─── */
 .fz-gts-match-card {
-  background: var(--ink-2, #121a30);
+  background: var(--ink-2, var(--ink-2));
   border: 2px solid var(--ink-line, rgba(233, 238, 255, 0.1));
   border-radius: 16px;
   padding: var(--space-lg, 24px);
@@ -190,7 +190,7 @@
 
 .fz-gts-match-context {
   font-size: 0.88rem;
-  color: var(--ink-muted, #9aa3c4);
+  color: var(--ink-muted, var(--ink-muted));
   margin-bottom: var(--space-lg, 24px);
   line-height: 1.5;
 }
@@ -211,7 +211,7 @@
 .fz-gts-team-name {
   font-size: 1.1rem;
   font-weight: 700;
-  color: var(--ink-text, #eef1fb);
+  color: var(--ink-text, var(--ink-text));
   display: flex;
   align-items: center;
   justify-content: center;
@@ -220,7 +220,7 @@
 
 .fz-gts-vs {
   font-size: 0.9rem;
-  color: var(--ink-muted, #9aa3c4);
+  color: var(--ink-muted, var(--ink-muted));
   font-weight: 600;
 }
 
@@ -249,7 +249,7 @@
 .fz-gts-score-label {
   display: block;
   font-size: 0.75rem;
-  color: var(--ink-muted, #9aa3c4);
+  color: var(--ink-muted, var(--ink-muted));
   margin-bottom: var(--space-xs, 4px);
   font-weight: 600;
 }
@@ -262,8 +262,8 @@
   font-weight: 800;
   border: 3px solid var(--ink-line, rgba(233, 238, 255, 0.1));
   border-radius: 16px;
-  background: var(--ink, #0b0f1e);
-  color: var(--ink-text, #eef1fb);
+  background: var(--ink, var(--ink));
+  color: var(--ink-text, var(--ink-text));
   font-family: inherit;
   transition:
     border-color 0.2s,
@@ -293,7 +293,7 @@
   display: inline-block;
   margin-top: var(--space-md, 16px);
   padding: 8px 16px;
-  background: var(--ink, #0b0f1e);
+  background: var(--ink, var(--ink));
   border: 2px dashed var(--page-accent, #f59e0b);
   border-radius: 20px;
   font-family: inherit;
@@ -320,7 +320,7 @@
   padding: var(--space-sm, 8px) var(--space-md, 16px);
   margin-top: var(--space-sm, 8px);
   font-size: 0.88rem;
-  color: var(--ink-text, #eef1fb);
+  color: var(--ink-text, var(--ink-text));
   font-style: italic;
 }
 
@@ -366,7 +366,7 @@
 .fz-gts-feedback-actual {
   font-size: 1.1rem;
   font-weight: 700;
-  color: var(--ink-text, #eef1fb);
+  color: var(--ink-text, var(--ink-text));
   margin: var(--space-sm, 8px) 0;
   display: flex;
   align-items: center;
@@ -376,12 +376,12 @@
 
 .fz-gts-feedback-detail {
   font-size: 0.88rem;
-  color: var(--ink-muted, #9aa3c4);
+  color: var(--ink-muted, var(--ink-muted));
 }
 
 .fz-gts-feedback-fact {
   font-size: 0.88rem;
-  color: var(--ink-muted, #9aa3c4);
+  color: var(--ink-muted, var(--ink-muted));
   font-style: italic;
   margin-top: var(--space-sm, 8px);
 }
@@ -409,7 +409,7 @@
 }
 
 .fz-gts-results-breakdown {
-  background: var(--ink-2, #121a30);
+  background: var(--ink-2, var(--ink-2));
   border: 1px solid var(--ink-line, rgba(233, 238, 255, 0.1));
   border-radius: 12px;
   padding: var(--space-md, 16px);
@@ -423,7 +423,7 @@
   align-items: center;
   padding: 8px 0;
   font-size: 0.9rem;
-  color: var(--ink-text, #eef1fb);
+  color: var(--ink-text, var(--ink-text));
   border-bottom: 1px solid var(--ink-line, rgba(233, 238, 255, 0.1));
 }
 
@@ -505,7 +505,7 @@
 
 .fz-gts-feedback-hint {
   font-size: 0.8rem;
-  color: var(--ink-muted, #9aa3c4);
+  color: var(--ink-muted, var(--ink-muted));
   margin-top: 2px;
 }
 

@@ -1,0 +1,37 @@
+# PITCH26 — the shipped site is static. Only pages, styles, data, fonts and the
+# runtime scripts they load belong in the repo. Build tooling is regenerated on demand.
+
+# build and patch tooling
+scripts/apply-*.js
+scripts/design-*.py
+scripts/build-*.py
+scripts/fetch-*.py
+scripts/measure-*.py
+scripts/light-rollout.js
+scripts/verify*.py
+scripts/audit*.py
+scripts/probe*.py
+cleanup-noncritical.js
+fz-colour-*.md
+
+# scratch output
+reports/
+*-removed-sections.html
+*.bak
+*.orig
+*.rej
+*.tmp
+*.log
+
+# python / node
+__pycache__/
+*.pyc
+node_modules/
+npm-debug.log*
+
+# os / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

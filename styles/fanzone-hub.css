@@ -82,7 +82,7 @@
   border-radius: var(--radius-lg, 16px);
   margin-bottom: var(--space-lg, 1.5rem);
   min-height: 180px;
-  background: var(--ink-2, #121a30);
+  background: var(--ink-2, var(--ink-2));
   border: 1px solid var(--ink-line, #2a3a5c);
 }
 
@@ -113,7 +113,7 @@
   bottom: 0;
   background: radial-gradient(
     ellipse at left,
-    var(--slide-accent, var(--fwc-amber, #f2b705)) 0%,
+    var(--slide-accent, var(--fwc-amber, var(--fwc-amber))) 0%,
     transparent 70%
   );
   opacity: 0.08;
@@ -124,7 +124,7 @@
   width: 56px;
   height: 56px;
   border-radius: 14px;
-  background: var(--slide-accent, var(--fwc-amber, #f2b705));
+  background: var(--slide-accent, var(--fwc-amber, var(--fwc-amber)));
   display: flex;
   align-items: center;
   justify-content: center;
@@ -155,13 +155,13 @@
   font-family: var(--font-display, "Montserrat", sans-serif);
   font-size: clamp(1.2rem, 3vw, 1.6rem);
   font-weight: 800;
-  color: var(--slide-accent, var(--fwc-amber, #f2b705));
+  color: var(--slide-accent, var(--fwc-amber, var(--fwc-amber)));
   margin-bottom: 4px;
 }
 
 .fz-featured-desc {
   font-size: 13px;
-  color: var(--ink-text, #eef1fb);
+  color: var(--ink-text, var(--ink-text));
   opacity: 0.8;
   line-height: 1.4;
   max-width: 400px;
@@ -188,7 +188,7 @@
 }
 
 .fz-featured-dot.active {
-  background: var(--fwc-amber, #f2b705);
+  background: var(--fwc-amber, var(--fwc-amber));
 }
 
 /* Mobile: stack vertically */
@@ -268,9 +268,9 @@
   height: 3px;
   background: linear-gradient(
     90deg,
-    var(--card-accent, #f2b705),
+    var(--card-accent, var(--fwc-amber)),
     rgba(242, 183, 5, 0.3),
-    var(--card-accent, #f2b705)
+    var(--card-accent, var(--fwc-amber))
   );
   background-size: 200% 100%;
 }
@@ -286,12 +286,12 @@
   width: 36px;
   height: 36px;
   border-radius: var(--radius-md, 12px);
-  background: color-mix(in srgb, var(--card-accent, #f2b705) 15%, transparent);
-  border: 1px solid var(--card-accent, #f2b705);
+  background: color-mix(in srgb, var(--card-accent, var(--fwc-amber)) 15%, transparent);
+  border: 1px solid var(--card-accent, var(--fwc-amber));
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--card-accent, #f2b705);
+  color: var(--card-accent, var(--fwc-amber));
   flex-shrink: 0;
 }
 
@@ -304,12 +304,12 @@
   font-family: var(--font-display);
   font-size: 18px;
   font-weight: 700;
-  color: var(--ink-text, #eef1fb);
+  color: var(--ink-text, var(--ink-text));
 }
 
 .fz-top-perf-desc {
   font-size: 13px;
-  color: var(--ink-muted, #9aa3c4);
+  color: var(--ink-muted, var(--ink-muted));
   line-height: 1.4;
 }
 
@@ -317,7 +317,7 @@
   font-family: var(--font-mono, monospace);
   font-size: 15px;
   font-weight: 700;
-  color: var(--card-accent, #f2b705);
+  color: var(--card-accent, var(--fwc-amber));
 }
 
 /* ─── RETURN-TO-CARD HIGHLIGHT ────────────────────────── */
@@ -327,7 +327,7 @@
 
 @keyframes cardReturnPulse {
   0% {
-    border-color: var(--card-accent, var(--fwc-amber, #f2b705));
+    border-color: var(--card-accent, var(--fwc-amber, var(--fwc-amber)));
     box-shadow: 0 0 20px var(--card-accent, rgba(242, 183, 5, 0.3));
   }
   100% {

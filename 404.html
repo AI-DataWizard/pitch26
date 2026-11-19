@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-p26-locked="true">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -171,7 +171,14 @@
         .btn { padding: 12px 16px; font-size: 12px; }
       }
     </style>
-  </head>
+    <script id="p26-theme-boot">(function(){try{var t=localStorage.getItem('p26-theme')||'dark';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+  <style id="p26-dark-lock">
+/* Light pass not finished on this page yet: keep the dark palette so nothing
+   becomes unreadable. Remove this block once the page's light work is done. */
+html[data-theme="light"]{color-scheme:dark;--ink:#0b0f1e;--ink-2:#121a30;--ink-3:#1a2440;--ink-line:rgba(233,238,255,.1);--ink-text:#eef1fb;--ink-muted:#9aa3c4;--fwc-white:#f7f1e4;--true-white:#ffffff;--footer-heading:#ffffff;--footer-body:#9aa3c4;--eyebrow:#ef4360;--nation-primary-mixed:color-mix(in srgb,var(--nation-primary,#4cc9f0) 45%,#ffffff);--nation-secondary-mixed:color-mix(in srgb,var(--nation-secondary,#f2b705) 45%,#ffffff);}
+html[data-theme="light"] body{background-color:#0b0f1e;background-image:radial-gradient(circle at 0% 0%,rgba(42,57,141,.08),transparent 45%),linear-gradient(180deg,#0b0f1e,#121a30);}
+</style>
+</head>
   <body>
     <main class="ticket" role="main">
       <div class="ticket-top">

@@ -1,0 +1,4396 @@
+{
+ "nations": [
+  {
+   "slug": "brazil",
+   "name": "Brazil",
+   "tla": "BRA",
+   "one_liner": "Carnival in a browser: samba green, chrome yellow, feathers and arcs.",
+   "identity": {
+    "thesis": "A flamboyant Carniball identity where green and yellow are equal partners, built from samba rhythm, feather arcs and chrome-lit cards. It must never become a polite tropical pastel or a bank-green sustainability page.",
+    "anchors": [
+     "1970 Brazil home kit — canary yellow shirt, green trim, blue shorts",
+     "Carnival float construction — chrome, mirrors, feather arcs",
+     "Rio samba school hand-painted signage",
+     "Tropicália album covers — Hélio Oiticica colour energy",
+     "EA FC Mobile Carniball card art"
+    ],
+    "kit": {
+     "home": "#FFDF00",
+     "away": "#009C3B",
+     "third": "#002776"
+    }
+   },
+   "palette": {
+    "light": {
+     "page": "#E8F8D8",
+     "surface": "#F2FCE8",
+     "raised": "#FFFFFF",
+     "ink": "#0B1F0B",
+     "muted": "#2E4A2E",
+     "line": "#A8D08A",
+     "accent": "#FFB800",
+     "accent2": "#009C3B",
+     "accentText": "#8A5A00",
+     "accentFill": "#FFB800",
+     "onFill": "#0B1F0B",
+     "soft": "rgba(255,184,0,0.10)",
+     "strong": "#FFB800",
+     "heroScrim": "rgba(0,156,59,0.25)"
+    },
+    "dark": {
+     "page": "#041A0A",
+     "surface": "#0A2A12",
+     "raised": "#12381C",
+     "ink": "#F2FFE8",
+     "muted": "#A8D08A",
+     "line": "#1F5A2A",
+     "accent": "#FFD000",
+     "accent2": "#00E676",
+     "accentText": "#FFD000",
+     "accentFill": "#FFD000",
+     "onFill": "#041A0A",
+     "soft": "rgba(255,208,0,0.14)",
+     "strong": "#FFD000",
+     "heroScrim": "rgba(0,230,118,0.30)"
+    },
+    "colour_story": "Light is a pale samba-green paper drawn from the 1970 away shirt and Carnival foliage, with chrome-yellow accent lifted from the home shirt; dark is a night-time Rio balcão: deep forest green with neon canary and stadium-floodlight green, not an inversion but a floodlit street-party identity."
+   },
+   "type": {
+    "display": "Bungee",
+    "displayWeights": [
+     400
+    ],
+    "body": "Nunito Sans",
+    "bodyWeights": [
+     400,
+     600
+    ],
+    "displayCase": "upper",
+    "displayTracking": "0.01em",
+    "displayLineHeight": 0.92,
+    "bodyLineHeight": 1.6,
+    "why": "Bungee was built for São Paulo street signage and carries the chunky, high-contrast confidence of Brazilian carnival posters; Nunito Sans keeps body text warm and legible without sanding off the street energy."
+   },
+   "layout": {
+    "signatureName": "Feather Arc Grid",
+    "headingTreatment": "H1 sits inside a chrome-framed arc segment that breaks the top margin; H2s ride a repeating 8px feather-curve band on the left edge, offset 24px into the margin.",
+    "ruleSystem": "No straight rules: sections are separated by repeating 4px chrome/transparent diagonal ribbons at 45deg, spaced every 32px.",
+    "motif": "Feather arc: a 90deg quarter-ellipse, 48px tall, 3px chrome stroke (#FFB800 light / #FFD000 dark), with three 1px inner echoes at 4px intervals.",
+    "surfaceTreatment": "Cards sit on a 2px chrome outer frame with a 1px inner white highlight; no shadow, but a subtle top-left specular sheen via linear-gradient 135deg.",
+    "cardLanguage": "FC-card frame: 4px chrome border, 18px radius, badge slot bottom-right cut at 45deg; light mode uses a yellow-to-transparent top sheen, dark mode uses a green-to-transparent bottom glow.",
+    "spacingRhythm": "Tight and percussive: base unit 6px, section padding 36px, card gap 18px, with a 12px 'samba rest' before every H2.",
+    "geometry": {
+     "radiusCard": 18,
+     "radiusControl": 10,
+     "borderWeight": 4
+    }
+   },
+   "avoid": [
+    "Pale mint green paper that reads as eco-brand, not Brazil",
+    "Equal thirds of green/yellow/blue like a flag diagram",
+    "Smooth corporate sans-serif with no street or carnival lineage"
+   ]
+  },
+  {
+   "slug": "argentina",
+   "name": "Argentina",
+   "tla": "ARG",
+   "one_liner": "Sky-blue albiceleste with a diagonal sash grid and stadium-concrete ink.",
+   "identity": {
+    "thesis": "A sky-blue-and-white identity structured like a football terrace: diagonal sash grids, concrete-grey ink and a single solar-gold accent. It must never become a soft baby-blue nursery or a generic 'South America' gradient.",
+    "anchors": [
+     "Argentina 1986 home shirt — sky-blue stripes, white centre band",
+     "Buenos Aires diagonal avenue grid — Avenida Diagonal Norte",
+     "El Monumental concrete terraces",
+     "Fileteado porteno painted signage — but only as line geometry",
+     "1978 tournament poster typography"
+    ],
+    "kit": {
+     "home": "#75AADB",
+     "away": "#FFFFFF",
+     "third": "#0A1A2A"
+    }
+   },
+   "palette": {
+    "light": {
+     "page": "#DCEBF7",
+     "surface": "#EEF6FC",
+     "raised": "#FFFFFF",
+     "ink": "#0D1B2A",
+     "muted": "#2E4A66",
+     "line": "#8FB8D8",
+     "accent": "#F6B40E",
+     "accent2": "#75AADB",
+     "accentText": "#8A5A00",
+     "accentFill": "#F6B40E",
+     "onFill": "#0D1B2A",
+     "soft": "rgba(246,180,14,0.10)",
+     "strong": "#F6B40E",
+     "heroScrim": "rgba(117,170,219,0.25)"
+    },
+    "dark": {
+     "page": "#0A1620",
+     "surface": "#122433",
+     "raised": "#1A3045",
+     "ink": "#EAF4FF",
+     "muted": "#8FB8D8",
+     "line": "#1F3A52",
+     "accent": "#FFC845",
+     "accent2": "#75AADB",
+     "accentText": "#FFC845",
+     "accentFill": "#FFC845",
+     "onFill": "#0A1620",
+     "soft": "rgba(255,200,69,0.14)",
+     "strong": "#FFC845",
+     "heroScrim": "rgba(117,170,219,0.35)"
+    },
+    "colour_story": "Light is a daylight terrace: pale sky-blue paper drawn from the home shirt's stripes, with stadium-concrete ink and a single solar-gold accent from the Sun of May. Dark is a floodlit night match: deep navy-black, concrete stands, and the same gold as floodlight flare — not an inversion but a different time of day."
+   },
+   "type": {
+    "display": "Archivo Black",
+    "displayWeights": [
+     400
+    ],
+    "body": "Source Sans 3",
+    "bodyWeights": [
+     400,
+     600
+    ],
+    "displayCase": "upper",
+    "displayTracking": "0.04em",
+    "displayLineHeight": 0.9,
+    "bodyLineHeight": 1.6,
+    "why": "Archivo Black descends from Argentine newspaper and sports-poster grotesques with a blunt, terrace-brutal weight; Source Sans 3 is the quiet, workmanlike body face of matchday programmes, not a decorative 'Latin' script."
+   },
+   "layout": {
+    "signatureName": "Diagonal Sash Grid",
+    "headingTreatment": "H1 is set inside a 45deg diagonal white sash block that slices the hero band; H2s sit on a 12px sky-blue vertical bar offset 24px left of the text column.",
+    "ruleSystem": "Sections are divided by a single 3px diagonal rule at 45deg that spans the full content width, repeating every 96px.",
+    "motif": "Diagonal sash: 12px-wide sky-blue band at 45deg, 2px gold edge line on one side only, repeating every 40px across the page header.",
+    "surfaceTreatment": "Cards are flat, borderless paper rectangles with a 3px top sky-blue edge and a 1px concrete-grey hairline at the bottom.",
+    "cardLanguage": "Ticket-stub card: 90deg top corners, 4px bottom corners; a 2px gold vertical perforation line 16px from the right edge; badge sits top-left in a concrete-grey tab.",
+    "spacingRhythm": "Measured and terrace-like: base unit 8px, section padding 48px, card gap 24px.",
+    "geometry": {
+     "radiusCard": 4,
+     "radiusControl": 6,
+     "borderWeight": 2
+    }
+   },
+   "avoid": [
+    "Baby-blue and white stripes used literally as a background pattern",
+    "Sun of May as a decorative icon or clip-art",
+    "Soft rounded cards that feel like a lifestyle brand"
+   ]
+  },
+  {
+   "slug": "france",
+   "name": "France",
+   "tla": "FRA",
+   "one_liner": "Bleu de France with tricolour vertical banding and couture-sharp geometry.",
+   "identity": {
+    "thesis": "A couture-inflected bleu-blanc-rouge identity built on strict vertical banding and asymmetric couture offsets, with ink-black precision. It must never become a nautical stripe cliché or a soft Parisian pastel.",
+    "anchors": [
+     "France 1998 home shirt — deep blue with red side panel and white collar",
+     "Haute couture atelier pattern-cutting — vertical grain lines",
+     "Paris Métro Guimard signage — but only as line logic",
+     "Le Corbusier's Modulor vertical proportions",
+     "Stade de France roof truss geometry"
+    ],
+    "kit": {
+     "home": "#1A2B6B",
+     "away": "#FFFFFF",
+     "third": "#D42E2E"
+    }
+   },
+   "palette": {
+    "light": {
+     "page": "#E6E9F5",
+     "surface": "#F2F4FB",
+     "raised": "#FFFFFF",
+     "ink": "#0A0F1F",
+     "muted": "#2E3A5C",
+     "line": "#A8B4D8",
+     "accent": "#D42E2E",
+     "accent2": "#1A2B6B",
+     "accentText": "#A61B1B",
+     "accentFill": "#D42E2E",
+     "onFill": "#FFFFFF",
+     "soft": "rgba(212,46,46,0.08)",
+     "strong": "#D42E2E",
+     "heroScrim": "rgba(26,43,107,0.22)"
+    },
+    "dark": {
+     "page": "#080C18",
+     "surface": "#101828",
+     "raised": "#182038",
+     "ink": "#F0F2FF",
+     "muted": "#A8B4D8",
+     "line": "#2A3450",
+     "accent": "#FF4D4D",
+     "accent2": "#8FA8FF",
+     "accentText": "#FF4D4D",
+     "accentFill": "#FF4D4D",
+     "onFill": "#080C18",
+     "soft": "rgba(255,77,77,0.12)",
+     "strong": "#FF4D4D",
+     "heroScrim": "rgba(143,168,255,0.30)"
+    },
+    "colour_story": "Light is a couture atelier paper: pale bleu-de-France grey-blue drawn from the 1998 shirt, with ink-black and a single rouge couture accent. Dark is a night-time runway: near-black bleu, electric rouge and a cool blue highlight, not an inversion but a couture show after dark."
+   },
+   "type": {
+    "display": "Bodoni Moda",
+    "displayWeights": [
+     400,
+     700
+    ],
+    "body": "Jost",
+    "bodyWeights": [
+     400,
+     600
+    ],
+    "displayCase": "upper",
+    "displayTracking": "0.06em",
+    "displayLineHeight": 0.95,
+    "bodyLineHeight": 1.6,
+    "why": "Bodoni Moda is the French didone of couture and magazine mastheads, with hairline contrast that survives at 2.4rem; Jost is a geometric sans in the French modern tradition, clean enough for 15px body without becoming generic."
+   },
+   "layout": {
+    "signatureName": "Tricolour Vertical Bands",
+    "headingTreatment": "H1 spans a full-bleed vertical tricolour band stack — 33% bleu, 33% blanc, 33% rouge — with the text knocked out in the centre band; H2s are set inside a 4px bleu vertical rule that extends 32px above and below.",
+    "ruleSystem": "Sections are separated by a 2px bleu hairline that breaks for a 24px rouge square at the left margin.",
+    "motif": "Vertical tricolour bars: three 8px-wide vertical bars (bleu, blanc, rouge) spaced 4px apart, with a 1px ink outline around the group, repeating every 48px.",
+    "surfaceTreatment": "Cards sit on a 1px ink hairline with no radius, like pattern paper; a 6px rouge vertical tab runs down the left edge of every card.",
+    "cardLanguage": "Couture pattern card: sharp 0px corners, 1px ink border, 6px rouge left tab, badge set in a bleu square rotated 45deg at top-right.",
+    "spacingRhythm": "Asymmetric and couture-tall: base unit 10px, section padding 56px, card gap 20px, with a 40px 'runway' gap after every H2.",
+    "geometry": {
+     "radiusCard": 0,
+     "radiusControl": 4,
+     "borderWeight": 1
+    }
+   },
+   "avoid": [
+    "Nautical stripes used as a background pattern",
+    "Eiffel Tower silhouette or any Paris postcard icon",
+    "Soft blue-grey gradients that feel like a banking app"
+   ]
+  },
+  {
+   "slug": "germany",
+   "name": "Germany",
+   "tla": "GER",
+   "one_liner": "Technical drawing in black, red and gold: grid paper, DIN precision, no warmth.",
+   "identity": {
+    "thesis": "A technical-drawing identity built on DIN proportions, pale grey drawing paper, black ink and red/gold registration marks. It must never become a warm beige heritage brand or a generic minimalist white page.",
+    "anchors": [
+     "Germany 1990 home shirt — white with black-red-gold chest band",
+     "DIN 476 paper formats and technical drawing title blocks",
+     "FIRA / DIN 1451 signage alphabet tradition",
+     "Bauhaus grid exercises — but only as structural logic",
+     "Deutsche Bahn signal red as accent"
+    ],
+    "kit": {
+     "home": "#FFFFFF",
+     "away": "#000000",
+     "third": "#D42E2E"
+    }
+   },
+   "palette": {
+    "light": {
+     "page": "#E8E8E8",
+     "surface": "#F4F4F4",
+     "raised": "#FFFFFF",
+     "ink": "#0A0A0A",
+     "muted": "#3A3A3A",
+     "line": "#B0B0B0",
+     "accent": "#D42E2E",
+     "accent2": "#1A1A1A",
+     "accentText": "#A61B1B",
+     "accentFill": "#D42E2E",
+     "onFill": "#FFFFFF",
+     "soft": "rgba(212,46,46,0.08)",
+     "strong": "#D42E2E",
+     "heroScrim": "rgba(0,0,0,0.20)"
+    },
+    "dark": {
+     "page": "#0A0A0A",
+     "surface": "#141414",
+     "raised": "#1E1E1E",
+     "ink": "#F0F0F0",
+     "muted": "#B0B0B0",
+     "line": "#2A2A2A",
+     "accent": "#FF3B3B",
+     "accent2": "#FFD700",
+     "accentText": "#FF3B3B",
+     "accentFill": "#FF3B3B",
+     "onFill": "#0A0A0A",
+     "soft": "rgba(255,59,59,0.12)",
+     "strong": "#FF3B3B",
+     "heroScrim": "rgba(255,215,0,0.18)"
+    },
+    "colour_story": "Light is technical drawing paper: neutral pale grey #E8E8E8 drawn from DIN paper stock, with black ink and signal-red registration marks; gold appears only as a 1px control line. Dark is a night-time control room: black, red LED and signal-gold status lights, not an inversion but a machine-lit environment."
+   },
+   "type": {
+    "display": "Carrois Gothic",
+    "displayWeights": [
+     400
+    ],
+    "body": "IBM Plex Sans",
+    "bodyWeights": [
+     400,
+     600
+    ],
+    "displayCase": "upper",
+    "displayTracking": "0.08em",
+    "displayLineHeight": 0.88,
+    "bodyLineHeight": 1.6,
+    "why": "Carrois Gothic is rooted in the German grotesque and DIN signage tradition — compact, economical, no decorative noise; IBM Plex Sans is the technical-documentation body face, with tabular figures and a rationalist tone."
+   },
+   "layout": {
+    "signatureName": "Technical Title Block",
+    "headingTreatment": "H1 is set inside a drawing title block: a 1px black rectangle in the top-right corner, with the headline bottom-left aligned and a 4px red registration square at the block's origin.",
+    "ruleSystem": "Sections are separated by a 1px black rule with a 4px red square at each end, like dimension lines on a drawing.",
+    "motif": "Registration cross: a 12px crosshair (1px black horizontal and vertical lines intersecting at centre), with a 3px red square offset 2px to the top-right, repeating every 64px.",
+    "surfaceTreatment": "Cards are flat white rectangles with a 1px black border and a 1px red top edge; no shadow, no radius, but a 1px grey tick-mark grid at 8px intervals in the background.",
+    "cardLanguage": "Technical drawing card: 0px radius, 1px black border, 1px red top edge, badge in a black square top-right with white knockout type.",
+    "spacingRhythm": "Rational and modular: base unit 4px, section padding 40px, card gap 16px, with a 20px 'dimension gap' before every H2.",
+    "geometry": {
+     "radiusCard": 0,
+     "radiusControl": 0,
+     "borderWeight": 1
+    }
+   },
+   "avoid": [
+    "Warm beige or cream paper that softens the technical rigour",
+    "Black-red-gold used as a decorative ribbon rather than a registration system",
+    "Rounded, friendly cards that feel like a consumer app"
+   ]
+  },
+  {
+   "slug": "spain",
+   "name": "Spain",
+   "tla": "ESP",
+   "one_liner": "Rojo y gualda as a tiled azulejo grid with black ink and sharp corners.",
+   "identity": {
+    "thesis": "A tiled azulejo-inspired identity where red and yellow meet in a strict 4:1 grid, with black ink and sharp ceramic corners. It must never become a flamenco pastiche or a warm orange gradient.",
+    "anchors": [
+     "Spain 2010 home shirt — red with yellow trim",
+     "Seville azulejo tile geometry — 4:1 red-yellow grid",
+     "Madrid Movida poster typography — but only as weight",
+     "Gaudí's trencadís tile shards — as geometric logic, not mosaic decoration",
+     "Spanish royal standard colour proportions"
+    ],
+    "kit": {
+     "home": "#C60B1E",
+     "away": "#FFC400",
+     "third": "#1A1A1A"
+    }
+   },
+   "palette": {
+    "light": {
+     "page": "#F5E6E0",
+     "surface": "#FBEFEC",
+     "raised": "#FFFFFF",
+     "ink": "#1A0A0A",
+     "muted": "#5A2A2A",
+     "line": "#D8B0A8",
+     "accent": "#C60B1E",
+     "accent2": "#FFC400",
+     "accentText": "#A00918",
+     "accentFill": "#C60B1E",
+     "onFill": "#FFFFFF",
+     "soft": "rgba(198,11,30,0.08)",
+     "strong": "#C60B1E",
+     "heroScrim": "rgba(255,196,0,0.22)"
+    },
+    "dark": {
+     "page": "#140808",
+     "surface": "#1F0E0E",
+     "raised": "#2A1414",
+     "ink": "#FFF0E8",
+     "muted": "#D8B0A8",
+     "line": "#3A1A1A",
+     "accent": "#FF3B30",
+     "accent2": "#FFD000",
+     "accentText": "#FF3B30",
+     "accentFill": "#FF3B30",
+     "onFill": "#140808",
+     "soft": "rgba(255,59,48,0.12)",
+     "strong": "#FF3B30",
+     "heroScrim": "rgba(255,208,0,0.28)"
+    },
+    "colour_story": "Light is a sunlit azulejo wall: pale terracotta-pink paper drawn from the red home shirt's warmth, with ceramic black ink and a gualda-yellow accent; dark is a night-time plaza: deep oxblood with electric red and gualda gold, not an inversion but a tiled courtyard after dark."
+   },
+   "type": {
+    "display": "Alfa Slab One",
+    "displayWeights": [
+     400
+    ],
+    "body": "Karla",
+    "bodyWeights": [
+     400,
+     600
+    ],
+    "displayCase": "upper",
+    "displayTracking": "0.03em",
+    "displayLineHeight": 0.9,
+    "bodyLineHeight": 1.6,
+    "why": "Alfa Slab One carries the weight of Spanish wood-type posters and azulejo signage, with slab serifs that hold up at display size; Karla is a grotesque with a slightly warm, humanist tone for body text, not a flamenco script."
+   },
+   "layout": {
+    "signatureName": "Azulejo Tile Grid",
+    "headingTreatment": "H1 sits inside a 4:1 red-yellow tile block (red occupies four-fifths, yellow one-fifth) with black knockout type; H2s are set on a 1px black rule that sits above a 4px yellow tile strip.",
+    "ruleSystem": "Sections are separated by a repeating 16px tile band: alternating red and yellow squares in a 4:1 ratio, with 1px black grout lines.",
+    "motif": "Azulejo tile: a 16px square divided into four 8px quadrants — two red, one yellow, one black — with a 1px white grout line between each, repeating every 20px.",
+    "surfaceTreatment": "Cards are flat ceramic rectangles with a 1px black border and a 4px yellow bottom edge; no shadow, but a subtle 1px white highlight on the top edge.",
+    "cardLanguage": "Tile card: 2px radius, 1px black border, 4px yellow bottom edge, badge in a red square top-right with white knockout type.",
+    "spacingRhythm": "Grid-tight: base unit 4px, section padding 40px, card gap 12px.",
+    "geometry": {
+     "radiusCard": 2,
+     "radiusControl": 4,
+     "borderWeight": 1
+    }
+   },
+   "avoid": [
+    "Flamenco polka dots or fan motifs",
+    "Warm orange gradients that feel like a sunset poster",
+    "Rounded cards that soften the ceramic geometry"
+   ]
+  },
+  {
+   "slug": "england",
+   "name": "England",
+   "tla": "ENG",
+   "one_liner": "White programme paper with red St George rules and measured ledger grids.",
+   "identity": {
+    "thesis": "A printed matchday-programme identity built on white paper, red St George rules and a measured ledger grid, with navy ink and no nostalgia. It must never become a retro World Cup pastiche or a soft cream heritage page.",
+    "anchors": [
+     "England 1966 home shirt — white with red trim",
+     "Wembley programme covers — 1950s–70s typographic grids",
+     "St George's cross as a structural red rule, not a flag icon",
+     "London street-name typography — Transport alphabet proportions",
+     "County cricket scorecards — tabular ledger logic"
+    ],
+    "kit": {
+     "home": "#FFFFFF",
+     "away": "#C8102E",
+     "third": "#1A2B5C"
+    }
+   },
+   "palette": {
+    "light": {
+     "page": "#F2F2F0",
+     "surface": "#FAFAF8",
+     "raised": "#FFFFFF",
+     "ink": "#0A0A12",
+     "muted": "#3A3A4A",
+     "line": "#C8C8C0",
+     "accent": "#C8102E",
+     "accent2": "#1A2B5C",
+     "accentText": "#A00D24",
+     "accentFill": "#C8102E",
+     "onFill": "#FFFFFF",
+     "soft": "rgba(200,16,46,0.06)",
+     "strong": "#C8102E",
+     "heroScrim": "rgba(26,43,92,0.18)"
+    },
+    "dark": {
+     "page": "#0A0A10",
+     "surface": "#14141C",
+     "raised": "#1E1E28",
+     "ink": "#F0F0F8",
+     "muted": "#B0B0C0",
+     "line": "#2A2A3A",
+     "accent": "#FF2A4A",
+     "accent2": "#8FA8FF",
+     "accentText": "#FF2A4A",
+     "accentFill": "#FF2A4A",
+     "onFill": "#0A0A10",
+     "soft": "rgba(255,42,74,0.10)",
+     "strong": "#FF2A4A",
+     "heroScrim": "rgba(143,168,255,0.22)"
+    },
+    "colour_story": "Light is programme paper: a neutral white-grey #F2F2F0 from matchday programmes, red St George rule accents and navy ink for authority; dark is a floodlit evening programme: black paper, red LED and a cool navy-blue highlight, not an inversion but a different print run."
+   },
+   "type": {
+    "display": "Oswald",
+    "displayWeights": [
+     400,
+     600
+    ],
+    "body": "Inter",
+    "bodyWeights": [
+     400,
+     600
+    ],
+    "displayCase": "upper",
+    "displayTracking": "0.06em",
+    "displayLineHeight": 0.92,
+    "bodyLineHeight": 1.6,
+    "why": "Oswald is a condensed gothic in the English poster and programme tradition — measured, vertical, no fuss; Inter is the modern body face of digital programme text, with tabular figures for results and ledgers."
+   },
+   "layout": {
+    "signatureName": "Ledger Programme Grid",
+    "headingTreatment": "H1 is set inside a red St George cross rule system: a 3px red horizontal rule through the headline and a 1px navy vertical rule at the left edge; H2s sit on a 1px red underline that spans the text column exactly.",
+    "ruleSystem": "Sections are separated by a 1px red rule that doubles as a ledger line, with a 4px navy square at the left end only.",
+    "motif": "Ledger tick: a 6px vertical red tick with a 2px navy horizontal cap, repeating every 32px along the left margin, like scorecard rulings.",
+    "surfaceTreatment": "Cards are flat programme rectangles with a 1px navy border and a 2px red top edge; no radius, no shadow.",
+    "cardLanguage": "Programme card: 0px radius, 1px navy border, 2px red top edge, badge in a red square top-left with white knockout type.",
+    "spacingRhythm": "Ledger-tight: base unit 4px, section padding 36px, card gap 12px.",
+    "geometry": {
+     "radiusCard": 0,
+     "radiusControl": 0,
+     "borderWeight": 1
+    }
+   },
+   "avoid": [
+    "Cream heritage paper that feels like a National Trust leaflet",
+    "St George's cross used as a decorative flag icon",
+    "Retro 1966 nostalgia styling with sepia photography"
+   ]
+  },
+  {
+   "slug": "portugal",
+   "name": "Portugal",
+   "tla": "POR",
+   "one_liner": "Deep verde and scarlet in an offset armillary grid, sharp and maritime.",
+   "identity": {
+    "thesis": "A maritime-navigation identity built on the armillary sphere's ring geometry, deep green and scarlet, with an offset column grid that feels like a chart table. It must never become a nautical souvenir shop or a soft Atlantic gradient.",
+    "anchors": [
+     "Portugal 1966 home shirt — deep green with scarlet chest band",
+     "Armillary sphere on the Portuguese shield — ring geometry",
+     "Lisbon calcada portuguesa wave mosaic — only as line rhythm",
+     "Padrão dos Descobrimentos vertical massing",
+     "Port wine label typography — engraved caps"
+    ],
+    "kit": {
+     "home": "#006600",
+     "away": "#CC0000",
+     "third": "#FFD700"
+    }
+   },
+   "palette": {
+    "light": {
+     "page": "#E0EDE0",
+     "surface": "#EEF7EE",
+     "raised": "#FFFFFF",
+     "ink": "#0A1A0A",
+     "muted": "#2E4A2E",
+     "line": "#A0C8A0",
+     "accent": "#CC0000",
+     "accent2": "#006600",
+     "accentText": "#A00000",
+     "accentFill": "#CC0000",
+     "onFill": "#FFFFFF",
+     "soft": "rgba(204,0,0,0.08)",
+     "strong": "#CC0000",
+     "heroScrim": "rgba(0,102,0,0.22)"
+    },
+    "dark": {
+     "page": "#061406",
+     "surface": "#0E240E",
+     "raised": "#163416",
+     "ink": "#E8F8E8",
+     "muted": "#A0C8A0",
+     "line": "#1F4A1F",
+     "accent": "#FF3B3B",
+     "accent2": "#00E676",
+     "accentText": "#FF3B3B",
+     "accentFill": "#FF3B3B",
+     "onFill": "#061406",
+     "soft": "rgba(255,59,59,0.12)",
+     "strong": "#FF3B3B",
+     "heroScrim": "rgba(0,230,118,0.28)"
+    },
+    "colour_story": "Light is a chart-table paper: pale maritime green #E0EDE0 drawn from the home shirt's green, with scarlet accent and forest ink; dark is a night watch at sea: deep ocean green, scarlet beacon and a green navigation light, not an inversion but a different watch."
+   },
+   "type": {
+    "display": "Cinzel",
+    "displayWeights": [
+     400,
+     700
+    ],
+    "body": "Work Sans",
+    "bodyWeights": [
+     400,
+     600
+    ],
+    "displayCase": "upper",
+    "displayTracking": "0.08em",
+    "displayLineHeight": 0.94,
+    "bodyLineHeight": 1.6,
+    "why": "Cinzel is an engraved Roman capital face with the authority of Portuguese maritime charts and port-wine labels; Work Sans is a quiet, legible body face that does not compete with the display's engraved tone."
+   },
+   "layout": {
+    "signatureName": "Armillary Offset Grid",
+    "headingTreatment": "H1 is set on an offset column: the headline starts at 33% of the content width, leaving a 3px scarlet vertical rule in the left margin; H2s sit on a 1px green rule that steps down 8px at the halfway point.",
+    "ruleSystem": "Sections are separated by a repeating 2px green hairline that curves into a 12px arc at the right margin, like a chart line.",
+    "motif": "Armillary ring segment: a 48px-diameter arc, 2px scarlet stroke, broken at 0deg and 180deg, with a 1px green inner ring at 20px diameter, repeating every 72px.",
+    "surfaceTreatment": "Cards are flat chart rectangles with a 1px green border and a 3px scarlet left edge; no radius, but a 1px horizontal green hairline every 16px like ruled chart paper.",
+    "cardLanguage": "Chart card: 0px radius, 1px green border, 3px scarlet left edge, badge in a green square top-right with gold knockout type.",
+    "spacingRhythm": "Offset and maritime: base unit 8px, section padding 48px, card gap 16px, with a 32px offset indent on every H2.",
+    "geometry": {
+     "radiusCard": 0,
+     "radiusControl": 4,
+     "borderWeight": 1
+    }
+   },
+   "avoid": [
+    "Nautical rope or anchor motifs",
+    "Soft Atlantic blue-green gradients",
+    "Armillary sphere used as a literal decorative icon"
+   ]
+  },
+  {
+   "slug": "netherlands",
+   "name": "Netherlands",
+   "tla": "NED",
+   "one_liner": "Oranje on a strict De Stijl grid: black rules, primary blocks, no curves.",
+   "identity": {
+    "thesis": "A De Stijl-rigorous identity where orange is the only curve-free accent inside a black-rule grid of primary blocks. It must never become a King's Day orange wash or a rounded Dutch-design pastiche.",
+    "anchors": [
+     "Netherlands 1974 home shirt — total orange with black trim",
+     "De Stijl / Mondrian grid — black rules, primary blocks",
+     "Rietveld Schröder House — sliding plane geometry",
+     "Dutch road-sign typography — ANWB lettering",
+     "Amsterdam canal-house gable proportions — stepped, not curved"
+    ],
+    "kit": {
+     "home": "#FF6B00",
+     "away": "#1A1A1A",
+     "third": "#FFFFFF"
+    }
+   },
+   "palette": {
+    "light": {
+     "page": "#F5EDE0",
+     "surface": "#FBF5EC",
+     "raised": "#FFFFFF",
+     "ink": "#0A0A0A",
+     "muted": "#3A3020",
+     "line": "#C8B898",
+     "accent": "#FF6B00",
+     "accent2": "#1A1A1A",
+     "accentText": "#B34A00",
+     "accentFill": "#FF6B00",
+     "onFill": "#0A0A0A",
+     "soft": "rgba(255,107,0,0.08)",
+     "strong": "#FF6B00",
+     "heroScrim": "rgba(0,0,0,0.18)"
+    },
+    "dark": {
+     "page": "#0A0A0A",
+     "surface": "#141414",
+     "raised": "#1E1E1E",
+     "ink": "#F5F0E8",
+     "muted": "#C8B898",
+     "line": "#2A2A2A",
+     "accent": "#FF8A2A",
+     "accent2": "#FFD700",
+     "accentText": "#FF8A2A",
+     "accentFill": "#FF8A2A",
+     "onFill": "#0A0A0A",
+     "soft": "rgba(255,138,42,0.12)",
+     "strong": "#FF8A2A",
+     "heroScrim": "rgba(255,215,0,0.18)"
+    },
+    "colour_story": "Light is a paper model of a De Stijl interior: warm off-white #F5EDE0 from Rietveld's plaster walls, with black rules and orange as the primary block; dark is a night-time gallery: black walls, electric orange and a single yellow highlight, not an inversion but a different lighting condition."
+   },
+   "type": {
+    "display": "League Spartan",
+    "displayWeights": [
+     400,
+     700
+    ],
+    "body": "DM Sans",
+    "bodyWeights": [
+     400,
+     600
+    ],
+    "displayCase": "upper",
+    "displayTracking": "0.05em",
+    "displayLineHeight": 0.9,
+    "bodyLineHeight": 1.6,
+    "why": "League Spartan is a geometric sans with Dutch modernist bones — circular forms and strict horizontals; DM Sans is a low-contrast geometric body face that stays neutral at 15px without turning into a generic startup font."
+   },
+   "layout": {
+    "signatureName": "De Stijl Block Grid",
+    "headingTreatment": "H1 is set inside a black-ruled grid cell: a 3px black rectangle with one orange block (33% width) and one white block (67%); H2s sit on a 2px black rule that only spans 60% of the text column.",
+    "ruleSystem": "Sections are separated by a 3px black rule that steps down 16px at 50% width, creating a De Stijl 'sliding plane' break.",
+    "motif": "De Stijl block: a 16px × 16px black-ruled square divided into four 8px cells — one orange, one white, two black — with 2px black grout, repeating every 24px.",
+    "surfaceTreatment": "Cards are flat white rectangles with a 3px black border and one 16px orange square in the top-left corner; no radius, no shadow.",
+    "cardLanguage": "De Stijl card: 0px radius, 3px black border, 16px orange square top-left, badge in a black square bottom-right with white knockout type.",
+    "spacingRhythm": "Grid-locked: base unit 8px, section padding 40px, card gap 16px, with a 24px black-rule gap before every H2.",
+    "geometry": {
+     "radiusCard": 0,
+     "radiusControl": 0,
+     "borderWeight": 3
+    }
+   },
+   "avoid": [
+    "Orange used as a full-page wash",
+    "Curved or rounded geometry anywhere in the layout",
+    "Mondrian paintings used literally as background decoration"
+   ]
+  },
+  {
+   "slug": "belgium",
+   "name": "Belgium",
+   "tla": "BEL",
+   "one_liner": "Black-yellow-red as a diagonal tricolour grid with comic-strip energy.",
+   "identity": {
+    "thesis": "A Belgian tricolour identity that treats black, yellow and red as a diagonal comic-strip grid, with thick ink outlines and no softness. It must never become a chocolate-box heritage palette or a generic European blue.",
+    "anchors": [
+     "Belgium 1986 home shirt — red with black-yellow trim",
+     "Hergé / Marcinelle school comic-strip panel borders",
+     "Belgian road-sign typography — bold, condensed",
+     "Atomium sphere geometry — but only as line nodes",
+     "Brussels Art Nouveau whiplash — rejected; keep the grid"
+    ],
+    "kit": {
+     "home": "#ED2939",
+     "away": "#1A1A1A",
+     "third": "#FDDA24"
+    }
+   },
+   "palette": {
+    "light": {
+     "page": "#F5F0E0",
+     "surface": "#FBF8EC",
+     "raised": "#FFFFFF",
+     "ink": "#0A0A0A",
+     "muted": "#3A3020",
+     "line": "#D0C8A8",
+     "accent": "#ED2939",
+     "accent2": "#FDDA24",
+     "accentText": "#B31F2B",
+     "accentFill": "#ED2939",
+     "onFill": "#FFFFFF",
+     "soft": "rgba(237,41,57,0.08)",
+     "strong": "#ED2939",
+     "heroScrim": "rgba(253,218,36,0.22)"
+    },
+    "dark": {
+     "page": "#0A0A0A",
+     "surface": "#141414",
+     "raised": "#1E1E1E",
+     "ink": "#F5F0E0",
+     "muted": "#D0C8A8",
+     "line": "#2A2A2A",
+     "accent": "#FF3B4A",
+     "accent2": "#FFD700",
+     "accentText": "#FF3B4A",
+     "accentFill": "#FF3B4A",
+     "onFill": "#0A0A0A",
+     "soft": "rgba(255,59,74,0.12)",
+     "strong": "#FF3B4A",
+     "heroScrim": "rgba(255,215,0,0.28)"
+    },
+    "colour_story": "Light is comic-strip paper: warm off-white #F5F0E0 from Belgian bande dessinée stock, with black ink, red panel accents and yellow highlight blocks; dark is a night-time newsstand: black paper, red LED and yellow highlight, not an inversion but a different print edition."
+   },
+   "type": {
+    "display": "Bangers",
+    "displayWeights": [
+     400
+    ],
+    "body": "Rubik",
+    "bodyWeights": [
+     400,
+     600
+    ],
+    "displayCase": "upper",
+    "displayTracking": "0.02em",
+    "displayLineHeight": 0.88,
+    "bodyLineHeight": 1.6,
+    "why": "Bangers is a comic-book display face with the blunt, hand-inked energy of Belgian bande dessinée lettering; Rubik is a rounded-corner sans with a friendly but sturdy body voice, not a childish comic font."
+   },
+   "layout": {
+    "signatureName": "Diagonal Panel Grid",
+    "headingTreatment": "H1 sits inside a comic panel: a 4px black border with a 45deg diagonal split, yellow on the left third and red on the right two-thirds, with black knockout type.",
+    "ruleSystem": "Sections are separated by a 4px black panel border with a 8px red square at the top-left corner and an 8px yellow square at the bottom-right.",
+    "motif": "Panel corner: an 8px black square with a 3px red diagonal slash from bottom-left to top-right, repeating every 32px along section borders.",
+    "surfaceTreatment": "Cards are comic panels: 4px black border, 2px inner white border, no radius, with a flat yellow or red corner block.",
+    "cardLanguage": "Panel card: 0px radius, 4px black border, 2px white inner border, badge in a red square top-right with black knockout type.",
+    "spacingRhythm": "Panel-tight: base unit 8px, section padding 32px, card gap 12px.",
+    "geometry": {
+     "radiusCard": 0,
+     "radiusControl": 0,
+     "borderWeight": 4
+    }
+   },
+   "avoid": [
+    "Chocolate, beer or waffle colour references",
+    "Art Nouveau curves or whiplash lines",
+    "Soft rounded cards that lose the comic-panel edge"
+   ]
+  },
+  {
+   "slug": "croatia",
+   "name": "Croatia",
+   "tla": "CRO",
+   "one_liner": "Red-white checkerboard as a strict 8px tile field with navy ink.",
+   "identity": {
+    "thesis": "A checkerboard identity that is a structural tile field, not a flag sticker: red and white 8px squares with navy ink and sharp grid logic. It must never become a picnic-table pattern or a soft Adriatic pastel.",
+    "anchors": [
+     "Croatia 1998 home shirt — red-white checkerboard",
+     "Croatian wattle fence geometry — the checkerboard's folk origin",
+     "Zagreb Art Pavilion grid façade — as proportion logic",
+     "Nikola Tesla's coil diagrams — as line rhythm (he was Croatian-born)",
+     "Navy blue from the Croatian shield"
+    ],
+    "kit": {
+     "home": "#FF0000",
+     "away": "#FFFFFF",
+     "third": "#171796"
+    }
+   },
+   "palette": {
+    "light": {
+     "page": "#F0E8E8",
+     "surface": "#FAF4F4",
+     "raised": "#FFFFFF",
+     "ink": "#0A0A2A",
+     "muted": "#2A2A5A",
+     "line": "#C8A8A8",
+     "accent": "#FF0000",
+     "accent2": "#171796",
+     "accentText": "#C00000",
+     "accentFill": "#FF0000",
+     "onFill": "#FFFFFF",
+     "soft": "rgba(255,0,0,0.06)",
+     "strong": "#FF0000",
+     "heroScrim": "rgba(23,23,150,0.20)"
+    },
+    "dark": {
+     "page": "#0A0A14",
+     "surface": "#141424",
+     "raised": "#1E1E34",
+     "ink": "#F0F0FF",
+     "muted": "#B0B0D0",
+     "line": "#2A2A4A",
+     "accent": "#FF3B3B",
+     "accent2": "#4A4AFF",
+     "accentText": "#FF3B3B",
+     "accentFill": "#FF3B3B",
+     "onFill": "#0A0A14",
+     "soft": "rgba(255,59,59,0.10)",
+     "strong": "#FF3B3B",
+     "heroScrim": "rgba(74,74,255,0.25)"
+    },
+    "colour_story": "Light is a washed linen tablecloth from the Croatian folk table: pale red-grey paper #F0E8E8, with pure checkerboard red and navy shield ink; dark is a night-time Adriatic terrace: deep navy-black, red tile and electric blue, not an inversion but a candlelit courtyard."
+   },
+   "type": {
+    "display": "Teko",
+    "displayWeights": [
+     400,
+     700
+    ],
+    "body": "Manrope",
+    "bodyWeights": [
+     400,
+     600
+    ],
+    "displayCase": "upper",
+    "displayTracking": "0.04em",
+    "displayLineHeight": 0.88,
+    "bodyLineHeight": 1.6,
+    "why": "Teko is a condensed square grotesque with the blunt geometry of Croatian sports signage and checkerboard proportions; Manrope is a modern geometric body face that stays crisp at 15px without warmth."
+   },
+   "layout": {
+    "signatureName": "Checkerboard Tile Field",
+    "headingTreatment": "H1 sits on an 8px red-white checkerboard tile field (two rows high) with navy knockout type; H2s are set on a 1px navy rule with a single 8px checkerboard tile at the left end.",
+    "ruleSystem": "Sections are separated by a 8px checkerboard band (one row high) spanning the full content width.",
+    "motif": "Checkerboard tile: an 8px square alternating red and white, with a 1px navy grout line, repeating every 10px.",
+    "surfaceTreatment": "Cards are flat tile rectangles with a 1px navy border and an 8px checkerboard strip along the bottom edge; no radius, no shadow.",
+    "cardLanguage": "Tile card: 0px radius, 1px navy border, 8px checkerboard bottom strip, badge in a navy square top-right with white knockout type.",
+    "spacingRhythm": "Grid-tight: base unit 8px, section padding 40px, card gap 16px.",
+    "geometry": {
+     "radiusCard": 0,
+     "radiusControl": 0,
+     "borderWeight": 1
+    }
+   },
+   "avoid": [
+    "Checkerboard used as a full-page background texture",
+    "Picnic-table or kitchen-tile associations",
+    "Soft rounded cards that break the checkerboard grid"
+   ]
+  },
+  {
+   "slug": "morocco",
+   "name": "Morocco",
+   "tla": "MAR",
+   "one_liner": "Pale-rose zellige geometry with cedar-green ink and hand-cut tile precision.",
+   "identity": {
+    "thesis": "A zellige-tile identity built on 8-fold geometry, pale Moroccan rose paper and cedar-green ink, with hand-cut tile precision. It must never become an Orientalist fantasy or a generic 'African' earth palette.",
+    "anchors": [
+     "Morocco 2022 home shirt — red with green trim",
+     "Fez zellige tilework — 8-fold star geometry",
+     "Marrakech rose-coloured rammed-earth walls",
+     "Maghribi calligraphy — angular, not flowing",
+     "Atlas cedar green from the Middle Atlas"
+    ],
+    "kit": {
+     "home": "#C1272D",
+     "away": "#006233",
+     "third": "#FFFFFF"
+    }
+   },
+   "palette": {
+    "light": {
+     "page": "#F5E6E8",
+     "surface": "#FBF0F2",
+     "raised": "#FFFFFF",
+     "ink": "#0A1A0A",
+     "muted": "#2E3A2A",
+     "line": "#D8B0B8",
+     "accent": "#C1272D",
+     "accent2": "#006233",
+     "accentText": "#A01F24",
+     "accentFill": "#C1272D",
+     "onFill": "#FFFFFF",
+     "soft": "rgba(193,39,45,0.08)",
+     "strong": "#C1272D",
+     "heroScrim": "rgba(0,98,51,0.20)"
+    },
+    "dark": {
+     "page": "#0A140A",
+     "surface": "#142214",
+     "raised": "#1E301E",
+     "ink": "#F5F0E8",
+     "muted": "#C8B8B0",
+     "line": "#2A3A2A",
+     "accent": "#FF4A52",
+     "accent2": "#00A86B",
+     "accentText": "#FF4A52",
+     "accentFill": "#FF4A52",
+     "onFill": "#0A140A",
+     "soft": "rgba(255,74,82,0.12)",
+     "strong": "#FF4A52",
+     "heroScrim": "rgba(0,168,107,0.25)"
+    },
+    "colour_story": "Light is a rose rammed-earth wall: pale Moroccan rose #F5E6E8 drawn from Marrakech's city walls and the home shirt's red warmth, with cedar-green ink; dark is a night-time riad courtyard: deep cedar-green, rose-red tile and emerald zellige, not an inversion but a lamplit interior."
+   },
+   "type": {
+    "display": "Reem Kufi",
+    "displayWeights": [
+     400,
+     700
+    ],
+    "body": "Noto Sans Arabic",
+    "bodyWeights": [
+     400,
+     600
+    ],
+    "displayCase": "upper",
+    "displayTracking": "0.06em",
+    "displayLineHeight": 0.94,
+    "bodyLineHeight": 1.6,
+    "why": "Reem Kufi is a modern Kufic display face with the angular, hand-cut logic of Maghribi tile inscriptions; Noto Sans Arabic is the readable body companion with full Arabic and Latin coverage, not an Orientalist script."
+   },
+   "layout": {
+    "signatureName": "Zellige 8-Fold Grid",
+    "headingTreatment": "H1 sits inside an 8-fold star frame: an 8-pointed star polygon with a 2px cedar-green stroke, with the headline centred and 24px padding; H2s sit on a 1px rose rule with an 8-pointed star node at the left end.",
+    "ruleSystem": "Sections are separated by a repeating 8-pointed star band: 16px stars spaced 8px apart, 1px cedar-green stroke.",
+    "motif": "8-pointed zellige star: two overlapping 16px squares rotated 45deg, 1px cedar-green stroke, with a 4px rose square at the centre, repeating every 24px.",
+    "surfaceTreatment": "Cards are flat zellige panels with a 1px cedar-green border and a 4px rose top edge; no radius, but a 1px white grout line inset 4px from the edge.",
+    "cardLanguage": "Zellige card: 2px radius, 1px cedar-green border, 4px rose top edge, badge in an 8-pointed star top-right with white knockout type.",
+    "spacingRhythm": "Hand-cut and measured: base unit 8px, section padding 48px, card gap 16px.",
+    "geometry": {
+     "radiusCard": 2,
+     "radiusControl": 4,
+     "borderWeight": 1
+    }
+   },
+   "avoid": [
+    "Orientalist lanterns, camels or desert-sunset gradients",
+    "Zellige used as a full-page decorative pattern",
+    "Earthy terracotta palette that blurs Morocco into 'Africa'"
+   ]
+  },
+  {
+   "slug": "japan",
+   "name": "Japan",
+   "tla": "JPN",
+   "one_liner": "Porcelain-white programme paper with vermilion rules and a strict ma grid.",
+   "identity": {
+    "thesis": "A printed-programme identity built on Japanese signage precision, porcelain-white paper, vermilion rules and deliberate ma (negative space). It must never become a zen garden pastel or a cherry-blossom pink cliché.",
+    "anchors": [
+     "Japan 2018 home shirt — deep blue with white trim",
+     "Japanese station signage — JR East wayfinding grids",
+     "Porcelain hakuji white from Arita ware",
+     "Vermilion torii-gate red as a rule accent",
+     "Ma — the interval between structural elements"
+    ],
+    "kit": {
+     "home": "#1A2B6B",
+     "away": "#FFFFFF",
+     "third": "#C8102E"
+    }
+   },
+   "palette": {
+    "light": {
+     "page": "#F0F2F5",
+     "surface": "#F8FAFC",
+     "raised": "#FFFFFF",
+     "ink": "#0A0A14",
+     "muted": "#2A2A3A",
+     "line": "#C0C8D0",
+     "accent": "#C8102E",
+     "accent2": "#1A2B6B",
+     "accentText": "#A00D24",
+     "accentFill": "#C8102E",
+     "onFill": "#FFFFFF",
+     "soft": "rgba(200,16,46,0.06)",
+     "strong": "#C8102E",
+     "heroScrim": "rgba(26,43,107,0.18)"
+    },
+    "dark": {
+     "page": "#0A0A10",
+     "surface": "#14141C",
+     "raised": "#1E1E28",
+     "ink": "#F0F2F5",
+     "muted": "#A0A8B8",
+     "line": "#2A2A3A",
+     "accent": "#FF2A4A",
+     "accent2": "#8FA8FF",
+     "accentText": "#FF2A4A",
+     "accentFill": "#FF2A4A",
+     "onFill": "#0A0A10",
+     "soft": "rgba(255,42,74,0.10)",
+     "strong": "#FF2A4A",
+     "heroScrim": "rgba(143,168,255,0.22)"
+    },
+    "colour_story": "Light is porcelain: cool #F0F2F5 from Arita hakuji white, with vermilion rule accents and deep indigo ink; dark is a night-time station concourse: black paper, vermilion LED signage and cool indigo light, not an inversion but an evening wayfinding system."
+   },
+   "type": {
+    "display": "Dela Gothic One",
+    "displayWeights": [
+     400
+    ],
+    "body": "Noto Sans JP",
+    "bodyWeights": [
+     400,
+     600
+    ],
+    "displayCase": "upper",
+    "displayTracking": "0.08em",
+    "displayLineHeight": 0.92,
+    "bodyLineHeight": 1.6,
+    "why": "Dela Gothic One is an ultra-bold Japanese Gothic display face with the impact of station signage and sports headlines; Noto Sans JP is the programme's readable body face, with full Japanese and Latin coverage."
+   },
+   "layout": {
+    "signatureName": "Ma Interval Grid",
+    "headingTreatment": "H1 is set with a deliberate ma interval: the headline sits 40% down the hero band, with a 2px vermilion vertical rule in the left margin and a 1px indigo rule at the top; H2s sit on a 1px vermilion rule that stops 32px before the right margin.",
+    "ruleSystem": "Sections are separated by a 1px vermilion rule with a 16px gap (ma) before the next section's content.",
+    "motif": "Ma tick: a 12px vertical vermilion tick with a 24px gap above and below, repeating every 64px along the left margin.",
+    "surfaceTreatment": "Cards are flat porcelain rectangles with a 1px indigo border and a 2px vermilion top edge; no radius, no shadow.",
+    "cardLanguage": "Programme card: 0px radius, 1px indigo border, 2px vermilion top edge, badge in an indigo square top-right with white knockout type.",
+    "spacingRhythm": "Ma-driven: base unit 8px, section padding 56px, card gap 24px, with a 48px 'ma gap' before every H2.",
+    "geometry": {
+     "radiusCard": 0,
+     "radiusControl": 0,
+     "borderWeight": 1
+    }
+   },
+   "avoid": [
+    "Cherry-blossom pink or zen-garden green",
+    "Calligraphic brush strokes used as decoration",
+    "Cream washi paper that softens the signage precision"
+   ]
+  },
+  {
+   "slug": "south-korea",
+   "name": "South Korea",
+   "tla": "KOR",
+   "one_liner": "Taeguk red-blue in a taegeuk arc grid with black trigram rules.",
+   "identity": {
+    "thesis": "A taegeuk-inspired identity built on the comma-arc curve and trigram bar logic, with red-blue duality and black ink. It must never become a K-pop pastel or a generic East Asian brush-script page.",
+    "anchors": [
+     "South Korea 2002 home shirt — red with blue trim",
+     "Taegukgi taegeuk comma-arc — the red-blue spiral",
+     "Hangul geometric construction — King Sejong's design logic",
+     "Korean dancheong bracket geometry — as structural rhythm",
+     "Seoul Cheonggyecheon stream grid — as linear order"
+    ],
+    "kit": {
+     "home": "#C8102E",
+     "away": "#1A2B6B",
+     "third": "#FFFFFF"
+    }
+   },
+   "palette": {
+    "light": {
+     "page": "#F0E8EE",
+     "surface": "#FAF2F8",
+     "raised": "#FFFFFF",
+     "ink": "#0A0A14",
+     "muted": "#2A1A2A",
+     "line": "#D0B8C8",
+     "accent": "#C8102E",
+     "accent2": "#1A2B6B",
+     "accentText": "#A00D24",
+     "accentFill": "#C8102E",
+     "onFill": "#FFFFFF",
+     "soft": "rgba(200,16,46,0.06)",
+     "strong": "#C8102E",
+     "heroScrim": "rgba(26,43,107,0.20)"
+    },
+    "dark": {
+     "page": "#0A0A14",
+     "surface": "#141424",
+     "raised": "#1E1E34",
+     "ink": "#F5F0F8",
+     "muted": "#C8B8D0",
+     "line": "#2A2A4A",
+     "accent": "#FF2A4A",
+     "accent2": "#4A8AFF",
+     "accentText": "#FF2A4A",
+     "accentFill": "#FF2A4A",
+     "onFill": "#0A0A14",
+     "soft": "rgba(255,42,74,0.10)",
+     "strong": "#FF2A4A",
+     "heroScrim": "rgba(74,138,255,0.25)"
+    },
+    "colour_story": "Light is a pale silk paper: #F0E8EE from Korean hanji's cool tone, with red-blue taegeuk accents and black trigram ink; dark is a night-time palace courtyard: deep indigo-black, red LED and blue lantern light, not an inversion but a different hour."
+   },
+   "type": {
+    "display": "Black Han Sans",
+    "displayWeights": [
+     400
+    ],
+    "body": "IBM Plex Sans KR",
+    "bodyWeights": [
+     400,
+     600
+    ],
+    "displayCase": "upper",
+    "displayTracking": "0.04em",
+    "displayLineHeight": 0.9,
+    "bodyLineHeight": 1.6,
+    "why": "Black Han Sans is a heavy Korean Gothic display face with the blunt impact of 2002 stadium signage; IBM Plex Sans KR is a technical, legible body face with Hangul and Latin coverage, not a decorative brush script."
+   },
+   "layout": {
+    "signatureName": "Taegeuk Arc Grid",
+    "headingTreatment": "H1 sits inside a taegeuk comma-arc: a 48px red comma arc on the left and a 48px blue comma arc on the right, with black type crossing the centre; H2s sit on a 2px black trigram bar (three stacked 2px rules) at the left margin.",
+    "ruleSystem": "Sections are separated by a 1px black rule with a 4px red square at the left end and a 4px blue square at the right end.",
+    "motif": "Taegeuk comma: a 24px red comma arc (180deg sweep, 4px stroke) and a 24px blue comma arc mirrored, repeating every 64px.",
+    "surfaceTreatment": "Cards are flat silk rectangles with a 1px black border and a 4px red-blue split bottom edge (50/50); no radius.",
+    "cardLanguage": "Taegeuk card: 2px radius, 1px black border, 4px red-blue bottom edge, badge in a black square top-right with white knockout type.",
+    "spacingRhythm": "Balanced and trigram-like: base unit 8px, section padding 48px, card gap 16px.",
+    "geometry": {
+     "radiusCard": 2,
+     "radiusControl": 4,
+     "borderWeight": 1
+    }
+   },
+   "avoid": [
+    "K-pop pastel pinks and purples",
+    "Brush-calligraphy strokes used as decoration",
+    "Taegeuk used as a literal flag icon rather than an arc system"
+   ]
+  },
+  {
+   "slug": "australia",
+   "name": "Australia",
+   "tla": "AUS",
+   "one_liner": "Gold and green in a scoreboard grid with black rules and no kangaroos.",
+   "identity": {
+    "thesis": "A scoreboard-driven identity where green and gold meet in a strict tabular grid, with black rules and stadium-light clarity. It must never become a cork-hat outback cliché or a kangaroo silhouette.",
+    "anchors": [
+     "Australia 1974 home shirt — gold with green trim",
+     "SCG scoreboard typography — tabular, condensed",
+     "Australian road-sign green — highway signage",
+     "Wollemi pine geometry — as radial line logic",
+     "Sydney Opera House tile grid — as proportional rhythm"
+    ],
+    "kit": {
+     "home": "#FFCD00",
+     "away": "#00843D",
+     "third": "#1A1A1A"
+    }
+   },
+   "palette": {
+    "light": {
+     "page": "#E8F0D8",
+     "surface": "#F2F8E8",
+     "raised": "#FFFFFF",
+     "ink": "#0A1A0A",
+     "muted": "#2E4A2E",
+     "line": "#B0C898",
+     "accent": "#00843D",
+     "accent2": "#FFCD00",
+     "accentText": "#005A2A",
+     "accentFill": "#00843D",
+     "onFill": "#FFFFFF",
+     "soft": "rgba(0,132,61,0.08)",
+     "strong": "#00843D",
+     "heroScrim": "rgba(255,205,0,0.22)"
+    },
+    "dark": {
+     "page": "#0A140A",
+     "surface": "#142214",
+     "raised": "#1E301E",
+     "ink": "#F0F8E8",
+     "muted": "#B0C898",
+     "line": "#2A3A2A",
+     "accent": "#FFD000",
+     "accent2": "#00A86B",
+     "accentText": "#FFD000",
+     "accentFill": "#FFD000",
+     "onFill": "#0A140A",
+     "soft": "rgba(255,208,0,0.12)",
+     "strong": "#FFD000",
+     "heroScrim": "rgba(0,168,107,0.25)"
+    },
+    "colour_story": "Light is a sun-bleached scoreboard paper: pale eucalyptus-green #E8F0D8 from the away shirt, with green ink and gold accent from the home shirt; dark is a night match under floodlights: deep green-black, gold LED and stadium-green glow, not an inversion but a different session."
+   },
+   "type": {
+    "display": "Anton",
+    "displayWeights": [
+     400
+    ],
+    "body": "Public Sans",
+    "bodyWeights": [
+     400,
+     600
+    ],
+    "displayCase": "upper",
+    "displayTracking": "0.04em",
+    "displayLineHeight": 0.88,
+    "bodyLineHeight": 1.6,
+    "why": "Anton is a condensed grotesque with scoreboard-poster weight; Public Sans is the no-nonsense body face of Australian government and transport signage, with tabular figures for score data."
+   },
+   "layout": {
+    "signatureName": "Scoreboard Tabular Grid",
+    "headingTreatment": "H1 is set inside a scoreboard tab: a 3px black rectangle with a 2px gold top edge and green knockout type; H2s sit on a 1px black rule with a 4px green square at the left end.",
+    "ruleSystem": "Sections are separated by a 2px black rule with a 8px gold block at the left end and a 8px green block at the right end, like scoreboard dividers.",
+    "motif": "Scoreboard tick: a 4px × 12px vertical black tick with a 2px gold horizontal cap, repeating every 24px.",
+    "surfaceTreatment": "Cards are flat scoreboard panels with a 1px black border and a 3px gold top edge; no radius, no shadow.",
+    "cardLanguage": "Scoreboard card: 0px radius, 1px black border, 3px gold top edge, badge in a black square top-right with gold knockout type.",
+    "spacingRhythm": "Tabular and even: base unit 4px, section padding 40px, card gap 12px.",
+    "geometry": {
+     "radiusCard": 0,
+     "radiusControl": 0,
+     "borderWeight": 1
+    }
+   },
+   "avoid": [
+    "Kangaroo silhouettes or outback clichés",
+    "Cork-hat brown and ochre palettes",
+    "Soft rounded cards that lose the scoreboard rigour"
+   ]
+  },
+  {
+   "slug": "united-states",
+   "name": "United States",
+   "tla": "USA",
+   "one_liner": "Flag-white ledger paper with red rules and navy star-grid geometry.",
+   "identity": {
+    "thesis": "A federal-ledger identity built on white paper, red rules and a navy star-grid, with the cold clarity of a government form. It must never become a Fourth of July BBQ or a stars-and-stripes background texture.",
+    "anchors": [
+     "USA 1950 home shirt — white with red chest band",
+     "US federal form typography — Standard Form 86 grids",
+     "NASA graphics standards manual — 1975 grid logic",
+     "Chicago rail-map grid — as line rhythm",
+     "US highway sign green — as a secondary rule colour"
+    ],
+    "kit": {
+     "home": "#FFFFFF",
+     "away": "#1A2B5C",
+     "third": "#C8102E"
+    }
+   },
+   "palette": {
+    "light": {
+     "page": "#F5F2F0",
+     "surface": "#FCFAF8",
+     "raised": "#FFFFFF",
+     "ink": "#0A0A12",
+     "muted": "#3A3A4A",
+     "line": "#C8C0B8",
+     "accent": "#C8102E",
+     "accent2": "#1A2B5C",
+     "accentText": "#A00D24",
+     "accentFill": "#C8102E",
+     "onFill": "#FFFFFF",
+     "soft": "rgba(200,16,46,0.06)",
+     "strong": "#C8102E",
+     "heroScrim": "rgba(26,43,92,0.18)"
+    },
+    "dark": {
+     "page": "#0A0A10",
+     "surface": "#14141C",
+     "raised": "#1E1E28",
+     "ink": "#F5F2F0",
+     "muted": "#C8C0B8",
+     "line": "#2A2A3A",
+     "accent": "#FF2A4A",
+     "accent2": "#8FA8FF",
+     "accentText": "#FF2A4A",
+     "accentFill": "#FF2A4A",
+     "onFill": "#0A0A10",
+     "soft": "rgba(255,42,74,0.10)",
+     "strong": "#FF2A4A",
+     "heroScrim": "rgba(143,168,255,0.22)"
+    },
+    "colour_story": "Light is federal ledger paper: neutral #F5F2F0 from government forms and matchday rosters, with red rule accents and navy ink; dark is a night-time operations room: black paper, red status LEDs and navy-blue screen light, not an inversion but a different control room."
+   },
+   "type": {
+    "display": "Libre Franklin",
+    "displayWeights": [
+     400,
+     700
+    ],
+    "body": "Source Serif 4",
+    "bodyWeights": [
+     400,
+     600
+    ],
+    "displayCase": "upper",
+    "displayTracking": "0.06em",
+    "displayLineHeight": 0.92,
+    "bodyLineHeight": 1.6,
+    "why": "Libre Franklin is a faithful revival of the Franklin Gothic used on US federal forms and newspapers; Source Serif 4 is the body face of government reports and matchday ledgers, with tabular figures."
+   },
+   "layout": {
+    "signatureName": "Federal Ledger Grid",
+    "headingTreatment": "H1 sits inside a federal form header: a 2px navy rectangle with a 1px red rule through the middle and white knockout type; H2s sit on a 1px red rule with a 4px navy square at the left end.",
+    "ruleSystem": "Sections are separated by a 1px navy rule with a 4px red square at the left end and a 4px navy square at the right end.",
+    "motif": "Ledger star: a 4-pointed star (12px) formed by two 1px red lines crossing at 45deg, with a 1px navy border, repeating every 48px.",
+    "surfaceTreatment": "Cards are flat ledger rectangles with a 1px navy border and a 2px red top edge; no radius, no shadow.",
+    "cardLanguage": "Ledger card: 0px radius, 1px navy border, 2px red top edge, badge in a navy square top-right with white knockout type.",
+    "spacingRhythm": "Form-tight: base unit 4px, section padding 36px, card gap 12px.",
+    "geometry": {
+     "radiusCard": 0,
+     "radiusControl": 0,
+     "borderWeight": 1
+    }
+   },
+   "avoid": [
+    "Stars-and-stripes used as a background pattern",
+    "Fourth of July red-white-blue equal thirds",
+    "Soft rounded cards that feel like a consumer startup"
+   ]
+  },
+  {
+   "slug": "mexico",
+   "name": "Mexico",
+   "tla": "MEX",
+   "one_liner": "Verde-rojo on a stepped pyramid grid with black ink and no sombreros.",
+   "identity": {
+    "thesis": "A stepped-pyramid identity built on Mesoamerican talud-tablero geometry, green-red duality and black ink, with archaeological precision. It must never become a sombrero-and-cactus caricature or a warm terracotta cliché.",
+    "anchors": [
+     "Mexico 1970 home shirt — green with red trim",
+     "Teotihuacan talud-tablero step geometry",
+     "Mexican muralism — Orozco's structural panels, not Rivera's colour",
+     "Metro CDMX icon grid — as wayfinding logic",
+     "Aztec calendar stone radial divisions — as step counts"
+    ],
+    "kit": {
+     "home": "#006847",
+     "away": "#CE1126",
+     "third": "#FFFFFF"
+    }
+   },
+   "palette": {
+    "light": {
+     "page": "#E8F0E0",
+     "surface": "#F2F8EC",
+     "raised": "#FFFFFF",
+     "ink": "#0A1A0A",
+     "muted": "#2E4A2E",
+     "line": "#A8C8A0",
+     "accent": "#CE1126",
+     "accent2": "#006847",
+     "accentText": "#A00D1E",
+     "accentFill": "#CE1126",
+     "onFill": "#FFFFFF",
+     "soft": "rgba(206,17,38,0.08)",
+     "strong": "#CE1126",
+     "heroScrim": "rgba(0,104,71,0.22)"
+    },
+    "dark": {
+     "page": "#061406",
+     "surface": "#0E240E",
+     "raised": "#163416",
+     "ink": "#F0F8E8",
+     "muted": "#A8C8A0",
+     "line": "#1F4A1F",
+     "accent": "#FF3B4A",
+     "accent2": "#00A86B",
+     "accentText": "#FF3B4A",
+     "accentFill": "#FF3B4A",
+     "onFill": "#061406",
+     "soft": "rgba(255,59,74,0.12)",
+     "strong": "#FF3B4A",
+     "heroScrim": "rgba(0,168,107,0.28)"
+    },
+    "colour_story": "Light is a lime-plaster wall: pale green #E8F0E0 from the home shirt and Mexican colonial limewash, with red accent and forest ink; dark is a night-time archaeological site: deep green-black, red LED and green floodlight, not an inversion but a night excavation."
+   },
+   "type": {
+    "display": "Bebas Neue",
+    "displayWeights": [
+     400
+    ],
+    "body": "Lora",
+    "bodyWeights": [
+     400,
+     600
+    ],
+    "displayCase": "upper",
+    "displayTracking": "0.06em",
+    "displayLineHeight": 0.88,
+    "bodyLineHeight": 1.6,
+    "why": "Bebas Neue has the condensed, stepped verticality of Mesoamerican talud-tablero profiles; Lora is a serif body face with the editorial weight of Mexican literary and matchday programmes, not a festive script."
+   },
+   "layout": {
+    "signatureName": "Talud-Tablero Step Grid",
+    "headingTreatment": "H1 sits on a stepped talud-tablero profile: three stacked rectangles, each 16px narrower than the one below, with green on the lowest and red on the highest; H2s sit on a 2px black rule with a 8px green step block at the left end.",
+    "ruleSystem": "Sections are separated by a 3px stepped rule: a 16px black vertical step, then a 8px green step, then a 4px red step.",
+    "motif": "Talud step: a 16px wide × 8px tall black rectangle stacked on an 8px × 8px red rectangle, repeating every 32px horizontally.",
+    "surfaceTreatment": "Cards are stepped rectangles with a 2px black border and a 8px green bottom step; no radius.",
+    "cardLanguage": "Stepped card: 0px radius, 2px black border, 8px green bottom step, badge in a red square top-right with white knockout type.",
+    "spacingRhythm": "Stepped and measured: base unit 8px, section padding 48px, card gap 16px.",
+    "geometry": {
+     "radiusCard": 0,
+     "radiusControl": 0,
+     "borderWeight": 2
+    }
+   },
+   "avoid": [
+    "Sombreros, cacti or desert-sunset gradients",
+    "Aztec calendar used as a decorative icon",
+    "Warm terracotta and orange palettes that blur Mexico into 'Latin America'"
+   ]
+  },
+  {
+   "slug": "canada",
+   "name": "Canada",
+   "tla": "CAN",
+   "one_liner": "Flag-red on a cracked-ice grid with black rules and no maple-leaf clichés.",
+   "identity": {
+    "thesis": "A cracked-ice identity built on fractured polygon geometry, flag-red and black rules, with a cold, northern clarity. It must never become a maple-leaf souvenir or a soft winter-blue gradient.",
+    "anchors": [
+     "Canada 2022 home shirt — red with white maple leaf",
+     "Cracked-ice geometry from frozen lakes — polygon fracture lines",
+     "Canadian National Railway signage — condensed red lettering",
+     "Group of Seven landscape structure — as horizontal band logic",
+     "Hockey rink board geometry — as strict rectangles"
+    ],
+    "kit": {
+     "home": "#FF0000",
+     "away": "#FFFFFF",
+     "third": "#1A1A1A"
+    }
+   },
+   "palette": {
+    "light": {
+     "page": "#F0E8E8",
+     "surface": "#FAF4F4",
+     "raised": "#FFFFFF",
+     "ink": "#0A0A0A",
+     "muted": "#3A2020",
+     "line": "#D0B0B0",
+     "accent": "#FF0000",
+     "accent2": "#1A1A1A",
+     "accentText": "#C00000",
+     "accentFill": "#FF0000",
+     "onFill": "#FFFFFF",
+     "soft": "rgba(255,0,0,0.06)",
+     "strong": "#FF0000",
+     "heroScrim": "rgba(0,0,0,0.18)"
+    },
+    "dark": {
+     "page": "#0A0A0A",
+     "surface": "#141414",
+     "raised": "#1E1E1E",
+     "ink": "#F0E8E8",
+     "muted": "#D0B0B0",
+     "line": "#2A2A2A",
+     "accent": "#FF3B3B",
+     "accent2": "#8FA8FF",
+     "accentText": "#FF3B3B",
+     "accentFill": "#FF3B3B",
+     "onFill": "#0A0A0A",
+     "soft": "rgba(255,59,59,0.10)",
+     "strong": "#FF3B3B",
+     "heroScrim": "rgba(143,168,255,0.18)"
+    },
+    "colour_story": "Light is ice-white paper with a red fracture: #F0E8E8 from snow and ice, with flag-red accent and black ink; dark is a night-time frozen lake: black ice, red LED and a cool blue crack-light, not an inversion but a different winter hour."
+   },
+   "type": {
+    "display": "Staatliches",
+    "displayWeights": [
+     400
+    ],
+    "body": "Atkinson Hyperlegible",
+    "bodyWeights": [
+     400,
+     600
+    ],
+    "displayCase": "upper",
+    "displayTracking": "0.06em",
+    "displayLineHeight": 0.9,
+    "bodyLineHeight": 1.6,
+    "why": "Staatliches is a condensed signage face with the blunt clarity of Canadian railway and rink-board lettering; Atkinson Hyperlegible is a body face designed for maximum legibility, suited to a cold, clear information system."
+   },
+   "layout": {
+    "signatureName": "Cracked-Ice Polygon Grid",
+    "headingTreatment": "H1 sits inside a fractured polygon frame: a 3px black border with two diagonal cuts at 30deg, with red knockout type; H2s sit on a 1px black rule with a 8px red triangle at the left end.",
+    "ruleSystem": "Sections are separated by a 2px black rule that breaks into a 3-segment polygon at 45deg, like a crack.",
+    "motif": "Ice crack: a 24px polyline with three segments at 30deg, 60deg and 120deg, 2px black stroke, repeating every 48px.",
+    "surfaceTreatment": "Cards are flat ice rectangles with a 2px black border and a 4px red top edge; no radius, with a 1px diagonal crack line at 45deg across the top-right corner.",
+    "cardLanguage": "Cracked-ice card: 0px radius, 2px black border, 4px red top edge, badge in a black square top-left with white knockout type.",
+    "spacingRhythm": "Cold and even: base unit 8px, section padding 40px, card gap 16px.",
+    "geometry": {
+     "radiusCard": 0,
+     "radiusControl": 0,
+     "borderWeight": 2
+    }
+   },
+   "avoid": [
+    "Maple-leaf silhouettes used as decoration",
+    "Soft winter-blue gradients",
+    "Rounded cards that lose the fractured-ice edge"
+   ]
+  },
+  {
+   "slug": "uruguay",
+   "name": "Uruguay",
+   "tla": "URU",
+   "one_liner": "Sky-blue sun-ray grid with black rules and a single gold arc.",
+   "identity": {
+    "thesis": "A sun-ray identity built on the Sol de Mayo's radial geometry, sky-blue paper and black rules, with a single gold arc. It must never become a beach-resort blue or a generic South American sun icon.",
+    "anchors": [
+     "Uruguay 1950 home shirt — sky-blue with black trim",
+     "Sol de Mayo sun rays — 16 radial lines",
+     "Montevideo Rambla seawall grid — as horizontal band logic",
+     "Artigas-era ledger typography — tabular, engraved",
+     "Candombe drum barrel geometry — as circular rhythm"
+    ],
+    "kit": {
+     "home": "#5CBFEB",
+     "away": "#1A1A1A",
+     "third": "#FFFFFF"
+    }
+   },
+   "palette": {
+    "light": {
+     "page": "#E0F0F8",
+     "surface": "#EEF8FC",
+     "raised": "#FFFFFF",
+     "ink": "#0A1A2A",
+     "muted": "#2E4A66",
+     "line": "#A8D0E8",
+     "accent": "#F6B40E",
+     "accent2": "#1A2B5C",
+     "accentText": "#8A5A00",
+     "accentFill": "#F6B40E",
+     "onFill": "#0A1A2A",
+     "soft": "rgba(246,180,14,0.08)",
+     "strong": "#F6B40E",
+     "heroScrim": "rgba(92,191,235,0.25)"
+    },
+    "dark": {
+     "page": "#0A1420",
+     "surface": "#122433",
+     "raised": "#1A3045",
+     "ink": "#EAF4FF",
+     "muted": "#A8D0E8",
+     "line": "#1F3A52",
+     "accent": "#FFC845",
+     "accent2": "#8FA8FF",
+     "accentText": "#FFC845",
+     "accentFill": "#FFC845",
+     "onFill": "#0A1420",
+     "soft": "rgba(255,200,69,0.12)",
+     "strong": "#FFC845",
+     "heroScrim": "rgba(143,168,255,0.30)"
+    },
+    "colour_story": "Light is a daylight sky-blue: #E0F0F8 from the 1950 shirt and Montevideo sky, with gold sun-ray accent and navy ink; dark is a night-time Rambla: deep navy-black, gold streetlight and cool blue water, not an inversion but a different hour."
+   },
+   "type": {
+    "display": "Abril Fatface",
+    "displayWeights": [
+     400
+    ],
+    "body": "Crimson Text",
+    "bodyWeights": [
+     400,
+     600
+    ],
+    "displayCase": "upper",
+    "displayTracking": "0.04em",
+    "displayLineHeight": 0.92,
+    "bodyLineHeight": 1.6,
+    "why": "Abril Fatface is a didone display face with the engraved authority of Uruguayan 1950s matchday posters and ledgers; Crimson Text is a serif body face with the bookish rigour of Artigas-era documents."
+   },
+   "layout": {
+    "signatureName": "Sun-Ray Radial Grid",
+    "headingTreatment": "H1 is set inside a 16-ray radial grid: a 1px black circle with 16 gold rays radiating outward, with navy type centred; H2s sit on a 1px black rule with a 4px gold arc at the left end.",
+    "ruleSystem": "Sections are separated by a 1px black rule with a 6px gold arc segment at the centre.",
+    "motif": "Sun ray: a 12px radial line (1px gold) at 22.5deg intervals around a 4px black centre dot, repeating every 48px.",
+    "surfaceTreatment": "Cards are flat radial panels with a 1px navy border and a 2px gold top edge; no radius, with a faint 1px radial line at 45deg in the background.",
+    "cardLanguage": "Sun-ray card: 2px radius, 1px navy border, 2px gold top edge, badge in a navy square top-right with gold knockout type.",
+    "spacingRhythm": "Radial and even: base unit 8px, section padding 48px, card gap 16px.",
+    "geometry": {
+     "radiusCard": 2,
+     "radiusControl": 4,
+     "borderWeight": 1
+    }
+   },
+   "avoid": [
+    "Beach-resort sky-blue gradients",
+    "Sun icon used as a clip-art badge",
+    "Soft rounded cards that lose the radial rigour"
+   ]
+  },
+  {
+   "slug": "colombia",
+   "name": "Colombia",
+   "tla": "COL",
+   "one_liner": "Amarillo-azul-rojo as horizontal band logic with black rules and cumbia rhythm.",
+   "identity": {
+    "thesis": "A horizontal-band identity where yellow, blue and red occupy a strict 2:1:1 ratio, with black rules and cumbia-like syncopated spacing. It must never become a generic tricolour stripe or a coffee-brown heritage palette.",
+    "anchors": [
+     "Colombia 1990 home shirt — yellow with blue-red trim",
+     "Colombian flag horizontal band ratio — 2:1:1",
+     "Barranquilla carnival marimonda geometry — as line rhythm",
+     "Gabriel García Márquez manuscript grids — as ruled paper",
+     "Cumbia percussion spacing — syncopated, not even"
+    ],
+    "kit": {
+     "home": "#FCD116",
+     "away": "#003893",
+     "third": "#CE1126"
+    }
+   },
+   "palette": {
+    "light": {
+     "page": "#F8F0D8",
+     "surface": "#FCF8E8",
+     "raised": "#FFFFFF",
+     "ink": "#0A0A14",
+     "muted": "#3A2A1A",
+     "line": "#D8C8A0",
+     "accent": "#003893",
+     "accent2": "#CE1126",
+     "accentText": "#002A6A",
+     "accentFill": "#003893",
+     "onFill": "#FFFFFF",
+     "soft": "rgba(0,56,147,0.06)",
+     "strong": "#003893",
+     "heroScrim": "rgba(252,209,22,0.20)"
+    },
+    "dark": {
+     "page": "#0A0A14",
+     "surface": "#141424",
+     "raised": "#1E1E34",
+     "ink": "#FFF8E0",
+     "muted": "#D8C8A0",
+     "line": "#2A2A4A",
+     "accent": "#FFD000",
+     "accent2": "#4A8AFF",
+     "accentText": "#FFD000",
+     "accentFill": "#FFD000",
+     "onFill": "#0A0A14",
+     "soft": "rgba(255,208,0,0.10)",
+     "strong": "#FFD000",
+     "heroScrim": "rgba(74,138,255,0.25)"
+    },
+    "colour_story": "Light is a pale parchment-yellow: #F8F0D8 from the home shirt's yellow and García Márquez's manuscript paper, with blue and red as band accents; dark is a night-time carnival: deep indigo-black, yellow LED and blue-red neon, not an inversion but a different festival hour."
+   },
+   "type": {
+    "display": "Archivo Narrow",
+    "displayWeights": [
+     400,
+     700
+    ],
+    "body": "Literata",
+    "bodyWeights": [
+     400,
+     600
+    ],
+    "displayCase": "upper",
+    "displayTracking": "0.05em",
+    "displayLineHeight": 0.9,
+    "bodyLineHeight": 1.6,
+    "why": "Archivo Narrow is a condensed grotesque with the band-like verticality of Colombian flag proportions; Literata is a serif body face with the literary weight of García Márquez's world, not a festive script."
+   },
+   "layout": {
+    "signatureName": "Horizontal Band Ratio",
+    "headingTreatment": "H1 sits across three horizontal bands in a 2:1:1 ratio — yellow (50%), blue (25%), red (25%) — with black knockout type in the yellow band; H2s sit on a 1px black rule with a 8px yellow block at the left end.",
+    "ruleSystem": "Sections are separated by a 4px horizontal band in the same 2:1:1 ratio, with 1px black rules between each colour.",
+    "motif": "Band tick: a 12px vertical tick divided into 6px yellow, 3px blue, 3px red, with a 1px black outline, repeating every 24px.",
+    "surfaceTreatment": "Cards are flat banded rectangles with a 1px black border and a 4px yellow-blue-red bottom edge in 2:1:1 ratio; no radius.",
+    "cardLanguage": "Band card: 0px radius, 1px black border, 4px tricolour bottom edge, badge in a blue square top-right with white knockout type.",
+    "spacingRhythm": "Syncopated: base unit 6px, section padding 42px, card gap 18px, with a 12px 'cumbia rest' before every H2.",
+    "geometry": {
+     "radiusCard": 0,
+     "radiusControl": 0,
+     "borderWeight": 1
+    }
+   },
+   "avoid": [
+    "Coffee-brown and beige heritage palettes",
+    "Tricolour used as a generic stripe with equal thirds",
+    "Soft rounded cards that lose the band rigour"
+   ]
+  },
+  {
+   "slug": "ecuador",
+   "name": "Ecuador",
+   "tla": "ECU",
+   "one_liner": "Amarillo-azul-rojo on a diagonal Andean grid with black ink.",
+   "identity": {
+    "thesis": "An Andean-diagonal identity built on stepped terrace geometry, yellow-blue-red bands and black ink, with altitude in the spacing. It must never become a generic tricolour or an Inca-sun souvenir.",
+    "anchors": [
+     "Ecuador 2002 home shirt — yellow with blue trim",
+     "Andean agricultural terraces — stepped diagonal profiles",
+     "Otavalo textile grid — as line rhythm, not pattern",
+     "Quito colonial ledger typography — engraved caps",
+     "Condor wing geometry — as diagonal span, not silhouette"
+    ],
+    "kit": {
+     "home": "#FFD100",
+     "away": "#0033A0",
+     "third": "#EF3340"
+    }
+   },
+   "palette": {
+    "light": {
+     "page": "#F5F0D8",
+     "surface": "#FCF8E8",
+     "raised": "#FFFFFF",
+     "ink": "#0A0A14",
+     "muted": "#3A3020",
+     "line": "#D8C8A0",
+     "accent": "#EF3340",
+     "accent2": "#0033A0",
+     "accentText": "#B31F2B",
+     "accentFill": "#EF3340",
+     "onFill": "#FFFFFF",
+     "soft": "rgba(239,51,64,0.08)",
+     "strong": "#EF3340",
+     "heroScrim": "rgba(0,51,160,0.20)"
+    },
+    "dark": {
+     "page": "#0A0A14",
+     "surface": "#141424",
+     "raised": "#1E1E34",
+     "ink": "#FFF8E0",
+     "muted": "#D8C8A0",
+     "line": "#2A2A4A",
+     "accent": "#FF4A5A",
+     "accent2": "#4A8AFF",
+     "accentText": "#FF4A5A",
+     "accentFill": "#FF4A5A",
+     "onFill": "#0A0A14",
+     "soft": "rgba(255,74,90,0.10)",
+     "strong": "#FF4A5A",
+     "heroScrim": "rgba(74,138,255,0.25)"
+    },
+    "colour_story": "Light is a high-altitude paper: pale yellow #F5F0D8 from the home shirt's yellow and Andean straw, with red-blue accents and black ink; dark is a night-time Andean sky: deep indigo-black, red LED and blue starlight, not an inversion but a different altitude."
+   },
+   "type": {
+    "display": "Oswald",
+    "displayWeights": [
+     400,
+     600
+    ],
+    "body": "Merriweather",
+    "bodyWeights": [
+     400,
+     600
+    ],
+    "displayCase": "upper",
+    "displayTracking": "0.06em",
+    "displayLineHeight": 0.9,
+    "bodyLineHeight": 1.6,
+    "why": "Oswald's condensed verticality mirrors Andean terrace steps and Ecuadorian sports signage; Merriweather is a sturdy serif body face with the editorial weight of Quito's colonial ledgers, not a decorative script."
+   },
+   "layout": {
+    "signatureName": "Andean Terrace Diagonal",
+    "headingTreatment": "H1 sits on a stepped diagonal: three rectangles stepping down at 15deg, with yellow at the top, blue in the middle and red at the bottom, black knockout type; H2s sit on a 1px black rule with a 8px yellow step at the left end.",
+    "ruleSystem": "Sections are separated by a 2px black rule that steps down 8px every 64px, like a terrace profile.",
+    "motif": "Terrace step: a 16px wide × 8px tall black rectangle offset 4px diagonally from a 8px × 4px red rectangle, repeating every 32px.",
+    "surfaceTreatment": "Cards are stepped rectangles with a 1px black border and a 4px yellow step at the top edge; no radius.",
+    "cardLanguage": "Terrace card: 0px radius, 1px black border, 4px yellow top step, badge in a red square top-right with white knockout type.",
+    "spacingRhythm": "Altitude-stepped: base unit 8px, section padding 48px, card gap 16px, with a 24px step-down between sections.",
+    "geometry": {
+     "radiusCard": 0,
+     "radiusControl": 0,
+     "borderWeight": 1
+    }
+   },
+   "avoid": [
+    "Inca sun or condor silhouettes",
+    "Generic equal-thirds tricolour",
+    "Soft rounded cards that lose the terrace geometry"
+   ]
+  },
+  {
+   "slug": "paraguay",
+   "name": "Paraguay",
+   "tla": "PAR",
+   "one_liner": "Red-white-blue in a ñandutí radial grid with black ink and lace precision.",
+   "identity": {
+    "thesis": "A ñandutí-lace identity built on radial web geometry, red-white-blue bands and black ink, with the precision of Paraguayan lace. It must never become a generic tricolour or a harp-and-guitar folk cliché.",
+    "anchors": [
+     "Paraguay 1998 home shirt — red-white vertical stripes",
+     "Ñandutí lace radial web — 8-fold geometric precision",
+     "Asunción cabildo ledger typography — engraved serif",
+     "Paraguayan harp string geometry — as radial line rhythm",
+     "Itaipú dam grid — as structural precision"
+    ],
+    "kit": {
+     "home": "#D52B1E",
+     "away": "#FFFFFF",
+     "third": "#0038A8"
+    }
+   },
+   "palette": {
+    "light": {
+     "page": "#F0E8E8",
+     "surface": "#FAF4F4",
+     "raised": "#FFFFFF",
+     "ink": "#0A0A14",
+     "muted": "#3A2020",
+     "line": "#D0B0B0",
+     "accent": "#D52B1E",
+     "accent2": "#0038A8",
+     "accentText": "#A02016",
+     "accentFill": "#D52B1E",
+     "onFill": "#FFFFFF",
+     "soft": "rgba(213,43,30,0.06)",
+     "strong": "#D52B1E",
+     "heroScrim": "rgba(0,56,168,0.20)"
+    },
+    "dark": {
+     "page": "#0A0A14",
+     "surface": "#141424",
+     "raised": "#1E1E34",
+     "ink": "#F5F0F0",
+     "muted": "#D0B0B0",
+     "line": "#2A2A4A",
+     "accent": "#FF3B30",
+     "accent2": "#4A8AFF",
+     "accentText": "#FF3B30",
+     "accentFill": "#FF3B30",
+     "onFill": "#0A0A14",
+     "soft": "rgba(255,59,48,0.10)",
+     "strong": "#FF3B30",
+     "heroScrim": "rgba(74,138,255,0.25)"
+    },
+    "colour_story": "Light is a lace-white paper: #F0E8E8 from ñandutí cotton thread, with red and blue as radial accents and black ink; dark is a night-time lace market: black paper, red LED and blue thread-light, not an inversion but a lamplit stall."
+   },
+   "type": {
+    "display": "Playfair Display",
+    "displayWeights": [
+     400,
+     700
+    ],
+    "body": "PT Serif",
+    "bodyWeights": [
+     400,
+     600
+    ],
+    "displayCase": "upper",
+    "displayTracking": "0.04em",
+    "displayLineHeight": 0.92,
+    "bodyLineHeight": 1.6,
+    "why": "Playfair Display is an engraved didone with the authority of Paraguayan cabildo documents and lace-pattern books; PT Serif is a robust body face with tabular figures for matchday ledgers, not a folk script."
+   },
+   "layout": {
+    "signatureName": "Ñandutí Radial Web",
+    "headingTreatment": "H1 sits inside an 8-fold radial web: a 1px black circle with 8 red spokes and 8 blue concentric arcs, with navy type centred; H2s sit on a 1px black rule with a 4px red radial node at the left end.",
+    "ruleSystem": "Sections are separated by a 1px black rule with an 8px ñandutí web node (two crossed 1px lines and a 2px circle) at the centre.",
+    "motif": "Ñandutí node: a 24px diameter circle, 1px black stroke, with 8 radial spokes (4 red, 4 blue) at 45deg intervals, repeating every 64px.",
+    "surfaceTreatment": "Cards are flat lace panels with a 1px black border and a 2px red top edge; no radius, with a 1px radial web line pattern in the background at 8% opacity.",
+    "cardLanguage": "Ñandutí card: 2px radius, 1px black border, 2px red top edge, badge in a blue square top-right with white knockout type.",
+    "spacingRhythm": "Radial and even: base unit 8px, section padding 48px, card gap 16px.",
+    "geometry": {
+     "radiusCard": 2,
+     "radiusControl": 4,
+     "borderWeight": 1
+    }
+   },
+   "avoid": [
+    "Harp or guitar silhouettes",
+    "Generic equal-thirds tricolour",
+    "Soft rounded cards that lose the lace precision"
+   ]
+  },
+  {
+   "slug": "ghana",
+   "name": "Ghana",
+   "tla": "GHA",
+   "one_liner": "Red-gold-green in a kente-strip grid with black ink and adinkra line logic.",
+   "identity": {
+    "thesis": "A kente-strip identity built on narrow horizontal bands, red-gold-green and black ink, with adinkra symbol geometry as line logic. It must never become a generic 'African' earth palette or a drum-and-mask caricature.",
+    "anchors": [
+     "Ghana 2010 home shirt — white with red-gold-green trim",
+     "Kente cloth strip-weaving — narrow horizontal bands",
+     "Adinkra symbol geometry — Gye Nyame spiral, Duafe comb",
+     "Accra independence-era signage — condensed caps",
+     "Black Star Gate geometry — as radial node"
+    ],
+    "kit": {
+     "home": "#FFFFFF",
+     "away": "#CE1126",
+     "third": "#006B3F"
+    }
+   },
+   "palette": {
+    "light": {
+     "page": "#F5EDE0",
+     "surface": "#FBF5EC",
+     "raised": "#FFFFFF",
+     "ink": "#0A0A0A",
+     "muted": "#3A2A1A",
+     "line": "#D0C0A0",
+     "accent": "#CE1126",
+     "accent2": "#006B3F",
+     "accentText": "#A00D1E",
+     "accentFill": "#CE1126",
+     "onFill": "#FFFFFF",
+     "soft": "rgba(206,17,38,0.06)",
+     "strong": "#CE1126",
+     "heroScrim": "rgba(0,107,63,0.20)"
+    },
+    "dark": {
+     "page": "#0A0A0A",
+     "surface": "#141414",
+     "raised": "#1E1E1E",
+     "ink": "#F5EDE0",
+     "muted": "#D0C0A0",
+     "line": "#2A2A2A",
+     "accent": "#FF3B4A",
+     "accent2": "#00A86B",
+     "accentText": "#FF3B4A",
+     "accentFill": "#FF3B4A",
+     "onFill": "#0A0A0A",
+     "soft": "rgba(255,59,74,0.10)",
+     "strong": "#FF3B4A",
+     "heroScrim": "rgba(0,168,107,0.25)"
+    },
+    "colour_story": "Light is a kente-weaving paper: warm off-white #F5EDE0 from the home shirt and loom paper, with red-green band accents and black ink; dark is a night-time weaving workshop: black paper, red LED and green thread-light, not an inversion but a different shift."
+   },
+   "type": {
+    "display": "Sankofa Display",
+    "displayWeights": [
+     400
+    ],
+    "body": "Source Sans 3",
+    "bodyWeights": [
+     400,
+     600
+    ],
+    "displayCase": "upper",
+    "displayTracking": "0.04em",
+    "displayLineHeight": 0.9,
+    "bodyLineHeight": 1.6,
+    "why": "Sankofa Display is a Google Fonts typeface rooted in African straight-line geometric art, with the blunt authority of kente-strip signage; Source Sans 3 is the quiet body face of Ghanaian matchday programmes, not a decorative 'ethnic' font."
+   },
+   "layout": {
+    "signatureName": "Kente Strip Grid",
+    "headingTreatment": "H1 sits across three narrow horizontal strips — red (8px), gold (8px), green (8px) — with black knockout type in the centre; H2s sit on a 1px black rule with a 4px gold square at the left end.",
+    "ruleSystem": "Sections are separated by a 6px kente band: three 2px strips of red, gold and green with 1px black lines between.",
+    "motif": "Kente strip tick: a 12px vertical tick divided into 4px red, 4px gold, 4px green, with a 1px black outline, repeating every 24px.",
+    "surfaceTreatment": "Cards are flat kente panels with a 1px black border and a 6px red-gold-green bottom band; no radius.",
+    "cardLanguage": "Kente card: 0px radius, 1px black border, 6px tricolour bottom band, badge in a black square top-right with gold knockout type.",
+    "spacingRhythm": "Loom-tight: base unit 4px, section padding 36px, card gap 12px.",
+    "geometry": {
+     "radiusCard": 0,
+     "radiusControl": 0,
+     "borderWeight": 1
+    }
+   },
+   "avoid": [
+    "Mud-cloth or generic 'African' earth palettes",
+    "Drum or mask silhouettes",
+    "Soft rounded cards that lose the kente-strip rigour"
+   ]
+  },
+  {
+   "slug": "senegal",
+   "name": "Senegal",
+   "tla": "SEN",
+   "one_liner": "Green-yellow-red in a vertical band grid with black ink and Teranga clarity.",
+   "identity": {
+    "thesis": "A vertical-band identity where green, yellow and red are structural columns, with black ink and the clarity of Senegalese signage. It must never become a generic tricolour or a baobab-sunset cliché.",
+    "anchors": [
+     "Senegal 2002 home shirt — white with green-yellow-red trim",
+     "Senegalese flag vertical bands — green-yellow-red",
+     "Dakar market signage — bold condensed caps",
+     "Teranga hospitality — openness in spacing, not decoration",
+     "Gorée Island door geometry — as rectangular rhythm"
+    ],
+    "kit": {
+     "home": "#FFFFFF",
+     "away": "#00853F",
+     "third": "#FDEF42"
+    }
+   },
+   "palette": {
+    "light": {
+     "page": "#E8F0E0",
+     "surface": "#F2F8EC",
+     "raised": "#FFFFFF",
+     "ink": "#0A1A0A",
+     "muted": "#2E4A2E",
+     "line": "#A8C8A0",
+     "accent": "#00853F",
+     "accent2": "#FDEF42",
+     "accentText": "#005A2A",
+     "accentFill": "#00853F",
+     "onFill": "#FFFFFF",
+     "soft": "rgba(0,133,63,0.08)",
+     "strong": "#00853F",
+     "heroScrim": "rgba(253,239,66,0.22)"
+    },
+    "dark": {
+     "page": "#061406",
+     "surface": "#0E240E",
+     "raised": "#163416",
+     "ink": "#F0F8E8",
+     "muted": "#A8C8A0",
+     "line": "#1F4A1F",
+     "accent": "#00E676",
+     "accent2": "#FFD000",
+     "accentText": "#00E676",
+     "accentFill": "#00E676",
+     "onFill": "#061406",
+     "soft": "rgba(0,230,118,0.12)",
+     "strong": "#00E676",
+     "heroScrim": "rgba(255,208,0,0.25)"
+    },
+    "colour_story": "Light is a Sahel-green paper: #E8F0E0 from the away shirt's green and Senegalese vegetation, with yellow-red accents and forest ink; dark is a night-time Dakar street: deep green-black, neon green and yellow taxi-light, not an inversion but a different evening."
+   },
+   "type": {
+    "display": "Alfa Slab One",
+    "displayWeights": [
+     400
+    ],
+    "body": "Work Sans",
+    "bodyWeights": [
+     400,
+     600
+    ],
+    "displayCase": "upper",
+    "displayTracking": "0.04em",
+    "displayLineHeight": 0.9,
+    "bodyLineHeight": 1.6,
+    "why": "Alfa Slab One carries the weight of Senegalese market and transport signage; Work Sans is a quiet, open body face that reflects Teranga's clarity, not a decorative 'ethnic' font."
+   },
+   "layout": {
+    "signatureName": "Vertical Band Columns",
+    "headingTreatment": "H1 sits across three vertical columns — green (33%), yellow (33%), red (33%) — with black knockout type in the centre; H2s sit on a 1px black rule with a 4px green square at the left end.",
+    "ruleSystem": "Sections are separated by a 4px vertical band (green-yellow-red) that runs down the left margin.",
+    "motif": "Vertical band tick: a 12px tall tick divided into 4px green, 4px yellow, 4px red, with a 1px black outline, repeating every 24px.",
+    "surfaceTreatment": "Cards are flat column panels with a 1px black border and a 4px green-yellow-red left edge; no radius.",
+    "cardLanguage": "Band card: 0px radius, 1px black border, 4px tricolour left edge, badge in a green square top-right with white knockout type.",
+    "spacingRhythm": "Open and columnar: base unit 8px, section padding 48px, card gap 16px.",
+    "geometry": {
+     "radiusCard": 0,
+     "radiusControl": 0,
+     "borderWeight": 1
+    }
+   },
+   "avoid": [
+    "Baobab-tree silhouettes or sunset gradients",
+    "Generic equal-thirds tricolour",
+    "Soft rounded cards that lose the columnar rigour"
+   ]
+  },
+  {
+   "slug": "ivory-coast",
+   "name": "Côte d'Ivoire",
+   "tla": "CIV",
+   "one_liner": "Orange-white-green in a vertical band grid with black ink and cloth precision.",
+   "identity": {
+    "thesis": "A vertical-band identity where orange, white and green are structural columns, with black ink and the rigour of Ivorian cloth weaving. It must never become a generic tricolour or an elephant-silhouette cliché.",
+    "anchors": [
+     "Côte d'Ivoire 1992 home shirt — orange with white-green trim",
+     "Ivorian flag vertical bands — orange-white-green",
+     "Korhogo cloth painting — as line rhythm, not pattern",
+     "Abidjan market signage — condensed caps",
+     "Baoulé gold-weight geometry — as small structural nodes"
+    ],
+    "kit": {
+     "home": "#F77F00",
+     "away": "#FFFFFF",
+     "third": "#009E60"
+    }
+   },
+   "palette": {
+    "light": {
+     "page": "#F5EDE0",
+     "surface": "#FBF5EC",
+     "raised": "#FFFFFF",
+     "ink": "#0A0A0A",
+     "muted": "#3A2A1A",
+     "line": "#D0C0A0",
+     "accent": "#F77F00",
+     "accent2": "#009E60",
+     "accentText": "#B35A00",
+     "accentFill": "#F77F00",
+     "onFill": "#0A0A0A",
+     "soft": "rgba(247,127,0,0.08)",
+     "strong": "#F77F00",
+     "heroScrim": "rgba(0,158,96,0.20)"
+    },
+    "dark": {
+     "page": "#0A0A0A",
+     "surface": "#141414",
+     "raised": "#1E1E1E",
+     "ink": "#F5EDE0",
+     "muted": "#D0C0A0",
+     "line": "#2A2A2A",
+     "accent": "#FF8A2A",
+     "accent2": "#00E676",
+     "accentText": "#FF8A2A",
+     "accentFill": "#FF8A2A",
+     "onFill": "#0A0A0A",
+     "soft": "rgba(255,138,42,0.12)",
+     "strong": "#FF8A2A",
+     "heroScrim": "rgba(0,230,118,0.22)"
+    },
+    "colour_story": "Light is a cloth-painting paper: warm off-white #F5EDE0 from Ivorian cotton, with orange-green band accents and black ink; dark is a night-time Abidjan market: black paper, orange LED and green cloth-light, not an inversion but a different evening."
+   },
+   "type": {
+    "display": "Bebas Neue",
+    "displayWeights": [
+     400
+    ],
+    "body": "Lora",
+    "bodyWeights": [
+     400,
+     600
+    ],
+    "displayCase": "upper",
+    "displayTracking": "0.06em",
+    "displayLineHeight": 0.88,
+    "bodyLineHeight": 1.6,
+    "why": "Bebas Neue's condensed verticality mirrors Ivorian cloth-weaving bands and market signage; Lora is a serif body face with the editorial weight of Abidjan matchday programmes, not a decorative script."
+   },
+   "layout": {
+    "signatureName": "Vertical Cloth Bands",
+    "headingTreatment": "H1 sits across three vertical cloth bands — orange (33%), white (33%), green (33%) — with black knockout type in the orange band; H2s sit on a 1px black rule with a 4px orange square at the left end.",
+    "ruleSystem": "Sections are separated by a 4px vertical band (orange-white-green) that runs down the left margin.",
+    "motif": "Cloth band tick: a 12px tall tick divided into 4px orange, 4px white, 4px green, with a 1px black outline, repeating every 24px.",
+    "surfaceTreatment": "Cards are flat cloth panels with a 1px black border and a 4px orange-white-green left edge; no radius.",
+    "cardLanguage": "Cloth card: 0px radius, 1px black border, 4px tricolour left edge, badge in a green square top-right with white knockout type.",
+    "spacingRhythm": "Woven and columnar: base unit 8px, section padding 48px, card gap 16px.",
+    "geometry": {
+     "radiusCard": 0,
+     "radiusControl": 0,
+     "borderWeight": 1
+    }
+   },
+   "avoid": [
+    "Elephant silhouettes",
+    "Generic equal-thirds tricolour",
+    "Soft rounded cards that lose the cloth-band rigour"
+   ]
+  },
+  {
+   "slug": "algeria",
+   "name": "Algeria",
+   "tla": "ALG",
+   "one_liner": "Green-white on a vertical band grid with red rules and Maghribi geometry.",
+   "identity": {
+    "thesis": "A vertical-band identity where green and white meet red crescent geometry, with black ink and Maghribi precision. It must never become a generic green-white flag or an Orientalist desert palette.",
+    "anchors": [
+     "Algeria 1982 home shirt — green with white-red trim",
+     "Algerian flag vertical bands — green-white",
+     "Maghribi calligraphy geometry — angular, not flowing",
+     "Algiers Casbah stair grid — as stepped vertical rhythm",
+     "Red crescent geometry — as a single arc rule"
+    ],
+    "kit": {
+     "home": "#006233",
+     "away": "#FFFFFF",
+     "third": "#D21034"
+    }
+   },
+   "palette": {
+    "light": {
+     "page": "#E8F0E0",
+     "surface": "#F2F8EC",
+     "raised": "#FFFFFF",
+     "ink": "#0A1A0A",
+     "muted": "#2E4A2E",
+     "line": "#A8C8A0",
+     "accent": "#D21034",
+     "accent2": "#006233",
+     "accentText": "#A00D28",
+     "accentFill": "#D21034",
+     "onFill": "#FFFFFF",
+     "soft": "rgba(210,16,52,0.08)",
+     "strong": "#D21034",
+     "heroScrim": "rgba(0,98,51,0.22)"
+    },
+    "dark": {
+     "page": "#061406",
+     "surface": "#0E240E",
+     "raised": "#163416",
+     "ink": "#F0F8E8",
+     "muted": "#A8C8A0",
+     "line": "#1F4A1F",
+     "accent": "#FF3B4A",
+     "accent2": "#00A86B",
+     "accentText": "#FF3B4A",
+     "accentFill": "#FF3B4A",
+     "onFill": "#061406",
+     "soft": "rgba(255,59,74,0.12)",
+     "strong": "#FF3B4A",
+     "heroScrim": "rgba(0,168,107,0.25)"
+    },
+    "colour_story": "Light is a limewash paper: pale green #E8F0E0 from the home shirt and Algiers limewash, with red crescent accent and forest ink; dark is a night-time Casbah: deep green-black, red lantern-light and green-whitewash, not an inversion but a different evening."
+   },
+   "type": {
+    "display": "Reem Kufi",
+    "displayWeights": [
+     400,
+     700
+    ],
+    "body": "Noto Sans",
+    "bodyWeights": [
+     400,
+     600
+    ],
+    "displayCase": "upper",
+    "displayTracking": "0.06em",
+    "displayLineHeight": 0.94,
+    "bodyLineHeight": 1.6,
+    "why": "Reem Kufi is a modern Kufic display face with the angular geometry of Maghribi calligraphy; Noto Sans is the neutral body companion with full Arabic and Latin coverage, not an Orientalist script."
+   },
+   "layout": {
+    "signatureName": "Casbah Vertical Step Grid",
+    "headingTreatment": "H1 sits on a stepped vertical grid: three stacked rectangles stepping left by 16px at each level, with green on the lowest and red on the highest, black knockout type; H2s sit on a 1px black rule with a 4px red crescent arc at the left end.",
+    "ruleSystem": "Sections are separated by a 2px black rule that steps left by 8px every 48px, like a Casbah stair.",
+    "motif": "Casbah step: a 16px wide × 8px tall black rectangle offset 8px to the left of an 8px × 4px red rectangle, repeating every 32px.",
+    "surfaceTreatment": "Cards are stepped rectangles with a 1px black border and a 4px green top step; no radius.",
+    "cardLanguage": "Casbah card: 0px radius, 1px black border, 4px green top step, badge in a red square top-right with white knockout type.",
+    "spacingRhythm": "Stepped and vertical: base unit 8px, section padding 48px, card gap 16px.",
+    "geometry": {
+     "radiusCard": 0,
+     "radiusControl": 0,
+     "borderWeight": 1
+    }
+   },
+   "avoid": [
+    "Orientalist desert-sunset gradients",
+    "Crescent used as a decorative clip-art icon",
+    "Soft rounded cards that lose the Casbah-step rigour"
+   ]
+  },
+  {
+   "slug": "egypt",
+   "name": "Egypt",
+   "tla": "EGY",
+   "one_liner": "Red-white-black in a horizontal band grid with gold rules and no pyramid icons.",
+   "identity": {
+    "thesis": "A horizontal-band identity where red, white and black are structural layers, with gold rules and the precision of Egyptian modernism. It must never become a pyramid-icon souvenir or a papyrus-yellow cliché.",
+    "anchors": [
+     "Egypt 1990 home shirt — red with white-black trim",
+     "Egyptian flag horizontal bands — red-white-black",
+     "Cairo modernism — Abdel Halim Ibrahim's grid architecture",
+     "Egyptian postal ledger typography — engraved caps",
+     "Gold of Tutankhamun — as a 1px rule accent, not a motif"
+    ],
+    "kit": {
+     "home": "#CE1126",
+     "away": "#FFFFFF",
+     "third": "#1A1A1A"
+    }
+   },
+   "palette": {
+    "light": {
+     "page": "#F0E8E0",
+     "surface": "#FAF4EC",
+     "raised": "#FFFFFF",
+     "ink": "#0A0A0A",
+     "muted": "#3A2A1A",
+     "line": "#D0B8A0",
+     "accent": "#CE1126",
+     "accent2": "#C8A000",
+     "accentText": "#A00D1E",
+     "accentFill": "#CE1126",
+     "onFill": "#FFFFFF",
+     "soft": "rgba(206,17,38,0.06)",
+     "strong": "#CE1126",
+     "heroScrim": "rgba(200,160,0,0.18)"
+    },
+    "dark": {
+     "page": "#0A0A0A",
+     "surface": "#141414",
+     "raised": "#1E1E1E",
+     "ink": "#F5EDE0",
+     "muted": "#D0B8A0",
+     "line": "#2A2A2A",
+     "accent": "#FF3B4A",
+     "accent2": "#FFD700",
+     "accentText": "#FF3B4A",
+     "accentFill": "#FF3B4A",
+     "onFill": "#0A0A0A",
+     "soft": "rgba(255,59,74,0.10)",
+     "strong": "#FF3B4A",
+     "heroScrim": "rgba(255,215,0,0.22)"
+    },
+    "colour_story": "Light is a limestone-paper: warm off-white #F0E8E0 from Egyptian limestone and matchday programmes, with red-black band accents and gold rules; dark is a night-time Cairo rooftop: black paper, red LED and gold lamp-light, not an inversion but a different evening."
+   },
+   "type": {
+    "display": "Cinzel",
+    "displayWeights": [
+     400,
+     700
+    ],
+    "body": "Source Serif 4",
+    "bodyWeights": [
+     400,
+     600
+    ],
+    "displayCase": "upper",
+    "displayTracking": "0.06em",
+    "displayLineHeight": 0.94,
+    "bodyLineHeight": 1.6,
+    "why": "Cinzel is an engraved Roman capital face with the monumental authority of Egyptian carved inscriptions; Source Serif 4 is a sturdy body face with the editorial weight of Cairo modernism, not a papyrus script."
+   },
+   "layout": {
+    "signatureName": "Horizontal Band Layers",
+    "headingTreatment": "H1 sits across three horizontal bands — red (33%), white (33%), black (33%) — with gold knockout type in the black band; H2s sit on a 1px gold rule with a 4px red square at the left end.",
+    "ruleSystem": "Sections are separated by a 2px horizontal band (red-white-black) with 1px gold rules between.",
+    "motif": "Band layer tick: a 12px vertical tick divided into 4px red, 4px white, 4px black, with a 1px gold outline, repeating every 24px.",
+    "surfaceTreatment": "Cards are flat banded rectangles with a 1px gold border and a 4px red-white-black bottom edge; no radius.",
+    "cardLanguage": "Band card: 0px radius, 1px gold border, 4px tricolour bottom edge, badge in a black square top-right with gold knockout type.",
+    "spacingRhythm": "Layered and even: base unit 8px, section padding 48px, card gap 16px.",
+    "geometry": {
+     "radiusCard": 0,
+     "radiusControl": 0,
+     "borderWeight": 1
+    }
+   },
+   "avoid": [
+    "Pyramid silhouettes or papyrus-yellow palettes",
+    "Hieroglyphic decoration used as a pattern",
+    "Soft rounded cards that lose the band rigour"
+   ]
+  },
+  {
+   "slug": "south-africa",
+   "name": "South Africa",
+   "tla": "RSA",
+   "one_liner": "Green-gold on a woven diagonal grid with black rules and no tribal motifs.",
+   "identity": {
+    "thesis": "A woven-diagonal identity built on South African textile geometry, green-gold and black rules, with the rigour of a 2010 stadium system. It must never become a tribal-pattern pastiche or a rainbow-nation gradient.",
+    "anchors": [
+     "South Africa 1996 home shirt — yellow with green trim",
+     "South African flag geometric Y — as structural diagonal",
+     "Venda textile diagonal weave — as line rhythm",
+     "Cape Dutch gable geometry — as stepped profile, not ornament",
+     "2010 World Cup signage — bold, geometric"
+    ],
+    "kit": {
+     "home": "#FFB81C",
+     "away": "#007A4D",
+     "third": "#1A1A1A"
+    }
+   },
+   "palette": {
+    "light": {
+     "page": "#F5F0D8",
+     "surface": "#FCF8E8",
+     "raised": "#FFFFFF",
+     "ink": "#0A0A0A",
+     "muted": "#3A3020",
+     "line": "#D8C8A0",
+     "accent": "#007A4D",
+     "accent2": "#FFB81C",
+     "accentText": "#005A2A",
+     "accentFill": "#007A4D",
+     "onFill": "#FFFFFF",
+     "soft": "rgba(0,122,77,0.08)",
+     "strong": "#007A4D",
+     "heroScrim": "rgba(255,184,28,0.22)"
+    },
+    "dark": {
+     "page": "#0A0A0A",
+     "surface": "#141414",
+     "raised": "#1E1E1E",
+     "ink": "#FFF8E0",
+     "muted": "#D8C8A0",
+     "line": "#2A2A2A",
+     "accent": "#00E676",
+     "accent2": "#FFD000",
+     "accentText": "#00E676",
+     "accentFill": "#00E676",
+     "onFill": "#0A0A0A",
+     "soft": "rgba(0,230,118,0.12)",
+     "strong": "#00E676",
+     "heroScrim": "rgba(255,208,0,0.25)"
+    },
+    "colour_story": "Light is a maize-paper: pale yellow #F5F0D8 from the home shirt and South African maize, with green-gold woven accents and black ink; dark is a night-time Johannesburg street: black paper, green LED and gold mine-light, not an inversion but a different evening."
+   },
+   "type": {
+    "display": "Archivo Black",
+    "displayWeights": [
+     400
+    ],
+    "body": "Public Sans",
+    "bodyWeights": [
+     400,
+     600
+    ],
+    "displayCase": "upper",
+    "displayTracking": "0.04em",
+    "displayLineHeight": 0.9,
+    "bodyLineHeight": 1.6,
+    "why": "Archivo Black carries the blunt, post-apartheid signage weight of 2010 World Cup systems; Public Sans is the clear, civic body face of South African information design, not a decorative 'ethnic' font."
+   },
+   "layout": {
+    "signatureName": "Woven Diagonal Y-Grid",
+    "headingTreatment": "H1 sits on a diagonal Y-grid: a 3px black Y-shaped rule (two diagonal arms meeting a vertical stem), with green-gold bands in the arms and black knockout type; H2s sit on a 1px black rule with a 4px green diagonal tick at the left end.",
+    "ruleSystem": "Sections are separated by a 3px diagonal rule that forms a Y at the centre, with green-gold bands in the arms.",
+    "motif": "Woven Y: a 24px Y-shape (two 12px diagonal arms at 45deg meeting a 12px vertical stem), 2px black stroke, repeating every 48px.",
+    "surfaceTreatment": "Cards are flat woven panels with a 1px black border and a 4px green-gold diagonal top edge; no radius.",
+    "cardLanguage": "Woven card: 0px radius, 1px black border, 4px green-gold diagonal top edge, badge in a black square top-right with gold knockout type.",
+    "spacingRhythm": "Woven-tight: base unit 8px, section padding 40px, card gap 16px.",
+    "geometry": {
+     "radiusCard": 0,
+     "radiusControl": 0,
+     "borderWeight": 1
+    }
+   },
+   "avoid": [
+    "Tribal-pattern pastiche or 'ethnic' decoration",
+    "Rainbow-nation gradient or multi-colour wash",
+    "Soft rounded cards that lose the woven-diagonal rigour"
+   ]
+  },
+  {
+   "slug": "tunisia",
+   "name": "Tunisia",
+   "tla": "TUN",
+   "one_liner": "Red-white on a radial medina grid with black rules and no mosaic clichés.",
+   "identity": {
+    "thesis": "A medina-radial identity built on Tunisian tile geometry, red-white and black rules, with the precision of a medina plan. It must never become a mosaic-pastiche or a blue-and-white Sidi Bou Saïd cliché.",
+    "anchors": [
+     "Tunisia 1978 home shirt — red with white trim",
+     "Tunisian flag red-white — as radial ground",
+     "Medina of Tunis street grid — radial from the mosque",
+     "Nabeul pottery radial geometry — as line logic",
+     "Tunisian modernism — radial plan drawings"
+    ],
+    "kit": {
+     "home": "#E70013",
+     "away": "#FFFFFF",
+     "third": "#1A1A1A"
+    }
+   },
+   "palette": {
+    "light": {
+     "page": "#F0E8E8",
+     "surface": "#FAF4F4",
+     "raised": "#FFFFFF",
+     "ink": "#0A0A0A",
+     "muted": "#3A2020",
+     "line": "#D0B0B0",
+     "accent": "#E70013",
+     "accent2": "#1A1A1A",
+     "accentText": "#B3000F",
+     "accentFill": "#E70013",
+     "onFill": "#FFFFFF",
+     "soft": "rgba(231,0,19,0.06)",
+     "strong": "#E70013",
+     "heroScrim": "rgba(0,0,0,0.18)"
+    },
+    "dark": {
+     "page": "#0A0A0A",
+     "surface": "#141414",
+     "raised": "#1E1E1E",
+     "ink": "#F5F0F0",
+     "muted": "#D0B0B0",
+     "line": "#2A2A2A",
+     "accent": "#FF3B4A",
+     "accent2": "#FFD700",
+     "accentText": "#FF3B4A",
+     "accentFill": "#FF3B4A",
+     "onFill": "#0A0A0A",
+     "soft": "rgba(255,59,74,0.10)",
+     "strong": "#FF3B4A",
+     "heroScrim": "rgba(255,215,0,0.20)"
+    },
+    "colour_story": "Light is a limewash-paper: pale rose-white #F0E8E8 from Tunisian limewash and the home shirt's red warmth, with black rules; dark is a night-time medina: black paper, red lantern-light and gold tile-glint, not an inversion but a different evening."
+   },
+   "type": {
+    "display": "Playfair Display",
+    "displayWeights": [
+     400,
+     700
+    ],
+    "body": "PT Sans",
+    "bodyWeights": [
+     400,
+     600
+    ],
+    "displayCase": "upper",
+    "displayTracking": "0.04em",
+    "displayLineHeight": 0.92,
+    "bodyLineHeight": 1.6,
+    "why": "Playfair Display is an engraved didone with the authority of Tunisian medina plans and pottery ledgers; PT Sans is a neutral, readable body face with Cyrillic and Latin coverage, not a decorative Arabic script."
+   },
+   "layout": {
+    "signatureName": "Medina Radial Grid",
+    "headingTreatment": "H1 sits inside a radial medina grid: a 1px black circle with 12 red radial spokes, with black type centred; H2s sit on a 1px black rule with a 4px red radial node at the left end.",
+    "ruleSystem": "Sections are separated by a 1px black rule with a 6px red radial node (a 2px circle with four 1px spokes) at the centre.",
+    "motif": "Medina node: a 16px diameter circle, 1px black stroke, with 8 radial spokes at 45deg intervals, repeating every 48px.",
+    "surfaceTreatment": "Cards are flat radial panels with a 1px black border and a 2px red top edge; no radius, with a faint 1px radial line pattern in the background at 6% opacity.",
+    "cardLanguage": "Medina card: 2px radius, 1px black border, 2px red top edge, badge in a black square top-right with red knockout type.",
+    "spacingRhythm": "Radial and even: base unit 8px, section padding 48px, card gap 16px.",
+    "geometry": {
+     "radiusCard": 2,
+     "radiusControl": 4,
+     "borderWeight": 1
+    }
+   },
+   "avoid": [
+    "Sidi Bou Saïd blue-and-white clichés",
+    "Mosaic-pastiche tile patterns",
+    "Soft rounded cards that lose the radial rigour"
+   ]
+  },
+  {
+   "slug": "cape-verde-islands",
+   "name": "Cabo Verde",
+   "tla": "CPV",
+   "one_liner": "Blue-white-red on a circular island grid with gold rules and morna restraint.",
+   "identity": {
+    "thesis": "A circular-island identity built on Cabo Verde's ring geometry, blue-white-red and gold rules, with the restraint of morna music. It must never become a beach-resort blue or a generic island-palm cliché.",
+    "anchors": [
+     "Cabo Verde 2010 home shirt — blue with white-red-gold trim",
+     "Cabo Verde flag ring of stars — as radial node logic",
+     "Morna music — restrained, circular melodic structure",
+     "Cidade Velha cobblestone grid — as radial ring rhythm",
+     "Atlantic swell geometry — as circular arcs, not waves"
+    ],
+    "kit": {
+     "home": "#003893",
+     "away": "#FFFFFF",
+     "third": "#CF2027"
+    }
+   },
+   "palette": {
+    "light": {
+     "page": "#E0E8F0",
+     "surface": "#EEF2F8",
+     "raised": "#FFFFFF",
+     "ink": "#0A0A1A",
+     "muted": "#2A2A4A",
+     "line": "#A8B8D0",
+     "accent": "#CF2027",
+     "accent2": "#F7D116",
+     "accentText": "#A0181E",
+     "accentFill": "#CF2027",
+     "onFill": "#FFFFFF",
+     "soft": "rgba(207,32,39,0.08)",
+     "strong": "#CF2027",
+     "heroScrim": "rgba(0,56,147,0.22)"
+    },
+    "dark": {
+     "page": "#0A0A14",
+     "surface": "#141424",
+     "raised": "#1E1E34",
+     "ink": "#EAF0FF",
+     "muted": "#A8B8D0",
+     "line": "#2A2A4A",
+     "accent": "#FF3B4A",
+     "accent2": "#FFD000",
+     "accentText": "#FF3B4A",
+     "accentFill": "#FF3B4A",
+     "onFill": "#0A0A14",
+     "soft": "rgba(255,59,74,0.10)",
+     "strong": "#FF3B4A",
+     "heroScrim": "rgba(255,208,0,0.20)"
+    },
+    "colour_story": "Light is an Atlantic-paper: pale blue #E0E8F0 from the home shirt and Cabo Verde sky, with red-gold accent rings and navy ink; dark is a night-time Atlantic crossing: deep navy-black, red port-light and gold star-light, not an inversion but a different watch."
+   },
+   "type": {
+    "display": "Cormorant Garamond",
+    "displayWeights": [
+     400,
+     700
+    ],
+    "body": "Karla",
+    "bodyWeights": [
+     400,
+     600
+    ],
+    "displayCase": "upper",
+    "displayTracking": "0.04em",
+    "displayLineHeight": 0.92,
+    "bodyLineHeight": 1.6,
+    "why": "Cormorant Garamond is a high-contrast serif with the restrained elegance of morna sheet music; Karla is a humanist sans with a calm body voice, not a beachy script."
+   },
+   "layout": {
+    "signatureName": "Circular Island Ring Grid",
+    "headingTreatment": "H1 sits inside a ring of 10 small gold stars (4px each) with a 1px navy circle connecting them, navy type centred; H2s sit on a 1px navy rule with a 4px gold star node at the left end.",
+    "ruleSystem": "Sections are separated by a 1px navy rule with a 6px gold ring segment at the centre.",
+    "motif": "Island ring: a 24px diameter circle, 1px navy stroke, with 10 gold 2px dots spaced evenly around the circumference, repeating every 48px.",
+    "surfaceTreatment": "Cards are flat ring panels with a 1px navy border and a 2px gold top edge; no radius, with a faint 1px ring line in the background at 6% opacity.",
+    "cardLanguage": "Ring card: 2px radius, 1px navy border, 2px gold top edge, badge in a red square top-right with white knockout type.",
+    "spacingRhythm": "Circular and restrained: base unit 8px, section padding 48px, card gap 16px.",
+    "geometry": {
+     "radiusCard": 2,
+     "radiusControl": 4,
+     "borderWeight": 1
+    }
+   },
+   "avoid": [
+    "Palm-tree silhouettes or beach-resort gradients",
+    "Star ring used as a literal flag icon",
+    "Soft rounded cards that lose the ring rigour"
+   ]
+  },
+  {
+   "slug": "congo-dr",
+   "name": "DR Congo",
+   "tla": "COD",
+   "one_liner": "Sky-blue-yellow-red on a diagonal band grid with black rules and no leopard print.",
+   "identity": {
+    "thesis": "A diagonal-band identity built on Congolese flag geometry, sky-blue-yellow-red and black rules, with the rigour of Kinshasa signage. It must never become a leopard-print pastiche or a generic 'African' earth palette.",
+    "anchors": [
+     "DR Congo 1974 home shirt — sky-blue with yellow-red trim",
+     "DRC flag diagonal band — sky-blue with red-yellow diagonal",
+     "Kinshasa sign-painting — bold condensed caps",
+     "Kuba cloth geometry — as line logic, not pattern",
+     "Congo River bend — as a diagonal structural move"
+    ],
+    "kit": {
+     "home": "#007FFF",
+     "away": "#F7D116",
+     "third": "#CE1021"
+    }
+   },
+   "palette": {
+    "light": {
+     "page": "#E0EEF8",
+     "surface": "#EEF6FC",
+     "raised": "#FFFFFF",
+     "ink": "#0A0A14",
+     "muted": "#2A3A4A",
+     "line": "#A8C8E0",
+     "accent": "#CE1021",
+     "accent2": "#F7D116",
+     "accentText": "#A00D1A",
+     "accentFill": "#CE1021",
+     "onFill": "#FFFFFF",
+     "soft": "rgba(206,16,33,0.08)",
+     "strong": "#CE1021",
+     "heroScrim": "rgba(0,127,255,0.22)"
+    },
+    "dark": {
+     "page": "#0A0A14",
+     "surface": "#141424",
+     "raised": "#1E1E34",
+     "ink": "#EAF4FF",
+     "muted": "#A8C8E0",
+     "line": "#2A2A4A",
+     "accent": "#FF3B4A",
+     "accent2": "#FFD000",
+     "accentText": "#FF3B4A",
+     "accentFill": "#FF3B4A",
+     "onFill": "#0A0A14",
+     "soft": "rgba(255,59,74,0.10)",
+     "strong": "#FF3B4A",
+     "heroScrim": "rgba(255,208,0,0.22)"
+    },
+    "colour_story": "Light is a river-paper: pale sky-blue #E0EEF8 from the home shirt and Congo River sky, with red-gold diagonal accents and navy ink; dark is a night-time Kinshasa street: deep navy-black, red LED and gold sign-light, not an inversion but a different evening."
+   },
+   "type": {
+    "display": "Oswald",
+    "displayWeights": [
+     400,
+     600
+    ],
+    "body": "Merriweather",
+    "bodyWeights": [
+     400,
+     600
+    ],
+    "displayCase": "upper",
+    "displayTracking": "0.06em",
+    "displayLineHeight": 0.9,
+    "bodyLineHeight": 1.6,
+    "why": "Oswald's condensed verticality mirrors Kinshasa sign-painting and Congolese sports signage; Merriweather is a sturdy serif body face with the editorial weight of matchday ledgers, not a decorative 'ethnic' font."
+   },
+   "layout": {
+    "signatureName": "Diagonal Flag Band",
+    "headingTreatment": "H1 sits across a diagonal band: sky-blue field with a red-yellow diagonal stripe at 45deg, black knockout type in the blue field; H2s sit on a 1px black rule with a 4px yellow diagonal tick at the left end.",
+    "ruleSystem": "Sections are separated by a 3px diagonal rule at 45deg that runs from bottom-left to top-right, with red-yellow band segments.",
+    "motif": "Diagonal band tick: a 16px diagonal stripe at 45deg divided into 4px red, 4px yellow, 8px blue, with a 1px black outline, repeating every 32px.",
+    "surfaceTreatment": "Cards are flat diagonal panels with a 1px black border and a 4px red-yellow diagonal top edge; no radius.",
+    "cardLanguage": "Diagonal card: 0px radius, 1px black border, 4px red-yellow diagonal top edge, badge in a blue square top-right with white knockout type.",
+    "spacingRhythm": "Diagonal and even: base unit 8px, section padding 40px, card gap 16px.",
+    "geometry": {
+     "radiusCard": 0,
+     "radiusControl": 0,
+     "borderWeight": 1
+    }
+   },
+   "avoid": [
+    "Leopard-print or tribal-pattern pastiche",
+    "Generic 'African' earth palettes",
+    "Soft rounded cards that lose the diagonal rigour"
+   ]
+  },
+  {
+   "slug": "saudi-arabia",
+   "name": "Saudi Arabia",
+   "tla": "KSA",
+   "one_liner": "Green-white on a palm-frond grid with black rules and no desert clichés.",
+   "identity": {
+    "thesis": "A palm-frond identity built on Saudi Arabian green, white and black, with a strict radial frond grid and no desert-sunset gradients. It must never become an Orientalist desert palette or a sword-and-palm clip-art page.",
+    "anchors": [
+     "Saudi Arabia 1994 home shirt — white with green trim",
+     "Saudi flag green — as structural field",
+     "Palm frond radial geometry — as line logic",
+     "Diriyah mud-brick triangular openings — as structural cutouts",
+     "Arabic calligraphy — as angular Kufic geometry, not flowing script"
+    ],
+    "kit": {
+     "home": "#FFFFFF",
+     "away": "#006C35",
+     "third": "#1A1A1A"
+    }
+   },
+   "palette": {
+    "light": {
+     "page": "#E8F0E0",
+     "surface": "#F2F8EC",
+     "raised": "#FFFFFF",
+     "ink": "#0A1A0A",
+     "muted": "#2E4A2E",
+     "line": "#A8C8A0",
+     "accent": "#006C35",
+     "accent2": "#1A1A1A",
+     "accentText": "#004A24",
+     "accentFill": "#006C35",
+     "onFill": "#FFFFFF",
+     "soft": "rgba(0,108,53,0.08)",
+     "strong": "#006C35",
+     "heroScrim": "rgba(0,108,53,0.22)"
+    },
+    "dark": {
+     "page": "#061406",
+     "surface": "#0E240E",
+     "raised": "#163416",
+     "ink": "#F0F8E8",
+     "muted": "#A8C8A0",
+     "line": "#1F4A1F",
+     "accent": "#00E676",
+     "accent2": "#FFD000",
+     "accentText": "#00E676",
+     "accentFill": "#00E676",
+     "onFill": "#061406",
+     "soft": "rgba(0,230,118,0.12)",
+     "strong": "#00E676",
+     "heroScrim": "rgba(255,208,0,0.20)"
+    },
+    "colour_story": "Light is a palm-grove paper: pale green #E8F0E0 from the away shirt and date-palm shade, with black rules and white light; dark is a night-time Diriyah courtyard: deep green-black, green LED and gold lantern-light, not an inversion but a different evening."
+   },
+   "type": {
+    "display": "Reem Kufi",
+    "displayWeights": [
+     400,
+     700
+    ],
+    "body": "Noto Sans",
+    "bodyWeights": [
+     400,
+     600
+    ],
+    "displayCase": "upper",
+    "displayTracking": "0.06em",
+    "displayLineHeight": 0.94,
+    "bodyLineHeight": 1.6,
+    "why": "Reem Kufi is a modern Kufic display face with the angular geometry of Saudi signage and calligraphy; Noto Sans is the neutral body companion with full Arabic and Latin coverage, not a decorative script."
+   },
+   "layout": {
+    "signatureName": "Palm-Frond Radial Grid",
+    "headingTreatment": "H1 sits inside a palm-frond radial: 8 green frond lines radiating from a central black point, with navy type centred; H2s sit on a 1px black rule with a 4px green frond node at the left end.",
+    "ruleSystem": "Sections are separated by a 1px black rule with a 6px green frond segment (three 2px lines radiating) at the centre.",
+    "motif": "Palm frond: a 24px radial line (1px green) with three 4px branches at 45deg on one side, repeating every 48px.",
+    "surfaceTreatment": "Cards are flat frond panels with a 1px black border and a 2px green top edge; no radius, with a faint 1px radial frond line pattern in the background at 6% opacity.",
+    "cardLanguage": "Frond card: 2px radius, 1px black border, 2px green top edge, badge in a black square top-right with green knockout type.",
+    "spacingRhythm": "Radial and even: base unit 8px, section padding 48px, card gap 16px.",
+    "geometry": {
+     "radiusCard": 2,
+     "radiusControl": 4,
+     "borderWeight": 1
+    }
+   },
+   "avoid": [
+    "Desert-sunset gradients or camel silhouettes",
+    "Sword-and-palm used as clip-art",
+    "Soft rounded cards that lose the frond rigour"
+   ]
+  },
+  {
+   "slug": "qatar",
+   "name": "Qatar",
+   "tla": "QAT",
+   "one_liner": "Maroon-white on a serrated band grid with black rules and no dhow clichés.",
+   "identity": {
+    "thesis": "A serrated-band identity built on the Qatari flag's nine-point serration, maroon-white and black rules, with the precision of a 2022 stadium system. It must never become a dhow-silhouette souvenir or a pearl-diving pastel.",
+    "anchors": [
+     "Qatar 2022 home shirt — maroon with white trim",
+     "Qatari flag serrated edge — nine white points on maroon",
+     "Doha corniche tower grid — as vertical rhythm",
+     "Sadou weaving — as narrow band geometry",
+     "2022 World Cup signage — bold, geometric"
+    ],
+    "kit": {
+     "home": "#8A1538",
+     "away": "#FFFFFF",
+     "third": "#1A1A1A"
+    }
+   },
+   "palette": {
+    "light": {
+     "page": "#F0E8E8",
+     "surface": "#FAF4F4",
+     "raised": "#FFFFFF",
+     "ink": "#0A0A0A",
+     "muted": "#3A2020",
+     "line": "#D0B0B0",
+     "accent": "#8A1538",
+     "accent2": "#1A1A1A",
+     "accentText": "#6A0F28",
+     "accentFill": "#8A1538",
+     "onFill": "#FFFFFF",
+     "soft": "rgba(138,21,56,0.08)",
+     "strong": "#8A1538",
+     "heroScrim": "rgba(138,21,56,0.22)"
+    },
+    "dark": {
+     "page": "#0A0A0A",
+     "surface": "#141414",
+     "raised": "#1E1E1E",
+     "ink": "#F5F0F0",
+     "muted": "#D0B0B0",
+     "line": "#2A2A2A",
+     "accent": "#FF3B6A",
+     "accent2": "#FFD700",
+     "accentText": "#FF3B6A",
+     "accentFill": "#FF3B6A",
+     "onFill": "#0A0A0A",
+     "soft": "rgba(255,59,106,0.10)",
+     "strong": "#FF3B6A",
+     "heroScrim": "rgba(255,215,0,0.20)"
+    },
+    "colour_story": "Light is a sadou-paper: pale maroon-grey #F0E8E8 from Qatari sadou weaving and the home shirt, with black rules and white serration; dark is a night-time Doha corniche: black paper, maroon LED and gold tower-light, not an inversion but a different evening."
+   },
+   "type": {
+    "display": "Alfa Slab One",
+    "displayWeights": [
+     400
+    ],
+    "body": "Rubik",
+    "bodyWeights": [
+     400,
+     600
+    ],
+    "displayCase": "upper",
+    "displayTracking": "0.04em",
+    "displayLineHeight": 0.9,
+    "bodyLineHeight": 1.6,
+    "why": "Alfa Slab One carries the blunt weight of Qatari 2022 stadium signage; Rubik is a rounded-corner sans with a clear body voice, not a decorative Arabic script."
+   },
+   "layout": {
+    "signatureName": "Serrated Band Grid",
+    "headingTreatment": "H1 sits on a serrated band: a maroon rectangle with nine white triangular points along the top edge, white knockout type; H2s sit on a 1px black rule with a 4px maroon square at the left end.",
+    "ruleSystem": "Sections are separated by a 3px serrated band: a repeating 8px triangle pattern in maroon and white.",
+    "motif": "Serration tooth: an 8px-wide triangle (4px tall) alternating maroon and white, with a 1px black outline, repeating every 10px.",
+    "surfaceTreatment": "Cards are flat serrated panels with a 1px black border and a 4px serrated maroon-white top edge; no radius.",
+    "cardLanguage": "Serrated card: 0px radius, 1px black border, 4px serrated top edge, badge in a maroon square top-right with white knockout type.",
+    "spacingRhythm": "Serrated and even: base unit 8px, section padding 40px, card gap 16px.",
+    "geometry": {
+     "radiusCard": 0,
+     "radiusControl": 0,
+     "borderWeight": 1
+    }
+   },
+   "avoid": [
+    "Dhow-sail silhouettes or pearl-diving pastels",
+    "Serration used as a decorative flag sticker",
+    "Soft rounded cards that lose the serrated rigour"
+   ]
+  },
+  {
+   "slug": "iran",
+   "name": "IR Iran",
+   "tla": "IRN",
+   "one_liner": "Green-white-red on a tulip-radial grid with black rules and no mosque clichés.",
+   "identity": {
+    "thesis": "A tulip-radial identity built on Persian geometric ornament, green-white-red and black rules, with the precision of Isfahan tilework. It must never become a mosque-silhouette souvenir or an Orientalist carpet page.",
+    "anchors": [
+     "Iran 1978 home shirt — white with green-red trim",
+     "Persian tulip motif — as radial geometry, not flower clip-art",
+     "Isfahan tilework — 8-fold radial grids",
+     "Persian miniature page structure — as offset column logic",
+     "Nastaliq calligraphy — as angular line rhythm, not flowing script"
+    ],
+    "kit": {
+     "home": "#FFFFFF",
+     "away": "#239F40",
+     "third": "#DA0000"
+    }
+   },
+   "palette": {
+    "light": {
+     "page": "#E8F0E0",
+     "surface": "#F2F8EC",
+     "raised": "#FFFFFF",
+     "ink": "#0A1A0A",
+     "muted": "#2E4A2E",
+     "line": "#A8C8A0",
+     "accent": "#DA0000",
+     "accent2": "#239F40",
+     "accentText": "#B30000",
+     "accentFill": "#DA0000",
+     "onFill": "#FFFFFF",
+     "soft": "rgba(218,0,0,0.06)",
+     "strong": "#DA0000",
+     "heroScrim": "rgba(35,159,64,0.20)"
+    },
+    "dark": {
+     "page": "#061406",
+     "surface": "#0E240E",
+     "raised": "#163416",
+     "ink": "#F0F8E8",
+     "muted": "#A8C8A0",
+     "line": "#1F4A1F",
+     "accent": "#FF3B3B",
+     "accent2": "#00E676",
+     "accentText": "#FF3B3B",
+     "accentFill": "#FF3B3B",
+     "onFill": "#061406",
+     "soft": "rgba(255,59,59,0.10)",
+     "strong": "#FF3B3B",
+     "heroScrim": "rgba(0,230,118,0.22)"
+    },
+    "colour_story": "Light is a tilework-paper: pale green #E8F0E0 from the away shirt and Isfahan tile grout, with red-white accents and forest ink; dark is a night-time Isfahan courtyard: deep green-black, red tile-light and green lantern-glow, not an inversion but a different evening."
+   },
+   "type": {
+    "display": "Shizuru",
+    "displayWeights": [
+     400
+    ],
+    "body": "Noto Sans Arabic",
+    "bodyWeights": [
+     400,
+     600
+    ],
+    "displayCase": "upper",
+    "displayTracking": "0.06em",
+    "displayLineHeight": 0.94,
+    "bodyLineHeight": 1.6,
+    "why": "Shizuru is a refined display face with high-contrast calligraphic details evoking formal Persian brushwork; Noto Sans Arabic is the readable body companion with full Arabic and Latin coverage, not an Orientalist script."
+   },
+   "layout": {
+    "signatureName": "Tulip Radial Grid",
+    "headingTreatment": "H1 sits inside a 8-fold tulip radial: eight 16px petal shapes radiating from a central 4px red dot, with navy type centred; H2s sit on a 1px black rule with a 4px red petal node at the left end.",
+    "ruleSystem": "Sections are separated by a 1px black rule with a 6px tulip radial node (four petals) at the centre.",
+    "motif": "Tulip petal: a 12px teardrop shape (two 1px black arcs meeting at a point) rotated at 45deg intervals, repeating every 48px.",
+    "surfaceTreatment": "Cards are flat radial panels with a 1px black border and a 2px red top edge; no radius, with a faint 1px radial petal line pattern in the background at 6% opacity.",
+    "cardLanguage": "Tulip card: 2px radius, 1px black border, 2px red top edge, badge in a green square top-right with white knockout type.",
+    "spacingRhythm": "Radial and even: base unit 8px, section padding 48px, card gap 16px.",
+    "geometry": {
+     "radiusCard": 2,
+     "radiusControl": 4,
+     "borderWeight": 1
+    }
+   },
+   "avoid": [
+    "Mosque-dome silhouettes or carpet-page ornament",
+    "Nastaliq used as a decorative border",
+    "Soft rounded cards that lose the radial rigour"
+   ]
+  },
+  {
+   "slug": "iraq",
+   "name": "Iraq",
+   "tla": "IRQ",
+   "one_liner": "Red-white-black on a Kufic square grid with green rules and no war imagery.",
+   "identity": {
+    "thesis": "A Kufic-square identity built on Iraqi calligraphic geometry, red-white-black and green rules, with the precision of Baghdad brickwork. It must never become a war-torn or oil-driven cliché, nor a generic pan-Arab tricolour.",
+    "anchors": [
+     "Iraq 1986 home shirt — green with white trim",
+     "Iraqi flag red-white-black — as horizontal bands",
+     "Kufic square calligraphy — angular, grid-based",
+     "Baghdad brickwork — as horizontal band rhythm",
+     "Iraqi modernism — Rifat Chadirji's grid architecture"
+    ],
+    "kit": {
+     "home": "#007A3D",
+     "away": "#FFFFFF",
+     "third": "#CE1126"
+    }
+   },
+   "palette": {
+    "light": {
+     "page": "#E8F0E0",
+     "surface": "#F2F8EC",
+     "raised": "#FFFFFF",
+     "ink": "#0A1A0A",
+     "muted": "#2E4A2E",
+     "line": "#A8C8A0",
+     "accent": "#CE1126",
+     "accent2": "#007A3D",
+     "accentText": "#A00D1E",
+     "accentFill": "#CE1126",
+     "onFill": "#FFFFFF",
+     "soft": "rgba(206,17,38,0.08)",
+     "strong": "#CE1126",
+     "heroScrim": "rgba(0,122,61,0.22)"
+    },
+    "dark": {
+     "page": "#061406",
+     "surface": "#0E240E",
+     "raised": "#163416",
+     "ink": "#F0F8E8",
+     "muted": "#A8C8A0",
+     "line": "#1F4A1F",
+     "accent": "#FF3B4A",
+     "accent2": "#00E676",
+     "accentText": "#FF3B4A",
+     "accentFill": "#FF3B4A",
+     "onFill": "#061406",
+     "soft": "rgba(255,59,74,0.12)",
+     "strong": "#FF3B4A",
+     "heroScrim": "rgba(0,230,118,0.25)"
+    },
+    "colour_story": "Light is a brick-paper: pale green #E8F0E0 from the home shirt and Baghdad brick grout, with red-black band accents and forest ink; dark is a night-time Baghdad courtyard: deep green-black, red brick-light and green lantern-glow, not an inversion but a different evening."
+   },
+   "type": {
+    "display": "Reem Kufi",
+    "displayWeights": [
+     400,
+     700
+    ],
+    "body": "IBM Plex Sans Arabic",
+    "bodyWeights": [
+     400,
+     600
+    ],
+    "displayCase": "upper",
+    "displayTracking": "0.06em",
+    "displayLineHeight": 0.94,
+    "bodyLineHeight": 1.6,
+    "why": "Reem Kufi is a modern Kufic display face with the square, angular geometry of Iraqi calligraphy and brickwork; IBM Plex Sans Arabic is a technical, legible body face with full Arabic and Latin coverage, not a decorative script."
+   },
+   "layout": {
+    "signatureName": "Kufic Square Grid",
+    "headingTreatment": "H1 sits inside a Kufic square: a 3px black grid of 4×4 squares with red-white-black band fills, green knockout type; H2s sit on a 1px black rule with a 4px green square at the left end.",
+    "ruleSystem": "Sections are separated by a 3px Kufic grid band: repeating 8px squares with alternating red-black-white fills.",
+    "motif": "Kufic square: an 8px square divided into four 4px quadrants — two black, one red, one green — with a 1px white grout, repeating every 16px.",
+    "surfaceTreatment": "Cards are flat Kufic panels with a 1px black border and a 4px red-black-white top edge; no radius.",
+    "cardLanguage": "Kufic card: 0px radius, 1px black border, 4px tricolour top edge, badge in a green square top-right with white knockout type.",
+    "spacingRhythm": "Grid-locked: base unit 4px, section padding 40px, card gap 12px.",
+    "geometry": {
+     "radiusCard": 0,
+     "radiusControl": 0,
+     "borderWeight": 1
+    }
+   },
+   "avoid": [
+    "War or oil imagery",
+    "Generic pan-Arab tricolour with no Kufic structure",
+    "Soft rounded cards that lose the Kufic grid"
+   ]
+  },
+  {
+   "slug": "jordan",
+   "name": "Jordan",
+   "tla": "JOR",
+   "one_liner": "Black-white-green on a chevron grid with red rules and no desert clichés.",
+   "identity": {
+    "thesis": "A chevron-band identity built on the Jordanian flag's chevron geometry, black-white-green and red rules, with the precision of Petra's rock-cut grids. It must never become a Petra-treasury souvenir or a desert-sunset gradient.",
+    "anchors": [
+     "Jordan 2004 home shirt — white with red-green trim",
+     "Jordanian flag chevron — red triangle with black-white-green bands",
+     "Petra rock-cut façade grid — as rectangular rhythm",
+     "Nabataean water-channel geometry — as linear cut",
+     "Jordanian modernism — as grid logic"
+    ],
+    "kit": {
+     "home": "#FFFFFF",
+     "away": "#007A3D",
+     "third": "#CE1126"
+    }
+   },
+   "palette": {
+    "light": {
+     "page": "#F0E8E0",
+     "surface": "#FAF4EC",
+     "raised": "#FFFFFF",
+     "ink": "#0A0A0A",
+     "muted": "#3A2A1A",
+     "line": "#D0B8A0",
+     "accent": "#CE1126",
+     "accent2": "#007A3D",
+     "accentText": "#A00D1E",
+     "accentFill": "#CE1126",
+     "onFill": "#FFFFFF",
+     "soft": "rgba(206,17,38,0.06)",
+     "strong": "#CE1126",
+     "heroScrim": "rgba(0,122,61,0.20)"
+    },
+    "dark": {
+     "page": "#0A0A0A",
+     "surface": "#141414",
+     "raised": "#1E1E1E",
+     "ink": "#F5EDE0",
+     "muted": "#D0B8A0",
+     "line": "#2A2A2A",
+     "accent": "#FF3B4A",
+     "accent2": "#00E676",
+     "accentText": "#FF3B4A",
+     "accentFill": "#FF3B4A",
+     "onFill": "#0A0A0A",
+     "soft": "rgba(255,59,74,0.10)",
+     "strong": "#FF3B4A",
+     "heroScrim": "rgba(0,230,118,0.22)"
+    },
+    "colour_story": "Light is a rock-cut paper: warm off-white #F0E8E0 from Petra sandstone and Jordanian limestone, with red-green band accents and black ink; dark is a night-time Petra siq: black paper, red torch-light and green rock-glow, not an inversion but a different evening."
+   },
+   "type": {
+    "display": "Cinzel",
+    "displayWeights": [
+     400,
+     700
+    ],
+    "body": "Source Sans 3",
+    "bodyWeights": [
+     400,
+     600
+    ],
+    "displayCase": "upper",
+    "displayTracking": "0.06em",
+    "displayLineHeight": 0.94,
+    "bodyLineHeight": 1.6,
+    "why": "Cinzel is an engraved Roman capital face with the monumental authority of Petra's rock-cut façades; Source Sans 3 is the quiet body face of Jordanian matchday programmes, not a decorative Arabic script."
+   },
+   "layout": {
+    "signatureName": "Chevron Rock-Cut Grid",
+    "headingTreatment": "H1 sits inside a chevron frame: a 3px black chevron pointing left, with red-white-green bands inside the chevron and black knockout type; H2s sit on a 1px black rule with a 4px red chevron tick at the left end.",
+    "ruleSystem": "Sections are separated by a 3px chevron rule that steps down 8px at the centre, like a rock-cut edge.",
+    "motif": "Chevron tick: a 12px left-pointing chevron (two 6px diagonal lines at 45deg), 2px black stroke, with a 2px red centre line, repeating every 32px.",
+    "surfaceTreatment": "Cards are flat chevron panels with a 1px black border and a 4px red-green chevron top edge; no radius.",
+    "cardLanguage": "Chevron card: 0px radius, 1px black border, 4px red-green chevron top edge, badge in a black square top-right with red knockout type.",
+    "spacingRhythm": "Rock-cut and even: base unit 8px, section padding 48px, card gap 16px.",
+    "geometry": {
+     "radiusCard": 0,
+     "radiusControl": 0,
+     "borderWeight": 1
+    }
+   },
+   "avoid": [
+    "Petra-treasury façade as a decorative icon",
+    "Desert-sunset gradients",
+    "Soft rounded cards that lose the chevron rigour"
+   ]
+  },
+  {
+   "slug": "uzbekistan",
+   "name": "Uzbekistan",
+   "tla": "UZB",
+   "one_liner": "Blue-white-green on a Suzani radial grid with red rules and no carpet clichés.",
+   "identity": {
+    "thesis": "A Suzani-radial identity built on Uzbek embroidery geometry, blue-white-green and red rules, with the precision of Samarkand tilework. It must never become a carpet-pastiche or a generic Central Asian ornament page.",
+    "anchors": [
+     "Uzbekistan 2018 home shirt — blue with white-green trim",
+     "Uzbek flag blue-white-green — as horizontal bands",
+     "Suzani embroidery radial geometry — 8-fold floral grids",
+     "Samarkand tilework — as radial line logic",
+     "Uzbek modernism — as grid structure"
+    ],
+    "kit": {
+     "home": "#0099B5",
+     "away": "#FFFFFF",
+     "third": "#1EB53A"
+    }
+   },
+   "palette": {
+    "light": {
+     "page": "#E0EEF8",
+     "surface": "#EEF6FC",
+     "raised": "#FFFFFF",
+     "ink": "#0A0A14",
+     "muted": "#2A3A4A",
+     "line": "#A8C8E0",
+     "accent": "#CE1126",
+     "accent2": "#1EB53A",
+     "accentText": "#A00D1E",
+     "accentFill": "#CE1126",
+     "onFill": "#FFFFFF",
+     "soft": "rgba(206,17,38,0.08)",
+     "strong": "#CE1126",
+     "heroScrim": "rgba(0,153,181,0.22)"
+    },
+    "dark": {
+     "page": "#0A0A14",
+     "surface": "#141424",
+     "raised": "#1E1E34",
+     "ink": "#EAF4FF",
+     "muted": "#A8C8E0",
+     "line": "#2A2A4A",
+     "accent": "#FF3B4A",
+     "accent2": "#00E676",
+     "accentText": "#FF3B4A",
+     "accentFill": "#FF3B4A",
+     "onFill": "#0A0A14",
+     "soft": "rgba(255,59,74,0.10)",
+     "strong": "#FF3B4A",
+     "heroScrim": "rgba(0,230,118,0.22)"
+    },
+    "colour_story": "Light is a tilework-paper: pale blue #E0EEF8 from the home shirt and Samarkand tile grout, with red-green embroidery accents and navy ink; dark is a night-time Samarkand courtyard: deep navy-black, red tile-light and green lantern-glow, not an inversion but a different evening."
+   },
+   "type": {
+    "display": "Playfair Display",
+    "displayWeights": [
+     400,
+     700
+    ],
+    "body": "PT Serif",
+    "bodyWeights": [
+     400,
+     600
+    ],
+    "displayCase": "upper",
+    "displayTracking": "0.04em",
+    "displayLineHeight": 0.92,
+    "bodyLineHeight": 1.6,
+    "why": "Playfair Display is an engraved didone with the authority of Samarkand tilework and Uzbek manuscript pages; PT Serif is a robust body face with the editorial weight of matchday ledgers, not a decorative carpet font."
+   },
+   "layout": {
+    "signatureName": "Suzani Radial Grid",
+    "headingTreatment": "H1 sits inside an 8-fold Suzani radial: eight 16px petal shapes radiating from a central 4px red dot, with navy type centred; H2s sit on a 1px black rule with a 4px red petal node at the left end.",
+    "ruleSystem": "Sections are separated by a 1px black rule with a 6px Suzani radial node (four petals) at the centre.",
+    "motif": "Suzani petal: a 12px teardrop shape (two 1px black arcs meeting at a point) rotated at 45deg intervals, with a 1px red centre line, repeating every 48px.",
+    "surfaceTreatment": "Cards are flat radial panels with a 1px black border and a 2px red top edge; no radius, with a faint 1px radial petal line pattern in the background at 6% opacity.",
+    "cardLanguage": "Suzani card: 2px radius, 1px black border, 2px red top edge, badge in a blue square top-right with white knockout type.",
+    "spacingRhythm": "Radial and even: base unit 8px, section padding 48px, card gap 16px.",
+    "geometry": {
+     "radiusCard": 2,
+     "radiusControl": 4,
+     "borderWeight": 1
+    }
+   },
+   "avoid": [
+    "Carpet-pastiche ornament used as a background",
+    "Generic Central Asian 'exotic' palette",
+    "Soft rounded cards that lose the radial rigour"
+   ]
+  },
+  {
+   "slug": "new-zealand",
+   "name": "New Zealand",
+   "tla": "NZL",
+   "one_liner": "Black-white on a fern-frond diagonal grid with red rules and no kiwi icons.",
+   "identity": {
+    "thesis": "A fern-frond diagonal identity built on New Zealand's silver-fern geometry, black-white and red rules, with the precision of a rugby programme. It must never become a kiwi-bird souvenir or a hobbit-green pastiche.",
+    "anchors": [
+     "New Zealand 1982 home shirt — white with black trim",
+     "Silver fern frond geometry — as diagonal line rhythm",
+     "NZ rugby programme typography — condensed, black",
+     "Wellington harbour grid — as diagonal structural move",
+     "Maori kowhaiwhai — as line logic, not pattern"
+    ],
+    "kit": {
+     "home": "#FFFFFF",
+     "away": "#1A1A1A",
+     "third": "#C8102E"
+    }
+   },
+   "palette": {
+    "light": {
+     "page": "#F0F0E8",
+     "surface": "#FAFAF4",
+     "raised": "#FFFFFF",
+     "ink": "#0A0A0A",
+     "muted": "#3A3A2A",
+     "line": "#C8C8B8",
+     "accent": "#C8102E",
+     "accent2": "#1A1A1A",
+     "accentText": "#A00D24",
+     "accentFill": "#C8102E",
+     "onFill": "#FFFFFF",
+     "soft": "rgba(200,16,46,0.06)",
+     "strong": "#C8102E",
+     "heroScrim": "rgba(0,0,0,0.18)"
+    },
+    "dark": {
+     "page": "#0A0A0A",
+     "surface": "#141414",
+     "raised": "#1E1E1E",
+     "ink": "#F0F0E8",
+     "muted": "#C8C8B8",
+     "line": "#2A2A2A",
+     "accent": "#FF2A4A",
+     "accent2": "#FFD700",
+     "accentText": "#FF2A4A",
+     "accentFill": "#FF2A4A",
+     "onFill": "#0A0A0A",
+     "soft": "rgba(255,42,74,0.10)",
+     "strong": "#FF2A4A",
+     "heroScrim": "rgba(255,215,0,0.18)"
+    },
+    "colour_story": "Light is a programme-paper: neutral #F0F0E8 from New Zealand rugby programmes, with black fern-frond lines and red rule accents; dark is a night-time Eden Park: black paper, red LED and gold floodlight, not an inversion but a different evening."
+   },
+   "type": {
+    "display": "Oswald",
+    "displayWeights": [
+     400,
+     600
+    ],
+    "body": "Source Sans 3",
+    "bodyWeights": [
+     400,
+     600
+    ],
+    "displayCase": "upper",
+    "displayTracking": "0.06em",
+    "displayLineHeight": 0.9,
+    "bodyLineHeight": 1.6,
+    "why": "Oswald's condensed verticality mirrors New Zealand rugby programme typography and fern-frond diagonals; Source Sans 3 is a quiet body face with the clarity of NZ wayfinding, not a decorative 'tribal' font."
+   },
+   "layout": {
+    "signatureName": "Fern-Frond Diagonal Grid",
+    "headingTreatment": "H1 sits on a diagonal fern-frond grid: a 2px black diagonal stem with 8 black frond lines branching at 45deg, black knockout type; H2s sit on a 1px black rule with a 4px red frond tick at the left end.",
+    "ruleSystem": "Sections are separated by a 2px diagonal rule at 45deg with 4px frond branches every 32px.",
+    "motif": "Fern frond: a 24px diagonal stem (2px black) with three 8px branches at 45deg on one side, repeating every 48px.",
+    "surfaceTreatment": "Cards are flat frond panels with a 1px black border and a 2px red diagonal top edge; no radius.",
+    "cardLanguage": "Frond card: 0px radius, 1px black border, 2px red diagonal top edge, badge in a black square top-right with white knockout type.",
+    "spacingRhythm": "Diagonal and even: base unit 8px, section padding 40px, card gap 16px.",
+    "geometry": {
+     "radiusCard": 0,
+     "radiusControl": 0,
+     "borderWeight": 1
+    }
+   },
+   "avoid": [
+    "Kiwi-bird silhouettes or hobbit-green palettes",
+    "Silver fern used as a literal logo sticker",
+    "Soft rounded cards that lose the fern-diagonal rigour"
+   ]
+  },
+  {
+   "slug": "austria",
+   "name": "Austria",
+   "tla": "AUT",
+   "one_liner": "Red-white on a horizontal band grid with black rules and no Mozart clichés.",
+   "identity": {
+    "thesis": "A horizontal-band identity where red and white meet in a strict 1:1 ratio, with black rules and the rigour of Viennese modernism. It must never become a Mozart-kitsch souvenir or a soft alpine pastel.",
+    "anchors": [
+     "Austria 1978 home shirt — white with red trim",
+     "Austrian flag horizontal bands — red-white-red",
+     "Viennese modernist grid — Adolf Loos's rational planes",
+     "Austrian road-sign typography — condensed caps",
+     "Alpine terrace geometry — as stepped horizontal bands"
+    ],
+    "kit": {
+     "home": "#FFFFFF",
+     "away": "#ED2939",
+     "third": "#1A1A1A"
+    }
+   },
+   "palette": {
+    "light": {
+     "page": "#F0E8E8",
+     "surface": "#FAF4F4",
+     "raised": "#FFFFFF",
+     "ink": "#0A0A0A",
+     "muted": "#3A2020",
+     "line": "#D0B0B0",
+     "accent": "#ED2939",
+     "accent2": "#1A1A1A",
+     "accentText": "#B31F2B",
+     "accentFill": "#ED2939",
+     "onFill": "#FFFFFF",
+     "soft": "rgba(237,41,57,0.06)",
+     "strong": "#ED2939",
+     "heroScrim": "rgba(0,0,0,0.18)"
+    },
+    "dark": {
+     "page": "#0A0A0A",
+     "surface": "#141414",
+     "raised": "#1E1E1E",
+     "ink": "#F5F0F0",
+     "muted": "#D0B0B0",
+     "line": "#2A2A2A",
+     "accent": "#FF3B4A",
+     "accent2": "#FFD700",
+     "accentText": "#FF3B4A",
+     "accentFill": "#FF3B4A",
+     "onFill": "#0A0A0A",
+     "soft": "rgba(255,59,74,0.10)",
+     "strong": "#FF3B4A",
+     "heroScrim": "rgba(255,215,0,0.18)"
+    },
+    "colour_story": "Light is a Viennese plaster-paper: warm off-white #F0E8E8 from Austrian plaster walls, with red band accents and black ink; dark is a night-time Vienna street: black paper, red tram-light and gold window-glow, not an inversion but a different evening."
+   },
+   "type": {
+    "display": "Carrois Gothic",
+    "displayWeights": [
+     400
+    ],
+    "body": "Jost",
+    "bodyWeights": [
+     400,
+     600
+    ],
+    "displayCase": "upper",
+    "displayTracking": "0.08em",
+    "displayLineHeight": 0.88,
+    "bodyLineHeight": 1.6,
+    "why": "Carrois Gothic is rooted in the German-Austrian grotesque and signage tradition — compact, rational, no decoration; Jost is a geometric sans in the Viennese modernist tradition, not a Mozart-script."
+   },
+   "layout": {
+    "signatureName": "Horizontal Red-White Band",
+    "headingTreatment": "H1 sits across two horizontal bands — red (50%) and white (50%) — with black knockout type in the red band; H2s sit on a 1px black rule with a 4px red square at the left end.",
+    "ruleSystem": "Sections are separated by a 4px horizontal band (red-white-red) with 1px black rules between.",
+    "motif": "Band tick: a 12px vertical tick divided into 4px red, 4px white, 4px red, with a 1px black outline, repeating every 24px.",
+    "surfaceTreatment": "Cards are flat banded rectangles with a 1px black border and a 4px red-white-red bottom edge; no radius.",
+    "cardLanguage": "Band card: 0px radius, 1px black border, 4px red-white-red bottom edge, badge in a black square top-right with red knockout type.",
+    "spacingRhythm": "Viennese and even: base unit 8px, section padding 48px, card gap 16px.",
+    "geometry": {
+     "radiusCard": 0,
+     "radiusControl": 0,
+     "borderWeight": 1
+    }
+   },
+   "avoid": [
+    "Mozart-kitsch or Sound of Music clichés",
+    "Soft alpine pastel gradients",
+    "Rounded cards that lose the Viennese rigour"
+   ]
+  },
+  {
+   "slug": "switzerland",
+   "name": "Switzerland",
+   "tla": "SUI",
+   "one_liner": "Red-white on a Swiss cross grid with black rules and no cuckoo-clock clichés.",
+   "identity": {
+    "thesis": "A Swiss-cross grid identity built on the national cross as a structural quadrant, red-white and black rules, with International Style precision. It must never become a cuckoo-clock or alpine-chalet souvenir.",
+    "anchors": [
+     "Switzerland 1994 home shirt — red with white trim",
+     "Swiss cross — as structural quadrant, not flag sticker",
+     "Josef Müller-Brockmann grid systems — as layout logic",
+     "Swiss road-sign typography — FRUTIGER / VSS",
+     "Swiss railway clock geometry — as radial precision"
+    ],
+    "kit": {
+     "home": "#DA291C",
+     "away": "#FFFFFF",
+     "third": "#1A1A1A"
+    }
+   },
+   "palette": {
+    "light": {
+     "page": "#F0E8E8",
+     "surface": "#FAF4F4",
+     "raised": "#FFFFFF",
+     "ink": "#0A0A0A",
+     "muted": "#3A2020",
+     "line": "#D0B0B0",
+     "accent": "#DA291C",
+     "accent2": "#1A1A1A",
+     "accentText": "#B31F2B",
+     "accentFill": "#DA291C",
+     "onFill": "#FFFFFF",
+     "soft": "rgba(218,41,28,0.06)",
+     "strong": "#DA291C",
+     "heroScrim": "rgba(0,0,0,0.18)"
+    },
+    "dark": {
+     "page": "#0A0A0A",
+     "surface": "#141414",
+     "raised": "#1E1E1E",
+     "ink": "#F5F0F0",
+     "muted": "#D0B0B0",
+     "line": "#2A2A2A",
+     "accent": "#FF3B3B",
+     "accent2": "#FFD700",
+     "accentText": "#FF3B3B",
+     "accentFill": "#FF3B3B",
+     "onFill": "#0A0A0A",
+     "soft": "rgba(255,59,59,0.10)",
+     "strong": "#FF3B3B",
+     "heroScrim": "rgba(255,215,0,0.18)"
+    },
+    "colour_story": "Light is a grid-paper: neutral #F0E8E8 from Swiss graph paper, with red cross accents and black ink; dark is a night-time Swiss station: black paper, red signal-light and gold clock-light, not an inversion but a different hour."
+   },
+   "type": {
+    "display": "Archivo Black",
+    "displayWeights": [
+     400
+    ],
+    "body": "Inter",
+    "bodyWeights": [
+     400,
+     600
+    ],
+    "displayCase": "upper",
+    "displayTracking": "0.04em",
+    "displayLineHeight": 0.9,
+    "bodyLineHeight": 1.6,
+    "why": "Archivo Black is a blunt grotesque with the grid discipline of Swiss International Style posters; Inter is the modern body face of Swiss information design, with tabular figures and no decorative noise."
+   },
+   "layout": {
+    "signatureName": "Swiss Cross Quadrant Grid",
+    "headingTreatment": "H1 sits inside a Swiss cross quadrant: a 4×4 grid with one red cross occupying the centre four squares, black knockout type; H2s sit on a 1px black rule with a 4px red square at the left end.",
+    "ruleSystem": "Sections are separated by a 2px black rule with a 8px red cross node (a plus sign) at the centre.",
+    "motif": "Swiss cross: an 8px plus sign (two 8px × 2px black bars intersecting), with a 2px red centre square, repeating every 24px.",
+    "surfaceTreatment": "Cards are flat grid panels with a 1px black border and a 4px red cross quadrant in the top-left corner; no radius.",
+    "cardLanguage": "Swiss card: 0px radius, 1px black border, 4px red cross quadrant, badge in a black square top-right with white knockout type.",
+    "spacingRhythm": "Grid-locked: base unit 4px, section padding 40px, card gap 12px.",
+    "geometry": {
+     "radiusCard": 0,
+     "radiusControl": 0,
+     "borderWeight": 1
+    }
+   },
+   "avoid": [
+    "Cuckoo-clock or alpine-chalet motifs",
+    "Soft mountain gradients",
+    "Rounded cards that lose the grid discipline"
+   ]
+  },
+  {
+   "slug": "norway",
+   "name": "Norway",
+   "tla": "NOR",
+   "one_liner": "Red-white-blue on a Nordic cross grid with black rules and no fjord clichés.",
+   "identity": {
+    "thesis": "A Nordic-cross grid identity built on Norway's flag geometry, red-white-blue and black rules, with the clarity of Norwegian signage. It must never become a fjord-sunset gradient or a Viking-ship souvenir.",
+    "anchors": [
+     "Norway 1998 home shirt — red with white-blue trim",
+     "Norwegian flag Nordic cross — as structural grid",
+     "Norwegian road-sign typography — condensed, clear",
+     "Bergen Bryggen grid — as horizontal band logic",
+     "Norwegian black-metal typography — rejected; keep the grid"
+    ],
+    "kit": {
+     "home": "#BA0C2F",
+     "away": "#FFFFFF",
+     "third": "#00205B"
+    }
+   },
+   "palette": {
+    "light": {
+     "page": "#F0E8E8",
+     "surface": "#FAF4F4",
+     "raised": "#FFFFFF",
+     "ink": "#0A0A14",
+     "muted": "#3A2020",
+     "line": "#D0B0B0",
+     "accent": "#BA0C2F",
+     "accent2": "#00205B",
+     "accentText": "#900A24",
+     "accentFill": "#BA0C2F",
+     "onFill": "#FFFFFF",
+     "soft": "rgba(186,12,47,0.06)",
+     "strong": "#BA0C2F",
+     "heroScrim": "rgba(0,32,91,0.18)"
+    },
+    "dark": {
+     "page": "#0A0A14",
+     "surface": "#141424",
+     "raised": "#1E1E34",
+     "ink": "#F5F0F0",
+     "muted": "#D0B0B0",
+     "line": "#2A2A4A",
+     "accent": "#FF3B4A",
+     "accent2": "#4A8AFF",
+     "accentText": "#FF3B4A",
+     "accentFill": "#FF3B4A",
+     "onFill": "#0A0A14",
+     "soft": "rgba(255,59,74,0.10)",
+     "strong": "#FF3B4A",
+     "heroScrim": "rgba(74,138,255,0.22)"
+    },
+    "colour_story": "Light is a signage-paper: neutral #F0E8E8 from Norwegian road-sign backgrounds, with red-blue cross accents and navy ink; dark is a night-time Oslo street: deep navy-black, red tram-light and blue sign-glow, not an inversion but a different evening."
+   },
+   "type": {
+    "display": "Bebas Neue",
+    "displayWeights": [
+     400
+    ],
+    "body": "Work Sans",
+    "bodyWeights": [
+     400,
+     600
+    ],
+    "displayCase": "upper",
+    "displayTracking": "0.06em",
+    "displayLineHeight": 0.88,
+    "bodyLineHeight": 1.6,
+    "why": "Bebas Neue's condensed verticality mirrors Norwegian road-sign typography and Nordic-cross proportions; Work Sans is a quiet body face with the clarity of Norwegian information design, not a Viking-script."
+   },
+   "layout": {
+    "signatureName": "Nordic Cross Grid",
+    "headingTreatment": "H1 sits inside a Nordic-cross grid: a 3px black grid with a vertical red cross bar and a horizontal blue cross bar, black knockout type; H2s sit on a 1px black rule with a 4px red square at the left end.",
+    "ruleSystem": "Sections are separated by a 3px Nordic-cross rule: a vertical red bar crossing a horizontal blue bar.",
+    "motif": "Nordic cross tick: a 12px plus sign with a 2px red vertical bar and a 2px blue horizontal bar, 1px black outline, repeating every 24px.",
+    "surfaceTreatment": "Cards are flat grid panels with a 1px black border and a 4px red-blue cross top edge; no radius.",
+    "cardLanguage": "Nordic card: 0px radius, 1px black border, 4px red-blue cross top edge, badge in a navy square top-right with white knockout type.",
+    "spacingRhythm": "Clear and even: base unit 8px, section padding 40px, card gap 16px.",
+    "geometry": {
+     "radiusCard": 0,
+     "radiusControl": 0,
+     "borderWeight": 1
+    }
+   },
+   "avoid": [
+    "Fjord-sunset gradients or Viking-ship silhouettes",
+    "Black-metal typography or Norse ornament",
+    "Soft rounded cards that lose the Nordic-grid rigour"
+   ]
+  },
+  {
+   "slug": "scotland",
+   "name": "Scotland",
+   "tla": "SCO",
+   "one_liner": "Navy-blue on a saltire grid with white rules and no tartan clichés.",
+   "identity": {
+    "thesis": "A saltire-grid identity built on Scotland's diagonal cross, navy-blue and white rules, with the rigour of Scottish programme typography. It must never become a tartan-pastiche or a Loch Ness souvenir.",
+    "anchors": [
+     "Scotland 1978 home shirt — navy-blue with white trim",
+     "Scottish saltire — as diagonal structural grid",
+     "Scottish programme typography — condensed, navy",
+     "Edinburgh New Town grid — as rational diagonal",
+     "Charles Rennie Mackintosh grid — as line logic, not rose motif"
+    ],
+    "kit": {
+     "home": "#1A2B5C",
+     "away": "#FFFFFF",
+     "third": "#C8102E"
+    }
+   },
+   "palette": {
+    "light": {
+     "page": "#E0E8F0",
+     "surface": "#EEF2F8",
+     "raised": "#FFFFFF",
+     "ink": "#0A0A14",
+     "muted": "#2A2A4A",
+     "line": "#A8B8D0",
+     "accent": "#C8102E",
+     "accent2": "#1A2B5C",
+     "accentText": "#A00D24",
+     "accentFill": "#C8102E",
+     "onFill": "#FFFFFF",
+     "soft": "rgba(200,16,46,0.06)",
+     "strong": "#C8102E",
+     "heroScrim": "rgba(26,43,92,0.20)"
+    },
+    "dark": {
+     "page": "#0A0A14",
+     "surface": "#141424",
+     "raised": "#1E1E34",
+     "ink": "#EAF0FF",
+     "muted": "#A8B8D0",
+     "line": "#2A2A4A",
+     "accent": "#FF2A4A",
+     "accent2": "#8FA8FF",
+     "accentText": "#FF2A4A",
+     "accentFill": "#FF2A4A",
+     "onFill": "#0A0A14",
+     "soft": "rgba(255,42,74,0.10)",
+     "strong": "#FF2A4A",
+     "heroScrim": "rgba(143,168,255,0.22)"
+    },
+    "colour_story": "Light is a programme-paper: pale blue #E0E8F0 from Scottish matchday programmes and Edinburgh sky, with navy saltire lines and red rule accents; dark is a night-time Glasgow street: deep navy-black, red LED and blue sign-light, not an inversion but a different evening."
+   },
+   "type": {
+    "display": "Oswald",
+    "displayWeights": [
+     400,
+     600
+    ],
+    "body": "Source Serif 4",
+    "bodyWeights": [
+     400,
+     600
+    ],
+    "displayCase": "upper",
+    "displayTracking": "0.06em",
+    "displayLineHeight": 0.9,
+    "bodyLineHeight": 1.6,
+    "why": "Oswald's condensed verticality mirrors Scottish programme typography and saltire diagonals; Source Serif 4 is a sturdy body face with the editorial weight of Scottish matchday ledgers, not a tartan-pastiche font."
+   },
+   "layout": {
+    "signatureName": "Saltire Diagonal Grid",
+    "headingTreatment": "H1 sits on a saltire grid: a 3px navy diagonal cross (X) spanning the content width, with white knockout type at the centre; H2s sit on a 1px navy rule with a 4px red square at the left end.",
+    "ruleSystem": "Sections are separated by a 3px navy diagonal rule at 45deg that forms an X at the centre.",
+    "motif": "Saltire node: a 16px X-shape (two 2px navy diagonal lines crossing at 45deg), with a 2px red centre square, repeating every 32px.",
+    "surfaceTreatment": "Cards are flat saltire panels with a 1px navy border and a 4px navy diagonal cross top edge; no radius.",
+    "cardLanguage": "Saltire card: 0px radius, 1px navy border, 4px navy diagonal cross top edge, badge in a red square top-right with white knockout type.",
+    "spacingRhythm": "Diagonal and even: base unit 8px, section padding 40px, card gap 16px.",
+    "geometry": {
+     "radiusCard": 0,
+     "radiusControl": 0,
+     "borderWeight": 1
+    }
+   },
+   "avoid": [
+    "Tartan-pastiche patterns",
+    "Loch Ness or Highland-cow clichés",
+    "Soft rounded cards that lose the saltire rigour"
+   ]
+  },
+  {
+   "slug": "turkey",
+   "name": "Türkiye",
+   "tla": "TUR",
+   "one_liner": "Red-white on a crescent-radial grid with black rules and no Ottoman clichés.",
+   "identity": {
+    "thesis": "A crescent-radial identity built on Turkish flag geometry, red-white and black rules, with the precision of Istanbul's grid. It must never become an Ottoman-turban souvenir or a bazaar-lantern pastiche.",
+    "anchors": [
+     "Türkiye 2002 home shirt — red with white trim",
+     "Turkish flag crescent and star — as radial geometry",
+     "Istanbul street grid — as rational diagonal",
+     "Turkish modernism — as grid structure",
+     "Seljuk tilework — as 8-fold radial logic"
+    ],
+    "kit": {
+     "home": "#E30A17",
+     "away": "#FFFFFF",
+     "third": "#1A1A1A"
+    }
+   },
+   "palette": {
+    "light": {
+     "page": "#F0E8E8",
+     "surface": "#FAF4F4",
+     "raised": "#FFFFFF",
+     "ink": "#0A0A0A",
+     "muted": "#3A2020",
+     "line": "#D0B0B0",
+     "accent": "#E30A17",
+     "accent2": "#1A1A1A",
+     "accentText": "#B3000F",
+     "accentFill": "#E30A17",
+     "onFill": "#FFFFFF",
+     "soft": "rgba(227,10,23,0.06)",
+     "strong": "#E30A17",
+     "heroScrim": "rgba(227,10,23,0.22)"
+    },
+    "dark": {
+     "page": "#0A0A0A",
+     "surface": "#141414",
+     "raised": "#1E1E1E",
+     "ink": "#F5F0F0",
+     "muted": "#D0B0B0",
+     "line": "#2A2A2A",
+     "accent": "#FF3B4A",
+     "accent2": "#FFD700",
+     "accentText": "#FF3B4A",
+     "accentFill": "#FF3B4A",
+     "onFill": "#0A0A0A",
+     "soft": "rgba(255,59,74,0.10)",
+     "strong": "#FF3B4A",
+     "heroScrim": "rgba(255,215,0,0.20)"
+    },
+    "colour_story": "Light is a tilework-paper: pale red-grey #F0E8E8 from Turkish tile grout and the home shirt's red, with black rules and white star-light; dark is a night-time Istanbul street: black paper, red tram-light and gold lamp-glow, not an inversion but a different evening."
+   },
+   "type": {
+    "display": "Cinzel",
+    "displayWeights": [
+     400,
+     700
+    ],
+    "body": "Rubik",
+    "bodyWeights": [
+     400,
+     600
+    ],
+    "displayCase": "upper",
+    "displayTracking": "0.06em",
+    "displayLineHeight": 0.94,
+    "bodyLineHeight": 1.6,
+    "why": "Cinzel is an engraved Roman capital face with the monumental authority of Turkish Seljuk and Ottoman inscriptions; Rubik is a rounded-corner sans with a clear body voice, not an Orientalist script."
+   },
+   "layout": {
+    "signatureName": "Crescent Radial Grid",
+    "headingTreatment": "H1 sits inside a crescent radial: a 1px black circle with a red crescent arc (180deg sweep) and a 4px white star at the opening, black knockout type; H2s sit on a 1px black rule with a 4px red crescent node at the left end.",
+    "ruleSystem": "Sections are separated by a 1px black rule with a 6px red crescent arc at the centre.",
+    "motif": "Crescent node: a 16px red crescent arc (180deg sweep, 2px stroke) with a 4px white star dot at the opening, repeating every 48px.",
+    "surfaceTreatment": "Cards are flat radial panels with a 1px black border and a 2px red top edge; no radius, with a faint 1px crescent line pattern in the background at 6% opacity.",
+    "cardLanguage": "Crescent card: 2px radius, 1px black border, 2px red top edge, badge in a black square top-right with red knockout type.",
+    "spacingRhythm": "Radial and even: base unit 8px, section padding 48px, card gap 16px.",
+    "geometry": {
+     "radiusCard": 2,
+     "radiusControl": 4,
+     "borderWeight": 1
+    }
+   },
+   "avoid": [
+    "Ottoman-turban or bazaar-lantern clichés",
+    "Crescent used as a literal flag sticker",
+    "Soft rounded cards that lose the radial rigour"
+   ]
+  },
+  {
+   "slug": "czechia",
+   "name": "Czechia",
+   "tla": "CZE",
+   "one_liner": "Blue-white-red on a triangle-grid with black rules and no puppetry clichés.",
+   "identity": {
+    "thesis": "A triangle-grid identity built on the Czech flag's wedge geometry, blue-white-red and black rules, with the rigour of Czech typography. It must never become a puppetry or beer-hall cliché, nor a generic European tricolour.",
+    "anchors": [
+     "Czechia 2004 home shirt — red with white-blue trim",
+     "Czech flag blue wedge — as structural triangle grid",
+     "Czech typography — Vojtěch Preissig's geometric lettering",
+     "Prague Cubist grid — as triangle logic",
+     "Czech road-sign typography — condensed caps"
+    ],
+    "kit": {
+     "home": "#D7141A",
+     "away": "#FFFFFF",
+     "third": "#11457E"
+    }
+   },
+   "palette": {
+    "light": {
+     "page": "#E8F0F8",
+     "surface": "#F2F8FC",
+     "raised": "#FFFFFF",
+     "ink": "#0A0A14",
+     "muted": "#2A3A4A",
+     "line": "#A8C0D8",
+     "accent": "#D7141A",
+     "accent2": "#11457E",
+     "accentText": "#A00D14",
+     "accentFill": "#D7141A",
+     "onFill": "#FFFFFF",
+     "soft": "rgba(215,20,26,0.06)",
+     "strong": "#D7141A",
+     "heroScrim": "rgba(17,69,126,0.20)"
+    },
+    "dark": {
+     "page": "#0A0A14",
+     "surface": "#141424",
+     "raised": "#1E1E34",
+     "ink": "#EAF4FF",
+     "muted": "#A8C0D8",
+     "line": "#2A2A4A",
+     "accent": "#FF3B4A",
+     "accent2": "#4A8AFF",
+     "accentText": "#FF3B4A",
+     "accentFill": "#FF3B4A",
+     "onFill": "#0A0A14",
+     "soft": "rgba(255,59,74,0.10)",
+     "strong": "#FF3B4A",
+     "heroScrim": "rgba(74,138,255,0.22)"
+    },
+    "colour_story": "Light is a blueprint-paper: pale blue #E8F0F8 from Czech blueprint paper and the flag's blue wedge, with red-white triangle accents and navy ink; dark is a night-time Prague street: deep navy-black, red tram-light and blue sign-glow, not an inversion but a different evening."
+   },
+   "type": {
+    "display": "Archivo Black",
+    "displayWeights": [
+     400
+    ],
+    "body": "Source Sans 3",
+    "bodyWeights": [
+     400,
+     600
+    ],
+    "displayCase": "upper",
+    "displayTracking": "0.04em",
+    "displayLineHeight": 0.9,
+    "bodyLineHeight": 1.6,
+    "why": "Archivo Black carries the blunt, geometric weight of Czech Cubist and Preissig lettering; Source Sans 3 is the quiet body face of Czech matchday programmes, not a decorative folk font."
+   },
+   "layout": {
+    "signatureName": "Triangle Wedge Grid",
+    "headingTreatment": "H1 sits inside a triangle wedge: a 3px black triangle pointing left, with blue-white-red bands inside the triangle and black knockout type; H2s sit on a 1px black rule with a 4px blue triangle at the left end.",
+    "ruleSystem": "Sections are separated by a 3px triangle wedge rule that points left, with red-blue band segments.",
+    "motif": "Triangle tick: an 8px left-pointing triangle (4px tall), alternating red and blue, with a 1px black outline, repeating every 16px.",
+    "surfaceTreatment": "Cards are flat triangle panels with a 1px black border and a 4px blue-red triangle top edge; no radius.",
+    "cardLanguage": "Triangle card: 0px radius, 1px black border, 4px blue-red triangle top edge, badge in a red square top-right with white knockout type.",
+    "spacingRhythm": "Angular and even: base unit 8px, section padding 40px, card gap 16px.",
+    "geometry": {
+     "radiusCard": 0,
+     "radiusControl": 0,
+     "borderWeight": 1
+    }
+   },
+   "avoid": [
+    "Puppetry or beer-hall clichés",
+    "Generic European tricolour with no wedge structure",
+    "Soft rounded cards that lose the triangle rigour"
+   ]
+  },
+  {
+   "slug": "bosnia-herzegovina",
+   "name": "Bosnia and Herzegovina",
+   "tla": "BIH",
+   "one_liner": "Blue-yellow on a triangle grid with white rules and no war imagery.",
+   "identity": {
+    "thesis": "A triangle-grid identity built on Bosnia's flag triangle geometry, blue-yellow and white rules, with the rigour of Sarajevo's grid. It must never become a war-torn cliché or a generic Balkan tricolour.",
+    "anchors": [
+     "Bosnia and Herzegovina 2014 home shirt — blue with yellow trim",
+     "Bosnian flag blue-yellow triangle — as structural grid",
+     "Sarajevo Austro-Hungarian grid — as rational diagonal",
+     "Bosnian carpet geometry — as triangle line logic",
+     "Bosnian modernism — as grid structure"
+    ],
+    "kit": {
+     "home": "#002F6C",
+     "away": "#F7D116",
+     "third": "#FFFFFF"
+    }
+   },
+   "palette": {
+    "light": {
+     "page": "#E0E8F0",
+     "surface": "#EEF2F8",
+     "raised": "#FFFFFF",
+     "ink": "#0A0A14",
+     "muted": "#2A2A4A",
+     "line": "#A8B8D0",
+     "accent": "#F7D116",
+     "accent2": "#002F6C",
+     "accentText": "#8A5A00",
+     "accentFill": "#F7D116",
+     "onFill": "#0A0A14",
+     "soft": "rgba(247,209,22,0.08)",
+     "strong": "#F7D116",
+     "heroScrim": "rgba(0,47,108,0.22)"
+    },
+    "dark": {
+     "page": "#0A0A14",
+     "surface": "#141424",
+     "raised": "#1E1E34",
+     "ink": "#EAF0FF",
+     "muted": "#A8B8D0",
+     "line": "#2A2A4A",
+     "accent": "#FFD000",
+     "accent2": "#4A8AFF",
+     "accentText": "#FFD000",
+     "accentFill": "#FFD000",
+     "onFill": "#0A0A14",
+     "soft": "rgba(255,208,0,0.10)",
+     "strong": "#FFD000",
+     "heroScrim": "rgba(74,138,255,0.25)"
+    },
+    "colour_story": "Light is a blueprint-paper: pale blue #E0E8F0 from Bosnian blueprint paper and the flag's blue triangle, with yellow triangle accents and navy ink; dark is a night-time Sarajevo street: deep navy-black, yellow tram-light and blue sign-glow, not an inversion but a different evening."
+   },
+   "type": {
+    "display": "Teko",
+    "displayWeights": [
+     400,
+     700
+    ],
+    "body": "PT Sans",
+    "bodyWeights": [
+     400,
+     600
+    ],
+    "displayCase": "upper",
+    "displayTracking": "0.04em",
+    "displayLineHeight": 0.88,
+    "bodyLineHeight": 1.6,
+    "why": "Teko's condensed verticality mirrors Bosnian triangle-grid signage; PT Sans is a neutral, readable body face with Latin and Cyrillic coverage, not a decorative Balkan folk font."
+   },
+   "layout": {
+    "signatureName": "Triangle Wedge Grid",
+    "headingTreatment": "H1 sits inside a triangle wedge: a 3px navy triangle pointing right, with blue-yellow bands inside the triangle and white knockout type; H2s sit on a 1px navy rule with a 4px yellow triangle at the left end.",
+    "ruleSystem": "Sections are separated by a 3px triangle wedge rule that points right, with blue-yellow band segments.",
+    "motif": "Triangle tick: an 8px right-pointing triangle (4px tall), alternating blue and yellow, with a 1px navy outline, repeating every 16px.",
+    "surfaceTreatment": "Cards are flat triangle panels with a 1px navy border and a 4px blue-yellow triangle top edge; no radius.",
+    "cardLanguage": "Triangle card: 0px radius, 1px navy border, 4px blue-yellow triangle top edge, badge in a navy square top-right with yellow knockout type.",
+    "spacingRhythm": "Angular and even: base unit 8px, section padding 40px, card gap 16px.",
+    "geometry": {
+     "radiusCard": 0,
+     "radiusControl": 0,
+     "borderWeight": 1
+    }
+   },
+   "avoid": [
+    "War imagery or bullet-hole textures",
+    "Generic Balkan tricolour with no triangle structure",
+    "Soft rounded cards that lose the triangle rigour"
+   ]
+  },
+  {
+   "slug": "sweden",
+   "name": "Sweden",
+   "tla": "SWE",
+   "one_liner": "Blue-yellow on a Nordic cross grid with white rules and no IKEA clichés.",
+   "identity": {
+    "thesis": "A Nordic-cross grid identity built on Sweden's flag geometry, blue-yellow and white rules, with the clarity of Swedish signage. It must never become an IKEA-flatpack or Viking-ship cliché.",
+    "anchors": [
+     "Sweden 1994 home shirt — yellow with blue trim",
+     "Swedish flag Nordic cross — as structural grid",
+     "Swedish road-sign typography — clear, condensed",
+     "Stockholm archipelago grid — as horizontal band logic",
+     "Swedish modernism — as grid structure"
+    ],
+    "kit": {
+     "home": "#FECC00",
+     "away": "#006AA7",
+     "third": "#FFFFFF"
+    }
+   },
+   "palette": {
+    "light": {
+     "page": "#F5F0D8",
+     "surface": "#FCF8E8",
+     "raised": "#FFFFFF",
+     "ink": "#0A0A14",
+     "muted": "#3A3020",
+     "line": "#D8C8A0",
+     "accent": "#006AA7",
+     "accent2": "#FECC00",
+     "accentText": "#004A7A",
+     "accentFill": "#006AA7",
+     "onFill": "#FFFFFF",
+     "soft": "rgba(0,106,167,0.08)",
+     "strong": "#006AA7",
+     "heroScrim": "rgba(254,204,0,0.22)"
+    },
+    "dark": {
+     "page": "#0A0A14",
+     "surface": "#141424",
+     "raised": "#1E1E34",
+     "ink": "#FFF8E0",
+     "muted": "#D8C8A0",
+     "line": "#2A2A4A",
+     "accent": "#FFD000",
+     "accent2": "#4A8AFF",
+     "accentText": "#FFD000",
+     "accentFill": "#FFD000",
+     "onFill": "#0A0A14",
+     "soft": "rgba(255,208,0,0.10)",
+     "strong": "#FFD000",
+     "heroScrim": "rgba(74,138,255,0.25)"
+    },
+    "colour_story": "Light is a daylight-paper: pale yellow #F5F0D8 from the home shirt and Swedish daylight, with blue cross accents and navy ink; dark is a night-time Stockholm street: deep navy-black, yellow lamp-light and blue sign-glow, not an inversion but a different evening."
+   },
+   "type": {
+    "display": "Bebas Neue",
+    "displayWeights": [
+     400
+    ],
+    "body": "Work Sans",
+    "bodyWeights": [
+     400,
+     600
+    ],
+    "displayCase": "upper",
+    "displayTracking": "0.06em",
+    "displayLineHeight": 0.88,
+    "bodyLineHeight": 1.6,
+    "why": "Bebas Neue's condensed verticality mirrors Swedish road-sign typography and Nordic-cross proportions; Work Sans is a quiet body face with the clarity of Swedish information design, not an IKEA-flatpack font."
+   },
+   "layout": {
+    "signatureName": "Nordic Cross Grid",
+    "headingTreatment": "H1 sits inside a Nordic-cross grid: a 3px blue vertical cross bar and a 3px yellow horizontal cross bar, with white knockout type; H2s sit on a 1px blue rule with a 4px yellow square at the left end.",
+    "ruleSystem": "Sections are separated by a 3px Nordic-cross rule: a vertical blue bar crossing a horizontal yellow bar.",
+    "motif": "Nordic cross tick: a 12px plus sign with a 2px blue vertical bar and a 2px yellow horizontal bar, 1px navy outline, repeating every 24px.",
+    "surfaceTreatment": "Cards are flat grid panels with a 1px navy border and a 4px blue-yellow cross top edge; no radius.",
+    "cardLanguage": "Nordic card: 0px radius, 1px navy border, 4px blue-yellow cross top edge, badge in a blue square top-right with yellow knockout type.",
+    "spacingRhythm": "Clear and even: base unit 8px, section padding 40px, card gap 16px.",
+    "geometry": {
+     "radiusCard": 0,
+     "radiusControl": 0,
+     "borderWeight": 1
+    }
+   },
+   "avoid": [
+    "IKEA-flatpack or Viking-ship clichés",
+    "Soft winter gradients",
+    "Rounded cards that lose the Nordic-grid rigour"
+   ]
+  },
+  {
+   "slug": "haiti",
+   "name": "Haiti",
+   "tla": "HAI",
+   "one_liner": "Blue-red on a palm-radial grid with white rules and no voodoo clichés.",
+   "identity": {
+    "thesis": "A palm-radial identity built on Haitian flag geometry, blue-red and white rules, with the rigour of Haitian naive painting grids. It must never become a voodoo-doll or poverty-porn cliché, nor a generic Caribbean gradient.",
+    "anchors": [
+     "Haiti 1974 home shirt — red with blue trim",
+     "Haitian flag blue-red — as horizontal bands",
+     "Haitian naive painting grid — as flat, bold rectangles",
+     "Palm frond radial geometry — as line logic",
+     "Haitian ironwork grid — as cut-metal rhythm"
+    ],
+    "kit": {
+     "home": "#00209F",
+     "away": "#D21034",
+     "third": "#FFFFFF"
+    }
+   },
+   "palette": {
+    "light": {
+     "page": "#E0E8F8",
+     "surface": "#EEF2FC",
+     "raised": "#FFFFFF",
+     "ink": "#0A0A1A",
+     "muted": "#2A2A4A",
+     "line": "#A8B8E0",
+     "accent": "#D21034",
+     "accent2": "#00209F",
+     "accentText": "#A00D28",
+     "accentFill": "#D21034",
+     "onFill": "#FFFFFF",
+     "soft": "rgba(210,16,52,0.08)",
+     "strong": "#D21034",
+     "heroScrim": "rgba(0,32,159,0.22)"
+    },
+    "dark": {
+     "page": "#0A0A14",
+     "surface": "#141424",
+     "raised": "#1E1E34",
+     "ink": "#EAF0FF",
+     "muted": "#A8B8E0",
+     "line": "#2A2A4A",
+     "accent": "#FF3B4A",
+     "accent2": "#4A8AFF",
+     "accentText": "#FF3B4A",
+     "accentFill": "#FF3B4A",
+     "onFill": "#0A0A14",
+     "soft": "rgba(255,59,74,0.10)",
+     "strong": "#FF3B4A",
+     "heroScrim": "rgba(74,138,255,0.25)"
+    },
+    "colour_story": "Light is a naive-painting paper: pale blue #E0E8F8 from Haitian sky and the flag's blue, with red-white band accents and navy ink; dark is a night-time Port-au-Prince street: deep navy-black, red tap-tap light and blue sign-glow, not an inversion but a different evening."
+   },
+   "type": {
+    "display": "Archivo Black",
+    "displayWeights": [
+     400
+    ],
+    "body": "Karla",
+    "bodyWeights": [
+     400,
+     600
+    ],
+    "displayCase": "upper",
+    "displayTracking": "0.04em",
+    "displayLineHeight": 0.9,
+    "bodyLineHeight": 1.6,
+    "why": "Archivo Black carries the blunt, flat weight of Haitian naive painting and ironwork signage; Karla is a humanist sans with a clear body voice, not a Caribbean-script font."
+   },
+   "layout": {
+    "signatureName": "Palm-Radial Grid",
+    "headingTreatment": "H1 sits inside a palm-radial: 8 blue frond lines radiating from a central red point, with white knockout type; H2s sit on a 1px navy rule with a 4px red frond node at the left end.",
+    "ruleSystem": "Sections are separated by a 1px navy rule with a 6px red palm-frond segment (three 2px lines radiating) at the centre.",
+    "motif": "Palm frond: a 24px radial line (1px blue) with three 4px branches at 45deg on one side, repeating every 48px.",
+    "surfaceTreatment": "Cards are flat radial panels with a 1px navy border and a 2px red top edge; no radius, with a faint 1px radial frond line pattern in the background at 6% opacity.",
+    "cardLanguage": "Palm card: 2px radius, 1px navy border, 2px red top edge, badge in a blue square top-right with white knockout type.",
+    "spacingRhythm": "Radial and even: base unit 8px, section padding 48px, card gap 16px.",
+    "geometry": {
+     "radiusCard": 2,
+     "radiusControl": 4,
+     "borderWeight": 1
+    }
+   },
+   "avoid": [
+    "Voodoo-doll or poverty-porn clichés",
+    "Generic Caribbean gradient",
+    "Soft rounded cards that lose the radial rigour"
+   ]
+  },
+  {
+   "slug": "curacao",
+   "name": "Curaçao",
+   "tla": "CUW",
+   "one_liner": "Blue-yellow on a radial island grid with white rules and no beach clichés.",
+   "identity": {
+    "thesis": "A radial-island identity built on Curaçao's flag geometry, blue-yellow and white rules, with the rigour of Willemstad's grid. It must never become a beach-resort gradient or a cocktail-colour pastiche.",
+    "anchors": [
+     "Curaçao 2026 home shirt — blue with yellow trim",
+     "Curaçao flag blue-yellow — as radial ground",
+     "Willemstad gable grid — as stepped vertical rhythm",
+     "Curaçao liqueur bottle grid — as line logic, not colour",
+     "Caribbean modernist grid — as rational structure"
+    ],
+    "kit": {
+     "home": "#002B7F",
+     "away": "#F9E814",
+     "third": "#FFFFFF"
+    }
+   },
+   "palette": {
+    "light": {
+     "page": "#E0E8F8",
+     "surface": "#EEF2FC",
+     "raised": "#FFFFFF",
+     "ink": "#0A0A1A",
+     "muted": "#2A2A4A",
+     "line": "#A8B8E0",
+     "accent": "#F9E814",
+     "accent2": "#002B7F",
+     "accentText": "#8A6A00",
+     "accentFill": "#F9E814",
+     "onFill": "#0A0A1A",
+     "soft": "rgba(249,232,20,0.08)",
+     "strong": "#F9E814",
+     "heroScrim": "rgba(0,43,127,0.22)"
+    },
+    "dark": {
+     "page": "#0A0A14",
+     "surface": "#141424",
+     "raised": "#1E1E34",
+     "ink": "#EAF0FF",
+     "muted": "#A8B8E0",
+     "line": "#2A2A4A",
+     "accent": "#FFD000",
+     "accent2": "#4A8AFF",
+     "accentText": "#FFD000",
+     "accentFill": "#FFD000",
+     "onFill": "#0A0A14",
+     "soft": "rgba(255,208,0,0.10)",
+     "strong": "#FFD000",
+     "heroScrim": "rgba(74,138,255,0.25)"
+    },
+    "colour_story": "Light is a harbour-paper: pale blue #E0E8F8 from Willemstad harbour and the flag's blue, with yellow accent and navy ink; dark is a night-time Willemstad waterfront: deep navy-black, yellow lamp-light and blue sign-glow, not an inversion but a different evening."
+   },
+   "type": {
+    "display": "Bebas Neue",
+    "displayWeights": [
+     400
+    ],
+    "body": "Rubik",
+    "bodyWeights": [
+     400,
+     600
+    ],
+    "displayCase": "upper",
+    "displayTracking": "0.06em",
+    "displayLineHeight": 0.88,
+    "bodyLineHeight": 1.6,
+    "why": "Bebas Neue's condensed verticality mirrors Curaçao gable proportions and harbour signage; Rubik is a rounded-corner sans with a clear body voice, not a beachy script."
+   },
+   "layout": {
+    "signatureName": "Radial Island Grid",
+    "headingTreatment": "H1 sits inside a radial island grid: a 1px navy circle with 8 yellow radial spokes, with navy type centred; H2s sit on a 1px navy rule with a 4px yellow radial node at the left end.",
+    "ruleSystem": "Sections are separated by a 1px navy rule with a 6px yellow radial node (a 2px circle with four 1px spokes) at the centre.",
+    "motif": "Island radial: a 16px diameter circle, 1px navy stroke, with 8 yellow radial spokes at 45deg intervals, repeating every 48px.",
+    "surfaceTreatment": "Cards are flat radial panels with a 1px navy border and a 2px yellow top edge; no radius, with a faint 1px radial line pattern in the background at 6% opacity.",
+    "cardLanguage": "Island card: 2px radius, 1px navy border, 2px yellow top edge, badge in a blue square top-right with white knockout type.",
+    "spacingRhythm": "Radial and even: base unit 8px, section padding 48px, card gap 16px.",
+    "geometry": {
+     "radiusCard": 2,
+     "radiusControl": 4,
+     "borderWeight": 1
+    }
+   },
+   "avoid": [
+    "Beach-resort gradients or cocktail colours",
+    "Palm-tree silhouettes",
+    "Soft rounded cards that lose the radial rigour"
+   ]
+  },
+  {
+   "slug": "panama",
+   "name": "Panama",
+   "tla": "PAN",
+   "one_liner": "Red-white-blue on a quartered grid with black rules and no canal clichés.",
+   "identity": {
+    "thesis": "A quartered-grid identity built on Panama's flag geometry, red-white-blue and black rules, with the rigour of canal-zone engineering. It must never become a canal-lock souvenir or a generic flag-quarters page.",
+    "anchors": [
+     "Panama 2018 home shirt — white with red-blue trim",
+     "Panamanian flag quarters — red-white-blue four-square",
+     "Panama Canal lock grid — as quartered structural logic",
+     "Panamanian pollera grid — as line rhythm, not skirt motif",
+     "Panama City skyline grid — as vertical quartering"
+    ],
+    "kit": {
+     "home": "#FFFFFF",
+     "away": "#DA121A",
+     "third": "#072357"
+    }
+   },
+   "palette": {
+    "light": {
+     "page": "#E8F0F8",
+     "surface": "#F2F8FC",
+     "raised": "#FFFFFF",
+     "ink": "#0A0A14",
+     "muted": "#2A2A4A",
+     "line": "#A8C0D8",
+     "accent": "#DA121A",
+     "accent2": "#072357",
+     "accentText": "#A00D14",
+     "accentFill": "#DA121A",
+     "onFill": "#FFFFFF",
+     "soft": "rgba(218,18,26,0.06)",
+     "strong": "#DA121A",
+     "heroScrim": "rgba(7,35,87,0.20)"
+    },
+    "dark": {
+     "page": "#0A0A14",
+     "surface": "#141424",
+     "raised": "#1E1E34",
+     "ink": "#EAF4FF",
+     "muted": "#A8C0D8",
+     "line": "#2A2A4A",
+     "accent": "#FF3B4A",
+     "accent2": "#4A8AFF",
+     "accentText": "#FF3B4A",
+     "accentFill": "#FF3B4A",
+     "onFill": "#0A0A14",
+     "soft": "rgba(255,59,74,0.10)",
+     "strong": "#FF3B4A",
+     "heroScrim": "rgba(74,138,255,0.25)"
+    },
+    "colour_story": "Light is an engineering-paper: pale blue #E8F0F8 from canal-zone blueprint paper, with red-blue quarter accents and navy ink; dark is a night-time canal lock: deep navy-black, red signal-light and blue lock-glow, not an inversion but a different watch."
+   },
+   "type": {
+    "display": "Oswald",
+    "displayWeights": [
+     400,
+     600
+    ],
+    "body": "Source Sans 3",
+    "bodyWeights": [
+     400,
+     600
+    ],
+    "displayCase": "upper",
+    "displayTracking": "0.06em",
+    "displayLineHeight": 0.9,
+    "bodyLineHeight": 1.6,
+    "why": "Oswald's condensed verticality mirrors Panama Canal lock-grid engineering and Panamanian signage; Source Sans 3 is the quiet body face of canal-zone documentation, not a decorative folk font."
+   },
+   "layout": {
+    "signatureName": "Quartered Flag Grid",
+    "headingTreatment": "H1 sits inside a quartered grid: a 3px black border with four quadrants — white, red, blue, white — and black knockout type in the red quadrant; H2s sit on a 1px black rule with a 4px red square at the left end.",
+    "ruleSystem": "Sections are separated by a 3px quartered band: four 8px squares in white-red-blue-white with 1px black rules between.",
+    "motif": "Quarter tick: a 16px square divided into four 8px quadrants — white, red, blue, white — with a 1px black grout, repeating every 20px.",
+    "surfaceTreatment": "Cards are flat quartered panels with a 1px black border and a 4px quartered top edge; no radius.",
+    "cardLanguage": "Quarter card: 0px radius, 1px black border, 4px quartered top edge, badge in a navy square top-right with white knockout type.",
+    "spacingRhythm": "Grid-locked: base unit 4px, section padding 40px, card gap 12px.",
+    "geometry": {
+     "radiusCard": 0,
+     "radiusControl": 0,
+     "borderWeight": 1
+    }
+   },
+   "avoid": [
+    "Canal-lock or ship silhouettes",
+    "Generic flag-quarters with no structural logic",
+    "Soft rounded cards that lose the quartered rigour"
+   ]
+  }
+ ]
+}

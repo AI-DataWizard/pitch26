@@ -1,0 +1,242 @@
+[
+ {
+  "slug": "algeria",
+  "name": "Algeria",
+  "tla": "ALG"
+ },
+ {
+  "slug": "argentina",
+  "name": "Argentina",
+  "tla": "ARG"
+ },
+ {
+  "slug": "australia",
+  "name": "Australia",
+  "tla": "AUS"
+ },
+ {
+  "slug": "austria",
+  "name": "Austria",
+  "tla": "AUT"
+ },
+ {
+  "slug": "belgium",
+  "name": "Belgium",
+  "tla": "BEL"
+ },
+ {
+  "slug": "bosnia-herzegovina",
+  "name": "Bosnia & Herzegovina",
+  "tla": "BIH"
+ },
+ {
+  "slug": "brazil",
+  "name": "Brazil",
+  "tla": "BRA"
+ },
+ {
+  "slug": "canada",
+  "name": "Canada",
+  "tla": "CAN"
+ },
+ {
+  "slug": "cape-verde-islands",
+  "name": "Cape Verde",
+  "tla": "CPV"
+ },
+ {
+  "slug": "colombia",
+  "name": "Colombia",
+  "tla": "COL"
+ },
+ {
+  "slug": "croatia",
+  "name": "Croatia",
+  "tla": "CRO"
+ },
+ {
+  "slug": "curacao",
+  "name": "Curaçao",
+  "tla": "CUW"
+ },
+ {
+  "slug": "czechia",
+  "name": "Czechia",
+  "tla": "CZE"
+ },
+ {
+  "slug": "congo-dr",
+  "name": "DR Congo",
+  "tla": "COD"
+ },
+ {
+  "slug": "ecuador",
+  "name": "Ecuador",
+  "tla": "ECU"
+ },
+ {
+  "slug": "egypt",
+  "name": "Egypt",
+  "tla": "EGY"
+ },
+ {
+  "slug": "england",
+  "name": "England",
+  "tla": "ENG"
+ },
+ {
+  "slug": "france",
+  "name": "France",
+  "tla": "FRA"
+ },
+ {
+  "slug": "germany",
+  "name": "Germany",
+  "tla": "GER"
+ },
+ {
+  "slug": "ghana",
+  "name": "Ghana",
+  "tla": "GHA"
+ },
+ {
+  "slug": "haiti",
+  "name": "Haiti",
+  "tla": "HAI"
+ },
+ {
+  "slug": "iran",
+  "name": "Iran",
+  "tla": "IRN"
+ },
+ {
+  "slug": "iraq",
+  "name": "Iraq",
+  "tla": "IRQ"
+ },
+ {
+  "slug": "ivory-coast",
+  "name": "Ivory Coast",
+  "tla": "CIV"
+ },
+ {
+  "slug": "japan",
+  "name": "Japan",
+  "tla": "JPN"
+ },
+ {
+  "slug": "jordan",
+  "name": "Jordan",
+  "tla": "JOR"
+ },
+ {
+  "slug": "mexico",
+  "name": "Mexico",
+  "tla": "MEX"
+ },
+ {
+  "slug": "morocco",
+  "name": "Morocco",
+  "tla": "MAR"
+ },
+ {
+  "slug": "netherlands",
+  "name": "Netherlands",
+  "tla": "NED"
+ },
+ {
+  "slug": "new-zealand",
+  "name": "New Zealand",
+  "tla": "NZL"
+ },
+ {
+  "slug": "norway",
+  "name": "Norway",
+  "tla": "NOR"
+ },
+ {
+  "slug": "panama",
+  "name": "Panama",
+  "tla": "PAN"
+ },
+ {
+  "slug": "paraguay",
+  "name": "Paraguay",
+  "tla": "PAR"
+ },
+ {
+  "slug": "portugal",
+  "name": "Portugal",
+  "tla": "POR"
+ },
+ {
+  "slug": "qatar",
+  "name": "Qatar",
+  "tla": "QAT"
+ },
+ {
+  "slug": "saudi-arabia",
+  "name": "Saudi Arabia",
+  "tla": "KSA"
+ },
+ {
+  "slug": "scotland",
+  "name": "Scotland",
+  "tla": "SCO"
+ },
+ {
+  "slug": "senegal",
+  "name": "Senegal",
+  "tla": "SEN"
+ },
+ {
+  "slug": "south-africa",
+  "name": "South Africa",
+  "tla": "RSA"
+ },
+ {
+  "slug": "south-korea",
+  "name": "South Korea",
+  "tla": "KOR"
+ },
+ {
+  "slug": "spain",
+  "name": "Spain",
+  "tla": "ESP"
+ },
+ {
+  "slug": "sweden",
+  "name": "Sweden",
+  "tla": "SWE"
+ },
+ {
+  "slug": "switzerland",
+  "name": "Switzerland",
+  "tla": "SUI"
+ },
+ {
+  "slug": "tunisia",
+  "name": "Tunisia",
+  "tla": "TUN"
+ },
+ {
+  "slug": "turkey",
+  "name": "Turkey",
+  "tla": "TUR"
+ },
+ {
+  "slug": "united-states",
+  "name": "United States",
+  "tla": "USA"
+ },
+ {
+  "slug": "uruguay",
+  "name": "Uruguay",
+  "tla": "URU"
+ },
+ {
+  "slug": "uzbekistan",
+  "name": "Uzbekistan",
+  "tla": "UZB"
+ }
+]

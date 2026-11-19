@@ -216,7 +216,8 @@
   border: 1px solid var(--ink-line);
   border-radius: 10px;
   padding: 12px 18px;
-  background: rgba(26, 36, 64, 0.55);
+  /* over a photo: 0.55 let the image through and muted text failed at 1.5:1 */
+  background: rgba(11, 15, 30, 0.84);
   backdrop-filter: blur(4px);
 }
 

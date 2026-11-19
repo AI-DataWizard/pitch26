@@ -38,15 +38,25 @@
       rel="stylesheet" />
     <link rel="stylesheet" href="../styles/main.css" />
     <link rel="stylesheet" href="../styles/player.css" />
-  </head>
-  <body>
+    <script id="p26-theme-boot">(function(){try{var t=localStorage.getItem('p26-theme')||'dark';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+  <link rel="stylesheet" href="../styles/theme-light.css" id="p26-theme-light" />
+</head>
+  <body class="page-player">
     <a href="#main-content" class="skip-to-content">Skip to main content</a>
     <nav class="nav" role="navigation" aria-label="Main navigation">
       <div class="nav-container">
         <a href="../index.html" class="nav-logo" aria-label="Pitch26 Home"
           >PITCH<span class="logo-accent">26</span></a
         >
-        <button
+        <div class="nav-links" id="nav-links">
+          <a href="../index.html" class="nav-link">Home</a>
+          <a href="../encyclopedia.html" class="nav-link active">Nations</a>
+          <a href="../results.html" class="nav-link">Results</a>
+          <a href="../fanzone.html" class="nav-link">Fan Zone</a>
+          <a href="../about.html" class="nav-link">About</a>
+        </div>
+        <div class="nav-actions">
+          <button
           class="nav-toggle"
           type="button"
           aria-expanded="false"
@@ -54,13 +64,7 @@
           <span class="nav-toggle-bar"></span
           ><span class="nav-toggle-bar"></span
           ><span class="nav-toggle-bar"></span>
-        </button>
-        <div class="nav-links" id="nav-links">
-          <a href="../index.html" class="nav-link">Home</a>
-          <a href="../encyclopedia.html" class="nav-link active">Nations</a>
-          <a href="../results.html" class="nav-link">Results</a>
-          <a href="../fanzone.html" class="nav-link">Fan Zone</a>
-          <a href="../about.html" class="nav-link">About</a>
+          </button>
         </div>
       </div>
     </nav>
@@ -69,7 +73,7 @@
       <section class="player-header section tc-hero-section">
         <div class="container">
           <a
-            href="squad.html"
+            href="../encyclopedia.html#squad"
             class="back-link tc-back-link"
             id="back-to-squad"
             aria-label="Back to squad page"

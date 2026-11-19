@@ -15,7 +15,7 @@
   font-family: var(--font-display, "Space Grotesk", sans-serif);
   font-size: 18px;
   font-weight: 700;
-  color: var(--ink-text, #eef1fb);
+  color: var(--ink-text, var(--ink-text));
   margin-bottom: 12px;
   padding-bottom: 8px;
   border-bottom: 1px solid var(--ink-line, rgba(233, 238, 255, 0.1));
@@ -61,7 +61,7 @@
   justify-content: center;
   font-size: 24px;
   font-weight: 700;
-  color: #fff;
+  color: var(--true-white);
   text-transform: uppercase;
   flex-shrink: 0;
   box-shadow: 0 0 16px rgba(138, 155, 184, 0.3);
@@ -83,7 +83,7 @@
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: var(--radius-sm, 8px);
   padding: 8px 12px;
-  color: var(--ink-text, #eef1fb);
+  color: var(--ink-text, var(--ink-text));
   font-size: 16px;
   font-family: var(--font-body, sans-serif);
   font-weight: 600;
@@ -102,7 +102,7 @@
   border-radius: var(--radius-sm, 8px);
   border: 1px solid rgba(255, 255, 255, 0.1);
   background: rgba(255, 255, 255, 0.04);
-  color: var(--ink-muted, #9aa3c4);
+  color: var(--ink-muted, var(--ink-muted));
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -113,7 +113,7 @@
 
 .fz-set-name-save:hover {
   background: var(--page-accent, #8a9bb8);
-  color: #fff;
+  color: var(--true-white);
   border-color: var(--page-accent, #8a9bb8);
 }
 
@@ -125,7 +125,7 @@
 .fz-set-profile-id {
   font-size: 11px;
   font-family: var(--font-mono, "Space Mono", monospace);
-  color: var(--ink-muted, #9aa3c4);
+  color: var(--ink-muted, var(--ink-muted));
   margin-top: 4px;
 }
 
@@ -151,7 +151,7 @@
   font-family: var(--font-mono, "Space Mono", monospace);
   font-size: 20px;
   font-weight: 700;
-  color: var(--ink-text, #eef1fb);
+  color: var(--ink-text, var(--ink-text));
   line-height: 1;
 }
 
@@ -159,7 +159,7 @@
   font-size: 10px;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  color: var(--ink-muted, #9aa3c4);
+  color: var(--ink-muted, var(--ink-muted));
   margin-top: 4px;
 }
 
@@ -193,7 +193,7 @@
 .fz-set-level-bar-text {
   font-size: 12px;
   font-family: var(--font-mono, monospace);
-  color: var(--ink-muted, #9aa3c4);
+  color: var(--ink-muted, var(--ink-muted));
   white-space: nowrap;
 }
 
@@ -220,12 +220,12 @@
 .fz-set-pref-label {
   font-size: 14px;
   font-weight: 600;
-  color: var(--ink-text, #eef1fb);
+  color: var(--ink-text, var(--ink-text));
 }
 
 .fz-set-pref-desc {
   font-size: 12px;
-  color: var(--ink-muted, #9aa3c4);
+  color: var(--ink-muted, var(--ink-muted));
 }
 
 /* Nation theme select (reuses .fz-set-theme-select class name
@@ -235,7 +235,7 @@
   border-radius: var(--radius-sm, 8px);
   border: 1px solid rgba(255, 255, 255, 0.12);
   background: rgba(11, 15, 30, 0.9);
-  color: var(--ink-text, #eef1fb);
+  color: var(--ink-text, var(--ink-text));
   font-size: 13px;
   font-family: var(--font-body, sans-serif);
   cursor: pointer;
@@ -301,13 +301,13 @@
 .fz-set-theme-color-label {
   font-size: 12px;
   font-family: var(--font-mono, monospace);
-  color: var(--ink-muted, #9aa3c4);
+  color: var(--ink-muted, var(--ink-muted));
   white-space: nowrap;
 }
 
 .fz-set-theme-select option {
-  background: #0b0f1e;
-  color: #eef1fb;
+  background: var(--ink);
+  color: var(--ink-text);
   padding: 8px 12px;
 }
 
@@ -342,12 +342,12 @@
 .fz-set-data-label {
   font-size: 14px;
   font-weight: 600;
-  color: var(--ink-text, #eef1fb);
+  color: var(--ink-text, var(--ink-text));
 }
 
 .fz-set-data-desc {
   font-size: 12px;
-  color: var(--ink-muted, #9aa3c4);
+  color: var(--ink-muted, var(--ink-muted));
 }
 
 .fz-set-btn-danger {
@@ -379,7 +379,7 @@
 .fz-set-debug-subtitle {
   font-size: 13px;
   font-weight: 700;
-  color: var(--ink-muted, #9aa3c4);
+  color: var(--ink-muted, var(--ink-muted));
   text-transform: uppercase;
   letter-spacing: 0.06em;
   margin-bottom: 12px;
@@ -429,14 +429,14 @@
 .fz-set-storage-key {
   font-size: 12px;
   font-weight: 600;
-  color: var(--ink-text, #eef1fb);
+  color: var(--ink-text, var(--ink-text));
   word-break: break-all;
 }
 
 .fz-set-storage-size {
   font-size: 10px;
   font-family: var(--font-mono, monospace);
-  color: var(--ink-muted, #9aa3c4);
+  color: var(--ink-muted, var(--ink-muted));
 }
 
 /* Granular reset buttons */
@@ -455,7 +455,7 @@
   border-radius: var(--radius-sm, 8px);
   border: 1px solid rgba(255, 255, 255, 0.08);
   background: rgba(255, 255, 255, 0.03);
-  color: var(--ink-text, #eef1fb);
+  color: var(--ink-text, var(--ink-text));
   font-size: 12px;
   font-weight: 600;
   font-family: var(--font-body, sans-serif);
@@ -473,7 +473,7 @@
 .fz-set-granular-count {
   font-family: var(--font-mono, monospace);
   font-size: 11px;
-  color: var(--ink-muted, #9aa3c4);
+  color: var(--ink-muted, var(--ink-muted));
   background: rgba(255, 255, 255, 0.06);
   padding: 2px 8px;
   border-radius: 999px;
@@ -495,7 +495,7 @@
   padding: 16px;
   font-size: 12px;
   font-family: var(--font-mono, "Space Mono", monospace);
-  color: var(--ink-text, #eef1fb);
+  color: var(--ink-text, var(--ink-text));
   line-height: 1.5;
   max-height: 400px;
   overflow-y: auto;
@@ -562,13 +562,13 @@
 .fz-set-modal-title {
   font-size: 18px;
   font-weight: 700;
-  color: var(--ink-text, #eef1fb);
+  color: var(--ink-text, var(--ink-text));
   margin-bottom: 8px;
 }
 
 .fz-set-modal-desc {
   font-size: 14px;
-  color: var(--ink-muted, #9aa3c4);
+  color: var(--ink-muted, var(--ink-muted));
   line-height: 1.5;
   margin-bottom: 20px;
 }

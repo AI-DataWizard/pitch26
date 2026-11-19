@@ -1,0 +1,194 @@
+{
+ "algeria": {
+  "frame": "hexagon",
+  "weave": "twill"
+ },
+ "argentina": {
+  "frame": "shield",
+  "weave": "stripes"
+ },
+ "australia": {
+  "frame": "chevron",
+  "weave": "twill"
+ },
+ "austria": {
+  "frame": "square",
+  "weave": "twill"
+ },
+ "belgium": {
+  "frame": "square",
+  "weave": "twill"
+ },
+ "bosnia-herzegovina": {
+  "frame": "chevron",
+  "weave": "twill"
+ },
+ "brazil": {
+  "frame": "arch",
+  "weave": "solid"
+ },
+ "canada": {
+  "frame": "shield",
+  "weave": "twill"
+ },
+ "cape-verde-islands": {
+  "frame": "lozenge",
+  "weave": "twill"
+ },
+ "colombia": {
+  "frame": "roundel",
+  "weave": "sash"
+ },
+ "croatia": {
+  "frame": "checks",
+  "weave": "hoops"
+ },
+ "curacao": {
+  "frame": "lozenge",
+  "weave": "twill"
+ },
+ "czechia": {
+  "frame": "chevron",
+  "weave": "twill"
+ },
+ "congo-dr": {
+  "frame": "lozenge",
+  "weave": "twill"
+ },
+ "ecuador": {
+  "frame": "roundel",
+  "weave": "twill"
+ },
+ "egypt": {
+  "frame": "hexagon",
+  "weave": "twill"
+ },
+ "england": {
+  "frame": "shield",
+  "weave": "twill"
+ },
+ "france": {
+  "frame": "square",
+  "weave": "solid"
+ },
+ "germany": {
+  "frame": "square",
+  "weave": "solid"
+ },
+ "ghana": {
+  "frame": "lozenge",
+  "weave": "sash"
+ },
+ "haiti": {
+  "frame": "lozenge",
+  "weave": "twill"
+ },
+ "iran": {
+  "frame": "hexagon",
+  "weave": "twill"
+ },
+ "iraq": {
+  "frame": "hexagon",
+  "weave": "twill"
+ },
+ "ivory-coast": {
+  "frame": "lozenge",
+  "weave": "sash"
+ },
+ "japan": {
+  "frame": "roundel",
+  "weave": "hoops"
+ },
+ "jordan": {
+  "frame": "hexagon",
+  "weave": "twill"
+ },
+ "mexico": {
+  "frame": "pennant",
+  "weave": "sash"
+ },
+ "morocco": {
+  "frame": "hexagon",
+  "weave": "twill"
+ },
+ "netherlands": {
+  "frame": "square",
+  "weave": "twill"
+ },
+ "new-zealand": {
+  "frame": "chevron",
+  "weave": "hoops"
+ },
+ "norway": {
+  "frame": "pennant",
+  "weave": "twill"
+ },
+ "panama": {
+  "frame": "lozenge",
+  "weave": "twill"
+ },
+ "paraguay": {
+  "frame": "roundel",
+  "weave": "stripes"
+ },
+ "portugal": {
+  "frame": "shield",
+  "weave": "solid"
+ },
+ "qatar": {
+  "frame": "hexagon",
+  "weave": "twill"
+ },
+ "saudi-arabia": {
+  "frame": "hexagon",
+  "weave": "twill"
+ },
+ "scotland": {
+  "frame": "shield",
+  "weave": "twill"
+ },
+ "senegal": {
+  "frame": "lozenge",
+  "weave": "twill"
+ },
+ "south-africa": {
+  "frame": "chevron",
+  "weave": "twill"
+ },
+ "south-korea": {
+  "frame": "roundel",
+  "weave": "hoops"
+ },
+ "spain": {
+  "frame": "square",
+  "weave": "solid"
+ },
+ "sweden": {
+  "frame": "pennant",
+  "weave": "twill"
+ },
+ "switzerland": {
+  "frame": "square",
+  "weave": "twill"
+ },
+ "tunisia": {
+  "frame": "hexagon",
+  "weave": "twill"
+ },
+ "turkey": {
+  "frame": "hexagon",
+  "weave": "twill"
+ },
+ "united-states": {
+  "frame": "shield",
+  "weave": "twill"
+ },
+ "uruguay": {
+  "frame": "shield",
+  "weave": "stripes"
+ },
+ "uzbekistan": {
+  "frame": "hexagon",
+  "weave": "twill"
+ }
+}

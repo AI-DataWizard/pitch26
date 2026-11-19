@@ -1,0 +1,3750 @@
+{
+ "version": 2,
+ "source": "deepseek",
+ "nations": [
+  {
+   "slug": "algeria",
+   "name": "Algeria",
+   "tla": "ALG",
+   "family": "desert",
+   "kit": {
+    "shirt": "#4F9A44",
+    "trim": "#DB1F26",
+    "third": "#000000"
+   },
+   "concept": "A mineral-green and red identity on warm sand paper, with geometric tile rhythm.",
+   "fonts": {
+    "display": "Teko",
+    "body": "Mukta",
+    "displayWeights": [
+     400,
+     700
+    ],
+    "bodyWeights": [
+     400,
+     600
+    ],
+    "case": "upper",
+    "tracking": "0.03em",
+    "displayLh": 0.92,
+    "bodyLh": 1.65,
+    "why": "Teko's condensed North-African signage feel and Mukta's clean legibility suit Arabic-Latin dual reading."
+   },
+   "shape": {
+    "radius_control": 2,
+    "radius_card": 4,
+    "radius_pill": 999,
+    "border_weight": 1
+   },
+   "density": "regular",
+   "ornament": {
+    "name": "zellige-hairline",
+    "description": "A faint eight-point star lattice drawn with two overlapping repeating gradients at low opacity.",
+    "css_hint": "repeating-linear-gradient(45deg, transparent 0 10px, rgba(79,154,68,0.08) 10px 11px), repeating-linear-gradient(-45deg, transparent 0 10px, rgba(219,31,38,0.06) 10px 11px)"
+   },
+   "signature": {
+    "name": "tile-notch rule",
+    "description": "A 3px accent rule under section headers, interrupted every 48px by a 6px square notch in accent2.",
+    "where": "section headers + card tops"
+   },
+   "hero": {
+    "gradient": "linear-gradient(135deg, #4F9A44 0%, #2E6B2A 55%, #1A1A1A 100%)",
+    "colours": [
+     "#4F9A44",
+     "#1A1A1A"
+    ],
+    "ornament": true
+   },
+   "palette": {
+    "light": {
+     "page": "#FBF6EC",
+     "surface": "#F4EEE2",
+     "raised": "#FFFFFF",
+     "ink": "#1A1A1A",
+     "muted": "#5A5348",
+     "accent": "#3D7A34",
+     "accent2": "#B01820",
+     "line": "#DCD3C4",
+     "on_accent": "#FFFFFF"
+    },
+    "dark": {
+     "page": "#12100C",
+     "surface": "#1C1913",
+     "raised": "#26221A",
+     "ink": "#F5EFE2",
+     "muted": "#B8AD9C",
+     "accent": "#6DBF5E",
+     "accent2": "#FF5A5F",
+     "line": "#332E25",
+     "on_accent": "#0F1A0C"
+    }
+   },
+   "note": "A mineral-green and red identity on warm sand paper, with geometric tile rhythm."
+  },
+  {
+   "slug": "argentina",
+   "name": "Argentina",
+   "tla": "ARG",
+   "family": "editorial",
+   "kit": {
+    "shirt": "#CFAB4B",
+    "trim": "#FFFFFF",
+    "third": "#3BA0CB"
+   },
+   "concept": "A sky-blue and gold editorial identity with generous leading and a quiet magazine grid.",
+   "fonts": {
+    "display": "Archivo Black",
+    "body": "Inter",
+    "displayWeights": [
+     400
+    ],
+    "bodyWeights": [
+     400,
+     600
+    ],
+    "case": "upper",
+    "tracking": "-0.02em",
+    "displayLh": 0.9,
+    "bodyLh": 1.7,
+    "why": "Archivo Black's Buenos Aires poster weight and Inter's neutral clarity echo Argentine print modernism."
+   },
+   "shape": {
+    "radius_control": 1,
+    "radius_card": 2,
+    "radius_pill": 999,
+    "border_weight": 1
+   },
+   "density": "airy",
+   "ornament": {
+    "name": "sky-hairline",
+    "description": "A single 1px vertical hairline every 64px in accent2 at 8% opacity, like a newspaper column grid.",
+    "css_hint": "repeating-linear-gradient(90deg, transparent 0 63px, rgba(59,160,203,0.08) 63px 64px)"
+   },
+   "signature": {
+    "name": "column-number gutter",
+    "description": "A 40px left gutter on section headers carrying a small outlined number in accent2.",
+    "where": "section headers + article cards"
+   },
+   "hero": {
+    "gradient": "linear-gradient(180deg, #3BA0CB 0%, #CFAB4B 100%)",
+    "colours": [
+     "#3BA0CB",
+     "#CFAB4B"
+    ],
+    "ornament": false
+   },
+   "palette": {
+    "light": {
+     "page": "#FCFBF7",
+     "surface": "#F5F4EE",
+     "raised": "#FFFFFF",
+     "ink": "#121212",
+     "muted": "#4D4D4D",
+     "accent": "#1A6E9E",
+     "accent2": "#8C6D1F",
+     "line": "#DDDCD4",
+     "on_accent": "#FFFFFF"
+    },
+    "dark": {
+     "page": "#0E1218",
+     "surface": "#161C24",
+     "raised": "#1F2731",
+     "ink": "#F4F3EF",
+     "muted": "#B0B5BD",
+     "accent": "#5EC0F0",
+     "accent2": "#E8C96A",
+     "line": "#2A323D",
+     "on_accent": "#071018"
+    }
+   },
+   "note": "A sky-blue and gold editorial identity with generous leading and a quiet magazine grid."
+  },
+  {
+   "slug": "australia",
+   "name": "Australia",
+   "tla": "AUS",
+   "family": "terrace",
+   "kit": {
+    "shirt": "#FEC20C",
+    "trim": "#0F5E2A",
+    "third": "#FFFFFF"
+   },
+   "concept": "Gold and green terrace energy with bold condensed caps and a chant-like repeating bar.",
+   "fonts": {
+    "display": "Fjalla One",
+    "body": "Work Sans",
+    "displayWeights": [
+     400
+    ],
+    "bodyWeights": [
+     400,
+     600
+    ],
+    "case": "upper",
+    "tracking": "0.01em",
+    "displayLh": 0.92,
+    "bodyLh": 1.6,
+    "why": "Fjalla One's wide, loud poster caps and Work Sans's friendly clarity feel like Australian sports signage."
+   },
+   "shape": {
+    "radius_control": 2,
+    "radius_card": 4,
+    "radius_pill": 999,
+    "border_weight": 2
+   },
+   "density": "dense",
+   "ornament": {
+    "name": "chant-bars",
+    "description": "Thick horizontal bars in alternating accent and accent2 at 12% opacity, stacked every 14px.",
+    "css_hint": "repeating-linear-gradient(0deg, rgba(254,194,12,0.12) 0 7px, transparent 7px 14px)"
+   },
+   "signature": {
+    "name": "scoreboard ticker",
+    "description": "A full-width 32px bar above the nav with monospaced fixture text scrolling right-to-left.",
+    "where": "hero + nav"
+   },
+   "hero": {
+    "gradient": "linear-gradient(180deg, #FEC20C 0%, #0F5E2A 100%)",
+    "colours": [
+     "#FEC20C",
+     "#0F5E2A"
+    ],
+    "ornament": true
+   },
+   "palette": {
+    "light": {
+     "page": "#FFFCF5",
+     "surface": "#F7F3E8",
+     "raised": "#FFFFFF",
+     "ink": "#141414",
+     "muted": "#4F4B42",
+     "accent": "#8F6400",
+     "accent2": "#0F5E2A",
+     "line": "#E0D9C8",
+     "on_accent": "#FFFFFF"
+    },
+    "dark": {
+     "page": "#0F140F",
+     "surface": "#181F18",
+     "raised": "#222B22",
+     "ink": "#F7F4EA",
+     "muted": "#BDB8A8",
+     "accent": "#FFD54A",
+     "accent2": "#3DBE6A",
+     "line": "#2C352C",
+     "on_accent": "#1A1400"
+    }
+   },
+   "note": "Gold and green terrace energy with bold condensed caps and a chant-like repeating bar."
+  },
+  {
+   "slug": "austria",
+   "name": "Austria",
+   "tla": "AUT",
+   "family": "paper-brutal",
+   "kit": {
+    "shirt": "#FE0101",
+    "trim": "#000000",
+    "third": "#FDFDFD"
+   },
+   "concept": "Red-white-black poster brutalism with hard rules, sharp corners and Viennese clarity.",
+   "fonts": {
+    "display": "Roboto Slab",
+    "body": "Roboto",
+    "displayWeights": [
+     700
+    ],
+    "bodyWeights": [
+     400,
+     500
+    ],
+    "case": "upper",
+    "tracking": "0.04em",
+    "displayLh": 0.95,
+    "bodyLh": 1.55,
+    "why": "Roboto Slab's engineered slab and Roboto's neutrality evoke Austrian railway and poster lettering."
+   },
+   "shape": {
+    "radius_control": 0,
+    "radius_card": 0,
+    "radius_pill": 0,
+    "border_weight": 2
+   },
+   "density": "dense",
+   "ornament": {
+    "name": "hard-rule stack",
+    "description": "A stack of three 2px horizontal rules spaced 8px apart, used as a section break.",
+    "css_hint": "repeating-linear-gradient(0deg, #FE0101 0 2px, transparent 2px 10px)"
+   },
+   "signature": {
+    "name": "double-rule header",
+    "description": "A 2px black rule above and a 1px red rule below every section header, tightly stacked.",
+    "where": "section headers + hero"
+   },
+   "hero": {
+    "gradient": "linear-gradient(180deg, #FDFDFD 0%, #FE0101 100%)",
+    "colours": [
+     "#FDFDFD",
+     "#FE0101"
+    ],
+    "ornament": false
+   },
+   "palette": {
+    "light": {
+     "page": "#FEFCF9",
+     "surface": "#F7F5F2",
+     "raised": "#FFFFFF",
+     "ink": "#0A0A0A",
+     "muted": "#4A4A4A",
+     "accent": "#B80000",
+     "accent2": "#000000",
+     "line": "#DDDBD6",
+     "on_accent": "#FFFFFF"
+    },
+    "dark": {
+     "page": "#0D0D0F",
+     "surface": "#171719",
+     "raised": "#212124",
+     "ink": "#F8F6F2",
+     "muted": "#B8B6B1",
+     "accent": "#FF4D4D",
+     "accent2": "#E8E6E1",
+     "line": "#2E2E32",
+     "on_accent": "#1A0000"
+    }
+   },
+   "note": "Red-white-black poster brutalism with hard rules, sharp corners and Viennese clarity."
+  },
+  {
+   "slug": "belgium",
+   "name": "Belgium",
+   "tla": "BEL",
+   "family": "paper-brutal",
+   "kit": {
+    "shirt": "#B59C56",
+    "trim": "#1D1D1B",
+    "third": "#FFD500"
+   },
+   "concept": "Black-gold-red brutalist panels with hard edges and a dense rule system.",
+   "fonts": {
+    "display": "Bitter",
+    "body": "Open Sans",
+    "displayWeights": [
+     700
+    ],
+    "bodyWeights": [
+     400,
+     600
+    ],
+    "case": "upper",
+    "tracking": "0.02em",
+    "displayLh": 0.94,
+    "bodyLh": 1.58,
+    "why": "Bitter's sturdy slab and Open Sans's clarity echo Belgian rail signage and comic-lettering rigour."
+   },
+   "shape": {
+    "radius_control": 0,
+    "radius_card": 0,
+    "radius_pill": 2,
+    "border_weight": 2
+   },
+   "density": "dense",
+   "ornament": {
+    "name": "block-grid",
+    "description": "A 1px black grid with 1px accent lines every 32px, used at 6% opacity.",
+    "css_hint": "repeating-linear-gradient(0deg, transparent 0 31px, rgba(181,156,86,0.06) 31px 32px), repeating-linear-gradient(90deg, transparent 0 31px, rgba(181,156,86,0.06) 31px 32px)"
+   },
+   "signature": {
+    "name": "hard-edge tab",
+    "description": "A 4px accent2 tab protruding from the top-left corner of every card, 24px wide.",
+    "where": "cards + hero"
+   },
+   "hero": {
+    "gradient": "linear-gradient(90deg, #1D1D1B 0%, #B59C56 100%)",
+    "colours": [
+     "#1D1D1B",
+     "#B59C56"
+    ],
+    "ornament": true
+   },
+   "palette": {
+    "light": {
+     "page": "#FDFBF7",
+     "surface": "#F6F4EE",
+     "raised": "#FFFFFF",
+     "ink": "#111111",
+     "muted": "#4D4D4D",
+     "accent": "#7A6620",
+     "accent2": "#B00000",
+     "line": "#DDD9D0",
+     "on_accent": "#FFFFFF"
+    },
+    "dark": {
+     "page": "#0E0E0D",
+     "surface": "#181816",
+     "raised": "#222220",
+     "ink": "#F6F3EC",
+     "muted": "#B8B4A9",
+     "accent": "#E0C15A",
+     "accent2": "#FF4D4D",
+     "line": "#2E2E2B",
+     "on_accent": "#1A1400"
+    }
+   },
+   "note": "Black-gold-red brutalist panels with hard edges and a dense rule system."
+  },
+  {
+   "slug": "bosnia-herzegovina",
+   "name": "Bosnia & Herzegovina",
+   "tla": "BIH",
+   "family": "balkan",
+   "kit": {
+    "shirt": "#415FA9",
+    "trim": "#FFFFFF",
+    "third": "#FFDE67"
+   },
+   "concept": "Folk-geometric blue and gold with tight tracking and ornament borders.",
+   "fonts": {
+    "display": "Arvo",
+    "body": "Lato",
+    "displayWeights": [
+     700
+    ],
+    "bodyWeights": [
+     400,
+     700
+    ],
+    "case": "upper",
+    "tracking": "0.06em",
+    "displayLh": 0.96,
+    "bodyLh": 1.62,
+    "why": "Arvo's geometric slab and Lato's humanist clarity echo Bosnian printed textile and craft lettering."
+   },
+   "shape": {
+    "radius_control": 1,
+    "radius_card": 2,
+    "radius_pill": 999,
+    "border_weight": 2
+   },
+   "density": "regular",
+   "ornament": {
+    "name": "folk-diamond",
+    "description": "A repeating diamond lattice in accent2 at 8% opacity, drawn with 45° gradients.",
+    "css_hint": "repeating-linear-gradient(45deg, transparent 0 12px, rgba(255,222,103,0.08) 12px 13px), repeating-linear-gradient(-45deg, transparent 0 12px, rgba(65,95,169,0.06) 12px 13px)"
+   },
+   "signature": {
+    "name": "woven border",
+    "description": "A 6px tall woven-looking border of alternating accent and accent2 dashes under the nav.",
+    "where": "nav + section headers"
+   },
+   "hero": {
+    "gradient": "linear-gradient(135deg, #415FA9 0%, #FFDE67 100%)",
+    "colours": [
+     "#415FA9",
+     "#FFDE67"
+    ],
+    "ornament": true
+   },
+   "palette": {
+    "light": {
+     "page": "#FBF9F4",
+     "surface": "#F4F1E9",
+     "raised": "#FFFFFF",
+     "ink": "#121212",
+     "muted": "#4E4A42",
+     "accent": "#2D4A8A",
+     "accent2": "#8A6D1A",
+     "line": "#DDD6C8",
+     "on_accent": "#FFFFFF"
+    },
+    "dark": {
+     "page": "#0E1118",
+     "surface": "#171C27",
+     "raised": "#212836",
+     "ink": "#F5F2EA",
+     "muted": "#B5B0A4",
+     "accent": "#6E8FD8",
+     "accent2": "#E8C45A",
+     "line": "#2B3242",
+     "on_accent": "#0A0F1A"
+    }
+   },
+   "note": "Folk-geometric blue and gold with tight tracking and ornament borders."
+  },
+  {
+   "slug": "brazil",
+   "name": "Brazil",
+   "tla": "BRA",
+   "family": "samba",
+   "kit": {
+    "shirt": "#0C87D1",
+    "trim": "#19AE47",
+    "third": "#FDDC02"
+   },
+   "concept": "Saturated green-yellow rhythm with curved display type and repeating wave shapes.",
+   "fonts": {
+    "display": "Bebas Neue",
+    "body": "Nunito Sans",
+    "displayWeights": [
+     400
+    ],
+    "bodyWeights": [
+     400,
+     700
+    ],
+    "case": "upper",
+    "tracking": "0.00em",
+    "displayLh": 0.88,
+    "bodyLh": 1.66,
+    "why": "Bebas Neue's tall carnival-poster caps and Nunito Sans's rounded warmth echo Brazilian popular print."
+   },
+   "shape": {
+    "radius_control": 8,
+    "radius_card": 12,
+    "radius_pill": 999,
+    "border_weight": 0
+   },
+   "density": "regular",
+   "ornament": {
+    "name": "samba-wave",
+    "description": "A soft sine-like wave pattern built from two offset repeating radial gradients in accent and accent2 at 10% opacity.",
+    "css_hint": "radial-gradient(circle at 20% 50%, rgba(253,220,2,0.10) 0 12px, transparent 12px), radial-gradient(circle at 80% 50%, rgba(25,174,71,0.10) 0 12px, transparent 12px)"
+   },
+   "signature": {
+    "name": "curved-corner card",
+    "description": "Cards have one exaggerated 32px top-right curve and a 4px accent2 inner border.",
+    "where": "cards + hero"
+   },
+   "hero": {
+    "gradient": "linear-gradient(135deg, #19AE47 0%, #FDDC02 100%)",
+    "colours": [
+     "#19AE47",
+     "#FDDC02"
+    ],
+    "ornament": true
+   },
+   "palette": {
+    "light": {
+     "page": "#FEFBF3",
+     "surface": "#F7F1E3",
+     "raised": "#FFFFFF",
+     "ink": "#121212",
+     "muted": "#4F4A3E",
+     "accent": "#0F6B3A",
+     "accent2": "#9C8100",
+     "line": "#DFD5C0",
+     "on_accent": "#FFFFFF"
+    },
+    "dark": {
+     "page": "#0C100D",
+     "surface": "#151A16",
+     "raised": "#1F261F",
+     "ink": "#F7F3E8",
+     "muted": "#BDB6A2",
+     "accent": "#3DBE6A",
+     "accent2": "#FFD54A",
+     "line": "#293029",
+     "on_accent": "#0A1A0C"
+    }
+   },
+   "note": "Saturated green-yellow rhythm with curved display type and repeating wave shapes."
+  },
+  {
+   "slug": "canada",
+   "name": "Canada",
+   "tla": "CAN",
+   "family": "nordic",
+   "kit": {
+    "shirt": "#C5281C",
+    "trim": "#FFFFFF",
+    "third": "#2D2A26"
+   },
+   "concept": "Pale maple-paper ground with a single red accent, hairline rules and lots of air.",
+   "fonts": {
+    "display": "Libre Baskerville",
+    "body": "Source Sans 3",
+    "displayWeights": [
+     400
+    ],
+    "bodyWeights": [
+     400,
+     600
+    ],
+    "case": "mixed",
+    "tracking": "0.01em",
+    "displayLh": 1.1,
+    "bodyLh": 1.7,
+    "why": "Libre Baskerville's quiet authority and Source Sans 3's clarity suit Canadian editorial and government print."
+   },
+   "shape": {
+    "radius_control": 3,
+    "radius_card": 6,
+    "radius_pill": 999,
+    "border_weight": 1
+   },
+   "density": "airy",
+   "ornament": {
+    "name": "hairline-maple",
+    "description": "A very faint 1px horizontal hairline every 80px, like ruled paper.",
+    "css_hint": "repeating-linear-gradient(0deg, transparent 0 79px, rgba(197,40,28,0.06) 79px 80px)"
+   },
+   "signature": {
+    "name": "leaf-cut tab",
+    "description": "A 16px maple-leaf-shaped notch cut from the top-right corner of cards using a mask.",
+    "where": "cards + hero"
+   },
+   "hero": {
+    "gradient": "linear-gradient(180deg, #FDFCFA 0%, #C5281C 100%)",
+    "colours": [
+     "#FDFCFA",
+     "#C5281C"
+    ],
+    "ornament": false
+   },
+   "palette": {
+    "light": {
+     "page": "#FDFCF9",
+     "surface": "#F6F5F1",
+     "raised": "#FFFFFF",
+     "ink": "#121212",
+     "muted": "#4A4A4A",
+     "accent": "#A81E14",
+     "accent2": "#2D2A26",
+     "line": "#DDDCD6",
+     "on_accent": "#FFFFFF"
+    },
+    "dark": {
+     "page": "#0F0E0D",
+     "surface": "#181716",
+     "raised": "#222120",
+     "ink": "#F6F4EF",
+     "muted": "#B8B5AE",
+     "accent": "#FF5A4A",
+     "accent2": "#E8E4DC",
+     "line": "#2E2D2B",
+     "on_accent": "#1A0500"
+    }
+   },
+   "note": "Pale maple-paper ground with a single red accent, hairline rules and lots of air."
+  },
+  {
+   "slug": "cape-verde-islands",
+   "name": "Cape Verde",
+   "tla": "CPV",
+   "family": "caribbean",
+   "kit": {
+    "shirt": "#1C2E63",
+    "trim": "#DD052B",
+    "third": "#B2770E"
+   },
+   "concept": "Atlantic blue and warm gold with playful curved shapes and a bright tropical ground.",
+   "fonts": {
+    "display": "Alegreya",
+    "body": "PT Sans",
+    "displayWeights": [
+     700
+    ],
+    "bodyWeights": [
+     400,
+     700
+    ],
+    "case": "mixed",
+    "tracking": "0.02em",
+    "displayLh": 1.08,
+    "bodyLh": 1.64,
+    "why": "Alegreya's calligraphic warmth and PT Sans's humanist clarity echo Lusophone Atlantic print culture."
+   },
+   "shape": {
+    "radius_control": 10,
+    "radius_card": 16,
+    "radius_pill": 999,
+    "border_weight": 0
+   },
+   "density": "airy",
+   "ornament": {
+    "name": "wave-curl",
+    "description": "A repeating scalloped wave in accent2 at 8% opacity, made with overlapping radial gradients.",
+    "css_hint": "radial-gradient(circle at 50% 100%, transparent 0 20px, rgba(178,119,14,0.08) 20px 21px, transparent 21px)"
+   },
+   "signature": {
+    "name": "sun-disc badge",
+    "description": "A 48px outlined circle in accent2 sitting behind section-header numbers.",
+    "where": "section headers + hero"
+   },
+   "hero": {
+    "gradient": "linear-gradient(135deg, #1C2E63 0%, #B2770E 100%)",
+    "colours": [
+     "#1C2E63",
+     "#B2770E"
+    ],
+    "ornament": true
+   },
+   "palette": {
+    "light": {
+     "page": "#FEFAF2",
+     "surface": "#F7F0E0",
+     "raised": "#FFFFFF",
+     "ink": "#121212",
+     "muted": "#4E4838",
+     "accent": "#1A2A5A",
+     "accent2": "#8A5A0A",
+     "line": "#DFD3BE",
+     "on_accent": "#FFFFFF"
+    },
+    "dark": {
+     "page": "#0D111A",
+     "surface": "#151C2A",
+     "raised": "#1F2838",
+     "ink": "#F7F2E6",
+     "muted": "#BDB39E",
+     "accent": "#6E8FD8",
+     "accent2": "#E8B85A",
+     "line": "#293242",
+     "on_accent": "#0A0F1A"
+    }
+   },
+   "note": "Atlantic blue and warm gold with playful curved shapes and a bright tropical ground."
+  },
+  {
+   "slug": "colombia",
+   "name": "Colombia",
+   "tla": "COL",
+   "family": "caribbean",
+   "kit": {
+    "shirt": "#F5313F",
+    "trim": "#F6E200",
+    "third": "#045DA3"
+   },
+   "concept": "Tropical yellow-blue-red with playful rounded shapes and a warm paper ground.",
+   "fonts": {
+    "display": "Montserrat",
+    "body": "Raleway",
+    "displayWeights": [
+     700
+    ],
+    "bodyWeights": [
+     400,
+     600
+    ],
+    "case": "upper",
+    "tracking": "0.04em",
+    "displayLh": 0.96,
+    "bodyLh": 1.65,
+    "why": "Montserrat's bold geometric warmth and Raleway's elegant curves echo Colombian signage and poster art."
+   },
+   "shape": {
+    "radius_control": 12,
+    "radius_card": 20,
+    "radius_pill": 999,
+    "border_weight": 0
+   },
+   "density": "regular",
+   "ornament": {
+    "name": "dot-fiesta",
+    "description": "A scatter of 4px accent2 dots on a 24px grid, at 10% opacity.",
+    "css_hint": "radial-gradient(circle, rgba(246,226,0,0.10) 0 2px, transparent 2px) 0 0/24px 24px"
+   },
+   "signature": {
+    "name": "rounded-tab header",
+    "description": "A 32px tall pill-shaped tab in accent2 overlapping the bottom-left of section headers.",
+    "where": "section headers + cards"
+   },
+   "hero": {
+    "gradient": "linear-gradient(180deg, #F6E200 0%, #F5313F 100%)",
+    "colours": [
+     "#F6E200",
+     "#F5313F"
+    ],
+    "ornament": true
+   },
+   "palette": {
+    "light": {
+     "page": "#FEFBF2",
+     "surface": "#F7F1DF",
+     "raised": "#FFFFFF",
+     "ink": "#121212",
+     "muted": "#4E4735",
+     "accent": "#A82A34",
+     "accent2": "#8A7A00",
+     "line": "#DFD4BC",
+     "on_accent": "#FFFFFF"
+    },
+    "dark": {
+     "page": "#100E0C",
+     "surface": "#1A1713",
+     "raised": "#25211B",
+     "ink": "#F7F2E4",
+     "muted": "#BDB39C",
+     "accent": "#FF6B6B",
+     "accent2": "#E8D44A",
+     "line": "#302B23",
+     "on_accent": "#1A0505"
+    }
+   },
+   "note": "Tropical yellow-blue-red with playful rounded shapes and a warm paper ground."
+  },
+  {
+   "slug": "croatia",
+   "name": "Croatia",
+   "tla": "CRO",
+   "family": "balkan",
+   "kit": {
+    "shirt": "#FFFFFF",
+    "trim": "#ED1C24",
+    "third": "#0456A0"
+   },
+   "concept": "Red-white-blue checkerboard rhythm with tight tracking and folk-geometric ornament borders.",
+   "fonts": {
+    "display": "Zilla Slab",
+    "body": "Karla",
+    "displayWeights": [
+     700
+    ],
+    "bodyWeights": [
+     400,
+     700
+    ],
+    "case": "upper",
+    "tracking": "0.05em",
+    "displayLh": 0.94,
+    "bodyLh": 1.6,
+    "why": "Zilla Slab's sturdy geometric slab and Karla's quirky clarity echo Croatian print and folk-art lettering."
+   },
+   "shape": {
+    "radius_control": 1,
+    "radius_card": 2,
+    "radius_pill": 999,
+    "border_weight": 2
+   },
+   "density": "regular",
+   "ornament": {
+    "name": "checker-hairline",
+    "description": "A 4px checkerboard in accent and accent2 at 8% opacity, tiled across the background.",
+    "css_hint": "repeating-linear-gradient(45deg, rgba(237,28,36,0.08) 0 4px, transparent 4px 8px), repeating-linear-gradient(-45deg, rgba(4,86,160,0.06) 0 4px, transparent 4px 8px)"
+   },
+   "signature": {
+    "name": "checker-border card",
+    "description": "A 4px checkerboard border along the top edge of every card.",
+    "where": "cards + hero"
+   },
+   "hero": {
+    "gradient": "linear-gradient(135deg, #ED1C24 0%, #0456A0 100%)",
+    "colours": [
+     "#ED1C24",
+     "#0456A0"
+    ],
+    "ornament": true
+   },
+   "palette": {
+    "light": {
+     "page": "#FDFCFA",
+     "surface": "#F6F4F0",
+     "raised": "#FFFFFF",
+     "ink": "#121212",
+     "muted": "#4A4A4A",
+     "accent": "#B01218",
+     "accent2": "#034080",
+     "line": "#DDDBD6",
+     "on_accent": "#FFFFFF"
+    },
+    "dark": {
+     "page": "#0E0F12",
+     "surface": "#17191E",
+     "raised": "#21242B",
+     "ink": "#F5F3EE",
+     "muted": "#B5B3AD",
+     "accent": "#FF4D4D",
+     "accent2": "#6E8FD8",
+     "line": "#2A2D35",
+     "on_accent": "#1A0505"
+    }
+   },
+   "note": "Red-white-blue checkerboard rhythm with tight tracking and folk-geometric ornament borders."
+  },
+  {
+   "slug": "curacao",
+   "name": "Curaçao",
+   "tla": "CUW",
+   "family": "caribbean",
+   "kit": {
+    "shirt": "#E5A92E",
+    "trim": "#2E2C70",
+    "third": "#FFF200"
+   },
+   "concept": "Sun-yellow and deep blue with playful curved forms and a bright island paper ground.",
+   "fonts": {
+    "display": "Poppins",
+    "body": "Rubik",
+    "displayWeights": [
+     700
+    ],
+    "bodyWeights": [
+     400,
+     600
+    ],
+    "case": "mixed",
+    "tracking": "0.01em",
+    "displayLh": 1.05,
+    "bodyLh": 1.66,
+    "why": "Poppins's geometric roundness and Rubik's soft clarity echo Curaçao's colourful waterfront architecture."
+   },
+   "shape": {
+    "radius_control": 14,
+    "radius_card": 24,
+    "radius_pill": 999,
+    "border_weight": 0
+   },
+   "density": "airy",
+   "ornament": {
+    "name": "sun-ray",
+    "description": "A repeating conic-gradient of soft yellow rays at 10% opacity.",
+    "css_hint": "repeating-conic-gradient(from 0deg, rgba(229,169,46,0.10) 0 6deg, transparent 6deg 12deg)"
+   },
+   "signature": {
+    "name": "wave-cut header",
+    "description": "A 12px sine-wave-shaped bottom edge on hero and section-header panels.",
+    "where": "hero + section headers"
+   },
+   "hero": {
+    "gradient": "linear-gradient(180deg, #E5A92E 0%, #2E2C70 100%)",
+    "colours": [
+     "#E5A92E",
+     "#2E2C70"
+    ],
+    "ornament": true
+   },
+   "palette": {
+    "light": {
+     "page": "#FEFAF2",
+     "surface": "#F7F0DF",
+     "raised": "#FFFFFF",
+     "ink": "#121212",
+     "muted": "#4E4736",
+     "accent": "#8A5A0A",
+     "accent2": "#2E2C70",
+     "line": "#DFD3BB",
+     "on_accent": "#FFFFFF"
+    },
+    "dark": {
+     "page": "#0D0E1A",
+     "surface": "#151728",
+     "raised": "#1F2238",
+     "ink": "#F7F2E4",
+     "muted": "#BDB39E",
+     "accent": "#F0B84A",
+     "accent2": "#8E8CD8",
+     "line": "#292C42",
+     "on_accent": "#1A1400"
+    }
+   },
+   "note": "Sun-yellow and deep blue with playful curved forms and a bright island paper ground."
+  },
+  {
+   "slug": "czechia",
+   "name": "Czechia",
+   "tla": "CZE",
+   "family": "paper-brutal",
+   "kit": {
+    "shirt": "#E92B1E",
+    "trim": "#96172E",
+    "third": "#00267A"
+   },
+   "concept": "Red-white-blue poster brutalism with hard rules and a dense rule-grid.",
+   "fonts": {
+    "display": "Oswald",
+    "body": "Fira Sans",
+    "displayWeights": [
+     600
+    ],
+    "bodyWeights": [
+     400,
+     600
+    ],
+    "case": "upper",
+    "tracking": "0.02em",
+    "displayLh": 0.92,
+    "bodyLh": 1.56,
+    "why": "Oswald's condensed Czech tram-signage feel and Fira Sans's engineered clarity suit Czech print brutalism."
+   },
+   "shape": {
+    "radius_control": 0,
+    "radius_card": 0,
+    "radius_pill": 0,
+    "border_weight": 2
+   },
+   "density": "dense",
+   "ornament": {
+    "name": "rule-grid",
+    "description": "A 1px horizontal and vertical grid every 24px in ink at 6% opacity.",
+    "css_hint": "repeating-linear-gradient(0deg, transparent 0 23px, rgba(18,18,18,0.06) 23px 24px), repeating-linear-gradient(90deg, transparent 0 23px, rgba(18,18,18,0.06) 23px 24px)"
+   },
+   "signature": {
+    "name": "hard-rule stack",
+    "description": "Three 2px horizontal rules stacked 6px apart under every section header.",
+    "where": "section headers + hero"
+   },
+   "hero": {
+    "gradient": "linear-gradient(90deg, #E92B1E 0%, #00267A 100%)",
+    "colours": [
+     "#E92B1E",
+     "#00267A"
+    ],
+    "ornament": true
+   },
+   "palette": {
+    "light": {
+     "page": "#FDFCF9",
+     "surface": "#F6F5F1",
+     "raised": "#FFFFFF",
+     "ink": "#111111",
+     "muted": "#4A4A4A",
+     "accent": "#B81C12",
+     "accent2": "#001E5C",
+     "line": "#DDDCD6",
+     "on_accent": "#FFFFFF"
+    },
+    "dark": {
+     "page": "#0D0F12",
+     "surface": "#171A1F",
+     "raised": "#21252B",
+     "ink": "#F6F4EF",
+     "muted": "#B5B3AD",
+     "accent": "#FF5A4A",
+     "accent2": "#6E8FD8",
+     "line": "#2A2D35",
+     "on_accent": "#1A0500"
+    }
+   },
+   "note": "Red-white-blue poster brutalism with hard rules and a dense rule-grid."
+  },
+  {
+   "slug": "congo-dr",
+   "name": "DR Congo",
+   "tla": "COD",
+   "family": "tribal",
+   "kit": {
+    "shirt": "#FFD44D",
+    "trim": "#007FFF",
+    "third": "#CE1021"
+   },
+   "concept": "Earth-saturated yellow-blue-red with strong textile geometry and rhythmic borders.",
+   "fonts": {
+    "display": "Anton",
+    "body": "Barlow",
+    "displayWeights": [
+     400
+    ],
+    "bodyWeights": [
+     400,
+     600
+    ],
+    "case": "upper",
+    "tracking": "0.01em",
+    "displayLh": 0.9,
+    "bodyLh": 1.62,
+    "why": "Anton's loud condensed caps and Barlow's sturdy clarity echo Congolese popular poster and textile lettering."
+   },
+   "shape": {
+    "radius_control": 2,
+    "radius_card": 4,
+    "radius_pill": 999,
+    "border_weight": 3
+   },
+   "density": "regular",
+   "ornament": {
+    "name": "kuba-geometry",
+    "description": "A repeating interlocking rectangular pattern in accent and accent2 at 10% opacity.",
+    "css_hint": "repeating-linear-gradient(90deg, rgba(255,212,77,0.10) 0 8px, transparent 8px 16px), repeating-linear-gradient(0deg, rgba(206,16,33,0.08) 0 8px, transparent 8px 16px)"
+   },
+   "signature": {
+    "name": "textile-border",
+    "description": "A 8px border of alternating accent and accent2 blocks around hero and cards.",
+    "where": "hero + cards"
+   },
+   "hero": {
+    "gradient": "linear-gradient(135deg, #FFD44D 0%, #007FFF 50%, #CE1021 100%)",
+    "colours": [
+     "#FFD44D",
+     "#CE1021"
+    ],
+    "ornament": true
+   },
+   "palette": {
+    "light": {
+     "page": "#FDF9F0",
+     "surface": "#F6EEDD",
+     "raised": "#FFFFFF",
+     "ink": "#121212",
+     "muted": "#4E4636",
+     "accent": "#1A6E9E",
+     "accent2": "#A00C1A",
+     "line": "#DFD2B8",
+     "on_accent": "#FFFFFF"
+    },
+    "dark": {
+     "page": "#0F0D0A",
+     "surface": "#19150F",
+     "raised": "#231E15",
+     "ink": "#F7F0E0",
+     "muted": "#BDB199",
+     "accent": "#5EC0F0",
+     "accent2": "#FF5A5F",
+     "line": "#2E281D",
+     "on_accent": "#0A1A1A"
+    }
+   },
+   "note": "Earth-saturated yellow-blue-red with strong textile geometry and rhythmic borders."
+  },
+  {
+   "slug": "ecuador",
+   "name": "Ecuador",
+   "tla": "ECU",
+   "family": "tribal",
+   "kit": {
+    "shirt": "#002255",
+    "trim": "#D3AA75",
+    "third": "#FFCE00"
+   },
+   "concept": "Andean earth blue-gold with strong textile rhythm and warm ink.",
+   "fonts": {
+    "display": "Khand",
+    "body": "Hind",
+    "displayWeights": [
+     700
+    ],
+    "bodyWeights": [
+     400,
+     600
+    ],
+    "case": "upper",
+    "tracking": "0.03em",
+    "displayLh": 0.94,
+    "bodyLh": 1.64,
+    "why": "Khand's tall condensed forms and Hind's clean legibility echo Ecuadorian Andean signage and textile labels."
+   },
+   "shape": {
+    "radius_control": 1,
+    "radius_card": 3,
+    "radius_pill": 999,
+    "border_weight": 2
+   },
+   "density": "regular",
+   "ornament": {
+    "name": "andean-step",
+    "description": "A repeating stepped-diamond pattern in accent2 at 8% opacity, drawn with 45° gradients.",
+    "css_hint": "repeating-linear-gradient(45deg, transparent 0 14px, rgba(255,206,0,0.08) 14px 15px), repeating-linear-gradient(-45deg, transparent 0 14px, rgba(0,34,85,0.06) 14px 15px)"
+   },
+   "signature": {
+    "name": "stepped-border",
+    "description": "A 6px stepped border along the bottom of hero panels, alternating accent and accent2.",
+    "where": "hero + section headers"
+   },
+   "hero": {
+    "gradient": "linear-gradient(180deg, #002255 0%, #FFCE00 100%)",
+    "colours": [
+     "#002255",
+     "#FFCE00"
+    ],
+    "ornament": true
+   },
+   "palette": {
+    "light": {
+     "page": "#FDFAF3",
+     "surface": "#F6F0E2",
+     "raised": "#FFFFFF",
+     "ink": "#121212",
+     "muted": "#4E4838",
+     "accent": "#001E4A",
+     "accent2": "#9C8100",
+     "line": "#DFD4BE",
+     "on_accent": "#FFFFFF"
+    },
+    "dark": {
+     "page": "#0A0F18",
+     "surface": "#121A27",
+     "raised": "#1C2635",
+     "ink": "#F7F2E4",
+     "muted": "#BDB39E",
+     "accent": "#6E8FD8",
+     "accent2": "#FFD54A",
+     "line": "#26303F",
+     "on_accent": "#0A0F1A"
+    }
+   },
+   "note": "Andean earth blue-gold with strong textile rhythm and warm ink."
+  },
+  {
+   "slug": "egypt",
+   "name": "Egypt",
+   "tla": "EGY",
+   "family": "desert",
+   "kit": {
+    "shirt": "#E2001A",
+    "trim": "#009036",
+    "third": "#FFFFFF"
+   },
+   "concept": "Sand and mineral red-green with geometric tile ornament and warm ink.",
+   "fonts": {
+    "display": "Cardo",
+    "body": "Gentium Book Plus",
+    "displayWeights": [
+     700
+    ],
+    "bodyWeights": [
+     400,
+     700
+    ],
+    "case": "mixed",
+    "tracking": "0.02em",
+    "displayLh": 1.08,
+    "bodyLh": 1.68,
+    "why": "Cardo's scholarly serif and Gentium's humanist warmth echo Egyptian print and manuscript traditions."
+   },
+   "shape": {
+    "radius_control": 2,
+    "radius_card": 4,
+    "radius_pill": 999,
+    "border_weight": 1
+   },
+   "density": "regular",
+   "ornament": {
+    "name": "tile-lattice",
+    "description": "A faint eight-point star lattice in accent2 at 8% opacity.",
+    "css_hint": "repeating-linear-gradient(45deg, transparent 0 12px, rgba(0,144,54,0.08) 12px 13px), repeating-linear-gradient(-45deg, transparent 0 12px, rgba(226,0,26,0.06) 12px 13px)"
+   },
+   "signature": {
+    "name": "papyrus-rule",
+    "description": "A 2px accent2 rule with a 4px square dot every 32px, like a seal impression.",
+    "where": "section headers + hero"
+   },
+   "hero": {
+    "gradient": "linear-gradient(180deg, #E2001A 0%, #009036 100%)",
+    "colours": [
+     "#E2001A",
+     "#009036"
+    ],
+    "ornament": true
+   },
+   "palette": {
+    "light": {
+     "page": "#FBF6EC",
+     "surface": "#F4EDE0",
+     "raised": "#FFFFFF",
+     "ink": "#1A1A1A",
+     "muted": "#5A5348",
+     "accent": "#B00014",
+     "accent2": "#006B28",
+     "line": "#DCD2C2",
+     "on_accent": "#FFFFFF"
+    },
+    "dark": {
+     "page": "#12100C",
+     "surface": "#1C1913",
+     "raised": "#26221A",
+     "ink": "#F5EFE2",
+     "muted": "#B8AD9C",
+     "accent": "#FF4D5E",
+     "accent2": "#3DBE6A",
+     "line": "#332E25",
+     "on_accent": "#1A0505"
+    }
+   },
+   "note": "Sand and mineral red-green with geometric tile ornament and warm ink."
+  },
+  {
+   "slug": "england",
+   "name": "England",
+   "tla": "ENG",
+   "family": "paper-brutal",
+   "kit": {
+    "shirt": "#253B60",
+    "trim": "#FFFFFF",
+    "third": "#A11A17"
+   },
+   "concept": "St George red on white paper with hard rules and editorial serif display.",
+   "fonts": {
+    "display": "Playfair Display",
+    "body": "Merriweather",
+    "displayWeights": [
+     700
+    ],
+    "bodyWeights": [
+     400,
+     700
+    ],
+    "case": "mixed",
+    "tracking": "0.01em",
+    "displayLh": 1.06,
+    "bodyLh": 1.68,
+    "why": "Playfair Display's English newspaper masthead feel and Merriweather's sturdy legibility echo English print tradition."
+   },
+   "shape": {
+    "radius_control": 0,
+    "radius_card": 0,
+    "radius_pill": 999,
+    "border_weight": 2
+   },
+   "density": "dense",
+   "ornament": {
+    "name": "rule-cross",
+    "description": "A single 2px vertical rule in accent at 6% opacity every 48px.",
+    "css_hint": "repeating-linear-gradient(90deg, transparent 0 47px, rgba(161,26,23,0.06) 47px 48px)"
+   },
+   "signature": {
+    "name": "double-rule masthead",
+    "description": "A 2px red rule above and a 1px black rule below the hero headline block.",
+    "where": "hero + section headers"
+   },
+   "hero": {
+    "gradient": "linear-gradient(180deg, #FFFFFF 0%, #A11A17 100%)",
+    "colours": [
+     "#FFFFFF",
+     "#A11A17"
+    ],
+    "ornament": false
+   },
+   "palette": {
+    "light": {
+     "page": "#FFFEFB",
+     "surface": "#F8F7F4",
+     "raised": "#FFFFFF",
+     "ink": "#111111",
+     "muted": "#4A4A4A",
+     "accent": "#8A1412",
+     "accent2": "#253B60",
+     "line": "#DFDDD7",
+     "on_accent": "#FFFFFF"
+    },
+    "dark": {
+     "page": "#0F0F11",
+     "surface": "#19191C",
+     "raised": "#232327",
+     "ink": "#F7F6F3",
+     "muted": "#B6B4AF",
+     "accent": "#FF4D5E",
+     "accent2": "#9DB0D0",
+     "line": "#312F33",
+     "on_accent": "#1A0505"
+    }
+   },
+   "note": "St George red on white paper with hard rules and editorial serif display."
+  },
+  {
+   "slug": "france",
+   "name": "France",
+   "tla": "FRA",
+   "family": "editorial",
+   "kit": {
+    "shirt": "#21304D",
+    "trim": "#17548C",
+    "third": "#B0BABF"
+   },
+   "concept": "Navy and blue editorial with generous leading and a quiet magazine grid.",
+   "fonts": {
+    "display": "Cormorant Garamond",
+    "body": "Lora",
+    "displayWeights": [
+     600
+    ],
+    "bodyWeights": [
+     400,
+     600
+    ],
+    "case": "mixed",
+    "tracking": "0.02em",
+    "displayLh": 1.12,
+    "bodyLh": 1.72,
+    "why": "Cormorant Garamond's high-contrast French editorial elegance and Lora's readable warmth echo French print culture."
+   },
+   "shape": {
+    "radius_control": 1,
+    "radius_card": 2,
+    "radius_pill": 999,
+    "border_weight": 1
+   },
+   "density": "airy",
+   "ornament": {
+    "name": "grid-hairline",
+    "description": "A 1px vertical hairline every 56px in accent2 at 7% opacity, like a magazine grid.",
+    "css_hint": "repeating-linear-gradient(90deg, transparent 0 55px, rgba(23,84,140,0.07) 55px 56px)"
+   },
+   "signature": {
+    "name": "gutter-number",
+    "description": "A 32px left gutter on section headers with a small serif numeral in accent2.",
+    "where": "section headers + cards"
+   },
+   "hero": {
+    "gradient": "linear-gradient(180deg, #21304D 0%, #B0BABF 100%)",
+    "colours": [
+     "#21304D",
+     "#B0BABF"
+    ],
+    "ornament": false
+   },
+   "palette": {
+    "light": {
+     "page": "#FCFBF7",
+     "surface": "#F5F4EE",
+     "raised": "#FFFFFF",
+     "ink": "#121212",
+     "muted": "#4D4D4D",
+     "accent": "#173F6B",
+     "accent2": "#6B7A88",
+     "line": "#DDDCD4",
+     "on_accent": "#FFFFFF"
+    },
+    "dark": {
+     "page": "#0D1018",
+     "surface": "#151A24",
+     "raised": "#1F2631",
+     "ink": "#F4F3EF",
+     "muted": "#B0B5BD",
+     "accent": "#6E8FD8",
+     "accent2": "#C0C8D0",
+     "line": "#2A323D",
+     "on_accent": "#0A0F1A"
+    }
+   },
+   "note": "Navy and blue editorial with generous leading and a quiet magazine grid."
+  },
+  {
+   "slug": "germany",
+   "name": "Germany",
+   "tla": "GER",
+   "family": "paper-brutal",
+   "kit": {
+    "shirt": "#FFFFFF",
+    "trim": "#111111",
+    "third": "#DD0000"
+   },
+   "concept": "Strict black-red-gold rule system with hard type and poster-brutalist clarity.",
+   "fonts": {
+    "display": "Staatliches",
+    "body": "Barlow",
+    "displayWeights": [
+     400
+    ],
+    "bodyWeights": [
+     400,
+     600
+    ],
+    "case": "upper",
+    "tracking": "0.02em",
+    "displayLh": 0.94,
+    "bodyLh": 1.6,
+    "why": "Staatliches' engineered German signage caps and Barlow's neutral clarity echo DIN-adjacent print culture."
+   },
+   "shape": {
+    "radius_control": 2,
+    "radius_card": 3,
+    "radius_pill": 999,
+    "border_weight": 1
+   },
+   "density": "regular",
+   "ornament": {
+    "name": "rule-grid",
+    "description": "A 1px horizontal and vertical grid every 32px in ink at 6% opacity.",
+    "css_hint": "repeating-linear-gradient(0deg, transparent 0 31px, rgba(17,17,17,0.06) 31px 32px), repeating-linear-gradient(90deg, transparent 0 31px, rgba(17,17,17,0.06) 31px 32px)"
+   },
+   "signature": {
+    "name": "strict rule system",
+    "description": "A 2px black rule under every section header, with a 1px red rule 4px below it.",
+    "where": "hero + section headers"
+   },
+   "hero": {
+    "gradient": "linear-gradient(180deg, #FFFFFF 0%, #F2F2EF 100%)",
+    "colours": [
+     "#FFFFFF",
+     "#F2F2EF"
+    ],
+    "ornament": true
+   },
+   "palette": {
+    "light": {
+     "page": "#FFFEFB",
+     "surface": "#F8F7F4",
+     "raised": "#FFFFFF",
+     "ink": "#111111",
+     "muted": "#4A4A4A",
+     "accent": "#C4122E",
+     "accent2": "#111111",
+     "line": "#DFDDD7",
+     "on_accent": "#FFFFFF"
+    },
+    "dark": {
+     "page": "#121113",
+     "surface": "#1B1A1D",
+     "raised": "#242327",
+     "ink": "#F7F6F3",
+     "muted": "#B6B4AF",
+     "accent": "#FF4D5E",
+     "accent2": "#E8E6E1",
+     "line": "#312F33",
+     "on_accent": "#1A0A0C"
+    }
+   },
+   "note": "Strict black-red-gold rule system with hard type and poster-brutalist clarity."
+  },
+  {
+   "slug": "ghana",
+   "name": "Ghana",
+   "tla": "GHA",
+   "family": "tribal",
+   "kit": {
+    "shirt": "#FEE501",
+    "trim": "#D60124",
+    "third": "#019537"
+   },
+   "concept": "Gold-red-green textile geometry with strong rhythm and earth-saturated ink.",
+   "fonts": {
+    "display": "Barlow Condensed",
+    "body": "Barlow",
+    "displayWeights": [
+     700
+    ],
+    "bodyWeights": [
+     400,
+     600
+    ],
+    "case": "upper",
+    "tracking": "0.02em",
+    "displayLh": 0.92,
+    "bodyLh": 1.6,
+    "why": "Barlow Condensed's tall, strong caps and Barlow's clarity echo Ghanaian sign-painting and textile label lettering."
+   },
+   "shape": {
+    "radius_control": 2,
+    "radius_card": 4,
+    "radius_pill": 999,
+    "border_weight": 2
+   },
+   "density": "regular",
+   "ornament": {
+    "name": "kente-stripe",
+    "description": "A repeating vertical stripe in accent and accent2 at 10% opacity, 8px wide.",
+    "css_hint": "repeating-linear-gradient(90deg, rgba(254,229,1,0.10) 0 8px, transparent 8px 16px, rgba(214,1,36,0.08) 16px 24px, transparent 24px 32px)"
+   },
+   "signature": {
+    "name": "stripe-border",
+    "description": "A 6px vertical stripe border on the left edge of hero and cards.",
+    "where": "hero + cards"
+   },
+   "hero": {
+    "gradient": "linear-gradient(135deg, #FEE501 0%, #D60124 50%, #019537 100%)",
+    "colours": [
+     "#FEE501",
+     "#019537"
+    ],
+    "ornament": true
+   },
+   "palette": {
+    "light": {
+     "page": "#FDFAF2",
+     "surface": "#F6F0DF",
+     "raised": "#FFFFFF",
+     "ink": "#121212",
+     "muted": "#4E4736",
+     "accent": "#7E6900",
+     "accent2": "#A80E1C",
+     "line": "#DFD4BB",
+     "on_accent": "#FFFFFF"
+    },
+    "dark": {
+     "page": "#0F0D0A",
+     "surface": "#19150F",
+     "raised": "#231E15",
+     "ink": "#F7F2E4",
+     "muted": "#BDB39E",
+     "accent": "#FFD54A",
+     "accent2": "#FF5A5F",
+     "line": "#2E281D",
+     "on_accent": "#1A1400"
+    }
+   },
+   "note": "Gold-red-green textile geometry with strong rhythm and earth-saturated ink."
+  },
+  {
+   "slug": "haiti",
+   "name": "Haiti",
+   "tla": "HAI",
+   "family": "caribbean",
+   "kit": {
+    "shirt": "#E50404",
+    "trim": "#07308E",
+    "third": "#FFFFFF"
+   },
+   "concept": "Bright red-blue Caribbean ground with playful curved shapes and warm accent.",
+   "fonts": {
+    "display": "Cabin",
+    "body": "Questrial",
+    "displayWeights": [
+     700
+    ],
+    "bodyWeights": [
+     400
+    ],
+    "case": "mixed",
+    "tracking": "0.02em",
+    "displayLh": 1.06,
+    "bodyLh": 1.66,
+    "why": "Cabin's humanist warmth and Questrial's geometric calm echo Haitian painted-sign and schoolbook lettering."
+   },
+   "shape": {
+    "radius_control": 12,
+    "radius_card": 18,
+    "radius_pill": 999,
+    "border_weight": 0
+   },
+   "density": "airy",
+   "ornament": {
+    "name": "palm-weave",
+    "description": "A repeating diamond weave in accent2 at 8% opacity, drawn with 45° gradients.",
+    "css_hint": "repeating-linear-gradient(45deg, transparent 0 10px, rgba(7,48,142,0.08) 10px 11px), repeating-linear-gradient(-45deg, transparent 0 10px, rgba(229,4,4,0.06) 10px 11px)"
+   },
+   "signature": {
+    "name": "vèvè-dot",
+    "description": "A 4px accent2 dot at the centre of each card's top edge, like a ritual ground mark.",
+    "where": "cards + hero"
+   },
+   "hero": {
+    "gradient": "linear-gradient(180deg, #E50404 0%, #07308E 100%)",
+    "colours": [
+     "#E50404",
+     "#07308E"
+    ],
+    "ornament": true
+   },
+   "palette": {
+    "light": {
+     "page": "#FEFAF2",
+     "surface": "#F7F0E0",
+     "raised": "#FFFFFF",
+     "ink": "#121212",
+     "muted": "#4E4738",
+     "accent": "#A80000",
+     "accent2": "#062A7A",
+     "line": "#DFD3BE",
+     "on_accent": "#FFFFFF"
+    },
+    "dark": {
+     "page": "#0E0C0C",
+     "surface": "#181414",
+     "raised": "#221D1D",
+     "ink": "#F7F2E6",
+     "muted": "#BDB39E",
+     "accent": "#FF5A4A",
+     "accent2": "#6E8FD8",
+     "line": "#2E2828",
+     "on_accent": "#1A0500"
+    }
+   },
+   "note": "Bright red-blue Caribbean ground with playful curved shapes and warm accent."
+  },
+  {
+   "slug": "iran",
+   "name": "Iran",
+   "tla": "IRN",
+   "family": "desert",
+   "kit": {
+    "shirt": "#009348",
+    "trim": "#E11E25",
+    "third": "#FFFFFF"
+   },
+   "concept": "Green-red-white mineral palette with Persian geometric tile ornament and warm ink.",
+   "fonts": {
+    "display": "Noto Serif",
+    "body": "Noto Sans",
+    "displayWeights": [
+     700
+    ],
+    "bodyWeights": [
+     400,
+     600
+    ],
+    "case": "mixed",
+    "tracking": "0.01em",
+    "displayLh": 1.1,
+    "bodyLh": 1.68,
+    "why": "Noto Serif's balanced Persian-Latin serif and Noto Sans's clarity echo Iranian print and signage."
+   },
+   "shape": {
+    "radius_control": 2,
+    "radius_card": 4,
+    "radius_pill": 999,
+    "border_weight": 1
+   },
+   "density": "regular",
+   "ornament": {
+    "name": "tile-star",
+    "description": "A faint eight-point star lattice in accent2 at 8% opacity.",
+    "css_hint": "repeating-linear-gradient(45deg, transparent 0 12px, rgba(225,30,37,0.08) 12px 13px), repeating-linear-gradient(-45deg, transparent 0 12px, rgba(0,147,72,0.06) 12px 13px)"
+   },
+   "signature": {
+    "name": "tile-rule",
+    "description": "A 2px accent2 rule under section headers, interrupted every 40px by a 4px diamond.",
+    "where": "section headers + hero"
+   },
+   "hero": {
+    "gradient": "linear-gradient(180deg, #009348 0%, #E11E25 100%)",
+    "colours": [
+     "#009348",
+     "#E11E25"
+    ],
+    "ornament": true
+   },
+   "palette": {
+    "light": {
+     "page": "#FBF6EC",
+     "surface": "#F4EDE0",
+     "raised": "#FFFFFF",
+     "ink": "#1A1A1A",
+     "muted": "#5A5348",
+     "accent": "#006B34",
+     "accent2": "#A8141A",
+     "line": "#DCD2C2",
+     "on_accent": "#FFFFFF"
+    },
+    "dark": {
+     "page": "#12100C",
+     "surface": "#1C1913",
+     "raised": "#26221A",
+     "ink": "#F5EFE2",
+     "muted": "#B8AD9C",
+     "accent": "#3DBE6A",
+     "accent2": "#FF5A5F",
+     "line": "#332E25",
+     "on_accent": "#0A1A0C"
+    }
+   },
+   "note": "Green-red-white mineral palette with Persian geometric tile ornament and warm ink."
+  },
+  {
+   "slug": "iraq",
+   "name": "Iraq",
+   "tla": "IRQ",
+   "family": "desert",
+   "kit": {
+    "shirt": "#100E0C",
+    "trim": "#E12125",
+    "third": "#25844B"
+   },
+   "concept": "Black-red-green desert palette with geometric tile rhythm and warm ink.",
+   "fonts": {
+    "display": "Gentium Book Plus",
+    "body": "Cardo",
+    "displayWeights": [
+     700
+    ],
+    "bodyWeights": [
+     400,
+     700
+    ],
+    "case": "mixed",
+    "tracking": "0.02em",
+    "displayLh": 1.1,
+    "bodyLh": 1.68,
+    "why": "Gentium Book Plus's humanist serif and Cardo's scholarly clarity echo Iraqi print and manuscript traditions."
+   },
+   "shape": {
+    "radius_control": 2,
+    "radius_card": 4,
+    "radius_pill": 999,
+    "border_weight": 1
+   },
+   "density": "regular",
+   "ornament": {
+    "name": "tile-lattice",
+    "description": "A faint interlaced geometric lattice in accent2 at 8% opacity.",
+    "css_hint": "repeating-linear-gradient(45deg, transparent 0 12px, rgba(225,33,37,0.08) 12px 13px), repeating-linear-gradient(-45deg, transparent 0 12px, rgba(37,132,75,0.06) 12px 13px)"
+   },
+   "signature": {
+    "name": "seal-rule",
+    "description": "A 2px accent2 rule under section headers with a 4px square dot every 32px.",
+    "where": "section headers + hero"
+   },
+   "hero": {
+    "gradient": "linear-gradient(180deg, #100E0C 0%, #25844B 100%)",
+    "colours": [
+     "#100E0C",
+     "#25844B"
+    ],
+    "ornament": true
+   },
+   "palette": {
+    "light": {
+     "page": "#FBF6EC",
+     "surface": "#F4EDE0",
+     "raised": "#FFFFFF",
+     "ink": "#1A1A1A",
+     "muted": "#5A5348",
+     "accent": "#1A6B3A",
+     "accent2": "#A8141A",
+     "line": "#DCD2C2",
+     "on_accent": "#FFFFFF"
+    },
+    "dark": {
+     "page": "#12100C",
+     "surface": "#1C1913",
+     "raised": "#26221A",
+     "ink": "#F5EFE2",
+     "muted": "#B8AD9C",
+     "accent": "#3DBE6A",
+     "accent2": "#FF5A5F",
+     "line": "#332E25",
+     "on_accent": "#0A1A0C"
+    }
+   },
+   "note": "Black-red-green desert palette with geometric tile rhythm and warm ink."
+  },
+  {
+   "slug": "ivory-coast",
+   "name": "Ivory Coast",
+   "tla": "CIV",
+   "family": "tribal",
+   "kit": {
+    "shirt": "#31AE97",
+    "trim": "#FFFFFF",
+    "third": "#FF8413"
+   },
+   "concept": "Teal-white-orange textile geometry with strong rhythm and warm earth ink.",
+   "fonts": {
+    "display": "Mukta",
+    "body": "Teko",
+    "displayWeights": [
+     700
+    ],
+    "bodyWeights": [
+     400,
+     500
+    ],
+    "case": "upper",
+    "tracking": "0.03em",
+    "displayLh": 0.94,
+    "bodyLh": 1.62,
+    "why": "Mukta's sturdy humanist caps and Teko's condensed rhythm echo Ivorian textile and sign-painting lettering."
+   },
+   "shape": {
+    "radius_control": 2,
+    "radius_card": 4,
+    "radius_pill": 999,
+    "border_weight": 2
+   },
+   "density": "regular",
+   "ornament": {
+    "name": "weave-stripe",
+    "description": "A repeating vertical stripe in accent and accent2 at 10% opacity.",
+    "css_hint": "repeating-linear-gradient(90deg, rgba(49,174,151,0.10) 0 8px, transparent 8px 16px, rgba(255,132,19,0.08) 16px 24px, transparent 24px 32px)"
+   },
+   "signature": {
+    "name": "stripe-border",
+    "description": "A 6px vertical stripe border on the left edge of hero and cards.",
+    "where": "hero + cards"
+   },
+   "hero": {
+    "gradient": "linear-gradient(135deg, #31AE97 0%, #FF8413 100%)",
+    "colours": [
+     "#31AE97",
+     "#FF8413"
+    ],
+    "ornament": true
+   },
+   "palette": {
+    "light": {
+     "page": "#FDFAF2",
+     "surface": "#F6F0DF",
+     "raised": "#FFFFFF",
+     "ink": "#121212",
+     "muted": "#4E4736",
+     "accent": "#1A6E5E",
+     "accent2": "#A85A00",
+     "line": "#DFD4BB",
+     "on_accent": "#FFFFFF"
+    },
+    "dark": {
+     "page": "#0C0F0E",
+     "surface": "#141A19",
+     "raised": "#1E2624",
+     "ink": "#F7F2E4",
+     "muted": "#BDB39E",
+     "accent": "#5EC0B0",
+     "accent2": "#FFA54A",
+     "line": "#29302E",
+     "on_accent": "#0A1A17"
+    }
+   },
+   "note": "Teal-white-orange textile geometry with strong rhythm and warm earth ink."
+  },
+  {
+   "slug": "japan",
+   "name": "Japan",
+   "tla": "JPN",
+   "family": "neon",
+   "kit": {
+    "shirt": "#0F0D04",
+    "trim": "#E30016",
+    "third": "#FFFFFF"
+   },
+   "concept": "Dark-first indigo-black and red neon identity with glow and techno type.",
+   "fonts": {
+    "display": "M PLUS 1p",
+    "body": "Noto Sans JP",
+    "displayWeights": [
+     700
+    ],
+    "bodyWeights": [
+     400,
+     600
+    ],
+    "case": "mixed",
+    "tracking": "0.04em",
+    "displayLh": 1.05,
+    "bodyLh": 1.66,
+    "why": "M PLUS 1p's techno-Japanese geometry and Noto Sans JP's clarity echo Japanese signage and kit-number lettering."
+   },
+   "shape": {
+    "radius_control": 1,
+    "radius_card": 2,
+    "radius_pill": 999,
+    "border_weight": 1
+   },
+   "density": "dense",
+   "ornament": {
+    "name": "grid-glow",
+    "description": "A 1px grid every 32px in accent at 8% opacity, with a soft glow.",
+    "css_hint": "repeating-linear-gradient(0deg, transparent 0 31px, rgba(227,0,22,0.08) 31px 32px), repeating-linear-gradient(90deg, transparent 0 31px, rgba(227,0,22,0.08) 31px 32px)"
+   },
+   "signature": {
+    "name": "vertical ticker",
+    "description": "A 20px vertical bar on the left edge of the hero with scrolling Japanese text.",
+    "where": "hero + nav"
+   },
+   "hero": {
+    "gradient": "linear-gradient(180deg, #0F0D04 0%, #1A1A2E 100%)",
+    "colours": [
+     "#0F0D04",
+     "#1A1A2E"
+    ],
+    "ornament": true
+   },
+   "palette": {
+    "light": {
+     "page": "#FDFCF9",
+     "surface": "#F6F5F1",
+     "raised": "#FFFFFF",
+     "ink": "#111111",
+     "muted": "#4A4A4A",
+     "accent": "#B80012",
+     "accent2": "#1A1A2E",
+     "line": "#DDDCD6",
+     "on_accent": "#FFFFFF"
+    },
+    "dark": {
+     "page": "#0A0A10",
+     "surface": "#12121C",
+     "raised": "#1C1C28",
+     "ink": "#F6F4EF",
+     "muted": "#B5B3AD",
+     "accent": "#FF4D5E",
+     "accent2": "#8E8CD8",
+     "line": "#262634",
+     "on_accent": "#1A0505"
+    }
+   },
+   "note": "Dark-first indigo-black and red neon identity with glow and techno type."
+  },
+  {
+   "slug": "jordan",
+   "name": "Jordan",
+   "tla": "JOR",
+   "family": "desert",
+   "kit": {
+    "shirt": "#C10A2F",
+    "trim": "#FFFFFF",
+    "third": "#010202"
+   },
+   "concept": "Red-white-black mineral identity with geometric tile ornament and warm ink.",
+   "fonts": {
+    "display": "Crimson Text",
+    "body": "Libre Baskerville",
+    "displayWeights": [
+     700
+    ],
+    "bodyWeights": [
+     400,
+     700
+    ],
+    "case": "mixed",
+    "tracking": "0.02em",
+    "displayLh": 1.12,
+    "bodyLh": 1.7,
+    "why": "Crimson Text's calligraphic serif and Libre Baskerville's scholarly weight echo Jordanian print and manuscript traditions."
+   },
+   "shape": {
+    "radius_control": 2,
+    "radius_card": 4,
+    "radius_pill": 999,
+    "border_weight": 1
+   },
+   "density": "regular",
+   "ornament": {
+    "name": "tile-lattice",
+    "description": "A faint interlaced geometric lattice in accent2 at 8% opacity.",
+    "css_hint": "repeating-linear-gradient(45deg, transparent 0 12px, rgba(193,10,47,0.08) 12px 13px), repeating-linear-gradient(-45deg, transparent 0 12px, rgba(1,2,2,0.06) 12px 13px)"
+   },
+   "signature": {
+    "name": "seal-rule",
+    "description": "A 2px accent2 rule under section headers with a 4px square dot every 32px.",
+    "where": "section headers + hero"
+   },
+   "hero": {
+    "gradient": "linear-gradient(180deg, #C10A2F 0%, #010202 100%)",
+    "colours": [
+     "#C10A2F",
+     "#010202"
+    ],
+    "ornament": true
+   },
+   "palette": {
+    "light": {
+     "page": "#FBF6EC",
+     "surface": "#F4EDE0",
+     "raised": "#FFFFFF",
+     "ink": "#1A1A1A",
+     "muted": "#5A5348",
+     "accent": "#A80A28",
+     "accent2": "#1A1A1A",
+     "line": "#DCD2C2",
+     "on_accent": "#FFFFFF"
+    },
+    "dark": {
+     "page": "#12100C",
+     "surface": "#1C1913",
+     "raised": "#26221A",
+     "ink": "#F5EFE2",
+     "muted": "#B8AD9C",
+     "accent": "#FF4D5E",
+     "accent2": "#C0C0C0",
+     "line": "#332E25",
+     "on_accent": "#1A0505"
+    }
+   },
+   "note": "Red-white-black mineral identity with geometric tile ornament and warm ink."
+  },
+  {
+   "slug": "mexico",
+   "name": "Mexico",
+   "tla": "MEX",
+   "family": "samba",
+   "kit": {
+    "shirt": "#3A544C",
+    "trim": "#F33946",
+    "third": "#0A9841"
+   },
+   "concept": "Green-red rhythmic identity with curved display type and saturated ground.",
+   "fonts": {
+    "display": "Fira Sans Condensed",
+    "body": "Fira Sans",
+    "displayWeights": [
+     700
+    ],
+    "bodyWeights": [
+     400,
+     600
+    ],
+    "case": "upper",
+    "tracking": "0.02em",
+    "displayLh": 0.94,
+    "bodyLh": 1.62,
+    "why": "Fira Sans Condensed's rhythmic condensed caps and Fira Sans's clarity echo Mexican signage and print."
+   },
+   "shape": {
+    "radius_control": 6,
+    "radius_card": 12,
+    "radius_pill": 999,
+    "border_weight": 0
+   },
+   "density": "regular",
+   "ornament": {
+    "name": "papel-wave",
+    "description": "A repeating scalloped wave in accent2 at 10% opacity, like papel picado.",
+    "css_hint": "radial-gradient(circle at 50% 100%, transparent 0 16px, rgba(243,57,70,0.10) 16px 17px, transparent 17px)"
+   },
+   "signature": {
+    "name": "curved-corner card",
+    "description": "Cards have one exaggerated 24px top-right curve and a 3px accent2 inner border.",
+    "where": "cards + hero"
+   },
+   "hero": {
+    "gradient": "linear-gradient(135deg, #0A9841 0%, #F33946 100%)",
+    "colours": [
+     "#0A9841",
+     "#F33946"
+    ],
+    "ornament": true
+   },
+   "palette": {
+    "light": {
+     "page": "#FEFBF3",
+     "surface": "#F7F1E3",
+     "raised": "#FFFFFF",
+     "ink": "#121212",
+     "muted": "#4F4A3E",
+     "accent": "#0F6B2E",
+     "accent2": "#A82A34",
+     "line": "#DFD5C0",
+     "on_accent": "#FFFFFF"
+    },
+    "dark": {
+     "page": "#0C100D",
+     "surface": "#151A16",
+     "raised": "#1F261F",
+     "ink": "#F7F3E8",
+     "muted": "#BDB6A2",
+     "accent": "#3DBE6A",
+     "accent2": "#FF5A5F",
+     "line": "#293029",
+     "on_accent": "#0A1A0C"
+    }
+   },
+   "note": "Green-red rhythmic identity with curved display type and saturated ground."
+  },
+  {
+   "slug": "morocco",
+   "name": "Morocco",
+   "tla": "MAR",
+   "family": "desert",
+   "kit": {
+    "shirt": "#40AC79",
+    "trim": "#EB1E28",
+    "third": "#FFFFFF"
+   },
+   "concept": "Green-red mineral identity with zellige tile geometry and warm ink.",
+   "fonts": {
+    "display": "Vollkorn",
+    "body": "Lora",
+    "displayWeights": [
+     700
+    ],
+    "bodyWeights": [
+     400,
+     600
+    ],
+    "case": "mixed",
+    "tracking": "0.01em",
+    "displayLh": 1.1,
+    "bodyLh": 1.68,
+    "why": "Vollkorn's warm serif and Lora's readable curves echo Moroccan manuscript and print traditions."
+   },
+   "shape": {
+    "radius_control": 2,
+    "radius_card": 4,
+    "radius_pill": 999,
+    "border_weight": 1
+   },
+   "density": "regular",
+   "ornament": {
+    "name": "zellige-star",
+    "description": "A faint eight-point star lattice in accent2 at 8% opacity.",
+    "css_hint": "repeating-linear-gradient(45deg, transparent 0 12px, rgba(235,30,40,0.08) 12px 13px), repeating-linear-gradient(-45deg, transparent 0 12px, rgba(64,172,121,0.06) 12px 13px)"
+   },
+   "signature": {
+    "name": "tile-rule",
+    "description": "A 2px accent2 rule under section headers, interrupted every 40px by a 4px diamond.",
+    "where": "section headers + hero"
+   },
+   "hero": {
+    "gradient": "linear-gradient(180deg, #40AC79 0%, #EB1E28 100%)",
+    "colours": [
+     "#40AC79",
+     "#EB1E28"
+    ],
+    "ornament": true
+   },
+   "palette": {
+    "light": {
+     "page": "#FBF6EC",
+     "surface": "#F4EDE0",
+     "raised": "#FFFFFF",
+     "ink": "#1A1A1A",
+     "muted": "#5A5348",
+     "accent": "#1A6E4A",
+     "accent2": "#A8141A",
+     "line": "#DCD2C2",
+     "on_accent": "#FFFFFF"
+    },
+    "dark": {
+     "page": "#12100C",
+     "surface": "#1C1913",
+     "raised": "#26221A",
+     "ink": "#F5EFE2",
+     "muted": "#B8AD9C",
+     "accent": "#3DBE8A",
+     "accent2": "#FF5A5F",
+     "line": "#332E25",
+     "on_accent": "#0A1A12"
+    }
+   },
+   "note": "Green-red mineral identity with zellige tile geometry and warm ink."
+  },
+  {
+   "slug": "netherlands",
+   "name": "Netherlands",
+   "tla": "NED",
+   "family": "editorial",
+   "kit": {
+    "shirt": "#F36C21",
+    "trim": "#FFFFFF",
+    "third": "#D2D2D4"
+   },
+   "concept": "Orange editorial identity with generous leading and a quiet grid.",
+   "fonts": {
+    "display": "Jost",
+    "body": "Work Sans",
+    "displayWeights": [
+     700
+    ],
+    "bodyWeights": [
+     400,
+     600
+    ],
+    "case": "mixed",
+    "tracking": "0.02em",
+    "displayLh": 1.06,
+    "bodyLh": 1.7,
+    "why": "Jost's geometric Dutch modernism and Work Sans's clarity echo Dutch print and signage traditions."
+   },
+   "shape": {
+    "radius_control": 1,
+    "radius_card": 2,
+    "radius_pill": 999,
+    "border_weight": 1
+   },
+   "density": "airy",
+   "ornament": {
+    "name": "grid-hairline",
+    "description": "A 1px vertical hairline every 56px in accent2 at 7% opacity.",
+    "css_hint": "repeating-linear-gradient(90deg, transparent 0 55px, rgba(210,210,212,0.07) 55px 56px)"
+   },
+   "signature": {
+    "name": "gutter-number",
+    "description": "A 32px left gutter on section headers with a small sans numeral in accent2.",
+    "where": "section headers + cards"
+   },
+   "hero": {
+    "gradient": "linear-gradient(180deg, #F36C21 0%, #D2D2D4 100%)",
+    "colours": [
+     "#F36C21",
+     "#D2D2D4"
+    ],
+    "ornament": false
+   },
+   "palette": {
+    "light": {
+     "page": "#FCFBF7",
+     "surface": "#F5F4EE",
+     "raised": "#FFFFFF",
+     "ink": "#121212",
+     "muted": "#4D4D4D",
+     "accent": "#AB5418",
+     "accent2": "#6B6B6E",
+     "line": "#DDDCD4",
+     "on_accent": "#FFFFFF"
+    },
+    "dark": {
+     "page": "#0F0E0D",
+     "surface": "#181716",
+     "raised": "#222120",
+     "ink": "#F4F3EF",
+     "muted": "#B0B5BD",
+     "accent": "#FF9A5A",
+     "accent2": "#C0C0C0",
+     "line": "#2A2A28",
+     "on_accent": "#1A0A00"
+    }
+   },
+   "note": "Orange editorial identity with generous leading and a quiet grid."
+  },
+  {
+   "slug": "new-zealand",
+   "name": "New Zealand",
+   "tla": "NZL",
+   "family": "nordic",
+   "kit": {
+    "shirt": "#FFFFFF",
+    "trim": "#000000",
+    "third": "#C8102E"
+   },
+   "concept": "Pale paper ground with black accent and a single red highlight, hairline rules and air.",
+   "fonts": {
+    "display": "Inter",
+    "body": "Open Sans",
+    "displayWeights": [
+     700
+    ],
+    "bodyWeights": [
+     400,
+     600
+    ],
+    "case": "upper",
+    "tracking": "0.03em",
+    "displayLh": 0.96,
+    "bodyLh": 1.7,
+    "why": "Inter's neutral modernism and Open Sans's clarity echo New Zealand's clean government and editorial print."
+   },
+   "shape": {
+    "radius_control": 3,
+    "radius_card": 6,
+    "radius_pill": 999,
+    "border_weight": 1
+   },
+   "density": "airy",
+   "ornament": {
+    "name": "hairline-fern",
+    "description": "A very faint 1px diagonal hairline every 80px at 6% opacity.",
+    "css_hint": "repeating-linear-gradient(45deg, transparent 0 79px, rgba(200,16,46,0.06) 79px 80px)"
+   },
+   "signature": {
+    "name": "fern-notch",
+    "description": "A 12px fern-leaf-shaped notch cut from the top-right corner of cards.",
+    "where": "cards + hero"
+   },
+   "hero": {
+    "gradient": "linear-gradient(180deg, #FFFFFF 0%, #F2F2EF 100%)",
+    "colours": [
+     "#FFFFFF",
+     "#F2F2EF"
+    ],
+    "ornament": false
+   },
+   "palette": {
+    "light": {
+     "page": "#FFFEFB",
+     "surface": "#F8F7F4",
+     "raised": "#FFFFFF",
+     "ink": "#111111",
+     "muted": "#4A4A4A",
+     "accent": "#C8102E",
+     "accent2": "#111111",
+     "line": "#DFDDD7",
+     "on_accent": "#FFFFFF"
+    },
+    "dark": {
+     "page": "#0F0F0F",
+     "surface": "#191919",
+     "raised": "#232323",
+     "ink": "#F7F6F3",
+     "muted": "#B6B4AF",
+     "accent": "#FF4D5E",
+     "accent2": "#E8E6E1",
+     "line": "#312F33",
+     "on_accent": "#1A0505"
+    }
+   },
+   "note": "Pale paper ground with black accent and a single red highlight, hairline rules and air."
+  },
+  {
+   "slug": "norway",
+   "name": "Norway",
+   "tla": "NOR",
+   "family": "nordic",
+   "kit": {
+    "shirt": "#DC1430",
+    "trim": "#172B63",
+    "third": "#FFFFFF"
+   },
+   "concept": "Pale ground with red and navy accents, hairline rules and restrained air.",
+   "fonts": {
+    "display": "IBM Plex Serif",
+    "body": "IBM Plex Sans",
+    "displayWeights": [
+     700
+    ],
+    "bodyWeights": [
+     400,
+     600
+    ],
+    "case": "mixed",
+    "tracking": "0.02em",
+    "displayLh": 1.08,
+    "bodyLh": 1.7,
+    "why": "IBM Plex Serif's engineered clarity and Plex Sans's neutrality echo Norwegian public signage and print."
+   },
+   "shape": {
+    "radius_control": 3,
+    "radius_card": 6,
+    "radius_pill": 999,
+    "border_weight": 1
+   },
+   "density": "airy",
+   "ornament": {
+    "name": "hairline-grid",
+    "description": "A 1px vertical hairline every 64px at 6% opacity.",
+    "css_hint": "repeating-linear-gradient(90deg, transparent 0 63px, rgba(220,20,48,0.06) 63px 64px)"
+   },
+   "signature": {
+    "name": "cross-rule",
+    "description": "A 2px red rule crossing a 1px navy rule under section headers, like a flag cross.",
+    "where": "section headers + hero"
+   },
+   "hero": {
+    "gradient": "linear-gradient(180deg, #FFFFFF 0%, #DC1430 100%)",
+    "colours": [
+     "#FFFFFF",
+     "#DC1430"
+    ],
+    "ornament": false
+   },
+   "palette": {
+    "light": {
+     "page": "#FFFEFB",
+     "surface": "#F8F7F4",
+     "raised": "#FFFFFF",
+     "ink": "#111111",
+     "muted": "#4A4A4A",
+     "accent": "#B01028",
+     "accent2": "#172B63",
+     "line": "#DFDDD7",
+     "on_accent": "#FFFFFF"
+    },
+    "dark": {
+     "page": "#0F0F10",
+     "surface": "#19191B",
+     "raised": "#232326",
+     "ink": "#F7F6F3",
+     "muted": "#B6B4AF",
+     "accent": "#FF4D5E",
+     "accent2": "#9DB0D0",
+     "line": "#312F33",
+     "on_accent": "#1A0505"
+    }
+   },
+   "note": "Pale ground with red and navy accents, hairline rules and restrained air."
+  },
+  {
+   "slug": "panama",
+   "name": "Panama",
+   "tla": "PAN",
+   "family": "caribbean",
+   "kit": {
+    "shirt": "#DA291C",
+    "trim": "#FFFFFF",
+    "third": "#002B5C"
+   },
+   "concept": "Bright red-blue Caribbean ground with playful shapes and warm accent.",
+   "fonts": {
+    "display": "Outfit",
+    "body": "Manrope",
+    "displayWeights": [
+     700
+    ],
+    "bodyWeights": [
+     400,
+     600
+    ],
+    "case": "mixed",
+    "tracking": "0.02em",
+    "displayLh": 1.06,
+    "bodyLh": 1.66,
+    "why": "Outfit's geometric roundness and Manrope's modern clarity echo Panamanian signage and print."
+   },
+   "shape": {
+    "radius_control": 10,
+    "radius_card": 16,
+    "radius_pill": 999,
+    "border_weight": 0
+   },
+   "density": "airy",
+   "ornament": {
+    "name": "mola-cut",
+    "description": "A repeating geometric cut-out pattern in accent2 at 8% opacity.",
+    "css_hint": "repeating-linear-gradient(45deg, transparent 0 10px, rgba(0,43,92,0.08) 10px 11px), repeating-linear-gradient(-45deg, transparent 0 10px, rgba(218,41,28,0.06) 10px 11px)"
+   },
+   "signature": {
+    "name": "canal-rule",
+    "description": "A 4px accent2 rule with a 12px gap every 48px, like a canal lock.",
+    "where": "section headers + hero"
+   },
+   "hero": {
+    "gradient": "linear-gradient(135deg, #DA291C 0%, #002B5C 100%)",
+    "colours": [
+     "#DA291C",
+     "#002B5C"
+    ],
+    "ornament": true
+   },
+   "palette": {
+    "light": {
+     "page": "#FEFAF2",
+     "surface": "#F7F0E0",
+     "raised": "#FFFFFF",
+     "ink": "#121212",
+     "muted": "#4E4738",
+     "accent": "#B01E14",
+     "accent2": "#00224A",
+     "line": "#DFD3BE",
+     "on_accent": "#FFFFFF"
+    },
+    "dark": {
+     "page": "#0C0E14",
+     "surface": "#141824",
+     "raised": "#1E2432",
+     "ink": "#F7F2E6",
+     "muted": "#BDB39E",
+     "accent": "#FF5A4A",
+     "accent2": "#6E8FD8",
+     "line": "#28303F",
+     "on_accent": "#1A0500"
+    }
+   },
+   "note": "Bright red-blue Caribbean ground with playful shapes and warm accent."
+  },
+  {
+   "slug": "paraguay",
+   "name": "Paraguay",
+   "tla": "PAR",
+   "family": "samba",
+   "kit": {
+    "shirt": "#00619E",
+    "trim": "#FFCC00",
+    "third": "#CC001C"
+   },
+   "concept": "Blue-yellow-red rhythmic identity with curved display type and saturated ground.",
+   "fonts": {
+    "display": "Raleway",
+    "body": "Nunito Sans",
+    "displayWeights": [
+     700
+    ],
+    "bodyWeights": [
+     400,
+     600
+    ],
+    "case": "upper",
+    "tracking": "0.04em",
+    "displayLh": 0.94,
+    "bodyLh": 1.64,
+    "why": "Raleway's elegant geometric caps and Nunito Sans's warmth echo Paraguayan print and signage."
+   },
+   "shape": {
+    "radius_control": 6,
+    "radius_card": 12,
+    "radius_pill": 999,
+    "border_weight": 0
+   },
+   "density": "regular",
+   "ornament": {
+    "name": "wave-curl",
+    "description": "A repeating scalloped wave in accent2 at 10% opacity.",
+    "css_hint": "radial-gradient(circle at 50% 100%, transparent 0 16px, rgba(204,0,28,0.10) 16px 17px, transparent 17px)"
+   },
+   "signature": {
+    "name": "curved-corner card",
+    "description": "Cards have one exaggerated 24px top-right curve and a 3px accent2 inner border.",
+    "where": "cards + hero"
+   },
+   "hero": {
+    "gradient": "linear-gradient(135deg, #00619E 0%, #FFCC00 100%)",
+    "colours": [
+     "#00619E",
+     "#FFCC00"
+    ],
+    "ornament": true
+   },
+   "palette": {
+    "light": {
+     "page": "#FEFBF3",
+     "surface": "#F7F1E3",
+     "raised": "#FFFFFF",
+     "ink": "#121212",
+     "muted": "#4F4A3E",
+     "accent": "#004A7A",
+     "accent2": "#A80018",
+     "line": "#DFD5C0",
+     "on_accent": "#FFFFFF"
+    },
+    "dark": {
+     "page": "#0C0E12",
+     "surface": "#151A22",
+     "raised": "#1F2630",
+     "ink": "#F7F3E8",
+     "muted": "#BDB6A2",
+     "accent": "#5EC0F0",
+     "accent2": "#FF5A5F",
+     "line": "#29303A",
+     "on_accent": "#0A0F1A"
+    }
+   },
+   "note": "Blue-yellow-red rhythmic identity with curved display type and saturated ground."
+  },
+  {
+   "slug": "portugal",
+   "name": "Portugal",
+   "tla": "POR",
+   "family": "editorial",
+   "kit": {
+    "shirt": "#E42518",
+    "trim": "#004595",
+    "third": "#D3C084"
+   },
+   "concept": "Red-blue editorial identity with generous leading and a quiet grid.",
+   "fonts": {
+    "display": "Cormorant Garamond",
+    "body": "PT Serif",
+    "displayWeights": [
+     600
+    ],
+    "bodyWeights": [
+     400,
+     700
+    ],
+    "case": "mixed",
+    "tracking": "0.02em",
+    "displayLh": 1.1,
+    "bodyLh": 1.7,
+    "why": "Cormorant Garamond's Portuguese editorial elegance and PT Serif's readable warmth echo Portuguese print tradition."
+   },
+   "shape": {
+    "radius_control": 1,
+    "radius_card": 2,
+    "radius_pill": 999,
+    "border_weight": 1
+   },
+   "density": "airy",
+   "ornament": {
+    "name": "azulejo-hairline",
+    "description": "A 1px vertical hairline every 56px in accent2 at 7% opacity.",
+    "css_hint": "repeating-linear-gradient(90deg, transparent 0 55px, rgba(0,69,149,0.07) 55px 56px)"
+   },
+   "signature": {
+    "name": "gutter-number",
+    "description": "A 32px left gutter on section headers with a small serif numeral in accent2.",
+    "where": "section headers + cards"
+   },
+   "hero": {
+    "gradient": "linear-gradient(180deg, #E42518 0%, #004595 100%)",
+    "colours": [
+     "#E42518",
+     "#004595"
+    ],
+    "ornament": false
+   },
+   "palette": {
+    "light": {
+     "page": "#FCFBF7",
+     "surface": "#F5F4EE",
+     "raised": "#FFFFFF",
+     "ink": "#121212",
+     "muted": "#4D4D4D",
+     "accent": "#B81C12",
+     "accent2": "#003A7A",
+     "line": "#DDDCD4",
+     "on_accent": "#FFFFFF"
+    },
+    "dark": {
+     "page": "#0F0D0D",
+     "surface": "#181515",
+     "raised": "#221F1F",
+     "ink": "#F4F3EF",
+     "muted": "#B0B5BD",
+     "accent": "#FF5A4A",
+     "accent2": "#6E8FD8",
+     "line": "#2A2828",
+     "on_accent": "#1A0500"
+    }
+   },
+   "note": "Red-blue editorial identity with generous leading and a quiet grid."
+  },
+  {
+   "slug": "qatar",
+   "name": "Qatar",
+   "tla": "QAT",
+   "family": "neon",
+   "kit": {
+    "shirt": "#7F1431",
+    "trim": "#C4898F",
+    "third": "#FFFFFF"
+   },
+   "concept": "Deep maroon neon identity with high-chroma accent and techno type.",
+   "fonts": {
+    "display": "Reem Kufi",
+    "body": "Noto Sans",
+    "displayWeights": [
+     700
+    ],
+    "bodyWeights": [
+     400,
+     600
+    ],
+    "case": "mixed",
+    "tracking": "0.03em",
+    "displayLh": 1.05,
+    "bodyLh": 1.66,
+    "why": "Reem Kufi's geometric Arabic-Latin hybrid and Noto Sans's clarity echo Qatari signage and print."
+   },
+   "shape": {
+    "radius_control": 2,
+    "radius_card": 4,
+    "radius_pill": 999,
+    "border_weight": 1
+   },
+   "density": "dense",
+   "ornament": {
+    "name": "glow-grid",
+    "description": "A 1px grid every 32px in accent at 8% opacity with a soft glow.",
+    "css_hint": "repeating-linear-gradient(0deg, transparent 0 31px, rgba(196,137,143,0.08) 31px 32px), repeating-linear-gradient(90deg, transparent 0 31px, rgba(196,137,143,0.08) 31px 32px)"
+   },
+   "signature": {
+    "name": "vertical ticker",
+    "description": "A 20px vertical bar on the left edge of the hero with scrolling text.",
+    "where": "hero + nav"
+   },
+   "hero": {
+    "gradient": "linear-gradient(180deg, #7F1431 0%, #1A1A2E 100%)",
+    "colours": [
+     "#7F1431",
+     "#1A1A2E"
+    ],
+    "ornament": true
+   },
+   "palette": {
+    "light": {
+     "page": "#FDFCF9",
+     "surface": "#F6F5F1",
+     "raised": "#FFFFFF",
+     "ink": "#111111",
+     "muted": "#4A4A4A",
+     "accent": "#6B0F28",
+     "accent2": "#1A1A2E",
+     "line": "#DDDCD6",
+     "on_accent": "#FFFFFF"
+    },
+    "dark": {
+     "page": "#0A0A10",
+     "surface": "#12121C",
+     "raised": "#1C1C28",
+     "ink": "#F6F4EF",
+     "muted": "#B5B3AD",
+     "accent": "#FF6B8A",
+     "accent2": "#8E8CD8",
+     "line": "#262634",
+     "on_accent": "#1A0505"
+    }
+   },
+   "note": "Deep maroon neon identity with high-chroma accent and techno type."
+  },
+  {
+   "slug": "saudi-arabia",
+   "name": "Saudi Arabia",
+   "tla": "KSA",
+   "family": "neon",
+   "kit": {
+    "shirt": "#09784E",
+    "trim": "#FFFFFF",
+    "third": "#000000"
+   },
+   "concept": "Dark-first green neon identity with high-chroma accent and techno type.",
+   "fonts": {
+    "display": "Amiri",
+    "body": "Noto Sans",
+    "displayWeights": [
+     700
+    ],
+    "bodyWeights": [
+     400,
+     600
+    ],
+    "case": "mixed",
+    "tracking": "0.02em",
+    "displayLh": 1.1,
+    "bodyLh": 1.66,
+    "why": "Amiri's classical Arabic-Latin serif and Noto Sans's clarity echo Saudi print and signage traditions."
+   },
+   "shape": {
+    "radius_control": 2,
+    "radius_card": 4,
+    "radius_pill": 999,
+    "border_weight": 1
+   },
+   "density": "dense",
+   "ornament": {
+    "name": "glow-grid",
+    "description": "A 1px grid every 32px in accent at 8% opacity with a soft glow.",
+    "css_hint": "repeating-linear-gradient(0deg, transparent 0 31px, rgba(9,120,78,0.08) 31px 32px), repeating-linear-gradient(90deg, transparent 0 31px, rgba(9,120,78,0.08) 31px 32px)"
+   },
+   "signature": {
+    "name": "vertical ticker",
+    "description": "A 20px vertical bar on the left edge of the hero with scrolling text.",
+    "where": "hero + nav"
+   },
+   "hero": {
+    "gradient": "linear-gradient(180deg, #09784E 0%, #1A1A2E 100%)",
+    "colours": [
+     "#09784E",
+     "#1A1A2E"
+    ],
+    "ornament": true
+   },
+   "palette": {
+    "light": {
+     "page": "#FDFCF9",
+     "surface": "#F6F5F1",
+     "raised": "#FFFFFF",
+     "ink": "#111111",
+     "muted": "#4A4A4A",
+     "accent": "#075E3E",
+     "accent2": "#1A1A2E",
+     "line": "#DDDCD6",
+     "on_accent": "#FFFFFF"
+    },
+    "dark": {
+     "page": "#0A0A10",
+     "surface": "#12121C",
+     "raised": "#1C1C28",
+     "ink": "#F6F4EF",
+     "muted": "#B5B3AD",
+     "accent": "#3DBE8A",
+     "accent2": "#8E8CD8",
+     "line": "#262634",
+     "on_accent": "#0A1A12"
+    }
+   },
+   "note": "Dark-first green neon identity with high-chroma accent and techno type."
+  },
+  {
+   "slug": "scotland",
+   "name": "Scotland",
+   "tla": "SCO",
+   "family": "nordic",
+   "kit": {
+    "shirt": "#17233A",
+    "trim": "#FDDD04",
+    "third": "#FFFFFF"
+   },
+   "concept": "Pale ground with navy and yellow accents, hairline rules and restrained air.",
+   "fonts": {
+    "display": "EB Garamond",
+    "body": "Source Sans 3",
+    "displayWeights": [
+     700
+    ],
+    "bodyWeights": [
+     400,
+     600
+    ],
+    "case": "mixed",
+    "tracking": "0.01em",
+    "displayLh": 1.12,
+    "bodyLh": 1.7,
+    "why": "EB Garamond's Scottish editorial and literary feel and Source Sans 3's clarity echo Scottish print tradition."
+   },
+   "shape": {
+    "radius_control": 3,
+    "radius_card": 6,
+    "radius_pill": 999,
+    "border_weight": 1
+   },
+   "density": "airy",
+   "ornament": {
+    "name": "hairline-grid",
+    "description": "A 1px vertical hairline every 64px at 6% opacity.",
+    "css_hint": "repeating-linear-gradient(90deg, transparent 0 63px, rgba(23,35,58,0.06) 63px 64px)"
+   },
+   "signature": {
+    "name": "saltire-rule",
+    "description": "A 2px accent2 diagonal rule crossing a 1px navy rule under section headers.",
+    "where": "section headers + hero"
+   },
+   "hero": {
+    "gradient": "linear-gradient(180deg, #FFFFFF 0%, #17233A 100%)",
+    "colours": [
+     "#FFFFFF",
+     "#17233A"
+    ],
+    "ornament": false
+   },
+   "palette": {
+    "light": {
+     "page": "#FFFEFB",
+     "surface": "#F8F7F4",
+     "raised": "#FFFFFF",
+     "ink": "#111111",
+     "muted": "#4A4A4A",
+     "accent": "#0F1A2E",
+     "accent2": "#A88B00",
+     "line": "#DFDDD7",
+     "on_accent": "#FFFFFF"
+    },
+    "dark": {
+     "page": "#0F0F10",
+     "surface": "#19191B",
+     "raised": "#232326",
+     "ink": "#F7F6F3",
+     "muted": "#B6B4AF",
+     "accent": "#9DB0D0",
+     "accent2": "#FFD54A",
+     "line": "#312F33",
+     "on_accent": "#0A0F1A"
+    }
+   },
+   "note": "Pale ground with navy and yellow accents, hairline rules and restrained air."
+  },
+  {
+   "slug": "senegal",
+   "name": "Senegal",
+   "tla": "SEN",
+   "family": "tribal",
+   "kit": {
+    "shirt": "#E63F23",
+    "trim": "#FFDC00",
+    "third": "#006330"
+   },
+   "concept": "Red-yellow-green textile geometry with strong rhythm and earth-saturated ink.",
+   "fonts": {
+    "display": "Syne",
+    "body": "Work Sans",
+    "displayWeights": [
+     700
+    ],
+    "bodyWeights": [
+     400,
+     600
+    ],
+    "case": "upper",
+    "tracking": "0.04em",
+    "displayLh": 0.94,
+    "bodyLh": 1.62,
+    "why": "Syne's wide experimental caps and Work Sans's clarity echo Senegalese textile and poster lettering."
+   },
+   "shape": {
+    "radius_control": 2,
+    "radius_card": 4,
+    "radius_pill": 999,
+    "border_weight": 3
+   },
+   "density": "regular",
+   "ornament": {
+    "name": "weave-stripe",
+    "description": "A repeating vertical stripe in accent and accent2 at 10% opacity.",
+    "css_hint": "repeating-linear-gradient(90deg, rgba(230,63,35,0.10) 0 8px, transparent 8px 16px, rgba(0,99,48,0.08) 16px 24px, transparent 24px 32px)"
+   },
+   "signature": {
+    "name": "stripe-border",
+    "description": "A 6px vertical stripe border on the left edge of hero and cards.",
+    "where": "hero + cards"
+   },
+   "hero": {
+    "gradient": "linear-gradient(135deg, #E63F23 0%, #FFDC00 50%, #006330 100%)",
+    "colours": [
+     "#E63F23",
+     "#006330"
+    ],
+    "ornament": true
+   },
+   "palette": {
+    "light": {
+     "page": "#FDFAF2",
+     "surface": "#F6F0DF",
+     "raised": "#FFFFFF",
+     "ink": "#121212",
+     "muted": "#4E4736",
+     "accent": "#B82A14",
+     "accent2": "#005228",
+     "line": "#DFD4BB",
+     "on_accent": "#FFFFFF"
+    },
+    "dark": {
+     "page": "#0F0D0A",
+     "surface": "#19150F",
+     "raised": "#231E15",
+     "ink": "#F7F2E4",
+     "muted": "#BDB39E",
+     "accent": "#FF6B4A",
+     "accent2": "#3DBE6A",
+     "line": "#2E281D",
+     "on_accent": "#1A0500"
+    }
+   },
+   "note": "Red-yellow-green textile geometry with strong rhythm and earth-saturated ink."
+  },
+  {
+   "slug": "south-africa",
+   "name": "South Africa",
+   "tla": "RSA",
+   "family": "tribal",
+   "kit": {
+    "shirt": "#FFC525",
+    "trim": "#01963A",
+    "third": "#FFFFFF"
+   },
+   "concept": "Yellow-green textile geometry with strong rhythm and earth-saturated ink.",
+   "fonts": {
+    "display": "Space Grotesk",
+    "body": "DM Sans",
+    "displayWeights": [
+     700
+    ],
+    "bodyWeights": [
+     400,
+     600
+    ],
+    "case": "upper",
+    "tracking": "0.02em",
+    "displayLh": 0.94,
+    "bodyLh": 1.62,
+    "why": "Space Grotesk's technical warmth and DM Sans's clarity echo South African signage and print."
+   },
+   "shape": {
+    "radius_control": 2,
+    "radius_card": 4,
+    "radius_pill": 999,
+    "border_weight": 2
+   },
+   "density": "regular",
+   "ornament": {
+    "name": "ndebele-stripe",
+    "description": "A repeating vertical stripe in accent and accent2 at 10% opacity.",
+    "css_hint": "repeating-linear-gradient(90deg, rgba(255,197,37,0.10) 0 8px, transparent 8px 16px, rgba(1,150,58,0.08) 16px 24px, transparent 24px 32px)"
+   },
+   "signature": {
+    "name": "stripe-border",
+    "description": "A 6px vertical stripe border on the left edge of hero and cards.",
+    "where": "hero + cards"
+   },
+   "hero": {
+    "gradient": "linear-gradient(135deg, #FFC525 0%, #01963A 100%)",
+    "colours": [
+     "#FFC525",
+     "#01963A"
+    ],
+    "ornament": true
+   },
+   "palette": {
+    "light": {
+     "page": "#FDFAF2",
+     "surface": "#F6F0DF",
+     "raised": "#FFFFFF",
+     "ink": "#121212",
+     "muted": "#4E4736",
+     "accent": "#7E6900",
+     "accent2": "#017A2E",
+     "line": "#DFD4BB",
+     "on_accent": "#FFFFFF"
+    },
+    "dark": {
+     "page": "#0F0D0A",
+     "surface": "#19150F",
+     "raised": "#231E15",
+     "ink": "#F7F2E4",
+     "muted": "#BDB39E",
+     "accent": "#FFD54A",
+     "accent2": "#3DBE6A",
+     "line": "#2E281D",
+     "on_accent": "#1A1400"
+    }
+   },
+   "note": "Yellow-green textile geometry with strong rhythm and earth-saturated ink."
+  },
+  {
+   "slug": "south-korea",
+   "name": "South Korea",
+   "tla": "KOR",
+   "family": "neon",
+   "kit": {
+    "shirt": "#021858",
+    "trim": "#EC0F32",
+    "third": "#FFFFFF"
+   },
+   "concept": "Dark-first navy-red neon identity with glow and techno type.",
+   "fonts": {
+    "display": "Black Han Sans",
+    "body": "Noto Sans KR",
+    "displayWeights": [
+     400
+    ],
+    "bodyWeights": [
+     400,
+     600
+    ],
+    "case": "upper",
+    "tracking": "0.02em",
+    "displayLh": 1,
+    "bodyLh": 1.66,
+    "why": "Black Han Sans's heavy Korean-Latin display weight and Noto Sans KR's clarity echo Korean signage and sports graphics."
+   },
+   "shape": {
+    "radius_control": 1,
+    "radius_card": 2,
+    "radius_pill": 999,
+    "border_weight": 1
+   },
+   "density": "dense",
+   "ornament": {
+    "name": "grid-glow",
+    "description": "A 1px grid every 32px in accent at 8% opacity with a soft glow.",
+    "css_hint": "repeating-linear-gradient(0deg, transparent 0 31px, rgba(236,15,50,0.08) 31px 32px), repeating-linear-gradient(90deg, transparent 0 31px, rgba(236,15,50,0.08) 31px 32px)"
+   },
+   "signature": {
+    "name": "vertical ticker",
+    "description": "A 20px vertical bar on the left edge of the hero with scrolling text.",
+    "where": "hero + nav"
+   },
+   "hero": {
+    "gradient": "linear-gradient(180deg, #021858 0%, #1A1A2E 100%)",
+    "colours": [
+     "#021858",
+     "#1A1A2E"
+    ],
+    "ornament": true
+   },
+   "palette": {
+    "light": {
+     "page": "#FDFCF9",
+     "surface": "#F6F5F1",
+     "raised": "#FFFFFF",
+     "ink": "#111111",
+     "muted": "#4A4A4A",
+     "accent": "#B00A24",
+     "accent2": "#021858",
+     "line": "#DDDCD6",
+     "on_accent": "#FFFFFF"
+    },
+    "dark": {
+     "page": "#0A0A10",
+     "surface": "#12121C",
+     "raised": "#1C1C28",
+     "ink": "#F6F4EF",
+     "muted": "#B5B3AD",
+     "accent": "#FF4D5E",
+     "accent2": "#6E8FD8",
+     "line": "#262634",
+     "on_accent": "#1A0505"
+    }
+   },
+   "note": "Dark-first navy-red neon identity with glow and techno type."
+  },
+  {
+   "slug": "spain",
+   "name": "Spain",
+   "tla": "ESP",
+   "family": "editorial",
+   "kit": {
+    "shirt": "#FFC908",
+    "trim": "#FF0028",
+    "third": "#FFFFFF"
+   },
+   "concept": "Red-yellow editorial identity with generous leading and a quiet grid.",
+   "fonts": {
+    "display": "Unbounded",
+    "body": "Lato",
+    "displayWeights": [
+     700
+    ],
+    "bodyWeights": [
+     400,
+     700
+    ],
+    "case": "mixed",
+    "tracking": "0.02em",
+    "displayLh": 1.05,
+    "bodyLh": 1.7,
+    "why": "Unbounded's wide Spanish editorial personality and Lato's clarity echo Spanish magazine and signage design."
+   },
+   "shape": {
+    "radius_control": 1,
+    "radius_card": 2,
+    "radius_pill": 999,
+    "border_weight": 1
+   },
+   "density": "airy",
+   "ornament": {
+    "name": "grid-hairline",
+    "description": "A 1px vertical hairline every 56px in accent2 at 7% opacity.",
+    "css_hint": "repeating-linear-gradient(90deg, transparent 0 55px, rgba(255,0,40,0.07) 55px 56px)"
+   },
+   "signature": {
+    "name": "gutter-number",
+    "description": "A 32px left gutter on section headers with a small sans numeral in accent2.",
+    "where": "section headers + cards"
+   },
+   "hero": {
+    "gradient": "linear-gradient(180deg, #FFC908 0%, #FF0028 100%)",
+    "colours": [
+     "#FFC908",
+     "#FF0028"
+    ],
+    "ornament": false
+   },
+   "palette": {
+    "light": {
+     "page": "#FCFBF7",
+     "surface": "#F5F4EE",
+     "raised": "#FFFFFF",
+     "ink": "#121212",
+     "muted": "#4D4D4D",
+     "accent": "#A8001C",
+     "accent2": "#A28600",
+     "line": "#DDDCD4",
+     "on_accent": "#FFFFFF"
+    },
+    "dark": {
+     "page": "#0F0D0D",
+     "surface": "#181515",
+     "raised": "#221F1F",
+     "ink": "#F4F3EF",
+     "muted": "#B0B5BD",
+     "accent": "#FF4D5E",
+     "accent2": "#FFD54A",
+     "line": "#2A2828",
+     "on_accent": "#1A0505"
+    }
+   },
+   "note": "Red-yellow editorial identity with generous leading and a quiet grid."
+  },
+  {
+   "slug": "sweden",
+   "name": "Sweden",
+   "tla": "SWE",
+   "family": "nordic",
+   "kit": {
+    "shirt": "#015794",
+    "trim": "#FFD600",
+    "third": "#FFFFFF"
+   },
+   "concept": "Pale ground with blue and yellow accents, hairline rules and restrained air.",
+   "fonts": {
+    "display": "Archivo Narrow",
+    "body": "Source Sans 3",
+    "displayWeights": [
+     700
+    ],
+    "bodyWeights": [
+     400,
+     600
+    ],
+    "case": "upper",
+    "tracking": "0.03em",
+    "displayLh": 0.96,
+    "bodyLh": 1.7,
+    "why": "Archivo Narrow's clean Swedish signage feel and Source Sans 3's clarity echo Swedish public-design tradition."
+   },
+   "shape": {
+    "radius_control": 3,
+    "radius_card": 6,
+    "radius_pill": 999,
+    "border_weight": 1
+   },
+   "density": "airy",
+   "ornament": {
+    "name": "hairline-grid",
+    "description": "A 1px vertical hairline every 64px at 6% opacity.",
+    "css_hint": "repeating-linear-gradient(90deg, transparent 0 63px, rgba(1,87,148,0.06) 63px 64px)"
+   },
+   "signature": {
+    "name": "cross-rule",
+    "description": "A 2px yellow rule crossing a 1px blue rule under section headers.",
+    "where": "section headers + hero"
+   },
+   "hero": {
+    "gradient": "linear-gradient(180deg, #FFFFFF 0%, #015794 100%)",
+    "colours": [
+     "#FFFFFF",
+     "#015794"
+    ],
+    "ornament": false
+   },
+   "palette": {
+    "light": {
+     "page": "#FFFEFB",
+     "surface": "#F8F7F4",
+     "raised": "#FFFFFF",
+     "ink": "#111111",
+     "muted": "#4A4A4A",
+     "accent": "#014A7A",
+     "accent2": "#A88B00",
+     "line": "#DFDDD7",
+     "on_accent": "#FFFFFF"
+    },
+    "dark": {
+     "page": "#0F0F10",
+     "surface": "#19191B",
+     "raised": "#232326",
+     "ink": "#F7F6F3",
+     "muted": "#B6B4AF",
+     "accent": "#5EC0F0",
+     "accent2": "#FFD54A",
+     "line": "#312F33",
+     "on_accent": "#0A0F1A"
+    }
+   },
+   "note": "Pale ground with blue and yellow accents, hairline rules and restrained air."
+  },
+  {
+   "slug": "switzerland",
+   "name": "Switzerland",
+   "tla": "SUI",
+   "family": "nordic",
+   "kit": {
+    "shirt": "#DA291C",
+    "trim": "#FFFFFF",
+    "third": "#000000"
+   },
+   "concept": "Pale neutral paper with red accent, hairline rules and Swiss grid air.",
+   "fonts": {
+    "display": "Work Sans",
+    "body": "Inter",
+    "displayWeights": [
+     700
+    ],
+    "bodyWeights": [
+     400,
+     600
+    ],
+    "case": "upper",
+    "tracking": "0.03em",
+    "displayLh": 0.96,
+    "bodyLh": 1.7,
+    "why": "Work Sans's neutral Swiss clarity and Inter's modern grid feel echo Swiss International Style typography."
+   },
+   "shape": {
+    "radius_control": 2,
+    "radius_card": 4,
+    "radius_pill": 999,
+    "border_weight": 1
+   },
+   "density": "airy",
+   "ornament": {
+    "name": "swiss-grid",
+    "description": "A 1px grid every 32px at 6% opacity.",
+    "css_hint": "repeating-linear-gradient(0deg, transparent 0 31px, rgba(17,17,17,0.06) 31px 32px), repeating-linear-gradient(90deg, transparent 0 31px, rgba(17,17,17,0.06) 31px 32px)"
+   },
+   "signature": {
+    "name": "strict-grid header",
+    "description": "A 2px black rule under every section header with a 1px red rule 4px below.",
+    "where": "hero + section headers"
+   },
+   "hero": {
+    "gradient": "linear-gradient(180deg, #FFFFFF 0%, #F2F2EF 100%)",
+    "colours": [
+     "#FFFFFF",
+     "#F2F2EF"
+    ],
+    "ornament": true
+   },
+   "palette": {
+    "light": {
+     "page": "#FFFEFB",
+     "surface": "#F8F7F4",
+     "raised": "#FFFFFF",
+     "ink": "#111111",
+     "muted": "#4A4A4A",
+     "accent": "#C4122E",
+     "accent2": "#111111",
+     "line": "#DFDDD7",
+     "on_accent": "#FFFFFF"
+    },
+    "dark": {
+     "page": "#0F0F10",
+     "surface": "#19191B",
+     "raised": "#232326",
+     "ink": "#F7F6F3",
+     "muted": "#B6B4AF",
+     "accent": "#FF4D5E",
+     "accent2": "#E8E6E1",
+     "line": "#312F33",
+     "on_accent": "#1A0505"
+    }
+   },
+   "note": "Pale neutral paper with red accent, hairline rules and Swiss grid air."
+  },
+  {
+   "slug": "tunisia",
+   "name": "Tunisia",
+   "tla": "TUN",
+   "family": "balkan",
+   "kit": {
+    "shirt": "#E70013",
+    "trim": "#FFFFFF",
+    "third": "#000000"
+   },
+   "concept": "Red-white folk-geometric identity with high contrast and tight tracking.",
+   "fonts": {
+    "display": "Noto Naskh Arabic",
+    "body": "Noto Sans",
+    "displayWeights": [
+     700
+    ],
+    "bodyWeights": [
+     400,
+     600
+    ],
+    "case": "mixed",
+    "tracking": "0.02em",
+    "displayLh": 1.1,
+    "bodyLh": 1.66,
+    "why": "Noto Naskh Arabic's classical Arabic-Latin serif and Noto Sans's clarity echo Tunisian print tradition."
+   },
+   "shape": {
+    "radius_control": 1,
+    "radius_card": 2,
+    "radius_pill": 999,
+    "border_weight": 2
+   },
+   "density": "regular",
+   "ornament": {
+    "name": "folk-diamond",
+    "description": "A repeating diamond lattice in accent2 at 8% opacity.",
+    "css_hint": "repeating-linear-gradient(45deg, transparent 0 12px, rgba(0,0,0,0.08) 12px 13px), repeating-linear-gradient(-45deg, transparent 0 12px, rgba(231,0,19,0.06) 12px 13px)"
+   },
+   "signature": {
+    "name": "woven-border",
+    "description": "A 6px woven-looking border of alternating accent and accent2 dashes under the nav.",
+    "where": "nav + section headers"
+   },
+   "hero": {
+    "gradient": "linear-gradient(135deg, #E70013 0%, #000000 100%)",
+    "colours": [
+     "#E70013",
+     "#000000"
+    ],
+    "ornament": true
+   },
+   "palette": {
+    "light": {
+     "page": "#FDFCFA",
+     "surface": "#F6F4F0",
+     "raised": "#FFFFFF",
+     "ink": "#121212",
+     "muted": "#4A4A4A",
+     "accent": "#B8000F",
+     "accent2": "#000000",
+     "line": "#DDDBD6",
+     "on_accent": "#FFFFFF"
+    },
+    "dark": {
+     "page": "#0E0E0E",
+     "surface": "#181818",
+     "raised": "#222222",
+     "ink": "#F5F3EE",
+     "muted": "#B5B3AD",
+     "accent": "#FF4D5E",
+     "accent2": "#E8E6E1",
+     "line": "#2A2A2A",
+     "on_accent": "#1A0505"
+    }
+   },
+   "note": "Red-white folk-geometric identity with high contrast and tight tracking."
+  },
+  {
+   "slug": "turkey",
+   "name": "Turkey",
+   "tla": "TUR",
+   "family": "balkan",
+   "kit": {
+    "shirt": "#E30A17",
+    "trim": "#FFFFFF",
+    "third": "#000000"
+   },
+   "concept": "Red-white folk-geometric identity with high contrast and tight tracking.",
+   "fonts": {
+    "display": "Rubik",
+    "body": "Open Sans",
+    "displayWeights": [
+     700
+    ],
+    "bodyWeights": [
+     400,
+     600
+    ],
+    "case": "upper",
+    "tracking": "0.04em",
+    "displayLh": 0.94,
+    "bodyLh": 1.62,
+    "why": "Rubik's geometric Turkish signage feel and Open Sans's clarity echo Turkish print and sport-poster tradition."
+   },
+   "shape": {
+    "radius_control": 1,
+    "radius_card": 2,
+    "radius_pill": 999,
+    "border_weight": 2
+   },
+   "density": "regular",
+   "ornament": {
+    "name": "folk-diamond",
+    "description": "A repeating diamond lattice in accent2 at 8% opacity.",
+    "css_hint": "repeating-linear-gradient(45deg, transparent 0 12px, rgba(0,0,0,0.08) 12px 13px), repeating-linear-gradient(-45deg, transparent 0 12px, rgba(227,10,23,0.06) 12px 13px)"
+   },
+   "signature": {
+    "name": "woven-border",
+    "description": "A 6px woven-looking border of alternating accent and accent2 dashes under the nav.",
+    "where": "nav + section headers"
+   },
+   "hero": {
+    "gradient": "linear-gradient(135deg, #E30A17 0%, #000000 100%)",
+    "colours": [
+     "#E30A17",
+     "#000000"
+    ],
+    "ornament": true
+   },
+   "palette": {
+    "light": {
+     "page": "#FDFCFA",
+     "surface": "#F6F4F0",
+     "raised": "#FFFFFF",
+     "ink": "#121212",
+     "muted": "#4A4A4A",
+     "accent": "#B00812",
+     "accent2": "#000000",
+     "line": "#DDDBD6",
+     "on_accent": "#FFFFFF"
+    },
+    "dark": {
+     "page": "#0E0E0E",
+     "surface": "#181818",
+     "raised": "#222222",
+     "ink": "#F5F3EE",
+     "muted": "#B5B3AD",
+     "accent": "#FF4D5E",
+     "accent2": "#E8E6E1",
+     "line": "#2A2A2A",
+     "on_accent": "#1A0505"
+    }
+   },
+   "note": "Red-white folk-geometric identity with high contrast and tight tracking."
+  },
+  {
+   "slug": "united-states",
+   "name": "United States",
+   "tla": "USA",
+   "family": "terrace",
+   "kit": {
+    "shirt": "#1F2742",
+    "trim": "#FFFFFF",
+    "third": "#BB2533"
+   },
+   "concept": "Navy-red-white terrace energy with bold condensed caps and a chant-like rhythm.",
+   "fonts": {
+    "display": "Chivo",
+    "body": "Inter",
+    "displayWeights": [
+     700
+    ],
+    "bodyWeights": [
+     400,
+     600
+    ],
+    "case": "upper",
+    "tracking": "0.02em",
+    "displayLh": 0.92,
+    "bodyLh": 1.6,
+    "why": "Chivo's bold Latin-American-influenced grotesque and Inter's clarity echo US sports-poster and signage tradition."
+   },
+   "shape": {
+    "radius_control": 2,
+    "radius_card": 4,
+    "radius_pill": 999,
+    "border_weight": 2
+   },
+   "density": "dense",
+   "ornament": {
+    "name": "stripe-ticker",
+    "description": "Thick horizontal bars in alternating accent and accent2 at 12% opacity, stacked every 14px.",
+    "css_hint": "repeating-linear-gradient(0deg, rgba(187,37,51,0.12) 0 7px, transparent 7px 14px)"
+   },
+   "signature": {
+    "name": "scoreboard ticker",
+    "description": "A full-width 32px bar above the nav with monospaced fixture text scrolling right-to-left.",
+    "where": "hero + nav"
+   },
+   "hero": {
+    "gradient": "linear-gradient(180deg, #1F2742 0%, #BB2533 100%)",
+    "colours": [
+     "#1F2742",
+     "#BB2533"
+    ],
+    "ornament": true
+   },
+   "palette": {
+    "light": {
+     "page": "#FFFCF5",
+     "surface": "#F7F3E8",
+     "raised": "#FFFFFF",
+     "ink": "#141414",
+     "muted": "#4F4B42",
+     "accent": "#A01E2A",
+     "accent2": "#1F2742",
+     "line": "#E0D9C8",
+     "on_accent": "#FFFFFF"
+    },
+    "dark": {
+     "page": "#0F0F12",
+     "surface": "#18181C",
+     "raised": "#222228",
+     "ink": "#F7F4EA",
+     "muted": "#BDB8A8",
+     "accent": "#FF5A5F",
+     "accent2": "#9DB0D0",
+     "line": "#2C2C34",
+     "on_accent": "#1A0505"
+    }
+   },
+   "note": "Navy-red-white terrace energy with bold condensed caps and a chant-like rhythm."
+  },
+  {
+   "slug": "uruguay",
+   "name": "Uruguay",
+   "tla": "URU",
+   "family": "editorial",
+   "kit": {
+    "shirt": "#FFC905",
+    "trim": "#55B5E5",
+    "third": "#D8000F"
+   },
+   "concept": "Sky-blue and gold editorial identity with generous leading and a quiet grid.",
+   "fonts": {
+    "display": "Merriweather",
+    "body": "Source Serif 4",
+    "displayWeights": [
+     700
+    ],
+    "bodyWeights": [
+     400,
+     600
+    ],
+    "case": "mixed",
+    "tracking": "0.01em",
+    "displayLh": 1.1,
+    "bodyLh": 1.7,
+    "why": "Merriweather's sturdy editorial serif and Source Serif 4's readability echo Uruguayan print and literary tradition."
+   },
+   "shape": {
+    "radius_control": 1,
+    "radius_card": 2,
+    "radius_pill": 999,
+    "border_weight": 1
+   },
+   "density": "airy",
+   "ornament": {
+    "name": "sun-hairline",
+    "description": "A 1px vertical hairline every 56px in accent2 at 7% opacity.",
+    "css_hint": "repeating-linear-gradient(90deg, transparent 0 55px, rgba(85,181,229,0.07) 55px 56px)"
+   },
+   "signature": {
+    "name": "gutter-number",
+    "description": "A 32px left gutter on section headers with a small serif numeral in accent2.",
+    "where": "section headers + cards"
+   },
+   "hero": {
+    "gradient": "linear-gradient(180deg, #55B5E5 0%, #FFC905 100%)",
+    "colours": [
+     "#55B5E5",
+     "#FFC905"
+    ],
+    "ornament": false
+   },
+   "palette": {
+    "light": {
+     "page": "#FCFBF7",
+     "surface": "#F5F4EE",
+     "raised": "#FFFFFF",
+     "ink": "#121212",
+     "muted": "#4D4D4D",
+     "accent": "#1A6E9E",
+     "accent2": "#A28600",
+     "line": "#DDDCD4",
+     "on_accent": "#FFFFFF"
+    },
+    "dark": {
+     "page": "#0D1018",
+     "surface": "#151A24",
+     "raised": "#1F2631",
+     "ink": "#F4F3EF",
+     "muted": "#B0B5BD",
+     "accent": "#5EC0F0",
+     "accent2": "#FFD54A",
+     "line": "#2A323D",
+     "on_accent": "#0A0F1A"
+    }
+   },
+   "note": "Sky-blue and gold editorial identity with generous leading and a quiet grid."
+  },
+  {
+   "slug": "uzbekistan",
+   "name": "Uzbekistan",
+   "tla": "UZB",
+   "family": "neon",
+   "kit": {
+    "shirt": "#173321",
+    "trim": "#FFFFFF",
+    "third": "#EB272E"
+   },
+   "concept": "Dark-first green-red neon identity with high-chroma accent and techno type.",
+   "fonts": {
+    "display": "Manrope",
+    "body": "Outfit",
+    "displayWeights": [
+     700
+    ],
+    "bodyWeights": [
+     400,
+     600
+    ],
+    "case": "mixed",
+    "tracking": "0.02em",
+    "displayLh": 1.05,
+    "bodyLh": 1.66,
+    "why": "Manrope's modern geometric clarity and Outfit's rounded forms echo Uzbek signage and contemporary print."
+   },
+   "shape": {
+    "radius_control": 2,
+    "radius_card": 4,
+    "radius_pill": 999,
+    "border_weight": 1
+   },
+   "density": "dense",
+   "ornament": {
+    "name": "glow-grid",
+    "description": "A 1px grid every 32px in accent at 8% opacity with a soft glow.",
+    "css_hint": "repeating-linear-gradient(0deg, transparent 0 31px, rgba(235,39,46,0.08) 31px 32px), repeating-linear-gradient(90deg, transparent 0 31px, rgba(235,39,46,0.08) 31px 32px)"
+   },
+   "signature": {
+    "name": "vertical ticker",
+    "description": "A 20px vertical bar on the left edge of the hero with scrolling text.",
+    "where": "hero + nav"
+   },
+   "hero": {
+    "gradient": "linear-gradient(180deg, #173321 0%, #1A1A2E 100%)",
+    "colours": [
+     "#173321",
+     "#1A1A2E"
+    ],
+    "ornament": true
+   },
+   "palette": {
+    "light": {
+     "page": "#FDFCF9",
+     "surface": "#F6F5F1",
+     "raised": "#FFFFFF",
+     "ink": "#111111",
+     "muted": "#4A4A4A",
+     "accent": "#B01E24",
+     "accent2": "#173321",
+     "line": "#DDDCD6",
+     "on_accent": "#FFFFFF"
+    },
+    "dark": {
+     "page": "#0A0A10",
+     "surface": "#12121C",
+     "raised": "#1C1C28",
+     "ink": "#F6F4EF",
+     "muted": "#B5B3AD",
+     "accent": "#FF5A5F",
+     "accent2": "#3DBE6A",
+     "line": "#262634",
+     "on_accent": "#1A0505"
+    }
+   },
+   "note": "Dark-first green-red neon identity with high-chroma accent and techno type."
+  }
+ ]
+}

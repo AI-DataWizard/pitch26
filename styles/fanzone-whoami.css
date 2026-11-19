@@ -24,7 +24,7 @@
 }
 
 .fz-wai-mode-btn {
-  background: var(--ink-2, #121a30);
+  background: var(--ink-2, var(--ink-2));
   border: 2px solid var(--ink-line, #2a3a5c);
   border-radius: 12px;
   padding: var(--space-md, 1rem);
@@ -60,7 +60,7 @@
   display: block;
   font-weight: 700;
   font-size: 15px;
-  color: var(--ink-text, #eef1fb);
+  color: var(--ink-text, var(--ink-text));
 }
 
 .fz-wai-mode-btn.selected .fz-wai-mode-name {
@@ -122,7 +122,7 @@
 .fz-wai-mystery-card {
   background: linear-gradient(
     135deg,
-    var(--ink-2, #121a30) 0%,
+    var(--ink-2, var(--ink-2)) 0%,
     var(--ink-3, #1a2540) 100%
   );
   border: 2px solid var(--ink-line, #2a3a5c);
@@ -225,7 +225,7 @@
 .fz-wai-mystery-name {
   font-size: 1.3rem;
   font-weight: 700;
-  color: var(--ink-text, #eef1fb);
+  color: var(--ink-text, var(--ink-text));
 }
 
 .fz-wai-mystery-name.hidden {
@@ -243,12 +243,12 @@
 }
 
 .fz-wai-clue {
-  background: var(--ink-2, #121a30);
+  background: var(--ink-2, var(--ink-2));
   border-left: 3px solid var(--page-accent, #a855f7);
   border-radius: 0 8px 8px 0;
   padding: var(--space-sm, 0.75rem) var(--space-md, 1rem);
   font-size: 0.95rem;
-  color: var(--ink-text, #eef1fb);
+  color: var(--ink-text, var(--ink-text));
   opacity: 0;
   transform: translateX(-10px);
   animation: clueReveal 0.4s ease-out forwards;
@@ -268,7 +268,7 @@
   line-height: 24px;
   text-align: center;
   background: var(--page-accent, #a855f7);
-  color: #fff;
+  color: var(--true-white);
   border-radius: 50%;
   font-size: 0.75rem;
   font-weight: 700;
@@ -301,8 +301,8 @@
   border-radius: 10px;
   font-size: 1rem;
   font-family: inherit;
-  background: var(--ink-2, #121a30);
-  color: var(--ink-text, #eef1fb);
+  background: var(--ink-2, var(--ink-2));
+  color: var(--ink-text, var(--ink-text));
   transition:
     border-color 0.2s,
     box-shadow 0.2s;
@@ -334,13 +334,13 @@
 .fz-wai-next-clue-btn {
   flex: 1;
   padding: var(--space-sm, 0.75rem) var(--space-md, 1rem);
-  background: var(--ink-2, #121a30);
+  background: var(--ink-2, var(--ink-2));
   border: 2px solid var(--ink-line, #2a3a5c);
   border-radius: 10px;
   font-family: inherit;
   font-weight: 600;
   font-size: 0.9rem;
-  color: var(--ink-text, #eef1fb);
+  color: var(--ink-text, var(--ink-text));
   cursor: pointer;
   transition: all 0.2s;
   min-height: 44px;
@@ -369,7 +369,7 @@
   font-family: inherit;
   font-weight: 700;
   font-size: 0.9rem;
-  color: #fff;
+  color: var(--true-white);
   cursor: pointer;
   transition: all 0.2s;
   min-height: 44px;
@@ -451,7 +451,7 @@
 }
 
 .fz-wai-results-breakdown {
-  background: var(--ink-2, #121a30);
+  background: var(--ink-2, var(--ink-2));
   border: 1px solid var(--ink-line, #2a3a5c);
   border-radius: 12px;
   padding: var(--space-md, 1rem);
@@ -464,7 +464,7 @@
   justify-content: space-between;
   padding: 6px 0;
   font-size: 0.9rem;
-  color: var(--ink-text, #eef1fb);
+  color: var(--ink-text, var(--ink-text));
   border-bottom: 1px solid var(--ink-line, #2a3a5c);
 }
 
@@ -539,7 +539,7 @@
 }
 
 .fz-info-box {
-  background: var(--ink-2, #121a30);
+  background: var(--ink-2, var(--ink-2));
   border: 1px solid var(--ink-line, #2a3a5c);
   border-radius: 10px;
   padding: var(--space-md, 1rem);
@@ -562,7 +562,7 @@
   width: 100%;
   min-height: 52px;
   background: var(--page-accent, #a855f7);
-  color: #fff;
+  color: var(--true-white);
   border: none;
   border-radius: 12px;
   font-size: 18px;
@@ -611,7 +611,7 @@
 .fz-wai-autocomplete-item {
   padding: 8px 12px;
   font-size: 0.9rem;
-  color: var(--ink-text, #eef1fb);
+  color: var(--ink-text, var(--ink-text));
   cursor: pointer;
   transition: background 0.1s;
   border-bottom: 1px solid rgba(233, 238, 255, 0.04);
@@ -662,7 +662,7 @@
 
 .fz-wai-reveal-link--player {
   background: var(--page-accent, #a855f7);
-  color: #fff;
+  color: var(--true-white);
 }
 
 .fz-wai-reveal-link--player:hover {
@@ -673,7 +673,7 @@
 .fz-wai-reveal-link--wiki {
   background: var(--ink-3, #1a2540);
   border: 1px solid var(--ink-line, #2a3a5c);
-  color: var(--ink-text, #eef1fb);
+  color: var(--ink-text, var(--ink-text));
 }
 
 .fz-wai-reveal-link--wiki:hover {

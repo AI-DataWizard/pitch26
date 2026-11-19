@@ -39,7 +39,10 @@
     <link rel="stylesheet" href="styles/main.css" />
     <link rel="stylesheet" href="styles/encyclopedia.css" />
     <link rel="canonical" href="https://pitch26.com/encyclopedia.html" />
-  </head>
+    <script id="p26-theme-boot">(function(){try{var t=localStorage.getItem('p26-theme')||'dark';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+  <link rel="stylesheet" href="styles/theme-light.css" id="p26-theme-light" />
+  <link rel="stylesheet" href="styles/squad.css" />
+</head>
   <body>
     <a href="#main-content" class="skip-to-content">Skip to main content</a>
 
@@ -90,7 +93,7 @@
             class="nav-toggle"
             aria-label="Toggle mobile menu"
             aria-expanded="false">
-            <span aria-hidden="true">☰</span>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
           </button>
         </div>
       </div>
@@ -104,73 +107,6 @@
            ════════════════════════════════════════════ -->
       <div id="encyclopedia-directory" style="display: none">
         <!-- ── IN-PAGE STICKY SECTION NAV (DIRECTORY) ── -->
-        <nav
-          class="encyclopedia-directory-nav"
-          role="navigation"
-          aria-label="Encyclopedia sections">
-          <div class="encyclopedia-directory-nav-container">
-            <a
-              href="#nations-title"
-              class="encyclopedia-directory-nav-link active"
-              data-section="nations-title"
-              >All 48 Nations</a
-            >
-            <a
-              href="#confed-title"
-              class="encyclopedia-directory-nav-link"
-              data-section="confed-title"
-              >Confederations</a
-            >
-            <a
-              href="#groups-title"
-              class="encyclopedia-directory-nav-link"
-              data-section="groups-title"
-              >Groups</a
-            >
-            <a
-              href="#az-title"
-              class="encyclopedia-directory-nav-link"
-              data-section="az-title"
-              >A–Z Index</a
-            >
-            <a
-              href="#trivia-title"
-              class="encyclopedia-directory-nav-link"
-              data-section="trivia-title"
-              >Trivia</a
-            >
-            <a
-              href="#tour-stats-title"
-              class="encyclopedia-directory-nav-link"
-              data-section="tour-stats-title"
-              >Dashboard</a
-            >
-            <a
-              href="#champions-title"
-              class="encyclopedia-directory-nav-link"
-              data-section="champions-title"
-              >Champions</a
-            >
-            <a
-              href="#storylines-title"
-              class="encyclopedia-directory-nav-link"
-              data-section="storylines-title"
-              >Storylines</a
-            >
-            <a
-              href="#star-power-title"
-              class="encyclopedia-directory-nav-link"
-              data-section="star-power-title"
-              >Star Power</a
-            >
-            <a
-              href="#host-spotlight-title"
-              class="encyclopedia-directory-nav-link"
-              data-section="host-spotlight-title"
-              >Host Spotlight</a
-            >
-          </div>
-        </nav>
 
         <section class="section" aria-labelledby="nations-title">
           <div class="container">
@@ -212,249 +148,41 @@
         </section>
 
         <!-- ── EXTRA 1: CONFEDERATION EXPLORER ── -->
-        <section
-          class="section directory-extra directory-extra-1"
-          aria-labelledby="confed-title">
-          <div class="container">
-            <div class="section-header">
-              <p class="eyebrow">Six Confederations, One Tournament</p>
-              <h2 id="confed-title" class="section-title">
-                Explore by Confederation
-              </h2>
-              <p class="section-subtitle">
-                Filter all 48 qualified nations by UEFA, CONMEBOL, CONCACAF,
-                CAF, AFC, or OFC
-              </p>
-            </div>
-
-            <div
-              class="confed-pills"
-              id="confederation-pills"
-              role="group"
-              aria-label="Filter nations by confederation">
-              <button
-                class="confed-pill active"
-                data-confed="ALL"
-                type="button">
-                All 48
-              </button>
-              <button class="confed-pill" data-confed="UEFA" type="button">
-                UEFA
-              </button>
-              <button class="confed-pill" data-confed="CONMEBOL" type="button">
-                CONMEBOL
-              </button>
-              <button class="confed-pill" data-confed="CONCACAF" type="button">
-                CONCACAF
-              </button>
-              <button class="confed-pill" data-confed="CAF" type="button">
-                CAF
-              </button>
-              <button class="confed-pill" data-confed="AFC" type="button">
-                AFC
-              </button>
-              <button class="confed-pill" data-confed="OFC" type="button">
-                OFC
-              </button>
-            </div>
-
-            <div
-              class="confed-grid"
-              id="confederation-grid"
-              aria-live="polite"></div>
-          </div>
-        </section>
+        
 
         <!-- ── EXTRA 2: GROUPS AT A GLANCE ── -->
-        <section
-          class="section directory-extra directory-extra-2"
-          aria-labelledby="groups-title">
-          <div class="container">
-            <div class="section-header">
-              <p class="eyebrow">The Draw</p>
-              <h2 id="groups-title" class="section-title">
-                Groups at a Glance
-              </h2>
-              <p class="section-subtitle">
-                All 12 groups of the 2026 World Cup, four nations apiece
-              </p>
-            </div>
-
-            <div class="groups-grid" id="groups-grid"></div>
-          </div>
-        </section>
+        
 
         <!-- ── EXTRA 3: A–Z NATION INDEX ── -->
-        <section
-          class="section directory-extra directory-extra-3"
-          aria-labelledby="az-title">
-          <div class="container">
-            <div class="section-header">
-              <p class="eyebrow">Every Nation, In Order</p>
-              <h2 id="az-title" class="section-title">Complete A–Z Index</h2>
-              <p class="section-subtitle">
-                Jump straight to any of the 48 participating nations
-              </p>
-            </div>
-
-            <div class="az-index" id="az-index"></div>
-          </div>
-        </section>
+        
 
         <!-- ── EXTRA 4: TRIVIA WALL ── -->
-        <section
-          class="section directory-extra directory-extra-4"
-          aria-labelledby="trivia-title">
-          <div class="container">
-            <div class="section-header">
-              <p class="eyebrow">Test Your Knowledge</p>
-              <h2 id="trivia-title" class="section-title">Did You Know?</h2>
-              <p class="section-subtitle">
-                Tap any nation to reveal a fact — all 48 have one
-              </p>
-            </div>
-
-            <div class="trivia-grid" id="trivia-grid" aria-live="polite"></div>
-          </div>
-        </section>
+        
 
         <!-- ══════════════════════════════════════════════════════════
              EXTRA 5: TOURNAMENT STATS DASHBOARD
              ══════════════════════════════════════════════════════════ -->
-        <section
-          class="section directory-extra directory-extra-5"
-          aria-labelledby="tour-stats-title">
-          <div class="container">
-            <div class="section-header">
-              <p class="eyebrow">The Scale Of 2026</p>
-              <h2 id="tour-stats-title" class="section-title">
-                Tournament Dashboard
-              </h2>
-              <p class="section-subtitle">
-                The 2026 World Cup in numbers — drawn from all 48 nation
-                archives
-              </p>
-            </div>
-
-            <div class="tour-dash-grid" id="tour-dash-grid">
-              <div class="tour-dash-card" data-reveal="0">
-                <div class="tour-dash-icon" aria-hidden="true">🏆</div>
-                <div class="tour-dash-value" id="td-champions">Spain</div>
-                <div class="tour-dash-label">Champions</div>
-              </div>
-              <div class="tour-dash-card" data-reveal="1">
-                <div class="tour-dash-icon" aria-hidden="true">⚽</div>
-                <div class="tour-dash-value" id="td-total-goals">—</div>
-                <div class="tour-dash-label">Total Goals (48 squads)</div>
-              </div>
-              <div class="tour-dash-card" data-reveal="2">
-                <div class="tour-dash-icon" aria-hidden="true">👤</div>
-                <div class="tour-dash-value" id="td-total-players">1,248</div>
-                <div class="tour-dash-label">Players Called Up</div>
-              </div>
-              <div class="tour-dash-card" data-reveal="0">
-                <div class="tour-dash-icon" aria-hidden="true">💰</div>
-                <div class="tour-dash-value" id="td-total-value">—</div>
-                <div class="tour-dash-label">Combined Squad Value</div>
-              </div>
-              <div class="tour-dash-card" data-reveal="1">
-                <div class="tour-dash-icon" aria-hidden="true">🌍</div>
-                <div class="tour-dash-value" id="td-confeds">6</div>
-                <div class="tour-dash-label">Confederations</div>
-              </div>
-              <div class="tour-dash-card" data-reveal="2">
-                <div class="tour-dash-icon" aria-hidden="true">🏟️</div>
-                <div class="tour-dash-value" id="td-hosts">3</div>
-                <div class="tour-dash-label">Host Nations</div>
-              </div>
-            </div>
-
-            <div class="tour-dash-breakdown" id="tour-dash-breakdown"></div>
-          </div>
-        </section>
+        
 
         <!-- ══════════════════════════════════════════════════════════
              EXTRA 6: HALL OF CHAMPIONS
              ══════════════════════════════════════════════════════════ -->
-        <section
-          class="section directory-extra directory-extra-6"
-          aria-labelledby="champions-title">
-          <div class="container">
-            <div class="section-header">
-              <p class="eyebrow">Football's Immortals</p>
-              <h2 id="champions-title" class="section-title">
-                Hall of Champions
-              </h2>
-              <p class="section-subtitle">
-                Every nation that has lifted the World Cup — from Uruguay 1930
-                to Spain 2026
-              </p>
-            </div>
-            <div class="champions-grid" id="champions-grid"></div>
-          </div>
-        </section>
+        
 
         <!-- ══════════════════════════════════════════════════════════
              EXTRA 7: DEBUTANTS & STORYLINES
              ══════════════════════════════════════════════════════════ -->
-        <section
-          class="section directory-extra directory-extra-7"
-          aria-labelledby="storylines-title">
-          <div class="container">
-            <div class="section-header">
-              <p class="eyebrow">New On The Block</p>
-              <h2 id="storylines-title" class="section-title">
-                Debuts &amp; Storylines
-              </h2>
-              <p class="section-subtitle">
-                First-time qualifiers and the narratives that defined the
-                expanded 48-team era
-              </p>
-            </div>
-            <div class="storylines-grid" id="storylines-grid"></div>
-          </div>
-        </section>
+        
 
         <!-- ══════════════════════════════════════════════════════════
              EXTRA 8: STAR POWER INDEX
              ══════════════════════════════════════════════════════════ -->
-        <section
-          class="section directory-extra directory-extra-8"
-          aria-labelledby="star-power-title">
-          <div class="container">
-            <div class="section-header">
-              <p class="eyebrow">The Best Of 1,248</p>
-              <h2 id="star-power-title" class="section-title">
-                Star Power Index
-              </h2>
-              <p class="section-subtitle">
-                Top-rated players across all 48 squads by tournament form score
-                — tap to visit their nation
-              </p>
-            </div>
-            <div class="star-power-grid" id="star-power-grid"></div>
-          </div>
-        </section>
+        
 
         <!-- ══════════════════════════════════════════════════════════
              EXTRA 9: HOST NATION SPOTLIGHT
              ══════════════════════════════════════════════════════════ -->
-        <section
-          class="section directory-extra directory-extra-9"
-          aria-labelledby="host-spotlight-title">
-          <div class="container">
-            <div class="section-header">
-              <p class="eyebrow">Across North America</p>
-              <h2 id="host-spotlight-title" class="section-title">
-                Host Nation Spotlight
-              </h2>
-              <p class="section-subtitle">
-                The three nations that opened their doors to the world in 2026
-              </p>
-            </div>
-            <div class="host-spotlight-grid" id="host-spotlight-grid"></div>
-          </div>
-        </section>
+        
       </div>
 
       <!-- ════════════════════════════════════════════
@@ -476,10 +204,9 @@
             <a href="#legends" class="nation-nav-link">Legends</a>
             <a href="#all-time-xi" class="nation-nav-link">All-Time XI</a>
             <a href="#manager" class="nation-nav-link">Manager</a>
-            <a href="#analysis" class="nation-nav-link">Squad Analysis</a>
+            <a href="#squad" class="nation-nav-link">Full Squad</a>
             <a href="#moments" class="nation-nav-link">Moments</a>
             <a href="#rivalries" class="nation-nav-link">Rivalries</a>
-            <a href="#key-players" class="nation-nav-link">Key Players</a>
             <a href="#path" class="nation-nav-link">Path to 2026</a>
             <a href="#fun-facts" class="nation-nav-link">Fun Facts</a>
             <a href="#records" class="nation-nav-link">Records</a>
@@ -793,62 +520,89 @@
         </section>
 
         <!-- ── SQUAD ANALYSIS ── -->
-        <section
-          class="nation-section nation-analysis"
-          id="analysis"
-          aria-labelledby="analysis-title">
-          <div class="container">
-            <div class="section-header">
-              <span class="section-eyebrow">Tactical Breakdown</span>
-              <h2 id="analysis-title" class="section-title">Squad Analysis</h2>
-            </div>
-            <div class="analysis-grid-container">
-              <div class="analysis-two-columns">
-                <div class="analysis-column analysis-strengths-box">
-                  <h3>Strengths</h3>
-                  <ul
-                    id="analysis-strengths"
-                    class="analysis-list strengths-list">
-                    <!-- Populated by JS -->
-                  </ul>
-                </div>
-                <div class="analysis-column analysis-weaknesses-box">
-                  <h3>Weaknesses</h3>
-                  <ul
-                    id="analysis-weaknesses"
-                    class="analysis-list weaknesses-list">
-                    <!-- Populated by JS -->
-                  </ul>
-                </div>
-              </div>
-              <div class="analysis-tactical-container">
-                <h3>Tactical Setup</h3>
-                <p id="analysis-tactical" class="analysis-tactical-text">
-                  Loading…
-                </p>
-              </div>
-              <div class="analysis-formation-container">
-                <h3>Predicted XI</h3>
-                <p class="formation-badge" id="analysis-formation-badge">
-                  Formation: --
-                </p>
-                <div
-                  class="formation-pitch-wrap"
-                  id="formation-pitch-wrap"
-                  aria-hidden="true">
-                  <!-- SVG pitch graphic injected by JS -->
-                </div>
-                <div
-                  id="analysis-predicted-xi"
-                  class="predicted-xi-display"
-                  role="list"
-                  aria-label="Predicted starting XI">
-                  <!-- Populated by JS -->
-                </div>
-              </div>
-            </div>
+        
+
+      <!-- ── COMPLETE ROSTER (moved from the retired squad page) ── -->
+<section class="section nation-section nation-roster" id="squad" aria-labelledby="roster-title">
+        <div class="container">
+          <div class="section-header">
+            <p class="eyebrow">Full Squad</p>
+            <h2 id="roster-title" class="section-title">Complete Roster</h2>
           </div>
-        </section>
+
+          <div
+            class="roster-filters"
+            role="group"
+            aria-label="Filter by position">
+            <button
+              class="filter-btn active"
+              data-filter="all"
+              type="button"
+              aria-pressed="true">
+              All
+            </button>
+            <button
+              class="filter-btn"
+              data-filter="GK"
+              type="button"
+              aria-pressed="false">
+              Goalkeepers
+            </button>
+            <button
+              class="filter-btn"
+              data-filter="DEF"
+              type="button"
+              aria-pressed="false">
+              Defenders
+            </button>
+            <button
+              class="filter-btn"
+              data-filter="MID"
+              type="button"
+              aria-pressed="false">
+              Midfielders
+            </button>
+            <button
+              class="filter-btn"
+              data-filter="FWD"
+              type="button"
+              aria-pressed="false">
+              Forwards
+            </button>
+          </div>
+
+          <div class="roster-table-wrap">
+            <table class="roster-table">
+              <thead>
+                <tr>
+                  <th data-sort="name" scope="col" aria-sort="none">Player</th>
+                  <th data-sort="position" scope="col" aria-sort="none">Pos</th>
+                  <th data-sort="club" scope="col" aria-sort="none">Club</th>
+                  <th data-sort="wc_rating" scope="col" aria-sort="none">
+                    WC Rating
+                  </th>
+                  <th data-sort="wc_apps" scope="col" aria-sort="none">
+                    WC Apps
+                  </th>
+                  <th data-sort="wc_goals" scope="col" aria-sort="none">
+                    WC Goals
+                  </th>
+                  <th data-sort="wc_assists" scope="col" aria-sort="none">
+                    WC Assists
+                  </th>
+                </tr>
+              </thead>
+              <tbody id="roster-tbody" aria-live="polite">
+                <tr>
+                  <td colspan="7" class="roster-loading">
+                    Loading squad data…
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
 
         <!-- ── ICONIC MOMENTS CAROUSEL ── -->
         <section
@@ -930,22 +684,7 @@
         </section>
 
         <!-- ── KEY PLAYERS FOR 2026 ── -->
-        <section
-          class="nation-section nation-key-players"
-          id="key-players"
-          aria-labelledby="key-players-title">
-          <div class="container">
-            <div class="section-header">
-              <span class="section-eyebrow">The Stars</span>
-              <h2 id="key-players-title" class="section-title">
-                Key Players for 2026
-              </h2>
-            </div>
-            <div class="key-players-grid" id="key-players-grid">
-              <!-- Populated by JS -->
-            </div>
-          </div>
-        </section>
+        
 
         <!-- ── PATH TO 2026 ── -->
         <section
@@ -983,7 +722,7 @@
 
             <div class="path-cta">
               <a
-                href="encyclopedia/squad.html"
+                href="#squad"
                 class="btn btn-primary"
                 id="squad-cta-btn"
                 data-squad-link>
@@ -1145,5 +884,14 @@
     <script src="scripts/site-config.js"></script>
     <script src="scripts/main.js"></script>
     <script src="scripts/encyclopedia.js"></script>
-  </body>
+    <script src="scripts/squad.js"></script>
+  <div
+      id="player-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Player details"
+      aria-hidden="true">
+      <div class="modal-content-inner"></div>
+    </div>
+</body>
 </html>

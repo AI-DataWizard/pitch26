@@ -1,0 +1,2260 @@
+{
+  "nations": [
+    {
+      "slug": "brazil",
+      "palette": {
+        "light": {
+          "page": "#D4F0C0",
+          "surface": "#E2F8D4",
+          "raised": "#F0FCE8",
+          "ink": "#0B1F0B",
+          "muted": "#2E4A2E",
+          "line": "#A8D08A",
+          "accent": "#FFB800",
+          "accent2": "#009C3B",
+          "accentText": "#7A4E00",
+          "accentFill": "#FFB800",
+          "onFill": "#0B1F0B",
+          "soft": "rgba(255,184,0,0.10)",
+          "strong": "#FFB800",
+          "heroScrim": "rgba(0,156,59,0.25)"
+        },
+        "dark": {
+          "page": "#041A0A",
+          "surface": "#0A2A12",
+          "raised": "#12381C",
+          "ink": "#F2FFE8",
+          "muted": "#A8D08A",
+          "line": "#1F5A2A",
+          "accent": "#FFD000",
+          "accent2": "#00E676",
+          "accentText": "#FFD000",
+          "accentFill": "#FFD000",
+          "onFill": "#041A0A",
+          "soft": "rgba(255,208,0,0.14)",
+          "strong": "#FFD000",
+          "heroScrim": "rgba(0,230,118,0.30)"
+        }
+      },
+      "type": {
+        "display": "Bungee",
+        "displayWeights": [400],
+        "body": "Nunito Sans",
+        "bodyWeights": [400, 600],
+        "displayCase": "upper",
+        "displayTracking": "0.01em",
+        "displayLineHeight": 0.92,
+        "bodyLineHeight": 1.6,
+        "why": "Bungee was built for São Paulo street signage and carries carnival-poster confidence; Nunito Sans keeps body text warm without sanding off street energy."
+      }
+    },
+    {
+      "slug": "argentina",
+      "palette": {
+        "light": {
+          "page": "#B8D8F0",
+          "surface": "#CCE4F8",
+          "raised": "#E0F0FC",
+          "ink": "#0D1B2A",
+          "muted": "#2E4A66",
+          "line": "#8FB8D8",
+          "accent": "#F6B40E",
+          "accent2": "#75AADB",
+          "accentText": "#7A4E00",
+          "accentFill": "#F6B40E",
+          "onFill": "#0D1B2A",
+          "soft": "rgba(246,180,14,0.10)",
+          "strong": "#F6B40E",
+          "heroScrim": "rgba(117,170,219,0.25)"
+        },
+        "dark": {
+          "page": "#0A1620",
+          "surface": "#122433",
+          "raised": "#1A3045",
+          "ink": "#EAF4FF",
+          "muted": "#8FB8D8",
+          "line": "#1F3A52",
+          "accent": "#FFC845",
+          "accent2": "#75AADB",
+          "accentText": "#FFC845",
+          "accentFill": "#FFC845",
+          "onFill": "#0A1620",
+          "soft": "rgba(255,200,69,0.14)",
+          "strong": "#FFC845",
+          "heroScrim": "rgba(117,170,219,0.35)"
+        }
+      },
+      "type": {
+        "display": "Archivo Black",
+        "displayWeights": [400],
+        "body": "Source Sans 3",
+        "bodyWeights": [400, 600],
+        "displayCase": "upper",
+        "displayTracking": "0.04em",
+        "displayLineHeight": 0.90,
+        "bodyLineHeight": 1.6,
+        "why": "Archivo Black descends from Argentine sports-poster grotesques; Source Sans 3 is the workmanlike body face of matchday programmes."
+      }
+    },
+    {
+      "slug": "france",
+      "palette": {
+        "light": {
+          "page": "#C8D0E8",
+          "surface": "#D8E0F4",
+          "raised": "#E8EEFC",
+          "ink": "#0A0F1F",
+          "muted": "#2E3A5C",
+          "line": "#A8B4D8",
+          "accent": "#D42E2E",
+          "accent2": "#1A2B6B",
+          "accentText": "#8A1010",
+          "accentFill": "#D42E2E",
+          "onFill": "#FFFFFF",
+          "soft": "rgba(212,46,46,0.08)",
+          "strong": "#D42E2E",
+          "heroScrim": "rgba(26,43,107,0.22)"
+        },
+        "dark": {
+          "page": "#080C18",
+          "surface": "#101828",
+          "raised": "#182038",
+          "ink": "#F0F2FF",
+          "muted": "#A8B4D8",
+          "line": "#2A3450",
+          "accent": "#FF4D4D",
+          "accent2": "#8FA8FF",
+          "accentText": "#FF4D4D",
+          "accentFill": "#FF4D4D",
+          "onFill": "#080C18",
+          "soft": "rgba(255,77,77,0.12)",
+          "strong": "#FF4D4D",
+          "heroScrim": "rgba(143,168,255,0.30)"
+        }
+      },
+      "type": {
+        "display": "Bodoni Moda",
+        "displayWeights": [400, 700],
+        "body": "Jost",
+        "bodyWeights": [400, 600],
+        "displayCase": "upper",
+        "displayTracking": "0.06em",
+        "displayLineHeight": 0.95,
+        "bodyLineHeight": 1.6,
+        "why": "Bodoni Moda is the French didone of couture mastheads; Jost is a geometric sans in the French modern tradition."
+      }
+    },
+    {
+      "slug": "germany",
+      "palette": {
+        "light": {
+          "page": "#D8D8D8",
+          "surface": "#E8E8E8",
+          "raised": "#F4F4F4",
+          "ink": "#0A0A0A",
+          "muted": "#3A3A3A",
+          "line": "#B0B0B0",
+          "accent": "#D42E2E",
+          "accent2": "#1A1A1A",
+          "accentText": "#8A1010",
+          "accentFill": "#D42E2E",
+          "onFill": "#FFFFFF",
+          "soft": "rgba(212,46,46,0.08)",
+          "strong": "#D42E2E",
+          "heroScrim": "rgba(0,0,0,0.20)"
+        },
+        "dark": {
+          "page": "#0A0A0A",
+          "surface": "#141414",
+          "raised": "#1E1E1E",
+          "ink": "#F0F0F0",
+          "muted": "#B0B0B0",
+          "line": "#2A2A2A",
+          "accent": "#FF3B3B",
+          "accent2": "#FFD700",
+          "accentText": "#FF3B3B",
+          "accentFill": "#FF3B3B",
+          "onFill": "#0A0A0A",
+          "soft": "rgba(255,59,59,0.12)",
+          "strong": "#FF3B3B",
+          "heroScrim": "rgba(255,215,0,0.18)"
+        }
+      },
+      "type": {
+        "display": "Staatliches",
+        "displayWeights": [400],
+        "body": "IBM Plex Sans",
+        "bodyWeights": [400, 600],
+        "displayCase": "upper",
+        "displayTracking": "0.08em",
+        "displayLineHeight": 0.88,
+        "bodyLineHeight": 1.6,
+        "why": "Staatliches is a condensed signage face rooted in the German DIN tradition; IBM Plex Sans is the technical documentation body face."
+      }
+    },
+    {
+      "slug": "spain",
+      "palette": {
+        "light": {
+          "page": "#F0C8B8",
+          "surface": "#F8D8CC",
+          "raised": "#FCE8E0",
+          "ink": "#1A0A0A",
+          "muted": "#5A2A2A",
+          "line": "#D8B0A8",
+          "accent": "#C60B1E",
+          "accent2": "#FFC400",
+          "accentText": "#8A0814",
+          "accentFill": "#C60B1E",
+          "onFill": "#FFFFFF",
+          "soft": "rgba(198,11,30,0.08)",
+          "strong": "#C60B1E",
+          "heroScrim": "rgba(255,196,0,0.22)"
+        },
+        "dark": {
+          "page": "#140808",
+          "surface": "#1F0E0E",
+          "raised": "#2A1414",
+          "ink": "#FFF0E8",
+          "muted": "#D8B0A8",
+          "line": "#3A1A1A",
+          "accent": "#FF3B30",
+          "accent2": "#FFD000",
+          "accentText": "#FF3B30",
+          "accentFill": "#FF3B30",
+          "onFill": "#140808",
+          "soft": "rgba(255,59,48,0.12)",
+          "strong": "#FF3B30",
+          "heroScrim": "rgba(255,208,0,0.28)"
+        }
+      },
+      "type": {
+        "display": "Alfa Slab One",
+        "displayWeights": [400],
+        "body": "Karla",
+        "bodyWeights": [400, 600],
+        "displayCase": "upper",
+        "displayTracking": "0.03em",
+        "displayLineHeight": 0.90,
+        "bodyLineHeight": 1.6,
+        "why": "Alfa Slab One carries Spanish wood-type poster weight; Karla is a humanist grotesque for body text."
+      }
+    },
+    {
+      "slug": "england",
+      "palette": {
+        "light": {
+          "page": "#E0E0DC",
+          "surface": "#EEEEEA",
+          "raised": "#F8F8F4",
+          "ink": "#0A0A12",
+          "muted": "#3A3A4A",
+          "line": "#C8C8C0",
+          "accent": "#C8102E",
+          "accent2": "#1A2B5C",
+          "accentText": "#8A0A1E",
+          "accentFill": "#C8102E",
+          "onFill": "#FFFFFF",
+          "soft": "rgba(200,16,46,0.06)",
+          "strong": "#C8102E",
+          "heroScrim": "rgba(26,43,92,0.18)"
+        },
+        "dark": {
+          "page": "#0A0A10",
+          "surface": "#14141C",
+          "raised": "#1E1E28",
+          "ink": "#F0F0F8",
+          "muted": "#B0B0C0",
+          "line": "#2A2A3A",
+          "accent": "#FF2A4A",
+          "accent2": "#8FA8FF",
+          "accentText": "#FF2A4A",
+          "accentFill": "#FF2A4A",
+          "onFill": "#0A0A10",
+          "soft": "rgba(255,42,74,0.10)",
+          "strong": "#FF2A4A",
+          "heroScrim": "rgba(143,168,255,0.22)"
+        }
+      },
+      "type": {
+        "display": "Oswald",
+        "displayWeights": [400, 600],
+        "body": "Inter",
+        "bodyWeights": [400, 600],
+        "displayCase": "upper",
+        "displayTracking": "0.06em",
+        "displayLineHeight": 0.92,
+        "bodyLineHeight": 1.6,
+        "why": "Oswald is a condensed gothic in the English programme tradition; Inter is the modern body face of digital programme text."
+      }
+    },
+    {
+      "slug": "portugal",
+      "palette": {
+        "light": {
+          "page": "#C0DCC0",
+          "surface": "#D4E8D4",
+          "raised": "#E8F4E8",
+          "ink": "#0A1A0A",
+          "muted": "#2E4A2E",
+          "line": "#A0C8A0",
+          "accent": "#CC0000",
+          "accent2": "#006600",
+          "accentText": "#8A0000",
+          "accentFill": "#CC0000",
+          "onFill": "#FFFFFF",
+          "soft": "rgba(204,0,0,0.08)",
+          "strong": "#CC0000",
+          "heroScrim": "rgba(0,102,0,0.22)"
+        },
+        "dark": {
+          "page": "#061406",
+          "surface": "#0E240E",
+          "raised": "#163416",
+          "ink": "#E8F8E8",
+          "muted": "#A0C8A0",
+          "line": "#1F4A1F",
+          "accent": "#FF3B3B",
+          "accent2": "#00E676",
+          "accentText": "#FF3B3B",
+          "accentFill": "#FF3B3B",
+          "onFill": "#061406",
+          "soft": "rgba(255,59,59,0.12)",
+          "strong": "#FF3B3B",
+          "heroScrim": "rgba(0,230,118,0.28)"
+        }
+      },
+      "type": {
+        "display": "Cinzel",
+        "displayWeights": [400, 700],
+        "body": "Work Sans",
+        "bodyWeights": [400, 600],
+        "displayCase": "upper",
+        "displayTracking": "0.08em",
+        "displayLineHeight": 0.94,
+        "bodyLineHeight": 1.6,
+        "why": "Cinzel is an engraved Roman capital face with Portuguese maritime-chart authority; Work Sans is a quiet body face."
+      }
+    },
+    {
+      "slug": "netherlands",
+      "palette": {
+        "light": {
+          "page": "#F0D8B8",
+          "surface": "#F8E4CC",
+          "raised": "#FCF0E0",
+          "ink": "#0A0A0A",
+          "muted": "#3A3020",
+          "line": "#C8B898",
+          "accent": "#FF6B00",
+          "accent2": "#1A1A1A",
+          "accentText": "#8A3A00",
+          "accentFill": "#FF6B00",
+          "onFill": "#0A0A0A",
+          "soft": "rgba(255,107,0,0.08)",
+          "strong": "#FF6B00",
+          "heroScrim": "rgba(0,0,0,0.18)"
+        },
+        "dark": {
+          "page": "#0A0A0A",
+          "surface": "#141414",
+          "raised": "#1E1E1E",
+          "ink": "#F5F0E8",
+          "muted": "#C8B898",
+          "line": "#2A2A2A",
+          "accent": "#FF8A2A",
+          "accent2": "#FFD700",
+          "accentText": "#FF8A2A",
+          "accentFill": "#FF8A2A",
+          "onFill": "#0A0A0A",
+          "soft": "rgba(255,138,42,0.12)",
+          "strong": "#FF8A2A",
+          "heroScrim": "rgba(255,215,0,0.18)"
+        }
+      },
+      "type": {
+        "display": "League Spartan",
+        "displayWeights": [400, 700],
+        "body": "DM Sans",
+        "bodyWeights": [400, 600],
+        "displayCase": "upper",
+        "displayTracking": "0.05em",
+        "displayLineHeight": 0.90,
+        "bodyLineHeight": 1.6,
+        "why": "League Spartan is a geometric sans with Dutch modernist bones; DM Sans is a low-contrast geometric body face."
+      }
+    },
+    {
+      "slug": "belgium",
+      "palette": {
+        "light": {
+          "page": "#F0E0B8",
+          "surface": "#F8ECC8",
+          "raised": "#FCF4DC",
+          "ink": "#0A0A0A",
+          "muted": "#3A3020",
+          "line": "#D0C8A8",
+          "accent": "#ED2939",
+          "accent2": "#FDDA24",
+          "accentText": "#8A0A14",
+          "accentFill": "#ED2939",
+          "onFill": "#FFFFFF",
+          "soft": "rgba(237,41,57,0.08)",
+          "strong": "#ED2939",
+          "heroScrim": "rgba(253,218,36,0.22)"
+        },
+        "dark": {
+          "page": "#0A0A0A",
+          "surface": "#141414",
+          "raised": "#1E1E1E",
+          "ink": "#F5F0E0",
+          "muted": "#D0C8A8",
+          "line": "#2A2A2A",
+          "accent": "#FF3B4A",
+          "accent2": "#FFD700",
+          "accentText": "#FF3B4A",
+          "accentFill": "#FF3B4A",
+          "onFill": "#0A0A0A",
+          "soft": "rgba(255,59,74,0.12)",
+          "strong": "#FF3B4A",
+          "heroScrim": "rgba(255,215,0,0.28)"
+        }
+      },
+      "type": {
+        "display": "Bangers",
+        "displayWeights": [400],
+        "body": "Rubik",
+        "bodyWeights": [400, 600],
+        "displayCase": "upper",
+        "displayTracking": "0.02em",
+        "displayLineHeight": 0.88,
+        "bodyLineHeight": 1.6,
+        "why": "Bangers is a comic-book display face with Belgian bande dessinée energy; Rubik is a sturdy body sans."
+      }
+    },
+    {
+      "slug": "croatia",
+      "palette": {
+        "light": {
+          "page": "#E8D0D0",
+          "surface": "#F4DEDE",
+          "raised": "#FCECEC",
+          "ink": "#0A0A2A",
+          "muted": "#2A2A5A",
+          "line": "#C8A8A8",
+          "accent": "#FF0000",
+          "accent2": "#171796",
+          "accentText": "#8A0000",
+          "accentFill": "#FF0000",
+          "onFill": "#FFFFFF",
+          "soft": "rgba(255,0,0,0.06)",
+          "strong": "#FF0000",
+          "heroScrim": "rgba(23,23,150,0.20)"
+        },
+        "dark": {
+          "page": "#0A0A14",
+          "surface": "#141424",
+          "raised": "#1E1E34",
+          "ink": "#F0F0FF",
+          "muted": "#B0B0D0",
+          "line": "#2A2A4A",
+          "accent": "#FF3B3B",
+          "accent2": "#4A4AFF",
+          "accentText": "#FF3B3B",
+          "accentFill": "#FF3B3B",
+          "onFill": "#0A0A14",
+          "soft": "rgba(255,59,59,0.10)",
+          "strong": "#FF3B3B",
+          "heroScrim": "rgba(74,74,255,0.25)"
+        }
+      },
+      "type": {
+        "display": "Teko",
+        "displayWeights": [400, 700],
+        "body": "Manrope",
+        "bodyWeights": [400, 600],
+        "displayCase": "upper",
+        "displayTracking": "0.04em",
+        "displayLineHeight": 0.88,
+        "bodyLineHeight": 1.6,
+        "why": "Teko is a condensed square grotesque with Croatian sports-signage geometry; Manrope is a modern geometric body face."
+      }
+    },
+    {
+      "slug": "morocco",
+      "palette": {
+        "light": {
+          "page": "#F0D0D8",
+          "surface": "#F8DEE4",
+          "raised": "#FCECF0",
+          "ink": "#0A1A0A",
+          "muted": "#2E3A2A",
+          "line": "#D8B0B8",
+          "accent": "#C1272D",
+          "accent2": "#006233",
+          "accentText": "#8A181E",
+          "accentFill": "#C1272D",
+          "onFill": "#FFFFFF",
+          "soft": "rgba(193,39,45,0.08)",
+          "strong": "#C1272D",
+          "heroScrim": "rgba(0,98,51,0.20)"
+        },
+        "dark": {
+          "page": "#0A140A",
+          "surface": "#142214",
+          "raised": "#1E301E",
+          "ink": "#F5F0E8",
+          "muted": "#C8B8B0",
+          "line": "#2A3A2A",
+          "accent": "#FF4A52",
+          "accent2": "#00A86B",
+          "accentText": "#FF4A52",
+          "accentFill": "#FF4A52",
+          "onFill": "#0A140A",
+          "soft": "rgba(255,74,82,0.12)",
+          "strong": "#FF4A52",
+          "heroScrim": "rgba(0,168,107,0.25)"
+        }
+      },
+      "type": {
+        "display": "Reem Kufi",
+        "displayWeights": [400, 700],
+        "body": "Noto Sans Arabic",
+        "bodyWeights": [400, 600],
+        "displayCase": "upper",
+        "displayTracking": "0.06em",
+        "displayLineHeight": 0.94,
+        "bodyLineHeight": 1.6,
+        "why": "Reem Kufi is a modern Kufic display face with Maghribi tile-inscription logic; Noto Sans Arabic is the readable body companion."
+      }
+    },
+    {
+      "slug": "japan",
+      "palette": {
+        "light": {
+          "page": "#D8E0E8",
+          "surface": "#E8EEF4",
+          "raised": "#F4F8FC",
+          "ink": "#0A0A14",
+          "muted": "#2A2A3A",
+          "line": "#C0C8D0",
+          "accent": "#C8102E",
+          "accent2": "#1A2B6B",
+          "accentText": "#8A0A1E",
+          "accentFill": "#C8102E",
+          "onFill": "#FFFFFF",
+          "soft": "rgba(200,16,46,0.06)",
+          "strong": "#C8102E",
+          "heroScrim": "rgba(26,43,107,0.18)"
+        },
+        "dark": {
+          "page": "#0A0A10",
+          "surface": "#14141C",
+          "raised": "#1E1E28",
+          "ink": "#F0F2F5",
+          "muted": "#A0A8B8",
+          "line": "#2A2A3A",
+          "accent": "#FF2A4A",
+          "accent2": "#8FA8FF",
+          "accentText": "#FF2A4A",
+          "accentFill": "#FF2A4A",
+          "onFill": "#0A0A10",
+          "soft": "rgba(255,42,74,0.10)",
+          "strong": "#FF2A4A",
+          "heroScrim": "rgba(143,168,255,0.22)"
+        }
+      },
+      "type": {
+        "display": "Dela Gothic One",
+        "displayWeights": [400],
+        "body": "Noto Sans JP",
+        "bodyWeights": [400, 600],
+        "displayCase": "upper",
+        "displayTracking": "0.08em",
+        "displayLineHeight": 0.92,
+        "bodyLineHeight": 1.6,
+        "why": "Dela Gothic One is an ultra-bold Japanese Gothic with station-signage impact; Noto Sans JP is the programme's readable body face."
+      }
+    },
+    {
+      "slug": "south-korea",
+      "palette": {
+        "light": {
+          "page": "#E0D0D8",
+          "surface": "#EEDEE6",
+          "raised": "#FAEEF4",
+          "ink": "#0A0A14",
+          "muted": "#2A1A2A",
+          "line": "#D0B8C8",
+          "accent": "#C8102E",
+          "accent2": "#1A2B6B",
+          "accentText": "#8A0A1E",
+          "accentFill": "#C8102E",
+          "onFill": "#FFFFFF",
+          "soft": "rgba(200,16,46,0.06)",
+          "strong": "#C8102E",
+          "heroScrim": "rgba(26,43,107,0.20)"
+        },
+        "dark": {
+          "page": "#0A0A14",
+          "surface": "#141424",
+          "raised": "#1E1E34",
+          "ink": "#F5F0F8",
+          "muted": "#C8B8D0",
+          "line": "#2A2A4A",
+          "accent": "#FF2A4A",
+          "accent2": "#4A8AFF",
+          "accentText": "#FF2A4A",
+          "accentFill": "#FF2A4A",
+          "onFill": "#0A0A14",
+          "soft": "rgba(255,42,74,0.10)",
+          "strong": "#FF2A4A",
+          "heroScrim": "rgba(74,138,255,0.25)"
+        }
+      },
+      "type": {
+        "display": "Black Han Sans",
+        "displayWeights": [400],
+        "body": "IBM Plex Sans KR",
+        "bodyWeights": [400, 600],
+        "displayCase": "upper",
+        "displayTracking": "0.04em",
+        "displayLineHeight": 0.90,
+        "bodyLineHeight": 1.6,
+        "why": "Black Han Sans is a heavy Korean Gothic with 2002 stadium-signage impact; IBM Plex Sans KR is a technical, legible body face."
+      }
+    },
+    {
+      "slug": "australia",
+      "palette": {
+        "light": {
+          "page": "#C8E0B0",
+          "surface": "#D8ECC0",
+          "raised": "#E8F8D8",
+          "ink": "#0A1A0A",
+          "muted": "#2E4A2E",
+          "line": "#B0C898",
+          "accent": "#00843D",
+          "accent2": "#FFCD00",
+          "accentText": "#005A2A",
+          "accentFill": "#00843D",
+          "onFill": "#FFFFFF",
+          "soft": "rgba(0,132,61,0.08)",
+          "strong": "#00843D",
+          "heroScrim": "rgba(255,205,0,0.22)"
+        },
+        "dark": {
+          "page": "#0A140A",
+          "surface": "#142214",
+          "raised": "#1E301E",
+          "ink": "#F0F8E8",
+          "muted": "#B0C898",
+          "line": "#2A3A2A",
+          "accent": "#FFD000",
+          "accent2": "#00A86B",
+          "accentText": "#FFD000",
+          "accentFill": "#FFD000",
+          "onFill": "#0A140A",
+          "soft": "rgba(255,208,0,0.12)",
+          "strong": "#FFD000",
+          "heroScrim": "rgba(0,168,107,0.25)"
+        }
+      },
+      "type": {
+        "display": "Anton",
+        "displayWeights": [400],
+        "body": "Public Sans",
+        "bodyWeights": [400, 600],
+        "displayCase": "upper",
+        "displayTracking": "0.04em",
+        "displayLineHeight": 0.88,
+        "bodyLineHeight": 1.6,
+        "why": "Anton is a condensed grotesque with scoreboard-poster weight; Public Sans is the no-nonsense body face of Australian transport signage."
+      }
+    },
+    {
+      "slug": "usa",
+      "palette": {
+        "light": {
+          "page": "#E8E0D8",
+          "surface": "#F4ECE4",
+          "raised": "#FCF8F4",
+          "ink": "#0A0A12",
+          "muted": "#3A3A4A",
+          "line": "#C8C0B8",
+          "accent": "#C8102E",
+          "accent2": "#1A2B5C",
+          "accentText": "#8A0A1E",
+          "accentFill": "#C8102E",
+          "onFill": "#FFFFFF",
+          "soft": "rgba(200,16,46,0.06)",
+          "strong": "#C8102E",
+          "heroScrim": "rgba(26,43,92,0.18)"
+        },
+        "dark": {
+          "page": "#0A0A10",
+          "surface": "#14141C",
+          "raised": "#1E1E28",
+          "ink": "#F5F2F0",
+          "muted": "#C8C0B8",
+          "line": "#2A2A3A",
+          "accent": "#FF2A4A",
+          "accent2": "#8FA8FF",
+          "accentText": "#FF2A4A",
+          "accentFill": "#FF2A4A",
+          "onFill": "#0A0A10",
+          "soft": "rgba(255,42,74,0.10)",
+          "strong": "#FF2A4A",
+          "heroScrim": "rgba(143,168,255,0.22)"
+        }
+      },
+      "type": {
+        "display": "Libre Franklin",
+        "displayWeights": [400, 700],
+        "body": "Source Serif 4",
+        "bodyWeights": [400, 600],
+        "displayCase": "upper",
+        "displayTracking": "0.06em",
+        "displayLineHeight": 0.92,
+        "bodyLineHeight": 1.6,
+        "why": "Libre Franklin revives the Franklin Gothic of US federal forms; Source Serif 4 is the body face of government reports and ledgers."
+      }
+    },
+    {
+      "slug": "mexico",
+      "palette": {
+        "light": {
+          "page": "#C0D8B8",
+          "surface": "#D0E4C8",
+          "raised": "#E0F0D8",
+          "ink": "#0A1A0A",
+          "muted": "#2E4A2E",
+          "line": "#A8C8A0",
+          "accent": "#CE1126",
+          "accent2": "#006847",
+          "accentText": "#8A0A1A",
+          "accentFill": "#CE1126",
+          "onFill": "#FFFFFF",
+          "soft": "rgba(206,17,38,0.08)",
+          "strong": "#CE1126",
+          "heroScrim": "rgba(0,104,71,0.22)"
+        },
+        "dark": {
+          "page": "#061406",
+          "surface": "#0E240E",
+          "raised": "#163416",
+          "ink": "#F0F8E8",
+          "muted": "#A8C8A0",
+          "line": "#1F4A1F",
+          "accent": "#FF3B4A",
+          "accent2": "#00A86B",
+          "accentText": "#FF3B4A",
+          "accentFill": "#FF3B4A",
+          "onFill": "#061406",
+          "soft": "rgba(255,59,74,0.12)",
+          "strong": "#FF3B4A",
+          "heroScrim": "rgba(0,168,107,0.28)"
+        }
+      },
+      "type": {
+        "display": "Bebas Neue",
+        "displayWeights": [400],
+        "body": "Lora",
+        "bodyWeights": [400, 600],
+        "displayCase": "upper",
+        "displayTracking": "0.06em",
+        "displayLineHeight": 0.88,
+        "bodyLineHeight": 1.6,
+        "why": "Bebas Neue has the stepped verticality of Mesoamerican profiles; Lora is a serif body face with Mexican editorial weight."
+      }
+    },
+    {
+      "slug": "canada",
+      "palette": {
+        "light": {
+          "page": "#F0D0D0",
+          "surface": "#F8DEDE",
+          "raised": "#FCECEC",
+          "ink": "#0A0A0A",
+          "muted": "#3A2020",
+          "line": "#D0B0B0",
+          "accent": "#FF0000",
+          "accent2": "#1A1A1A",
+          "accentText": "#8A0000",
+          "accentFill": "#FF0000",
+          "onFill": "#FFFFFF",
+          "soft": "rgba(255,0,0,0.06)",
+          "strong": "#FF0000",
+          "heroScrim": "rgba(0,0,0,0.18)"
+        },
+        "dark": {
+          "page": "#0A0A0A",
+          "surface": "#141414",
+          "raised": "#1E1E1E",
+          "ink": "#F0E8E8",
+          "muted": "#D0B0B0",
+          "line": "#2A2A2A",
+          "accent": "#FF3B3B",
+          "accent2": "#8FA8FF",
+          "accentText": "#FF3B3B",
+          "accentFill": "#FF3B3B",
+          "onFill": "#0A0A0A",
+          "soft": "rgba(255,59,59,0.10)",
+          "strong": "#FF3B3B",
+          "heroScrim": "rgba(143,168,255,0.18)"
+        }
+      },
+      "type": {
+        "display": "Staatliches",
+        "displayWeights": [400],
+        "body": "Atkinson Hyperlegible",
+        "bodyWeights": [400, 600],
+        "displayCase": "upper",
+        "displayTracking": "0.06em",
+        "displayLineHeight": 0.90,
+        "bodyLineHeight": 1.6,
+        "why": "Staatliches is a condensed signage face with Canadian railway and rink-board clarity; Atkinson Hyperlegible is a maximum-legibility body face."
+      }
+    },
+    {
+      "slug": "uruguay",
+      "palette": {
+        "light": {
+          "page": "#B8E0F0",
+          "surface": "#CCEAF8",
+          "raised": "#E0F4FC",
+          "ink": "#0A1A2A",
+          "muted": "#2E4A66",
+          "line": "#A8D0E8",
+          "accent": "#F6B40E",
+          "accent2": "#1A2B5C",
+          "accentText": "#7A4E00",
+          "accentFill": "#F6B40E",
+          "onFill": "#0A1A2A",
+          "soft": "rgba(246,180,14,0.08)",
+          "strong": "#F6B40E",
+          "heroScrim": "rgba(92,191,235,0.25)"
+        },
+        "dark": {
+          "page": "#0A1420",
+          "surface": "#122433",
+          "raised": "#1A3045",
+          "ink": "#EAF4FF",
+          "muted": "#A8D0E8",
+          "line": "#1F3A52",
+          "accent": "#FFC845",
+          "accent2": "#8FA8FF",
+          "accentText": "#FFC845",
+          "accentFill": "#FFC845",
+          "onFill": "#0A1420",
+          "soft": "rgba(255,200,69,0.12)",
+          "strong": "#FFC845",
+          "heroScrim": "rgba(143,168,255,0.30)"
+        }
+      },
+      "type": {
+        "display": "Abril Fatface",
+        "displayWeights": [400],
+        "body": "Crimson Text",
+        "bodyWeights": [400, 600],
+        "displayCase": "upper",
+        "displayTracking": "0.04em",
+        "displayLineHeight": 0.92,
+        "bodyLineHeight": 1.6,
+        "why": "Abril Fatface is a didone with Uruguayan 1950s matchday-poster authority; Crimson Text is a bookish body serif."
+      }
+    },
+    {
+      "slug": "colombia",
+      "palette": {
+        "light": {
+          "page": "#F8E8B8",
+          "surface": "#FCF0CC",
+          "raised": "#FEF8E0",
+          "ink": "#0A0A14",
+          "muted": "#3A2A1A",
+          "line": "#D8C8A0",
+          "accent": "#003893",
+          "accent2": "#CE1126",
+          "accentText": "#00205A",
+          "accentFill": "#003893",
+          "onFill": "#FFFFFF",
+          "soft": "rgba(0,56,147,0.06)",
+          "strong": "#003893",
+          "heroScrim": "rgba(252,209,22,0.20)"
+        },
+        "dark": {
+          "page": "#0A0A14",
+          "surface": "#141424",
+          "raised": "#1E1E34",
+          "ink": "#FFF8E0",
+          "muted": "#D8C8A0",
+          "line": "#2A2A4A",
+          "accent": "#FFD000",
+          "accent2": "#4A8AFF",
+          "accentText": "#FFD000",
+          "accentFill": "#FFD000",
+          "onFill": "#0A0A14",
+          "soft": "rgba(255,208,0,0.10)",
+          "strong": "#FFD000",
+          "heroScrim": "rgba(74,138,255,0.25)"
+        }
+      },
+      "type": {
+        "display": "Archivo Narrow",
+        "displayWeights": [400, 700],
+        "body": "Literata",
+        "bodyWeights": [400, 600],
+        "displayCase": "upper",
+        "displayTracking": "0.05em",
+        "displayLineHeight": 0.90,
+        "bodyLineHeight": 1.6,
+        "why": "Archivo Narrow is a condensed grotesque with Colombian flag-band verticality; Literata is a serif body face with García Márquez literary weight."
+      }
+    },
+    {
+      "slug": "ecuador",
+      "palette": {
+        "light": {
+          "page": "#F0E0B0",
+          "surface": "#F8ECC4",
+          "raised": "#FCF4D8",
+          "ink": "#0A0A14",
+          "muted": "#3A3020",
+          "line": "#D8C8A0",
+          "accent": "#EF3340",
+          "accent2": "#0033A0",
+          "accentText": "#8A0A14",
+          "accentFill": "#EF3340",
+          "onFill": "#FFFFFF",
+          "soft": "rgba(239,51,64,0.08)",
+          "strong": "#EF3340",
+          "heroScrim": "rgba(0,51,160,0.20)"
+        },
+        "dark": {
+          "page": "#0A0A14",
+          "surface": "#141424",
+          "raised": "#1E1E34",
+          "ink": "#FFF8E0",
+          "muted": "#D8C8A0",
+          "line": "#2A2A4A",
+          "accent": "#FF4A5A",
+          "accent2": "#4A8AFF",
+          "accentText": "#FF4A5A",
+          "accentFill": "#FF4A5A",
+          "onFill": "#0A0A14",
+          "soft": "rgba(255,74,90,0.10)",
+          "strong": "#FF4A5A",
+          "heroScrim": "rgba(74,138,255,0.25)"
+        }
+      },
+      "type": {
+        "display": "Teko",
+        "displayWeights": [400, 700],
+        "body": "Merriweather",
+        "bodyWeights": [400, 600],
+        "displayCase": "upper",
+        "displayTracking": "0.04em",
+        "displayLineHeight": 0.88,
+        "bodyLineHeight": 1.6,
+        "why": "Teko's condensed verticality mirrors Andean terrace steps; Merriweather is a sturdy body serif with Quito ledger weight."
+      }
+    },
+    {
+      "slug": "paraguay",
+      "palette": {
+        "light": {
+          "page": "#F0D8D8",
+          "surface": "#F8E4E4",
+          "raised": "#FCF0F0",
+          "ink": "#0A0A14",
+          "muted": "#3A2020",
+          "line": "#D0B0B0",
+          "accent": "#D52B1E",
+          "accent2": "#0038A8",
+          "accentText": "#8A0A0A",
+          "accentFill": "#D52B1E",
+          "onFill": "#FFFFFF",
+          "soft": "rgba(213,43,30,0.06)",
+          "strong": "#D52B1E",
+          "heroScrim": "rgba(0,56,168,0.20)"
+        },
+        "dark": {
+          "page": "#0A0A14",
+          "surface": "#141424",
+          "raised": "#1E1E34",
+          "ink": "#F5F0F0",
+          "muted": "#D0B0B0",
+          "line": "#2A2A4A",
+          "accent": "#FF3B30",
+          "accent2": "#4A8AFF",
+          "accentText": "#FF3B30",
+          "accentFill": "#FF3B30",
+          "onFill": "#0A0A14",
+          "soft": "rgba(255,59,48,0.10)",
+          "strong": "#FF3B30",
+          "heroScrim": "rgba(74,138,255,0.25)"
+        }
+      },
+      "type": {
+        "display": "Playfair Display",
+        "displayWeights": [400, 700],
+        "body": "PT Serif",
+        "bodyWeights": [400, 600],
+        "displayCase": "upper",
+        "displayTracking": "0.04em",
+        "displayLineHeight": 0.92,
+        "bodyLineHeight": 1.6,
+        "why": "Playfair Display is an engraved didone with Paraguayan cabildo-document authority; PT Serif is a robust body face for ledgers."
+      }
+    },
+    {
+      "slug": "ghana",
+      "palette": {
+        "light": {
+          "page": "#F0D8B0",
+          "surface": "#F8E4C4",
+          "raised": "#FCF0D8",
+          "ink": "#0A0A0A",
+          "muted": "#3A2A1A",
+          "line": "#D0C0A0",
+          "accent": "#CE1126",
+          "accent2": "#006B3F",
+          "accentText": "#8A0A1A",
+          "accentFill": "#CE1126",
+          "onFill": "#FFFFFF",
+          "soft": "rgba(206,17,38,0.06)",
+          "strong": "#CE1126",
+          "heroScrim": "rgba(0,107,63,0.20)"
+        },
+        "dark": {
+          "page": "#0A0A0A",
+          "surface": "#141414",
+          "raised": "#1E1E1E",
+          "ink": "#F5EDE0",
+          "muted": "#D0C0A0",
+          "line": "#2A2A2A",
+          "accent": "#FF3B4A",
+          "accent2": "#00A86B",
+          "accentText": "#FF3B4A",
+          "accentFill": "#FF3B4A",
+          "onFill": "#0A0A0A",
+          "soft": "rgba(255,59,74,0.10)",
+          "strong": "#FF3B4A",
+          "heroScrim": "rgba(0,168,107,0.25)"
+        }
+      },
+      "type": {
+        "display": "Sankofa Display",
+        "displayWeights": [400],
+        "body": "Fira Sans",
+        "bodyWeights": [400, 600],
+        "displayCase": "upper",
+        "displayTracking": "0.04em",
+        "displayLineHeight": 0.90,
+        "bodyLineHeight": 1.6,
+        "why": "Sankofa Display is rooted in African straight-line geometric art; Fira Sans is a clear, humanist body face."
+      }
+    },
+    {
+      "slug": "senegal",
+      "palette": {
+        "light": {
+          "page": "#C8E0C0",
+          "surface": "#D8ECD0",
+          "raised": "#E8F8E0",
+          "ink": "#0A1A0A",
+          "muted": "#2E4A2E",
+          "line": "#A8C8A0",
+          "accent": "#00853F",
+          "accent2": "#FDEF42",
+          "accentText": "#005A2A",
+          "accentFill": "#00853F",
+          "onFill": "#FFFFFF",
+          "soft": "rgba(0,133,63,0.08)",
+          "strong": "#00853F",
+          "heroScrim": "rgba(253,239,66,0.22)"
+        },
+        "dark": {
+          "page": "#061406",
+          "surface": "#0E240E",
+          "raised": "#163416",
+          "ink": "#F0F8E8",
+          "muted": "#A8C8A0",
+          "line": "#1F4A1F",
+          "accent": "#00E676",
+          "accent2": "#FFD000",
+          "accentText": "#00E676",
+          "accentFill": "#00E676",
+          "onFill": "#061406",
+          "soft": "rgba(0,230,118,0.12)",
+          "strong": "#00E676",
+          "heroScrim": "rgba(255,208,0,0.25)"
+        }
+      },
+      "type": {
+        "display": "Agu Display",
+        "displayWeights": [400],
+        "body": "Open Sans",
+        "bodyWeights": [400, 600],
+        "displayCase": "upper",
+        "displayTracking": "0.04em",
+        "displayLineHeight": 0.90,
+        "bodyLineHeight": 1.6,
+        "why": "Agu Display is inspired by Nsibidi graphic communication; Open Sans is a warm, highly legible body face."
+      }
+    },
+    {
+      "slug": "south-africa",
+      "palette": {
+        "light": {
+          "page": "#F0E0B8",
+          "surface": "#F8ECC8",
+          "raised": "#FCF4DC",
+          "ink": "#0A0A0A",
+          "muted": "#3A3020",
+          "line": "#D8C8A0",
+          "accent": "#007A4D",
+          "accent2": "#FFB81C",
+          "accentText": "#005A2A",
+          "accentFill": "#007A4D",
+          "onFill": "#FFFFFF",
+          "soft": "rgba(0,122,77,0.08)",
+          "strong": "#007A4D",
+          "heroScrim": "rgba(255,184,28,0.22)"
+        },
+        "dark": {
+          "page": "#0A0A0A",
+          "surface": "#141414",
+          "raised": "#1E1E1E",
+          "ink": "#FFF8E0",
+          "muted": "#D8C8A0",
+          "line": "#2A2A2A",
+          "accent": "#00E676",
+          "accent2": "#FFD000",
+          "accentText": "#00E676",
+          "accentFill": "#00E676",
+          "onFill": "#0A0A0A",
+          "soft": "rgba(0,230,118,0.12)",
+          "strong": "#00E676",
+          "heroScrim": "rgba(255,208,0,0.25)"
+        }
+      },
+      "type": {
+        "display": "Bungee Shade",
+        "displayWeights": [400],
+        "body": "Barlow",
+        "bodyWeights": [400, 600],
+        "displayCase": "upper",
+        "displayTracking": "0.02em",
+        "displayLineHeight": 0.92,
+        "bodyLineHeight": 1.6,
+        "why": "Bungee Shade carries the layered, woven energy of South African textile signage; Barlow is a clear, slightly condensed body face."
+      }
+    },
+    {
+      "slug": "tunisia",
+      "palette": {
+        "light": {
+          "page": "#F0D0D0",
+          "surface": "#F8DEDE",
+          "raised": "#FCECEC",
+          "ink": "#0A0A0A",
+          "muted": "#3A2020",
+          "line": "#D0B0B0",
+          "accent": "#E70013",
+          "accent2": "#1A1A1A",
+          "accentText": "#8A000C",
+          "accentFill": "#E70013",
+          "onFill": "#FFFFFF",
+          "soft": "rgba(231,0,19,0.06)",
+          "strong": "#E70013",
+          "heroScrim": "rgba(0,0,0,0.18)"
+        },
+        "dark": {
+          "page": "#0A0A0A",
+          "surface": "#141414",
+          "raised": "#1E1E1E",
+          "ink": "#F5F0F0",
+          "muted": "#D0B0B0",
+          "line": "#2A2A2A",
+          "accent": "#FF3B4A",
+          "accent2": "#FFD700",
+          "accentText": "#FF3B4A",
+          "accentFill": "#FF3B4A",
+          "onFill": "#0A0A0A",
+          "soft": "rgba(255,59,74,0.10)",
+          "strong": "#FF3B4A",
+          "heroScrim": "rgba(255,215,0,0.20)"
+        }
+      },
+      "type": {
+        "display": "Cormorant Garamond",
+        "displayWeights": [400, 700],
+        "body": "PT Sans",
+        "bodyWeights": [400, 600],
+        "displayCase": "upper",
+        "displayTracking": "0.04em",
+        "displayLineHeight": 0.92,
+        "bodyLineHeight": 1.6,
+        "why": "Cormorant Garamond is a high-contrast serif with Tunisian medina-plan elegance; PT Sans is a neutral body face."
+      }
+    },
+    {
+      "slug": "algeria",
+      "palette": {
+        "light": {
+          "page": "#C8E0C0",
+          "surface": "#D8ECD0",
+          "raised": "#E8F8E0",
+          "ink": "#0A1A0A",
+          "muted": "#2E4A2E",
+          "line": "#A8C8A0",
+          "accent": "#D21034",
+          "accent2": "#006233",
+          "accentText": "#8A0A1A",
+          "accentFill": "#D21034",
+          "onFill": "#FFFFFF",
+          "soft": "rgba(210,16,52,0.08)",
+          "strong": "#D21034",
+          "heroScrim": "rgba(0,98,51,0.22)"
+        },
+        "dark": {
+          "page": "#061406",
+          "surface": "#0E240E",
+          "raised": "#163416",
+          "ink": "#F0F8E8",
+          "muted": "#A8C8A0",
+          "line": "#1F4A1F",
+          "accent": "#FF3B4A",
+          "accent2": "#00A86B",
+          "accentText": "#FF3B4A",
+          "accentFill": "#FF3B4A",
+          "onFill": "#061406",
+          "soft": "rgba(255,59,74,0.12)",
+          "strong": "#FF3B4A",
+          "heroScrim": "rgba(0,168,107,0.25)"
+        }
+      },
+      "type": {
+        "display": "Aref Ruqaa",
+        "displayWeights": [400, 700],
+        "body": "Noto Naskh Arabic",
+        "bodyWeights": [400, 600],
+        "displayCase": "upper",
+        "displayTracking": "0.06em",
+        "displayLineHeight": 0.94,
+        "bodyLineHeight": 1.6,
+        "why": "Aref Ruqaa is a refined Ruqaa-style display face with Maghribi calligraphic geometry; Noto Naskh Arabic is a readable body Naskh."
+      }
+    },
+    {
+      "slug": "egypt",
+      "palette": {
+        "light": {
+          "page": "#E8DCC8",
+          "surface": "#F4EAD8",
+          "raised": "#FCF4E8",
+          "ink": "#0A0A0A",
+          "muted": "#3A2A1A",
+          "line": "#D0B8A0",
+          "accent": "#CE1126",
+          "accent2": "#C8A000",
+          "accentText": "#8A0A1A",
+          "accentFill": "#CE1126",
+          "onFill": "#FFFFFF",
+          "soft": "rgba(206,17,38,0.06)",
+          "strong": "#CE1126",
+          "heroScrim": "rgba(200,160,0,0.18)"
+        },
+        "dark": {
+          "page": "#0A0A0A",
+          "surface": "#141414",
+          "raised": "#1E1E1E",
+          "ink": "#F5EDE0",
+          "muted": "#D0B8A0",
+          "line": "#2A2A2A",
+          "accent": "#FF3B4A",
+          "accent2": "#FFD700",
+          "accentText": "#FF3B4A",
+          "accentFill": "#FF3B4A",
+          "onFill": "#0A0A0A",
+          "soft": "rgba(255,59,74,0.10)",
+          "strong": "#FF3B4A",
+          "heroScrim": "rgba(255,215,0,0.22)"
+        }
+      },
+      "type": {
+        "display": "Cinzel",
+        "displayWeights": [400, 700],
+        "body": "Amiri",
+        "bodyWeights": [400, 600],
+        "displayCase": "upper",
+        "displayTracking": "0.06em",
+        "displayLineHeight": 0.94,
+        "bodyLineHeight": 1.6,
+        "why": "Cinzel is an engraved Roman capital face with Egyptian monumental-inscription authority; Amiri is a classical Arabic body serif."
+      }
+    },
+    {
+      "slug": "cape-verde",
+      "palette": {
+        "light": {
+          "page": "#C0D8E8",
+          "surface": "#D0E4F0",
+          "raised": "#E0F0F8",
+          "ink": "#0A0A1A",
+          "muted": "#2A2A4A",
+          "line": "#A8B8D0",
+          "accent": "#CF2027",
+          "accent2": "#F7D116",
+          "accentText": "#8A141A",
+          "accentFill": "#CF2027",
+          "onFill": "#FFFFFF",
+          "soft": "rgba(207,32,39,0.08)",
+          "strong": "#CF2027",
+          "heroScrim": "rgba(0,56,147,0.22)"
+        },
+        "dark": {
+          "page": "#0A0A14",
+          "surface": "#141424",
+          "raised": "#1E1E34",
+          "ink": "#EAF0FF",
+          "muted": "#A8B8D0",
+          "line": "#2A2A4A",
+          "accent": "#FF3B4A",
+          "accent2": "#FFD000",
+          "accentText": "#FF3B4A",
+          "accentFill": "#FF3B4A",
+          "onFill": "#0A0A14",
+          "soft": "rgba(255,59,74,0.10)",
+          "strong": "#FF3B4A",
+          "heroScrim": "rgba(255,208,0,0.20)"
+        }
+      },
+      "type": {
+        "display": "Shizuru",
+        "displayWeights": [400],
+        "body": "Lemonada",
+        "bodyWeights": [400, 600],
+        "displayCase": "upper",
+        "displayTracking": "0.04em",
+        "displayLineHeight": 0.92,
+        "bodyLineHeight": 1.6,
+        "why": "Shizuru is a refined display face with morna-like restraint; Lemonada is a rounded Arabic-supporting body face."
+      }
+    },
+    {
+      "slug": "dr-congo",
+      "palette": {
+        "light": {
+          "page": "#B8D8F0",
+          "surface": "#CCE4F8",
+          "raised": "#E0F0FC",
+          "ink": "#0A0A14",
+          "muted": "#2A3A4A",
+          "line": "#A8C8E0",
+          "accent": "#CE1021",
+          "accent2": "#F7D116",
+          "accentText": "#8A0A14",
+          "accentFill": "#CE1021",
+          "onFill": "#FFFFFF",
+          "soft": "rgba(206,16,33,0.08)",
+          "strong": "#CE1021",
+          "heroScrim": "rgba(0,127,255,0.22)"
+        },
+        "dark": {
+          "page": "#0A0A14",
+          "surface": "#141424",
+          "raised": "#1E1E34",
+          "ink": "#EAF4FF",
+          "muted": "#A8C8E0",
+          "line": "#2A2A4A",
+          "accent": "#FF3B4A",
+          "accent2": "#FFD000",
+          "accentText": "#FF3B4A",
+          "accentFill": "#FF3B4A",
+          "onFill": "#0A0A14",
+          "soft": "rgba(255,59,74,0.10)",
+          "strong": "#FF3B4A",
+          "heroScrim": "rgba(255,208,0,0.22)"
+        }
+      },
+      "type": {
+        "display": "Monoton",
+        "displayWeights": [400],
+        "body": "Ubuntu",
+        "bodyWeights": [400, 600],
+        "displayCase": "upper",
+        "displayTracking": "0.02em",
+        "displayLineHeight": 0.92,
+        "bodyLineHeight": 1.6,
+        "why": "Monoton is a layered display face with Kinshasa sign-painting rhythm; Ubuntu is a humanist body sans."
+      }
+    },
+    {
+      "slug": "ivory-coast",
+      "palette": {
+        "light": {
+          "page": "#F0D0B0",
+          "surface": "#F8DEC4",
+          "raised": "#FCEED8",
+          "ink": "#0A0A0A",
+          "muted": "#3A2A1A",
+          "line": "#D0C0A0",
+          "accent": "#F77F00",
+          "accent2": "#009E60",
+          "accentText": "#8A4A00",
+          "accentFill": "#F77F00",
+          "onFill": "#0A0A0A",
+          "soft": "rgba(247,127,0,0.08)",
+          "strong": "#F77F00",
+          "heroScrim": "rgba(0,158,96,0.20)"
+        },
+        "dark": {
+          "page": "#0A0A0A",
+          "surface": "#141414",
+          "raised": "#1E1E1E",
+          "ink": "#F5EDE0",
+          "muted": "#D0C0A0",
+          "line": "#2A2A2A",
+          "accent": "#FF8A2A",
+          "accent2": "#00E676",
+          "accentText": "#FF8A2A",
+          "accentFill": "#FF8A2A",
+          "onFill": "#0A0A0A",
+          "soft": "rgba(255,138,42,0.12)",
+          "strong": "#FF8A2A",
+          "heroScrim": "rgba(0,230,118,0.22)"
+        }
+      },
+      "type": {
+        "display": "Righteous",
+        "displayWeights": [400],
+        "body": "Mulish",
+        "bodyWeights": [400, 600],
+        "displayCase": "upper",
+        "displayTracking": "0.04em",
+        "displayLineHeight": 0.92,
+        "bodyLineHeight": 1.6,
+        "why": "Righteous is a geometric display face with Ivorian cloth-band clarity; Mulish is a clean, rounded body sans."
+      }
+    },
+    {
+      "slug": "saudi-arabia",
+      "palette": {
+        "light": {
+          "page": "#C8E0C0",
+          "surface": "#D8ECD0",
+          "raised": "#E8F8E0",
+          "ink": "#0A1A0A",
+          "muted": "#2E4A2E",
+          "line": "#A8C8A0",
+          "accent": "#006C35",
+          "accent2": "#1A1A1A",
+          "accentText": "#004A24",
+          "accentFill": "#006C35",
+          "onFill": "#FFFFFF",
+          "soft": "rgba(0,108,53,0.08)",
+          "strong": "#006C35",
+          "heroScrim": "rgba(0,108,53,0.22)"
+        },
+        "dark": {
+          "page": "#061406",
+          "surface": "#0E240E",
+          "raised": "#163416",
+          "ink": "#F0F8E8",
+          "muted": "#A8C8A0",
+          "line": "#1F4A1F",
+          "accent": "#00E676",
+          "accent2": "#FFD000",
+          "accentText": "#00E676",
+          "accentFill": "#00E676",
+          "onFill": "#061406",
+          "soft": "rgba(0,230,118,0.12)",
+          "strong": "#00E676",
+          "heroScrim": "rgba(255,208,0,0.20)"
+        }
+      },
+      "type": {
+        "display": "Lalezar",
+        "displayWeights": [400],
+        "body": "Tajawal",
+        "bodyWeights": [400, 600],
+        "displayCase": "upper",
+        "displayTracking": "0.06em",
+        "displayLineHeight": 0.94,
+        "bodyLineHeight": 1.6,
+        "why": "Lalezar is a bold Arabic display face with Saudi signage presence; Tajawal is a modern, readable Arabic body sans."
+      }
+    },
+    {
+      "slug": "qatar",
+      "palette": {
+        "light": {
+          "page": "#E8D0D8",
+          "surface": "#F4DEE6",
+          "raised": "#FCEEF4",
+          "ink": "#0A0A0A",
+          "muted": "#3A2020",
+          "line": "#D0B0B0",
+          "accent": "#8A1538",
+          "accent2": "#1A1A1A",
+          "accentText": "#6A0F28",
+          "accentFill": "#8A1538",
+          "onFill": "#FFFFFF",
+          "soft": "rgba(138,21,56,0.08)",
+          "strong": "#8A1538",
+          "heroScrim": "rgba(138,21,56,0.22)"
+        },
+        "dark": {
+          "page": "#0A0A0A",
+          "surface": "#141414",
+          "raised": "#1E1E1E",
+          "ink": "#F5F0F0",
+          "muted": "#D0B0B0",
+          "line": "#2A2A2A",
+          "accent": "#FF3B6A",
+          "accent2": "#FFD700",
+          "accentText": "#FF3B6A",
+          "accentFill": "#FF3B6A",
+          "onFill": "#0A0A0A",
+          "soft": "rgba(255,59,106,0.10)",
+          "strong": "#FF3B6A",
+          "heroScrim": "rgba(255,215,0,0.20)"
+        }
+      },
+      "type": {
+        "display": "Rakkas",
+        "displayWeights": [400],
+        "body": "Changa",
+        "bodyWeights": [400, 600],
+        "displayCase": "upper",
+        "displayTracking": "0.06em",
+        "displayLineHeight": 0.94,
+        "bodyLineHeight": 1.6,
+        "why": "Rakkas is a bold Arabic display face with Qatari serrated-flag energy; Changa is a clear Arabic body sans."
+      }
+    },
+    {
+      "slug": "iran",
+      "palette": {
+        "light": {
+          "page": "#C8E0C0",
+          "surface": "#D8ECD0",
+          "raised": "#E8F8E0",
+          "ink": "#0A1A0A",
+          "muted": "#2E4A2E",
+          "line": "#A8C8A0",
+          "accent": "#DA0000",
+          "accent2": "#239F40",
+          "accentText": "#8A0000",
+          "accentFill": "#DA0000",
+          "onFill": "#FFFFFF",
+          "soft": "rgba(218,0,0,0.06)",
+          "strong": "#DA0000",
+          "heroScrim": "rgba(35,159,64,0.20)"
+        },
+        "dark": {
+          "page": "#061406",
+          "surface": "#0E240E",
+          "raised": "#163416",
+          "ink": "#F0F8E8",
+          "muted": "#A8C8A0",
+          "line": "#1F4A1F",
+          "accent": "#FF3B3B",
+          "accent2": "#00E676",
+          "accentText": "#FF3B3B",
+          "accentFill": "#FF3B3B",
+          "onFill": "#061406",
+          "soft": "rgba(255,59,59,0.10)",
+          "strong": "#FF3B3B",
+          "heroScrim": "rgba(0,230,118,0.22)"
+        }
+      },
+      "type": {
+        "display": "Scheherazade New",
+        "displayWeights": [400, 700],
+        "body": "Markazi Text",
+        "bodyWeights": [400, 600],
+        "displayCase": "upper",
+        "displayTracking": "0.04em",
+        "displayLineHeight": 0.94,
+        "bodyLineHeight": 1.6,
+        "why": "Scheherazade New is a classical Arabic display serif with Persian manuscript authority; Markazi Text is a readable Arabic body serif."
+      }
+    },
+    {
+      "slug": "iraq",
+      "palette": {
+        "light": {
+          "page": "#C8E0C0",
+          "surface": "#D8ECD0",
+          "raised": "#E8F8E0",
+          "ink": "#0A1A0A",
+          "muted": "#2E4A2E",
+          "line": "#A8C8A0",
+          "accent": "#CE1126",
+          "accent2": "#007A3D",
+          "accentText": "#8A0A1A",
+          "accentFill": "#CE1126",
+          "onFill": "#FFFFFF",
+          "soft": "rgba(206,17,38,0.08)",
+          "strong": "#CE1126",
+          "heroScrim": "rgba(0,122,61,0.22)"
+        },
+        "dark": {
+          "page": "#061406",
+          "surface": "#0E240E",
+          "raised": "#163416",
+          "ink": "#F0F8E8",
+          "muted": "#A8C8A0",
+          "line": "#1F4A1F",
+          "accent": "#FF3B4A",
+          "accent2": "#00E676",
+          "accentText": "#FF3B4A",
+          "accentFill": "#FF3B4A",
+          "onFill": "#061406",
+          "soft": "rgba(255,59,74,0.12)",
+          "strong": "#FF3B4A",
+          "heroScrim": "rgba(0,230,118,0.25)"
+        }
+      },
+      "type": {
+        "display": "Noto Kufi Arabic",
+        "displayWeights": [400, 700],
+        "body": "Harmattan",
+        "bodyWeights": [400, 600],
+        "displayCase": "upper",
+        "displayTracking": "0.06em",
+        "displayLineHeight": 0.94,
+        "bodyLineHeight": 1.6,
+        "why": "Noto Kufi Arabic is a square Kufic display face with Baghdadi brickwork geometry; Harmattan is a clear Arabic body sans."
+      }
+    },
+    {
+      "slug": "jordan",
+      "palette": {
+        "light": {
+          "page": "#E8DCC8",
+          "surface": "#F4EAD8",
+          "raised": "#FCF4E8",
+          "ink": "#0A0A0A",
+          "muted": "#3A2A1A",
+          "line": "#D0B8A0",
+          "accent": "#CE1126",
+          "accent2": "#007A3D",
+          "accentText": "#8A0A1A",
+          "accentFill": "#CE1126",
+          "onFill": "#FFFFFF",
+          "soft": "rgba(206,17,38,0.06)",
+          "strong": "#CE1126",
+          "heroScrim": "rgba(0,122,61,0.20)"
+        },
+        "dark": {
+          "page": "#0A0A0A",
+          "surface": "#141414",
+          "raised": "#1E1E1E",
+          "ink": "#F5EDE0",
+          "muted": "#D0B8A0",
+          "line": "#2A2A2A",
+          "accent": "#FF3B4A",
+          "accent2": "#00E676",
+          "accentText": "#FF3B4A",
+          "accentFill": "#FF3B4A",
+          "onFill": "#0A0A0A",
+          "soft": "rgba(255,59,74,0.10)",
+          "strong": "#FF3B4A",
+          "heroScrim": "rgba(0,230,118,0.22)"
+        }
+      },
+      "type": {
+        "display": "El Messiri",
+        "displayWeights": [400, 700],
+        "body": "Almarai",
+        "bodyWeights": [400, 600],
+        "displayCase": "upper",
+        "displayTracking": "0.06em",
+        "displayLineHeight": 0.94,
+        "bodyLineHeight": 1.6,
+        "why": "El Messiri is a modern Arabic display face with Petra rock-cut clarity; Almarai is a clean Arabic body sans."
+      }
+    },
+    {
+      "slug": "uzbekistan",
+      "palette": {
+        "light": {
+          "page": "#C0D8E8",
+          "surface": "#D0E4F0",
+          "raised": "#E0F0F8",
+          "ink": "#0A0A14",
+          "muted": "#2A3A4A",
+          "line": "#A8C8E0",
+          "accent": "#CE1126",
+          "accent2": "#1EB53A",
+          "accentText": "#8A0A1A",
+          "accentFill": "#CE1126",
+          "onFill": "#FFFFFF",
+          "soft": "rgba(206,17,38,0.08)",
+          "strong": "#CE1126",
+          "heroScrim": "rgba(0,153,181,0.22)"
+        },
+        "dark": {
+          "page": "#0A0A14",
+          "surface": "#141424",
+          "raised": "#1E1E34",
+          "ink": "#EAF4FF",
+          "muted": "#A8C8E0",
+          "line": "#2A2A4A",
+          "accent": "#FF3B4A",
+          "accent2": "#00E676",
+          "accentText": "#FF3B4A",
+          "accentFill": "#FF3B4A",
+          "onFill": "#0A0A14",
+          "soft": "rgba(255,59,74,0.10)",
+          "strong": "#FF3B4A",
+          "heroScrim": "rgba(0,230,118,0.22)"
+        }
+      },
+      "type": {
+        "display": "Bowlby One",
+        "displayWeights": [400],
+        "body": "Nunito",
+        "bodyWeights": [400, 600],
+        "displayCase": "upper",
+        "displayTracking": "0.04em",
+        "displayLineHeight": 0.92,
+        "bodyLineHeight": 1.6,
+        "why": "Bowlby One is a chunky display face with Suzani radial boldness; Nunito is a rounded, readable body sans."
+      }
+    },
+    {
+      "slug": "new-zealand",
+      "palette": {
+        "light": {
+          "page": "#E8E0D0",
+          "surface": "#F4ECE0",
+          "raised": "#FCF8F0",
+          "ink": "#0A0A0A",
+          "muted": "#3A3A2A",
+          "line": "#C8C8B8",
+          "accent": "#C8102E",
+          "accent2": "#1A1A1A",
+          "accentText": "#8A0A1E",
+          "accentFill": "#C8102E",
+          "onFill": "#FFFFFF",
+          "soft": "rgba(200,16,46,0.06)",
+          "strong": "#C8102E",
+          "heroScrim": "rgba(0,0,0,0.18)"
+        },
+        "dark": {
+          "page": "#0A0A0A",
+          "surface": "#141414",
+          "raised": "#1E1E1E",
+          "ink": "#F0F0E8",
+          "muted": "#C8C8B8",
+          "line": "#2A2A2A",
+          "accent": "#FF2A4A",
+          "accent2": "#FFD700",
+          "accentText": "#FF2A4A",
+          "accentFill": "#FF2A4A",
+          "onFill": "#0A0A0A",
+          "soft": "rgba(255,42,74,0.10)",
+          "strong": "#FF2A4A",
+          "heroScrim": "rgba(255,215,0,0.18)"
+        }
+      },
+      "type": {
+        "display": "Wallpoet",
+        "displayWeights": [400],
+        "body": "Quicksand",
+        "bodyWeights": [400, 600],
+        "displayCase": "upper",
+        "displayTracking": "0.02em",
+        "displayLineHeight": 0.92,
+        "bodyLineHeight": 1.6,
+        "why": "Wallpoet is a stencil display face with New Zealand rugby-programme edge; Quicksand is a rounded body sans."
+      }
+    },
+    {
+      "slug": "austria",
+      "palette": {
+        "light": {
+          "page": "#F0D0D0",
+          "surface": "#F8DEDE",
+          "raised": "#FCECEC",
+          "ink": "#0A0A0A",
+          "muted": "#3A2020",
+          "line": "#D0B0B0",
+          "accent": "#ED2939",
+          "accent2": "#1A1A1A",
+          "accentText": "#8A0A14",
+          "accentFill": "#ED2939",
+          "onFill": "#FFFFFF",
+          "soft": "rgba(237,41,57,0.06)",
+          "strong": "#ED2939",
+          "heroScrim": "rgba(0,0,0,0.18)"
+        },
+        "dark": {
+          "page": "#0A0A0A",
+          "surface": "#141414",
+          "raised": "#1E1E1E",
+          "ink": "#F5F0F0",
+          "muted": "#D0B0B0",
+          "line": "#2A2A2A",
+          "accent": "#FF3B4A",
+          "accent2": "#FFD700",
+          "accentText": "#FF3B4A",
+          "accentFill": "#FF3B4A",
+          "onFill": "#0A0A0A",
+          "soft": "rgba(255,59,74,0.10)",
+          "strong": "#FF3B4A",
+          "heroScrim": "rgba(255,215,0,0.18)"
+        }
+      },
+      "type": {
+        "display": "Carrois Gothic",
+        "displayWeights": [400],
+        "body": "Raleway",
+        "bodyWeights": [400, 600],
+        "displayCase": "upper",
+        "displayTracking": "0.08em",
+        "displayLineHeight": 0.88,
+        "bodyLineHeight": 1.6,
+        "why": "Carrois Gothic is rooted in the German-Austrian grotesque; Raleway is a refined body sans with Viennese modernist proportions."
+      }
+    },
+    {
+      "slug": "switzerland",
+      "palette": {
+        "light": {
+          "page": "#E8D0D0",
+          "surface": "#F4DEDE",
+          "raised": "#FCECEC",
+          "ink": "#0A0A0A",
+          "muted": "#3A2020",
+          "line": "#D0B0B0",
+          "accent": "#DA291C",
+          "accent2": "#1A1A1A",
+          "accentText": "#8A0A0A",
+          "accentFill": "#DA291C",
+          "onFill": "#FFFFFF",
+          "soft": "rgba(218,41,28,0.06)",
+          "strong": "#DA291C",
+          "heroScrim": "rgba(0,0,0,0.18)"
+        },
+        "dark": {
+          "page": "#0A0A0A",
+          "surface": "#141414",
+          "raised": "#1E1E1E",
+          "ink": "#F5F0F0",
+          "muted": "#D0B0B0",
+          "line": "#2A2A2A",
+          "accent": "#FF3B3B",
+          "accent2": "#FFD700",
+          "accentText": "#FF3B3B",
+          "accentFill": "#FF3B3B",
+          "onFill": "#0A0A0A",
+          "soft": "rgba(255,59,59,0.10)",
+          "strong": "#FF3B3B",
+          "heroScrim": "rgba(255,215,0,0.18)"
+        }
+      },
+      "type": {
+        "display": "Archivo Black",
+        "displayWeights": [400],
+        "body": "Roboto",
+        "bodyWeights": [400, 600],
+        "displayCase": "upper",
+        "displayTracking": "0.04em",
+        "displayLineHeight": 0.90,
+        "bodyLineHeight": 1.6,
+        "why": "Archivo Black is a blunt grotesque with Swiss International Style grid discipline; Roboto is a neutral body sans."
+      }
+    },
+    {
+      "slug": "norway",
+      "palette": {
+        "light": {
+          "page": "#E8D0D0",
+          "surface": "#F4DEDE",
+          "raised": "#FCECEC",
+          "ink": "#0A0A14",
+          "muted": "#3A2020",
+          "line": "#D0B0B0",
+          "accent": "#BA0C2F",
+          "accent2": "#00205B",
+          "accentText": "#8A081E",
+          "accentFill": "#BA0C2F",
+          "onFill": "#FFFFFF",
+          "soft": "rgba(186,12,47,0.06)",
+          "strong": "#BA0C2F",
+          "heroScrim": "rgba(0,32,91,0.18)"
+        },
+        "dark": {
+          "page": "#0A0A14",
+          "surface": "#141424",
+          "raised": "#1E1E34",
+          "ink": "#F5F0F0",
+          "muted": "#D0B0B0",
+          "line": "#2A2A4A",
+          "accent": "#FF3B4A",
+          "accent2": "#4A8AFF",
+          "accentText": "#FF3B4A",
+          "accentFill": "#FF3B4A",
+          "onFill": "#0A0A14",
+          "soft": "rgba(255,59,74,0.10)",
+          "strong": "#FF3B4A",
+          "heroScrim": "rgba(74,138,255,0.22)"
+        }
+      },
+      "type": {
+        "display": "Bebas Neue",
+        "displayWeights": [400],
+        "body": "Assistant",
+        "bodyWeights": [400, 600],
+        "displayCase": "upper",
+        "displayTracking": "0.06em",
+        "displayLineHeight": 0.88,
+        "bodyLineHeight": 1.6,
+        "why": "Bebas Neue's condensed verticality mirrors Norwegian road-sign typography; Assistant is a clear body sans."
+      }
+    },
+    {
+      "slug": "scotland",
+      "palette": {
+        "light": {
+          "page": "#C0D8E8",
+          "surface": "#D0E4F0",
+          "raised": "#E0F0F8",
+          "ink": "#0A0A14",
+          "muted": "#2A2A4A",
+          "line": "#A8B8D0",
+          "accent": "#C8102E",
+          "accent2": "#1A2B5C",
+          "accentText": "#8A0A1E",
+          "accentFill": "#C8102E",
+          "onFill": "#FFFFFF",
+          "soft": "rgba(200,16,46,0.06)",
+          "strong": "#C8102E",
+          "heroScrim": "rgba(26,43,92,0.20)"
+        },
+        "dark": {
+          "page": "#0A0A14",
+          "surface": "#141424",
+          "raised": "#1E1E34",
+          "ink": "#EAF0FF",
+          "muted": "#A8B8D0",
+          "line": "#2A2A4A",
+          "accent": "#FF2A4A",
+          "accent2": "#8FA8FF",
+          "accentText": "#FF2A4A",
+          "accentFill": "#FF2A4A",
+          "onFill": "#0A0A14",
+          "soft": "rgba(255,42,74,0.10)",
+          "strong": "#FF2A4A",
+          "heroScrim": "rgba(143,168,255,0.22)"
+        }
+      },
+      "type": {
+        "display": "Oswald",
+        "displayWeights": [400, 600],
+        "body": "Source Serif 4",
+        "bodyWeights": [400, 600],
+        "displayCase": "upper",
+        "displayTracking": "0.06em",
+        "displayLineHeight": 0.90,
+        "bodyLineHeight": 1.6,
+        "why": "Oswald's condensed verticality mirrors Scottish programme typography and saltire diagonals; Source Serif 4 is a sturdy body serif."
+      }
+    },
+    {
+      "slug": "turkiye",
+      "palette": {
+        "light": {
+          "page": "#F0D0D0",
+          "surface": "#F8DEDE",
+          "raised": "#FCECEC",
+          "ink": "#0A0A0A",
+          "muted": "#3A2020",
+          "line": "#D0B0B0",
+          "accent": "#E30A17",
+          "accent2": "#1A1A1A",
+          "accentText": "#8A000C",
+          "accentFill": "#E30A17",
+          "onFill": "#FFFFFF",
+          "soft": "rgba(227,10,23,0.06)",
+          "strong": "#E30A17",
+          "heroScrim": "rgba(227,10,23,0.22)"
+        },
+        "dark": {
+          "page": "#0A0A0A",
+          "surface": "#141414",
+          "raised": "#1E1E1E",
+          "ink": "#F5F0F0",
+          "muted": "#D0B0B0",
+          "line": "#2A2A2A",
+          "accent": "#FF3B4A",
+          "accent2": "#FFD700",
+          "accentText": "#FF3B4A",
+          "accentFill": "#FF3B4A",
+          "onFill": "#0A0A0A",
+          "soft": "rgba(255,59,74,0.10)",
+          "strong": "#FF3B4A",
+          "heroScrim": "rgba(255,215,0,0.20)"
+        }
+      },
+      "type": {
+        "display": "Cinzel",
+        "displayWeights": [400, 700],
+        "body": "Rubik",
+        "bodyWeights": [400, 600],
+        "displayCase": "upper",
+        "displayTracking": "0.06em",
+        "displayLineHeight": 0.94,
+        "bodyLineHeight": 1.6,
+        "why": "Cinzel is an engraved Roman capital face with Turkish Seljuk-Ottoman inscription authority; Rubik is a clear body sans."
+      }
+    },
+    {
+      "slug": "czechia",
+      "palette": {
+        "light": {
+          "page": "#C0D8E8",
+          "surface": "#D0E4F0",
+          "raised": "#E0F0F8",
+          "ink": "#0A0A14",
+          "muted": "#2A3A4A",
+          "line": "#A8C0D8",
+          "accent": "#D7141A",
+          "accent2": "#11457E",
+          "accentText": "#8A0A0C",
+          "accentFill": "#D7141A",
+          "onFill": "#FFFFFF",
+          "soft": "rgba(215,20,26,0.06)",
+          "strong": "#D7141A",
+          "heroScrim": "rgba(17,69,126,0.20)"
+        },
+        "dark": {
+          "page": "#0A0A14",
+          "surface": "#141424",
+          "raised": "#1E1E34",
+          "ink": "#EAF4FF",
+          "muted": "#A8C0D8",
+          "line": "#2A2A4A",
+          "accent": "#FF3B4A",
+          "accent2": "#4A8AFF",
+          "accentText": "#FF3B4A",
+          "accentFill": "#FF3B4A",
+          "onFill": "#0A0A14",
+          "soft": "rgba(255,59,74,0.10)",
+          "strong": "#FF3B4A",
+          "heroScrim": "rgba(74,138,255,0.22)"
+        }
+      },
+      "type": {
+        "display": "Archivo Black",
+        "displayWeights": [400],
+        "body": "Heebo",
+        "bodyWeights": [400, 600],
+        "displayCase": "upper",
+        "displayTracking": "0.04em",
+        "displayLineHeight": 0.90,
+        "bodyLineHeight": 1.6,
+        "why": "Archivo Black carries Czech Cubist-Preissig geometric weight; Heebo is a clear Hebrew-Latin body sans."
+      }
+    },
+    {
+      "slug": "bosnia-herzegovina",
+      "palette": {
+        "light": {
+          "page": "#C0D8E8",
+          "surface": "#D0E4F0",
+          "raised": "#E0F0F8",
+          "ink": "#0A0A14",
+          "muted": "#2A2A4A",
+          "line": "#A8B8D0",
+          "accent": "#F7D116",
+          "accent2": "#002F6C",
+          "accentText": "#7A5A00",
+          "accentFill": "#F7D116",
+          "onFill": "#0A0A14",
+          "soft": "rgba(247,209,22,0.08)",
+          "strong": "#F7D116",
+          "heroScrim": "rgba(0,47,108,0.22)"
+        },
+        "dark": {
+          "page": "#0A0A14",
+          "surface": "#141424",
+          "raised": "#1E1E34",
+          "ink": "#EAF0FF",
+          "muted": "#A8B8D0",
+          "line": "#2A2A4A",
+          "accent": "#FFD000",
+          "accent2": "#4A8AFF",
+          "accentText": "#FFD000",
+          "accentFill": "#FFD000",
+          "onFill": "#0A0A14",
+          "soft": "rgba(255,208,0,0.10)",
+          "strong": "#FFD000",
+          "heroScrim": "rgba(74,138,255,0.25)"
+        }
+      },
+      "type": {
+        "display": "Bungee Hairline",
+        "displayWeights": [400],
+        "body": "Barlow Semi Condensed",
+        "bodyWeights": [400, 600],
+        "displayCase": "upper",
+        "displayTracking": "0.02em",
+        "displayLineHeight": 0.92,
+        "bodyLineHeight": 1.6,
+        "why": "Bungee Hairline is a delicate display face with Bosnian triangle-grid precision; Barlow Semi Condensed is a compact body sans."
+      }
+    },
+    {
+      "slug": "haiti",
+      "palette": {
+        "light": {
+          "page": "#C0D8E8",
+          "surface": "#D0E4F0",
+          "raised": "#E0F0F8",
+          "ink": "#0A0A1A",
+          "muted": "#2A2A4A",
+          "line": "#A8B8E0",
+          "accent": "#D21034",
+          "accent2": "#00209F",
+          "accentText": "#8A0A1A",
+          "accentFill": "#D21034",
+          "onFill": "#FFFFFF",
+          "soft": "rgba(210,16,52,0.08)",
+          "strong": "#D21034",
+          "heroScrim": "rgba(0,32,159,0.22)"
+        },
+        "dark": {
+          "page": "#0A0A14",
+          "surface": "#141424",
+          "raised": "#1E1E34",
+          "ink": "#EAF0FF",
+          "muted": "#A8B8E0",
+          "line": "#2A2A4A",
+          "accent": "#FF3B4A",
+          "accent2": "#4A8AFF",
+          "accentText": "#FF3B4A",
+          "accentFill": "#FF3B4A",
+          "onFill": "#0A0A14",
+          "soft": "rgba(255,59,74,0.10)",
+          "strong": "#FF3B4A",
+          "heroScrim": "rgba(74,138,255,0.25)"
+        }
+      },
+      "type": {
+        "display": "Emblema One",
+        "displayWeights": [400],
+        "body": "Poppins",
+        "bodyWeights": [400, 600],
+        "displayCase": "upper",
+        "displayTracking": "0.04em",
+        "displayLineHeight": 0.92,
+        "bodyLineHeight": 1.6,
+        "why": "Emblema One is a bold display face with Haitian naive-painting flatness; Poppins is a geometric body sans."
+      }
+    },
+    {
+      "slug": "curacao",
+      "palette": {
+        "light": {
+          "page": "#C0D8E8",
+          "surface": "#D0E4F0",
+          "raised": "#E0F0F8",
+          "ink": "#0A0A1A",
+          "muted": "#2A2A4A",
+          "line": "#A8B8E0",
+          "accent": "#F9E814",
+          "accent2": "#002B7F",
+          "accentText": "#7A5A00",
+          "accentFill": "#F9E814",
+          "onFill": "#0A0A1A",
+          "soft": "rgba(249,232,20,0.08)",
+          "strong": "#F9E814",
+          "heroScrim": "rgba(0,43,127,0.22)"
+        },
+        "dark": {
+          "page": "#0A0A14",
+          "surface": "#141424",
+          "raised": "#1E1E34",
+          "ink": "#EAF0FF",
+          "muted": "#A8B8E0",
+          "line": "#2A2A4A",
+          "accent": "#FFD000",
+          "accent2": "#4A8AFF",
+          "accentText": "#FFD000",
+          "accentFill": "#FFD000",
+          "onFill": "#0A0A14",
+          "soft": "rgba(255,208,0,0.10)",
+          "strong": "#FFD000",
+          "heroScrim": "rgba(74,138,255,0.25)"
+        }
+      },
+      "type": {
+        "display": "Iceland",
+        "displayWeights": [400],
+        "body": "Manrope",
+        "bodyWeights": [400, 600],
+        "displayCase": "upper",
+        "displayTracking": "0.04em",
+        "displayLineHeight": 0.92,
+        "bodyLineHeight": 1.6,
+        "why": "Iceland is a display face with Curaçao harbour-signage clarity; Manrope is a modern geometric body sans."
+      }
+    },
+    {
+      "slug": "panama",
+      "palette": {
+        "light": {
+          "page": "#C0D8E8",
+          "surface": "#D0E4F0",
+          "raised": "#E0F0F8",
+          "ink": "#0A0A14",
+          "muted": "#2A2A4A",
+          "line": "#A8C0D8",
+          "accent": "#DA121A",
+          "accent2": "#072357",
+          "accentText": "#8A0A0C",
+          "accentFill": "#DA121A",
+          "onFill": "#FFFFFF",
+          "soft": "rgba(218,18,26,0.06)",
+          "strong": "#DA121A",
+          "heroScrim": "rgba(7,35,87,0.20)"
+        },
+        "dark": {
+          "page": "#0A0A14",
+          "surface": "#141424",
+          "raised": "#1E1E34",
+          "ink": "#EAF4FF",
+          "muted": "#A8C0D8",
+          "line": "#2A2A4A",
+          "accent": "#FF3B4A",
+          "accent2": "#4A8AFF",
+          "accentText": "#FF3B4A",
+          "accentFill": "#FF3B4A",
+          "onFill": "#0A0A14",
+          "soft": "rgba(255,59,74,0.10)",
+          "strong": "#FF3B4A",
+          "heroScrim": "rgba(74,138,255,0.25)"
+        }
+      },
+      "type": {
+        "display": "Faster One",
+        "displayWeights": [400],
+        "body": "Outfit",
+        "bodyWeights": [400, 600],
+        "displayCase": "upper",
+        "displayTracking": "0.02em",
+        "displayLineHeight": 0.92,
+        "bodyLineHeight": 1.6,
+        "why": "Faster One is a display face with Panama Canal lock-grid speed; Outfit is a geometric body sans."
+      }
+    }
+  ]
+}

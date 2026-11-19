@@ -138,7 +138,7 @@
 
 .fz-subnav-level .lvl-badge {
   background: linear-gradient(135deg, var(--page-accent), var(--page-accent-2));
-  color: var(--ink, #0b0f1e);
+  color: var(--ink, var(--ink));
   padding: 2px 10px;
   border-radius: var(--radius-sm);
   font-weight: 800;
@@ -450,7 +450,7 @@
 
 .fz-badge--blue {
   background: rgba(76, 201, 240, 0.15);
-  color: var(--fwc-blue);
+  color: var(--fwc-blue-text);
   border: 1px solid rgba(76, 201, 240, 0.3);
 }
 
@@ -1104,7 +1104,7 @@ html {
 
 /* Daily challenge banner (box next to profile card) */
 .fz-daily-banner {
-  background: var(--ink-2, #121a30);
+  background: var(--ink-2, var(--ink-2));
   border: 1px solid var(--ink-line, #2a3a5c);
   border-radius: 12px;
   padding: var(--space-md, 1rem);
@@ -1120,12 +1120,12 @@ html {
 .fz-daily-title {
   font-size: 15px;
   font-weight: 700;
-  color: var(--ink-text, #eef1fb);
+  color: var(--ink-text, var(--ink-text));
 }
 
 .fz-daily-desc {
   font-size: 13px;
-  color: var(--ink-text, #eef1fb);
+  color: var(--ink-text, var(--ink-text));
   opacity: 0.7;
   margin-bottom: var(--space-sm, 0.75rem);
 }
@@ -1142,13 +1142,13 @@ html {
   font-family: var(--font-display);
   font-size: 15px;
   font-weight: 700;
-  color: var(--ink-text, #eef1fb);
+  color: var(--ink-text, var(--ink-text));
   margin-bottom: var(--space-xs, 0.5rem);
 }
 
 .fz-feature-desc {
   font-size: 13px;
-  color: var(--ink-text, #eef1fb);
+  color: var(--ink-text, var(--ink-text));
   opacity: 0.65;
   line-height: 1.5;
   margin-bottom: var(--space-xs, 0.5rem);
@@ -1158,7 +1158,7 @@ html {
   font-size: 12px;
   font-family: var(--font-mono, monospace);
   font-weight: 700;
-  color: var(--fwc-amber, #f2b705);
+  color: var(--fwc-amber, var(--fwc-amber));
 }
 
 /* Game card themed hover + accent top bar */
@@ -1201,12 +1201,12 @@ html {
   font-family: var(--font-display);
   font-size: 15px;
   font-weight: 700;
-  color: var(--ink-text, #eef1fb);
+  color: var(--ink-text, var(--ink-text));
 }
 
 .fz-game-card-desc {
   font-size: 12px;
-  color: var(--ink-text, #eef1fb);
+  color: var(--ink-text, var(--ink-text));
   opacity: 0.6;
   line-height: 1.4;
 }
@@ -1225,7 +1225,7 @@ html {
 
 /* Profile card explicit colors */
 .fz-profile-name {
-  color: var(--ink-text, #eef1fb);
+  color: var(--ink-text, var(--ink-text));
 }
 
 .fz-profile-stat-label {
@@ -1233,7 +1233,7 @@ html {
 }
 
 .fz-profile-stat-value {
-  color: var(--fwc-amber, #f2b705);
+  color: var(--fwc-amber, var(--fwc-amber));
 }
 
 /* ─── THEMED SECTION TITLES ─────────────────────────────── */
@@ -1313,13 +1313,13 @@ html {
   font-size: 11px;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: var(--ink-muted, #9aa3c4);
+  color: var(--ink-muted, var(--ink-muted));
   font-weight: 600;
 }
 
 .fz-stat-tile-sub {
   font-size: 12px;
-  color: var(--ink-muted, #9aa3c4);
+  color: var(--ink-muted, var(--ink-muted));
   margin-top: 4px;
 }
 
@@ -1355,7 +1355,7 @@ html {
 }
 
 .fz-progress-label-total {
-  color: var(--ink-muted, #9aa3c4);
+  color: var(--ink-muted, var(--ink-muted));
 }
 
 /* ─── GAME PERFORMANCE ROW ──────────────────────────────── */
@@ -1398,7 +1398,7 @@ html {
 
 .fz-game-row-stats {
   font-size: 12px;
-  color: var(--ink-muted, #9aa3c4);
+  color: var(--ink-muted, var(--ink-muted));
   font-family: var(--font-mono);
 }
 
@@ -1419,7 +1419,7 @@ html {
   font-size: 10px;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: var(--ink-muted, #9aa3c4);
+  color: var(--ink-muted, var(--ink-muted));
   font-family: var(--font-mono);
   margin-top: 2px;
 }
@@ -1486,5 +1486,5 @@ html {
 .fz-badge-summary-count {
   font-family: var(--font-mono);
   font-size: 12px;
-  color: var(--ink-muted, #9aa3c4);
+  color: var(--ink-muted, var(--ink-muted));
 }

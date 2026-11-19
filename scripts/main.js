@@ -327,6 +327,9 @@ function initFeatureCardReveal() {
    Native JS: autoplay, arrows, dots, swipe,
    keyboard nav, pause-on-interact, a11y live region
    ============================================ */
+/* Removed from index.html: no page renders #moments-carousel now, so this
+   init returns immediately. Kept so the carousel works again if the section is
+   pasted back from index-removed-sections.html. */
 function initMomentsCarousel() {
   const root = document.getElementById("moments-carousel");
   if (!root) return;
@@ -1143,3 +1146,38 @@ window.renderFeaturedNations = renderFeaturedNations;
 window.initMomentsCarousel = initMomentsCarousel;
 window.initTimelineReveal = initTimelineReveal;
 window.initAwardCardReveal = initAwardCardReveal;
+
+/* ── Theme toggle (Task 5) ── */
+(function () {
+  function mount() {
+    if (document.getElementById('p26-theme-toggle')) return;
+    /* .nav-actions is display:none on desktop, so mount inside the nav container
+       and sit immediately before it (keeps the search box flush right). */
+    var host = document.querySelector('.nav-container');
+    if (!host) return;
+    if (!host) return;
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.id = 'p26-theme-toggle';
+    btn.className = 'theme-toggle';
+    function paint() {
+      var light = document.documentElement.getAttribute('data-theme') === 'light';
+      btn.setAttribute('aria-pressed', light ? 'true' : 'false');
+      btn.setAttribute('aria-label', light ? 'Switch to dark theme' : 'Switch to light theme');
+      btn.textContent = light ? '\u2600' : '\u263E';
+    }
+    btn.addEventListener('click', function () {
+      var light = document.documentElement.getAttribute('data-theme') === 'light';
+      var next = light ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', next);
+      try { localStorage.setItem('p26-theme', next); } catch (e) {}
+      paint();
+    });
+    var anchor = host.querySelector('.nav-actions');
+    if (anchor && anchor.parentElement === host) host.insertBefore(btn, anchor);
+    else host.appendChild(btn);
+    paint();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount);
+  else mount();
+})();

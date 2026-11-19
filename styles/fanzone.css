@@ -282,7 +282,7 @@
 
 /* ─── GAME CARD ────────────────────────────────────────── */
 .fz-game-card {
-  background: var(--ink-2, #121a30);
+  background: var(--ink-2, var(--ink-2));
   border: 1px solid var(--ink-line, rgba(233, 238, 255, 0.1));
   border-radius: var(--radius-lg);
   padding: var(--space-lg);
@@ -345,7 +345,7 @@
   font-family: var(--font-heading);
   font-size: 17px;
   font-weight: 700;
-  color: var(--ink-text, #eef1fb);
+  color: var(--ink-text, var(--ink-text));
 }
 
 .fz-game-card-desc {
@@ -404,7 +404,7 @@
 
 /* ─── FEATURE CARD ─────────────────────────────────────── */
 .fz-feature-card {
-  background: var(--ink-2, #121a30);
+  background: var(--ink-2, var(--ink-2));
   border: 1px solid var(--ink-line, rgba(233, 238, 255, 0.1));
   border-radius: 12px;
   padding: var(--space-md);
@@ -447,7 +447,7 @@
   font-family: var(--font-heading);
   font-size: 15px;
   font-weight: 700;
-  color: var(--ink-text, #eef1fb);
+  color: var(--ink-text, var(--ink-text));
 }
 
 .fz-feature-desc {
@@ -483,7 +483,7 @@
 
 .fz-badge--gold {
   background: rgba(242, 183, 5, 0.15);
-  color: var(--fwc-amber, #f2b705);
+  color: var(--fwc-amber, var(--fwc-amber));
   border: 1px solid rgba(242, 183, 5, 0.3);
 }
 
@@ -510,9 +510,9 @@
 }
 
 .fz-btn-primary {
-  background: var(--fwc-amber, #f2b705);
+  background: var(--fwc-amber, var(--fwc-amber));
   color: var(--ink, var(--ink));
-  border-color: var(--fwc-amber, #f2b705);
+  border-color: var(--fwc-amber, var(--fwc-amber));
 }
 
 .fz-btn-primary:hover {
@@ -529,7 +529,7 @@
 
 .fz-btn-secondary {
   background: var(--ink-3, #1a2540);
-  color: var(--ink-text, #eef1fb);
+  color: var(--ink-text, var(--ink-text));
   border-color: var(--ink-line, rgba(233, 238, 255, 0.1));
 }
 

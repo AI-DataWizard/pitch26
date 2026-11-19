@@ -781,7 +781,7 @@ function hydratePage(player, nation) {
   // Back link
   const backLink = document.getElementById("back-to-squad");
   if (backLink && player.team_slug) {
-    backLink.href = `squad.html?slug=${player.team_slug}`;
+    backLink.href = `../encyclopedia.html?slug=${player.team_slug}#squad`;
   }
   // Section bg letter — show position
   const sbBgPos = document.getElementById("sb-bg-pos");
@@ -802,15 +802,20 @@ function applyNationColors(nation) {
   const secondary = isValidColor(secondaryRaw) ? secondaryRaw.trim() : null;
   if (primary) {
     root.setProperty("--nation-primary", primary);
-    root.setProperty(
-      "--nation-primary-mixed",
-      mixTowardInk(primary, adaptiveMixRatio(primary)),
-    );
     root.setProperty("--nation-primary-shadow", toRgba(primary, 0.25));
+    root.setProperty("--nation-on-color", onNationColor(primary));
+    root.setProperty("--nation-primary-mixed-paper", mixTowardPaper(primary));
+    root.setProperty(
+      "--nation-secondary-mixed-paper",
+      secondary ? mixTowardPaper(secondary) : mixTowardPaper(primary),
+    );
   } else {
     root.removeProperty("--nation-primary");
     root.removeProperty("--nation-primary-mixed");
     root.removeProperty("--nation-primary-shadow");
+    root.removeProperty("--nation-on-color");
+    root.removeProperty("--nation-primary-mixed-paper");
+    root.removeProperty("--nation-secondary-mixed-paper");
     if (nation)
       console.warn(
         `Pitch26: no usable primary color for ${nation.team_name || nation.team_slug || "this nation"}`,
@@ -884,11 +889,57 @@ function adaptiveMixRatio(color) {
   const luminance = (0.299 * rgb.r + 0.587 * rgb.g + 0.114 * rgb.b) / 255;
   return luminance > 0.65 ? 0.45 : 0.7;
 }
+/* Text variants must LIFT the accent on dark surfaces, not sink it toward ink.
+   55% toward white measured 7:1+ across all 48 nation palettes on #11162b. */
+
+/* Text that sits ON the nation colour must flip to dark for light flags. */
+function onNationColor(color) {
+  const rgb = hexToRgb(color);
+  if (!rgb) return "#ffffff";
+  const l = (0.299 * rgb.r + 0.587 * rgb.g + 0.114 * rgb.b) / 255;
+  return l > 0.6 ? "#12141c" : "#ffffff";
+}
+
 function mixTowardInk(color, ratio) {
   const rgb = hexToRgb(color);
   if (!rgb) return null;
-  const ink = { r: 11, g: 15, b: 30 };
-  return `rgb(${Math.round(rgb.r * ratio + ink.r * (1 - ratio))}, ${Math.round(rgb.g * ratio + ink.g * (1 - ratio))}, ${Math.round(rgb.b * ratio + ink.b * (1 - ratio))})`;
+  const t = 0.55,
+    w = 255;
+  return `rgb(${Math.round(rgb.r * (1 - t) + w * t)}, ${Math.round(rgb.g * (1 - t) + w * t)}, ${Math.round(rgb.b * (1 - t) + w * t)})`;
+}
+
+/* Paper panels stay cream in both themes, so their accent text moves toward
+   dark ink instead. Used by the biography and dossier blocks. */
+function relativeLuminance(rgb) {
+  const f = (v) => {
+    v /= 255;
+    return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+  };
+  return 0.2126 * f(rgb.r) + 0.7152 * f(rgb.g) + 0.0722 * f(rgb.b);
+}
+function contrastRatio(a, b) {
+  const la = relativeLuminance(a), lb = relativeLuminance(b);
+  return (Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05);
+}
+function mixTowardPaper(color) {
+  // Paper panels stay cream in both themes. A fixed 55% mix was too pale for light
+  // flags (Argentina's caps read as grey), so mix until it clears 7:1 on paper.
+  const rgb = hexToRgb(color);
+  if (!rgb) return null;
+  const ink = { r: 26, g: 31, b: 58 };
+  const paper = { r: 247, g: 241, b: 228 };
+  const PAPER_TARGET = 7;
+  for (let t = 0.55; t <= 0.95; t += 0.05) {
+    const mixed = {
+      r: Math.round(rgb.r * (1 - t) + ink.r * t),
+      g: Math.round(rgb.g * (1 - t) + ink.g * t),
+      b: Math.round(rgb.b * (1 - t) + ink.b * t),
+    };
+    if (contrastRatio(mixed, paper) >= PAPER_TARGET) {
+      return `rgb(${mixed.r}, ${mixed.g}, ${mixed.b})`;
+    }
+  }
+  return "rgb(26, 31, 58)";
 }
 function toRgba(color, alpha) {
   const rgb = hexToRgb(color);

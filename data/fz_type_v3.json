@@ -1,0 +1,789 @@
+{
+ "algeria": {
+  "display": "Aref Ruqaa",
+  "displayWeights": [
+   400,
+   700
+  ],
+  "body": "Noto Naskh Arabic",
+  "bodyWeights": [
+   400,
+   600
+  ],
+  "displayCase": "upper",
+  "displayTracking": "0.06em",
+  "displayLineHeight": 0.94,
+  "bodyLineHeight": 1.6,
+  "why": "Aref Ruqaa is a refined Ruqaa-style display face with Maghribi calligraphic geometry; Noto Naskh Arabic is a readable body Naskh."
+ },
+ "argentina": {
+  "display": "Archivo Black",
+  "displayWeights": [
+   400
+  ],
+  "body": "Source Sans 3",
+  "bodyWeights": [
+   400,
+   600
+  ],
+  "displayCase": "upper",
+  "displayTracking": "0.04em",
+  "displayLineHeight": 0.9,
+  "bodyLineHeight": 1.6,
+  "why": "Archivo Black descends from Argentine sports-poster grotesques; Source Sans 3 is the workmanlike body face of matchday programmes."
+ },
+ "australia": {
+  "display": "Anton",
+  "displayWeights": [
+   400
+  ],
+  "body": "Public Sans",
+  "bodyWeights": [
+   400,
+   600
+  ],
+  "displayCase": "upper",
+  "displayTracking": "0.04em",
+  "displayLineHeight": 0.88,
+  "bodyLineHeight": 1.6,
+  "why": "Anton is a condensed grotesque with scoreboard-poster weight; Public Sans is the no-nonsense body face of Australian transport signage."
+ },
+ "austria": {
+  "display": "Carrois Gothic",
+  "displayWeights": [
+   400
+  ],
+  "body": "Raleway",
+  "bodyWeights": [
+   400,
+   600
+  ],
+  "displayCase": "upper",
+  "displayTracking": "0.08em",
+  "displayLineHeight": 0.88,
+  "bodyLineHeight": 1.6,
+  "why": "Carrois Gothic is rooted in the German-Austrian grotesque; Raleway is a refined body sans with Viennese modernist proportions."
+ },
+ "belgium": {
+  "display": "Bangers",
+  "displayWeights": [
+   400
+  ],
+  "body": "Figtree",
+  "bodyWeights": [
+   400,
+   600
+  ],
+  "displayCase": "upper",
+  "displayTracking": "0.02em",
+  "displayLineHeight": 0.88,
+  "bodyLineHeight": 1.6,
+  "why": "Bangers is a comic-book display face with Belgian bande dessinée energy; Rubik is a sturdy body sans. Belgian editorial is quiet and modern; Figtree reads cleanly at small sizes in French and Dutch."
+ },
+ "bosnia-herzegovina": {
+  "display": "Bungee Hairline",
+  "displayWeights": [
+   400
+  ],
+  "body": "Barlow Semi Condensed",
+  "bodyWeights": [
+   400,
+   600
+  ],
+  "displayCase": "upper",
+  "displayTracking": "0.02em",
+  "displayLineHeight": 0.92,
+  "bodyLineHeight": 1.6,
+  "why": "Bungee Hairline is a delicate display face with Bosnian triangle-grid precision; Barlow Semi Condensed is a compact body sans."
+ },
+ "brazil": {
+  "display": "Bungee",
+  "displayWeights": [
+   400
+  ],
+  "body": "Nunito Sans",
+  "bodyWeights": [
+   400,
+   600
+  ],
+  "displayCase": "upper",
+  "displayTracking": "0.01em",
+  "displayLineHeight": 0.92,
+  "bodyLineHeight": 1.6,
+  "why": "Bungee was built for São Paulo street signage and carries carnival-poster confidence; Nunito Sans keeps body text warm without sanding off street energy."
+ },
+ "canada": {
+  "display": "Chivo",
+  "displayWeights": [
+   400
+  ],
+  "body": "Atkinson Hyperlegible",
+  "bodyWeights": [
+   400,
+   600
+  ],
+  "displayCase": "upper",
+  "displayTracking": "0.06em",
+  "displayLineHeight": 0.9,
+  "bodyLineHeight": 1.6,
+  "why": "Canadian sports and transit signage: Chivo is sturdy, bilingual and unfussy."
+ },
+ "cape-verde-islands": {
+  "display": "Shizuru",
+  "displayWeights": [
+   400
+  ],
+  "body": "Lemonada",
+  "bodyWeights": [
+   400,
+   600
+  ],
+  "displayCase": "upper",
+  "displayTracking": "0.04em",
+  "displayLineHeight": 0.92,
+  "bodyLineHeight": 1.6,
+  "why": "Shizuru is a refined display face with morna-like restraint; Lemonada is a rounded Arabic-supporting body face."
+ },
+ "colombia": {
+  "display": "Archivo Narrow",
+  "displayWeights": [
+   400,
+   700
+  ],
+  "body": "Literata",
+  "bodyWeights": [
+   400,
+   600
+  ],
+  "displayCase": "upper",
+  "displayTracking": "0.05em",
+  "displayLineHeight": 0.9,
+  "bodyLineHeight": 1.6,
+  "why": "Archivo Narrow is a condensed grotesque with Colombian flag-band verticality; Literata is a serif body face with García Márquez literary weight."
+ },
+ "croatia": {
+  "display": "Teko",
+  "displayWeights": [
+   400,
+   700
+  ],
+  "body": "Onest",
+  "bodyWeights": [
+   400,
+   600
+  ],
+  "displayCase": "upper",
+  "displayTracking": "0.04em",
+  "displayLineHeight": 0.88,
+  "bodyLineHeight": 1.6,
+  "why": "Teko is a condensed square grotesque with Croatian sports-signage geometry; Manrope is a modern geometric body face. Croatian sports writing sets tight and plain; Onest keeps that without a borrowed voice."
+ },
+ "curacao": {
+  "display": "Iceland",
+  "displayWeights": [
+   400
+  ],
+  "body": "Manrope",
+  "bodyWeights": [
+   400,
+   600
+  ],
+  "displayCase": "upper",
+  "displayTracking": "0.04em",
+  "displayLineHeight": 0.92,
+  "bodyLineHeight": 1.6,
+  "why": "Iceland is a display face with Curaçao harbour-signage clarity; Manrope is a modern geometric body sans."
+ },
+ "czechia": {
+  "display": "Bricolage Grotesque",
+  "displayWeights": [
+   400
+  ],
+  "body": "Heebo",
+  "bodyWeights": [
+   400,
+   600
+  ],
+  "displayCase": "upper",
+  "displayTracking": "0.04em",
+  "displayLineHeight": 0.9,
+  "bodyLineHeight": 1.6,
+  "why": "Czech poster and book-cover tradition: Bricolage carries that irregular, hand-set confidence."
+ },
+ "congo-dr": {
+  "display": "Monoton",
+  "displayWeights": [
+   400
+  ],
+  "body": "Ubuntu",
+  "bodyWeights": [
+   400,
+   600
+  ],
+  "displayCase": "upper",
+  "displayTracking": "0.02em",
+  "displayLineHeight": 0.92,
+  "bodyLineHeight": 1.6,
+  "why": "Monoton is a layered display face with Kinshasa sign-painting rhythm; Ubuntu is a humanist body sans."
+ },
+ "ecuador": {
+  "display": "Saira Condensed",
+  "displayWeights": [
+   400,
+   700
+  ],
+  "body": "Merriweather",
+  "bodyWeights": [
+   400,
+   600
+  ],
+  "displayCase": "upper",
+  "displayTracking": "0.04em",
+  "displayLineHeight": 0.88,
+  "bodyLineHeight": 1.6,
+  "why": "Ecuadorian matchday posters use tight condensed capitals; Saira Condensed is that voice."
+ },
+ "egypt": {
+  "display": "Cinzel",
+  "displayWeights": [
+   400,
+   700
+  ],
+  "body": "Amiri",
+  "bodyWeights": [
+   400,
+   600
+  ],
+  "displayCase": "upper",
+  "displayTracking": "0.06em",
+  "displayLineHeight": 0.94,
+  "bodyLineHeight": 1.6,
+  "why": "Cinzel is an engraved Roman capital face with Egyptian monumental-inscription authority; Amiri is a classical Arabic body serif."
+ },
+ "england": {
+  "display": "Oswald",
+  "displayWeights": [
+   400,
+   600
+  ],
+  "body": "Inter",
+  "bodyWeights": [
+   400,
+   600
+  ],
+  "displayCase": "upper",
+  "displayTracking": "0.06em",
+  "displayLineHeight": 0.92,
+  "bodyLineHeight": 1.6,
+  "why": "Oswald is a condensed gothic in the English programme tradition; Inter is the modern body face of digital programme text."
+ },
+ "france": {
+  "display": "Bodoni Moda",
+  "displayWeights": [
+   400,
+   700
+  ],
+  "body": "Jost",
+  "bodyWeights": [
+   400,
+   600
+  ],
+  "displayCase": "upper",
+  "displayTracking": "0.06em",
+  "displayLineHeight": 0.95,
+  "bodyLineHeight": 1.6,
+  "why": "Bodoni Moda is the French didone of couture mastheads; Jost is a geometric sans in the French modern tradition."
+ },
+ "germany": {
+  "display": "Staatliches",
+  "displayWeights": [
+   400
+  ],
+  "body": "IBM Plex Sans",
+  "bodyWeights": [
+   400,
+   600
+  ],
+  "displayCase": "upper",
+  "displayTracking": "0.08em",
+  "displayLineHeight": 0.88,
+  "bodyLineHeight": 1.6,
+  "why": "Staatliches is a condensed signage face rooted in the German DIN tradition; IBM Plex Sans is the technical documentation body face."
+ },
+ "ghana": {
+  "display": "Sankofa Display",
+  "displayWeights": [
+   400
+  ],
+  "body": "Fira Sans",
+  "bodyWeights": [
+   400,
+   600
+  ],
+  "displayCase": "upper",
+  "displayTracking": "0.04em",
+  "displayLineHeight": 0.9,
+  "bodyLineHeight": 1.6,
+  "why": "Sankofa Display is rooted in African straight-line geometric art; Fira Sans is a clear, humanist body face."
+ },
+ "haiti": {
+  "display": "Emblema One",
+  "displayWeights": [
+   400
+  ],
+  "body": "Poppins",
+  "bodyWeights": [
+   400,
+   600
+  ],
+  "displayCase": "upper",
+  "displayTracking": "0.04em",
+  "displayLineHeight": 0.92,
+  "bodyLineHeight": 1.6,
+  "why": "Emblema One is a bold display face with Haitian naive-painting flatness; Poppins is a geometric body sans."
+ },
+ "iran": {
+  "display": "Scheherazade New",
+  "displayWeights": [
+   400,
+   700
+  ],
+  "body": "Markazi Text",
+  "bodyWeights": [
+   400,
+   600
+  ],
+  "displayCase": "upper",
+  "displayTracking": "0.04em",
+  "displayLineHeight": 0.94,
+  "bodyLineHeight": 1.6,
+  "why": "Scheherazade New is a classical Arabic display serif with Persian manuscript authority; Markazi Text is a readable Arabic body serif."
+ },
+ "iraq": {
+  "display": "Noto Kufi Arabic",
+  "displayWeights": [
+   400,
+   700
+  ],
+  "body": "Harmattan",
+  "bodyWeights": [
+   400,
+   600
+  ],
+  "displayCase": "upper",
+  "displayTracking": "0.06em",
+  "displayLineHeight": 0.94,
+  "bodyLineHeight": 1.6,
+  "why": "Noto Kufi Arabic is a square Kufic display face with Baghdadi brickwork geometry; Harmattan is a clear Arabic body sans."
+ },
+ "ivory-coast": {
+  "display": "Righteous",
+  "displayWeights": [
+   400
+  ],
+  "body": "Mulish",
+  "bodyWeights": [
+   400,
+   600
+  ],
+  "displayCase": "upper",
+  "displayTracking": "0.04em",
+  "displayLineHeight": 0.92,
+  "bodyLineHeight": 1.6,
+  "why": "Righteous is a geometric display face with Ivorian cloth-band clarity; Mulish is a clean, rounded body sans."
+ },
+ "japan": {
+  "display": "Dela Gothic One",
+  "displayWeights": [
+   400
+  ],
+  "body": "Noto Sans JP",
+  "bodyWeights": [
+   400,
+   600
+  ],
+  "displayCase": "upper",
+  "displayTracking": "0.08em",
+  "displayLineHeight": 0.92,
+  "bodyLineHeight": 1.6,
+  "why": "Dela Gothic One is an ultra-bold Japanese Gothic with station-signage impact; Noto Sans JP is the programme's readable body face."
+ },
+ "jordan": {
+  "display": "El Messiri",
+  "displayWeights": [
+   400,
+   700
+  ],
+  "body": "Almarai",
+  "bodyWeights": [
+   400,
+   600
+  ],
+  "displayCase": "upper",
+  "displayTracking": "0.06em",
+  "displayLineHeight": 0.94,
+  "bodyLineHeight": 1.6,
+  "why": "El Messiri is a modern Arabic display face with Petra rock-cut clarity; Almarai is a clean Arabic body sans."
+ },
+ "mexico": {
+  "display": "Bebas Neue",
+  "displayWeights": [
+   400
+  ],
+  "body": "Lora",
+  "bodyWeights": [
+   400,
+   600
+  ],
+  "displayCase": "upper",
+  "displayTracking": "0.06em",
+  "displayLineHeight": 0.88,
+  "bodyLineHeight": 1.6,
+  "why": "Bebas Neue has the stepped verticality of Mesoamerican profiles; Lora is a serif body face with Mexican editorial weight."
+ },
+ "morocco": {
+  "display": "Reem Kufi",
+  "displayWeights": [
+   400,
+   700
+  ],
+  "body": "Noto Sans Arabic",
+  "bodyWeights": [
+   400,
+   600
+  ],
+  "displayCase": "upper",
+  "displayTracking": "0.06em",
+  "displayLineHeight": 0.94,
+  "bodyLineHeight": 1.6,
+  "why": "Reem Kufi is a modern Kufic display face with Maghribi tile-inscription logic; Noto Sans Arabic is the readable body companion."
+ },
+ "netherlands": {
+  "display": "League Spartan",
+  "displayWeights": [
+   400,
+   700
+  ],
+  "body": "DM Sans",
+  "bodyWeights": [
+   400,
+   600
+  ],
+  "displayCase": "upper",
+  "displayTracking": "0.05em",
+  "displayLineHeight": 0.9,
+  "bodyLineHeight": 1.6,
+  "why": "League Spartan is a geometric sans with Dutch modernist bones; DM Sans is a low-contrast geometric body face."
+ },
+ "new-zealand": {
+  "display": "Wallpoet",
+  "displayWeights": [
+   400
+  ],
+  "body": "Quicksand",
+  "bodyWeights": [
+   400,
+   600
+  ],
+  "displayCase": "upper",
+  "displayTracking": "0.02em",
+  "displayLineHeight": 0.92,
+  "bodyLineHeight": 1.6,
+  "why": "Wallpoet is a stencil display face with New Zealand rugby-programme edge; Quicksand is a rounded body sans."
+ },
+ "norway": {
+  "display": "Big Shoulders Display",
+  "displayWeights": [
+   400
+  ],
+  "body": "Assistant",
+  "bodyWeights": [
+   400,
+   600
+  ],
+  "displayCase": "upper",
+  "displayTracking": "0.06em",
+  "displayLineHeight": 0.88,
+  "bodyLineHeight": 1.6,
+  "why": "Norwegian ski-poster and harbour signage: tall, cold, condensed."
+ },
+ "panama": {
+  "display": "Faster One",
+  "displayWeights": [
+   400
+  ],
+  "body": "Outfit",
+  "bodyWeights": [
+   400,
+   600
+  ],
+  "displayCase": "upper",
+  "displayTracking": "0.02em",
+  "displayLineHeight": 0.92,
+  "bodyLineHeight": 1.6,
+  "why": "Faster One is a display face with Panama Canal lock-grid speed; Outfit is a geometric body sans."
+ },
+ "paraguay": {
+  "display": "Playfair Display",
+  "displayWeights": [
+   400,
+   700
+  ],
+  "body": "PT Serif",
+  "bodyWeights": [
+   400,
+   600
+  ],
+  "displayCase": "upper",
+  "displayTracking": "0.04em",
+  "displayLineHeight": 0.92,
+  "bodyLineHeight": 1.6,
+  "why": "Playfair Display is an engraved didone with Paraguayan cabildo-document authority; PT Serif is a robust body face for ledgers."
+ },
+ "portugal": {
+  "display": "Marcellus",
+  "displayWeights": [
+   400,
+   700
+  ],
+  "body": "Hanken Grotesk",
+  "bodyWeights": [
+   400,
+   600
+  ],
+  "displayCase": "upper",
+  "displayTracking": "0.08em",
+  "displayLineHeight": 0.94,
+  "bodyLineHeight": 1.6,
+  "why": "Portuguese azulejo and imperial print: Roman inscriptional capitals, quiet and ceremonial. Portuguese press typography: a neutral grotesque that carries long text quietly."
+ },
+ "qatar": {
+  "display": "Rakkas",
+  "displayWeights": [
+   400
+  ],
+  "body": "Changa",
+  "bodyWeights": [
+   400,
+   600
+  ],
+  "displayCase": "upper",
+  "displayTracking": "0.06em",
+  "displayLineHeight": 0.94,
+  "bodyLineHeight": 1.6,
+  "why": "Rakkas is a bold Arabic display face with Qatari serrated-flag energy; Changa is a clear Arabic body sans."
+ },
+ "saudi-arabia": {
+  "display": "Lalezar",
+  "displayWeights": [
+   400
+  ],
+  "body": "Tajawal",
+  "bodyWeights": [
+   400,
+   600
+  ],
+  "displayCase": "upper",
+  "displayTracking": "0.06em",
+  "displayLineHeight": 0.94,
+  "bodyLineHeight": 1.6,
+  "why": "Lalezar is a bold Arabic display face with Saudi signage presence; Tajawal is a modern, readable Arabic body sans."
+ },
+ "scotland": {
+  "display": "Fjalla One",
+  "displayWeights": [
+   400,
+   600
+  ],
+  "body": "Source Serif 4",
+  "bodyWeights": [
+   400,
+   600
+  ],
+  "displayCase": "upper",
+  "displayTracking": "0.06em",
+  "displayLineHeight": 0.9,
+  "bodyLineHeight": 1.6,
+  "why": "Fjalla One has the hard, compact presence of Scottish terrace and matchday print."
+ },
+ "senegal": {
+  "display": "Agu Display",
+  "displayWeights": [
+   400
+  ],
+  "body": "Open Sans",
+  "bodyWeights": [
+   400,
+   600
+  ],
+  "displayCase": "upper",
+  "displayTracking": "0.04em",
+  "displayLineHeight": 0.9,
+  "bodyLineHeight": 1.6,
+  "why": "Agu Display is inspired by Nsibidi graphic communication; Open Sans is a warm, highly legible body face."
+ },
+ "south-africa": {
+  "display": "Bungee Shade",
+  "displayWeights": [
+   400
+  ],
+  "body": "Barlow",
+  "bodyWeights": [
+   400,
+   600
+  ],
+  "displayCase": "upper",
+  "displayTracking": "0.02em",
+  "displayLineHeight": 0.92,
+  "bodyLineHeight": 1.6,
+  "why": "Bungee Shade carries the layered, woven energy of South African textile signage; Barlow is a clear, slightly condensed body face."
+ },
+ "south-korea": {
+  "display": "Black Han Sans",
+  "displayWeights": [
+   400
+  ],
+  "body": "IBM Plex Sans KR",
+  "bodyWeights": [
+   400,
+   600
+  ],
+  "displayCase": "upper",
+  "displayTracking": "0.04em",
+  "displayLineHeight": 0.9,
+  "bodyLineHeight": 1.6,
+  "why": "Black Han Sans is a heavy Korean Gothic with 2002 stadium-signage impact; IBM Plex Sans KR is a technical, legible body face."
+ },
+ "spain": {
+  "display": "Alfa Slab One",
+  "displayWeights": [
+   400
+  ],
+  "body": "Karla",
+  "bodyWeights": [
+   400,
+   600
+  ],
+  "displayCase": "upper",
+  "displayTracking": "0.03em",
+  "displayLineHeight": 0.9,
+  "bodyLineHeight": 1.6,
+  "why": "Alfa Slab One carries Spanish wood-type poster weight; Karla is a humanist grotesque for body text."
+ },
+ "sweden": {
+  "display": "Instrument Sans",
+  "displayWeights": [
+   600,
+   700
+  ],
+  "body": "Inter Tight",
+  "bodyWeights": [
+   400,
+   500
+  ],
+  "displayCase": "upper",
+  "displayTracking": "0.01em",
+  "displayLineHeight": 0.95,
+  "bodyLineHeight": 1.6,
+  "why": "Instrument Sans is a clean, unornamented grotesque that suits Nordic signage; Inter Tight keeps the calm, close-set body Scandinavian editorial design is built on."
+ },
+ "switzerland": {
+  "display": "Archivo",
+  "displayWeights": [
+   400
+  ],
+  "body": "Roboto",
+  "bodyWeights": [
+   400,
+   600
+  ],
+  "displayCase": "upper",
+  "displayTracking": "0.04em",
+  "displayLineHeight": 0.9,
+  "bodyLineHeight": 1.6,
+  "why": "Swiss typography is the plain grotesque, not the poster weight: Archivo keeps the Helvetica lineage without shouting."
+ },
+ "tunisia": {
+  "display": "Cormorant Garamond",
+  "displayWeights": [
+   400,
+   700
+  ],
+  "body": "PT Sans",
+  "bodyWeights": [
+   400,
+   600
+  ],
+  "displayCase": "upper",
+  "displayTracking": "0.04em",
+  "displayLineHeight": 0.92,
+  "bodyLineHeight": 1.6,
+  "why": "Cormorant Garamond is a high-contrast serif with Tunisian medina-plan elegance; PT Sans is a neutral body face."
+ },
+ "turkey": {
+  "display": "Zilla Slab",
+  "displayWeights": [
+   400,
+   700
+  ],
+  "body": "Rubik",
+  "bodyWeights": [
+   400,
+   600
+  ],
+  "displayCase": "upper",
+  "displayTracking": "0.06em",
+  "displayLineHeight": 0.94,
+  "bodyLineHeight": 1.6,
+  "why": "Turkish modernism of the 1930s republic: a slab with civic, sign-painted weight."
+ },
+ "united-states": {
+  "display": "Libre Franklin",
+  "displayWeights": [
+   400,
+   700
+  ],
+  "body": "Newsreader",
+  "bodyWeights": [
+   400,
+   600
+  ],
+  "displayCase": "upper",
+  "displayTracking": "0.06em",
+  "displayLineHeight": 0.92,
+  "bodyLineHeight": 1.6,
+  "why": "Libre Franklin revives the Franklin Gothic of US federal forms; Source Serif 4 is the body face of government reports and ledgers. American long-form journalism: a serif built for reading, not for display."
+ },
+ "uruguay": {
+  "display": "Abril Fatface",
+  "displayWeights": [
+   400
+  ],
+  "body": "Crimson Text",
+  "bodyWeights": [
+   400,
+   600
+  ],
+  "displayCase": "upper",
+  "displayTracking": "0.04em",
+  "displayLineHeight": 0.92,
+  "bodyLineHeight": 1.6,
+  "why": "Abril Fatface is a didone with Uruguayan 1950s matchday-poster authority; Crimson Text is a bookish body serif."
+ },
+ "uzbekistan": {
+  "display": "Bowlby One",
+  "displayWeights": [
+   400
+  ],
+  "body": "Nunito",
+  "bodyWeights": [
+   400,
+   600
+  ],
+  "displayCase": "upper",
+  "displayTracking": "0.04em",
+  "displayLineHeight": 0.92,
+  "bodyLineHeight": 1.6,
+  "why": "Bowlby One is a chunky display face with Suzani radial boldness; Nunito is a rounded, readable body sans."
+ }
+}

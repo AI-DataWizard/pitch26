@@ -1,0 +1,360 @@
+/* ============================================================================
+   PITCH26 — DESIGN TOKENS (C1)
+   The ONLY file in this repo that may contain a colour literal.
+   Enforced by `node scripts/verify.js` (check: tokens-discipline).
+
+   Rules implemented here:
+   C1  single source for colour
+   C2  semantic names, never literal names
+   C3  theme via [data-theme] on <html>
+   C5  two-tier accent: --accent (fills) / --accent-text (readable as text)
+   C6  color-scheme per theme
+   C7  meta theme-color is set alongside (see docs: 07-THEME-SYSTEM.md)
+   ============================================================================ */
+
+:root {
+  color-scheme: dark; /* must be a single value: "dark light" makes UA controls render light */
+
+  /* ---- Dark defaults (existing look, values preserved) ---- */
+  --surface-1: #0b0f1e;
+  --surface-2: #11162b;
+  --surface-3: #171d36;
+
+  --border: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.16);
+
+  --text: #e9eeff;
+  --text-muted: #9aa3c4;
+
+  --overlay: rgba(5, 8, 18, 0.72);
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+
+  /* ---- Brand accent, two tiers ---- */
+  --accent: #f2b705; /* fills, borders, marks — 10.49:1 on surface-1 */
+  --on-accent: #0b0f1e; /* text/icons that sit ON the accent fill */
+  --accent-text: #f2b705; /* dark theme: accent is readable as text */
+
+  /* ---- Semantic status (two-tier, same rule) ---- */
+  --success: #2bcf9c;
+  --success-text: #2bcf9c;
+  --danger: #ef4360;
+  --danger-text: #ef4360;
+
+  /* ---- Nation accent fallback (two-tier, set per [data-nation]) ---- */
+  --nation-accent: #4cc9f0;
+  --nation-accent-text: #4cc9f0;
+}
+
+/* Explicit dark block — same values as :root, kept so the attribute wins
+   over any inherited [data-theme] and so the contrast checker can parse it. */
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --surface-1: #0b0f1e;
+  --surface-2: #11162b;
+  --surface-3: #171d36;
+
+  --border: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.16);
+
+  --text: #e9eeff;
+  --text-muted: #9aa3c4;
+
+  --overlay: rgba(5, 8, 18, 0.72);
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+
+  --accent: #f2b705;
+  --on-accent: #0b0f1e;
+  --accent-text: #f2b705;
+
+  --success: #2bcf9c;
+  --success-text: #2bcf9c;
+  --danger: #ef4360;
+  --danger-text: #ef4360;
+}
+
+/* ----------------------------------------------------------------------------
+   LIGHT THEME (A4)
+   Accents keep their fill values but get darkened text variants (C5):
+   measured on #f8f7f3, gold 1.70 / cyan 1.79 / green 1.86 / red 3.47 all fail.
+   ---------------------------------------------------------------------------- */
+[data-theme="light"] {
+  color-scheme: light;
+
+  --surface-1: #f8f7f3;
+  --surface-2: #ffffff;
+  --surface-3: #efece4;
+
+  --border: #d8d4c8;
+  --border-strong: #b9b4a4;
+
+  --text: #11162b; /* ~16:1 on surface-1 */
+  --text-muted: #5b6478; /* ~5.5:1 on surface-1 */
+
+  --overlay: rgba(17, 22, 43, 0.45);
+  --shadow: 0 10px 30px rgba(17, 22, 43, 0.12);
+
+  --accent: #f2b705; /* fill only — never text on light */
+  --on-accent: #11162b;
+  --accent-text: #7a5a00; /* ~6.0:1 on surface-1 */
+
+  --success: #2bcf9c;
+  --success-text: #0f6b4f; /* darkened for light text use */
+  --danger: #ef4360;
+  --danger-text: #a11d33; /* darkened for light text use */
+}
+
+/* ----------------------------------------------------------------------------
+   NATION ACCENTS (A6) — two-tier, attribute-driven, never inline styles.
+   Values are flag-derived. This block is the mechanism; the 48 curated
+   palettes land in Task 6/7. Until then the fallback in :root applies.
+   ---------------------------------------------------------------------------- */
+[data-nation] {
+  /* --nation-accent / --nation-accent-text are set by the nation palette
+     layer (Task 6). Do not hard-code colour on elements; consume these. */
+}
+
+/* Example of the shape expected (kept commented until Task 6 lands):
+[data-nation="spain"] {
+  --nation-accent: #c60b1e;
+  --nation-accent-text: #c60b1e;   dark
+}
+[data-theme="light"][data-nation="spain"] {
+  --nation-accent-text: #8f0816;
+}
+*/
+
+/* ============================================================================
+   GENERATED ADDITIONS - 9 Nov 2026
+   Every token below is referenced by docs/COLOUR-CLASSIFICATION.csv.
+   Nothing speculative is defined here: the wash ladders cover the bands the
+   classification actually emits, and no unused tokens are added.
+
+   Wash bands: band 1 = 0.08, band 2 = 0.16, band 3 = 0.28, identical in both
+   themes because a hue tint stays the same hue. Neutral washes invert.
+   ============================================================================ */
+
+:root,
+[data-theme="dark"] {
+  /* neutral surface washes (dark theme lightens) */
+  --wash-1: rgba(255, 255, 255, 0.04);
+  --wash-2: rgba(255, 255, 255, 0.08);
+  --wash-3: rgba(255, 255, 255, 0.16);
+
+  /* accent (gold) tints */
+  --accent-wash-1: rgba(242, 183, 5, 0.08);
+  --accent-wash-2: rgba(242, 183, 5, 0.16);
+  --accent-wash-3: rgba(242, 183, 5, 0.3);
+
+  /* brand palette bases - already present in the stylesheets, collected here
+     so the token layer is the single source (Task 3 removes the duplicates) */
+  --fwc-amber: #f2b705;
+  --fwc-red: #ef4360;
+  --fwc-green: #2bcf9c;
+  --fwc-sky: #4cc9f0;
+  --fwc-blue: #0f4c81;
+  --fwc-orange: #f97316;
+  --fwc-purple: #8b5cf6;
+  --fwc-dark-charcoal: #1e1e24;
+
+  /* brand tints */
+  --fwc-amber-wash-1: rgba(242, 183, 5, 0.08);
+  --fwc-amber-wash-2: rgba(242, 183, 5, 0.16);
+  --fwc-amber-wash-3: rgba(242, 183, 5, 0.28);
+  --fwc-red-wash-1: rgba(239, 67, 96, 0.08);
+  --fwc-red-wash-2: rgba(239, 67, 96, 0.16);
+  --fwc-red-wash-3: rgba(239, 67, 96, 0.28);
+  --fwc-green-wash-1: rgba(43, 207, 156, 0.08);
+  --fwc-green-wash-2: rgba(43, 207, 156, 0.16);
+  --fwc-green-wash-3: rgba(43, 207, 156, 0.28);
+  --fwc-sky-wash-1: rgba(76, 201, 240, 0.08);
+  --fwc-sky-wash-2: rgba(76, 201, 240, 0.16);
+  --fwc-sky-wash-3: rgba(76, 201, 240, 0.28);
+  --fwc-orange-wash-1: rgba(249, 115, 22, 0.08);
+  --fwc-orange-wash-2: rgba(249, 115, 22, 0.16);
+  --fwc-orange-wash-3: rgba(249, 115, 22, 0.28);
+  --fwc-purple-wash-1: rgba(139, 92, 246, 0.08);
+  --fwc-purple-wash-2: rgba(139, 92, 246, 0.16);
+  --fwc-purple-wash-3: rgba(139, 92, 246, 0.28);
+
+  /* bands referenced for these two only */
+  --fwc-blue-wash-3: rgba(15, 76, 129, 0.28);
+  --fwc-dark-charcoal-wash-3: rgba(30, 30, 36, 0.28);
+
+  /* status, two-tier */
+  --status-green: #22c55e;
+  --status-green-text: #22c55e;
+  --status-red: #ef4444;
+  --status-red-text: #ef4444;
+  --status-blue: #3b82f6;
+  --status-blue-text: #3b82f6;
+
+  --status-green-wash-1: rgba(34, 197, 94, 0.08);
+  --status-green-wash-2: rgba(34, 197, 94, 0.16);
+  --status-green-wash-3: rgba(34, 197, 94, 0.28);
+  --status-red-wash-1: rgba(239, 68, 68, 0.08);
+  --status-red-wash-2: rgba(239, 68, 68, 0.16);
+  --status-red-wash-3: rgba(239, 68, 68, 0.28);
+  --status-blue-wash-1: rgba(59, 130, 246, 0.08);
+  --status-blue-wash-2: rgba(59, 130, 246, 0.16);
+  --status-blue-wash-3: rgba(59, 130, 246, 0.28);
+
+  /* achievement and card tiers - fills, never text */
+  --tier-gold: #ffd700;
+  --tier-silver: #c0c0c0;
+  --tier-bronze: #cd7f32;
+  --tier-platinum: #e5e4e2;
+  --tier-diamond: #b9f2ff;
+  --tier-legendary: #ff4500;
+  --tier-rainbow-1: #ff6b6b;
+}
+
+[data-theme="light"] {
+  /* neutral surface washes (light theme darkens) */
+  --wash-1: rgba(0, 0, 0, 0.04);
+  --wash-2: rgba(0, 0, 0, 0.08);
+  --wash-3: rgba(0, 0, 0, 0.14);
+
+  /* nation text fallback must be readable on light surfaces */
+  --nation-accent-text: #0c6da8;
+
+  /* status text variants darkened for light surfaces */
+  --status-green-text: #15803d;
+  --status-red-text: #b91c1c;
+  --status-blue-text: #1d4ed8;
+
+  /* tier fills adjusted for light surfaces */
+  --tier-gold: #d4af37;
+  --tier-silver: #9ca3af;
+  --tier-bronze: #a0522d;
+  --tier-platinum: #cbd5e1;
+  --tier-diamond: #7dd3fc;
+  --tier-legendary: #ea580c;
+  --tier-rainbow-1: #ef4444;
+}
+
+/* ----------------------------------------------------------------------------
+   Hero image text and scrim (9 Nov 2026)
+   The hero sits over photography, so its text cannot use surface text tokens.
+   These four values keep the original design's legibility on imagery.
+   ---------------------------------------------------------------------------- */
+:root,
+[data-theme="dark"],
+[data-theme="light"] {
+  --scrim-top: rgba(11, 15, 30, 0.55);
+  --scrim-bottom: rgba(11, 15, 30, 0.85);
+  --text-on-image: rgba(255, 255, 255, 0.85);
+  --text-on-image-muted: rgba(255, 255, 255, 0.7);
+}
+
+/* ---- Paper layer: light cards that stay light in both themes ---- */
+:root,
+[data-theme="dark"],
+[data-theme="light"] {
+  --paper-text: #1a1f3a;
+  --paper-muted: #5a5a7a;
+  --paper-line: rgba(26, 31, 58, 0.12);
+}
+
+/* ----------------------------------------------------------------------------
+   ACCENT TEXT VARIANTS (Task 4)
+   An accent fill is not a text colour. These lift every brand and nation
+   accent toward white on dark and toward black on light.
+   Worst case across all 48 nation palettes at a 55% mix: 7.17:1 dark,
+   5.49:1 light, both above the 4.5 requirement.
+   A plain fallback precedes each color-mix so older engines inherit a
+   readable colour instead of an invalid one.
+   ---------------------------------------------------------------------------- */
+:root,
+[data-theme="dark"] {
+  --nation-text: var(--text);
+  --nation-text: color-mix(
+    in srgb,
+    var(--nation-primary, #4cc9f0) 55%,
+    #ffffff
+  );
+  --nation-text-alt: var(--text);
+  --nation-text-alt: color-mix(
+    in srgb,
+    var(--nation-secondary, #f2b705) 55%,
+    #ffffff
+  );
+
+  --fwc-amber-text: #f7d98a;
+  --fwc-amber-text: color-mix(in srgb, #f2b705 55%, #ffffff);
+  --fwc-red-text: #f6a1b0;
+  --fwc-red-text: color-mix(in srgb, #ef4360 55%, #ffffff);
+  --fwc-green-text: #95e7cd;
+  --fwc-green-text: color-mix(in srgb, #2bcf9c 55%, #ffffff);
+  --fwc-sky-text: #a6e4f8;
+  --fwc-sky-text: color-mix(in srgb, #4cc9f0 55%, #ffffff);
+  --fwc-blue-text: #87a6c0;
+  --fwc-blue-text: color-mix(in srgb, #0f4c81 55%, #ffffff);
+  --fwc-orange-text: #fbb98b;
+  --fwc-orange-text: color-mix(in srgb, #f97316 55%, #ffffff);
+  --fwc-purple-text: #c5aafb;
+  --fwc-purple-text: color-mix(in srgb, #8b5cf6 55%, #ffffff);
+}
+
+[data-theme="light"] {
+  --nation-text: var(--text);
+  --nation-text: color-mix(
+    in srgb,
+    var(--nation-primary, #0f4c81) 55%,
+    #000000
+  );
+  --nation-text-alt: var(--text);
+  --nation-text-alt: color-mix(
+    in srgb,
+    var(--nation-secondary, #8a6d1a) 55%,
+    #000000
+  );
+
+  --fwc-amber-text: #6d5202;
+  --fwc-amber-text: color-mix(in srgb, #f2b705 55%, #000000);
+  --fwc-red-text: #6c1e2b;
+  --fwc-red-text: color-mix(in srgb, #ef4360 55%, #000000);
+  --fwc-green-text: #135946;
+  --fwc-green-text: color-mix(in srgb, #2bcf9c 55%, #000000);
+  --fwc-sky-text: #225a6c;
+  --fwc-sky-text: color-mix(in srgb, #4cc9f0 55%, #000000);
+  --fwc-blue-text: #07223a;
+  --fwc-blue-text: color-mix(in srgb, #0f4c81 55%, #000000);
+  --fwc-orange-text: #70340a;
+  --fwc-orange-text: color-mix(in srgb, #f97316 55%, #000000);
+  --fwc-purple-text: #3e2970;
+  --fwc-purple-text: color-mix(in srgb, #8b5cf6 55%, #000000);
+}
+
+/* Paper surfaces stay cream in both themes, so accent text on them is always
+   the dark-mixed variant. Applied by selector, never by theme. */
+:root,
+[data-theme="dark"],
+[data-theme="light"] {
+  --nation-text-paper: var(--paper-text);
+  --nation-text-paper: color-mix(
+    in srgb,
+    var(--nation-primary, #0f4c81) 55%,
+    #000000
+  );
+  --nation-text-alt-paper: var(--paper-text);
+  --nation-text-alt-paper: color-mix(
+    in srgb,
+    var(--nation-secondary, #8a6d1a) 55%,
+    #000000
+  );
+  --fwc-amber-paper: var(--paper-text);
+  --fwc-amber-paper: color-mix(in srgb, #f2b705 55%, #000000);
+  --fwc-red-paper: var(--paper-text);
+  --fwc-red-paper: color-mix(in srgb, #ef4360 55%, #000000);
+  --fwc-green-paper: var(--paper-text);
+  --fwc-green-paper: color-mix(in srgb, #2bcf9c 55%, #000000);
+  --fwc-sky-paper: var(--paper-text);
+  --fwc-sky-paper: color-mix(in srgb, #4cc9f0 55%, #000000);
+  --fwc-blue-paper: var(--paper-text);
+  --fwc-blue-paper: color-mix(in srgb, #0f4c81 55%, #000000);
+  --fwc-orange-paper: var(--paper-text);
+  --fwc-orange-paper: color-mix(in srgb, #f97316 55%, #000000);
+  --fwc-purple-paper: var(--paper-text);
+  --fwc-purple-paper: color-mix(in srgb, #8b5cf6 55%, #000000);
+}

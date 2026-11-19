@@ -1,6 +1,6 @@
 /* ============================================================
    FANZONE-STATBATTLE.CSS — Stat Battle game styles
-   Visual identity: Cyan accent (#4cc9f0), competitive arena feel
+   Visual identity: Cyan accent (var(--fwc-sky)), competitive arena feel
 
    FIXES APPLIED:
    1. Replaced non-existent CSS variables (--card-bg, --text-primary,
@@ -17,19 +17,19 @@
   font-size: 12px;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: var(--ink-muted, #9aa3c4);
+  color: var(--ink-muted, var(--ink-muted));
   margin-bottom: var(--space-sm, 8px);
   font-weight: 600;
 }
 
 .fz-info-box {
-  background: var(--ink-2, #121a30);
+  background: var(--ink-2, var(--ink-2));
   border: 1px solid var(--ink-line, rgba(233, 238, 255, 0.1));
   border-radius: 10px;
   padding: var(--space-md, 16px);
   margin-bottom: var(--space-lg, 24px);
   font-size: 0.9rem;
-  color: var(--ink-muted, #9aa3c4);
+  color: var(--ink-muted, var(--ink-muted));
   line-height: 1.6;
 }
 
@@ -42,15 +42,15 @@
 }
 
 .fz-info-box strong {
-  color: var(--ink-text, #eef1fb);
+  color: var(--ink-text, var(--ink-text));
 }
 
 /* ─── START BUTTON (previously unstyled) ─── */
 .fz-sim-start-btn {
   width: 100%;
   min-height: 52px;
-  background: var(--page-accent, #4cc9f0);
-  color: var(--ink, #0b0f1e);
+  background: var(--page-accent, var(--fwc-sky));
+  color: var(--ink, var(--ink));
   border: none;
   border-radius: 12px;
   font-size: 18px;
@@ -101,8 +101,8 @@
   padding: 18px 16px;
   border: 2px solid var(--ink-line, rgba(233, 238, 255, 0.1));
   border-radius: 12px;
-  background: var(--ink-2, #121a30);
-  color: var(--ink-text, #eef1fb);
+  background: var(--ink-2, var(--ink-2));
+  color: var(--ink-text, var(--ink-text));
   cursor: pointer;
   transition: all 0.2s ease;
   text-align: center;
@@ -110,26 +110,26 @@
 }
 
 .fz-sb-mode-btn:hover {
-  border-color: var(--page-accent, #4cc9f0);
+  border-color: var(--page-accent, var(--fwc-sky));
   background: var(--ink-3, #1a2440);
   transform: translateY(-2px);
 }
 
 .fz-sb-mode-btn.selected {
-  border-color: var(--page-accent, #4cc9f0);
+  border-color: var(--page-accent, var(--fwc-sky));
   background: var(--page-accent-soft, rgba(76, 201, 240, 0.15));
-  box-shadow: 0 0 0 1px var(--page-accent, #4cc9f0);
+  box-shadow: 0 0 0 1px var(--page-accent, var(--fwc-sky));
 }
 
 .fz-sb-mode-name {
   font-size: 1.05rem;
   font-weight: 700;
-  color: var(--ink-text, #eef1fb);
+  color: var(--ink-text, var(--ink-text));
 }
 
 .fz-sb-mode-desc {
   font-size: 0.82rem;
-  color: var(--ink-muted, #9aa3c4);
+  color: var(--ink-muted, var(--ink-muted));
   line-height: 1.3;
 }
 
@@ -153,13 +153,13 @@
 .fz-sb-round {
   font-size: 0.9rem;
   font-weight: 600;
-  color: var(--ink-muted, #9aa3c4);
+  color: var(--ink-muted, var(--ink-muted));
 }
 
 .fz-sb-score {
   font-size: 0.9rem;
   font-weight: 700;
-  color: var(--page-accent, #4cc9f0);
+  color: var(--page-accent, var(--fwc-sky));
 }
 
 .fz-sb-streak {
@@ -177,7 +177,7 @@
 .fz-sb-timer {
   font-size: 0.95rem;
   font-weight: 700;
-  color: var(--page-accent, #4cc9f0);
+  color: var(--page-accent, var(--fwc-sky));
   background: var(--page-accent-soft, rgba(76, 201, 240, 0.15));
   padding: 4px 12px;
   border-radius: 8px;
@@ -220,7 +220,7 @@
 .fz-sb-category-text {
   font-size: 1.05rem;
   font-weight: 700;
-  color: var(--ink-text, #eef1fb);
+  color: var(--ink-text, var(--ink-text));
 }
 
 /* Arena — VS layout */
@@ -241,7 +241,7 @@
   padding: 20px 16px;
   border: 2px solid var(--ink-line, rgba(233, 238, 255, 0.1));
   border-radius: 16px;
-  background: var(--ink-2, #121a30);
+  background: var(--ink-2, var(--ink-2));
   cursor: pointer;
   transition: all 0.25s ease;
   position: relative;
@@ -252,7 +252,7 @@
 }
 
 .fz-sb-card:hover:not(:disabled) {
-  border-color: var(--page-accent, #4cc9f0);
+  border-color: var(--page-accent, var(--fwc-sky));
   transform: translateY(-3px);
   box-shadow: 0 8px 24px rgba(76, 201, 240, 0.12);
 }
@@ -271,7 +271,7 @@
 
 .fz-sb-card--picked {
   box-shadow:
-    0 0 0 3px var(--page-accent, #4cc9f0),
+    0 0 0 3px var(--page-accent, var(--fwc-sky)),
     0 8px 24px rgba(76, 201, 240, 0.15);
 }
 
@@ -311,7 +311,7 @@
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  border: 2px solid var(--page-accent, #4cc9f0);
+  border: 2px solid var(--page-accent, var(--fwc-sky));
 }
 
 .fz-sb-card-image img {
@@ -324,7 +324,7 @@
 .fz-sb-card-placeholder {
   font-size: 2rem;
   font-weight: 700;
-  color: var(--page-accent, #4cc9f0);
+  color: var(--page-accent, var(--fwc-sky));
   opacity: 0.6;
 }
 
@@ -339,13 +339,13 @@
 .fz-sb-card-name {
   font-size: 1rem;
   font-weight: 700;
-  color: var(--ink-text, #eef1fb);
+  color: var(--ink-text, var(--ink-text));
   line-height: 1.2;
 }
 
 .fz-sb-card-meta {
   font-size: 0.78rem;
-  color: var(--ink-muted, #9aa3c4);
+  color: var(--ink-muted, var(--ink-muted));
   display: flex;
   align-items: center;
   gap: 4px;
@@ -371,7 +371,7 @@
 .fz-sb-stat-value {
   font-size: 1.3rem;
   font-weight: 800;
-  color: var(--ink-text, #eef1fb);
+  color: var(--ink-text, var(--ink-text));
   font-variant-numeric: tabular-nums;
   display: block;
 }
@@ -389,13 +389,13 @@
   height: 28px;
   border-radius: 50%;
   background: var(--page-accent-soft, rgba(76, 201, 240, 0.15));
-  color: var(--page-accent, #4cc9f0);
+  color: var(--page-accent, var(--fwc-sky));
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 0.85rem;
   font-weight: 800;
-  border: 1.5px solid var(--page-accent, #4cc9f0);
+  border: 1.5px solid var(--page-accent, var(--fwc-sky));
   opacity: 0.5;
   transition: opacity 0.2s;
 }
@@ -415,12 +415,12 @@
 .fz-sb-vs span {
   font-size: 1.4rem;
   font-weight: 900;
-  color: var(--page-accent, #4cc9f0);
+  color: var(--page-accent, var(--fwc-sky));
   letter-spacing: 2px;
   background: var(--page-accent-soft, rgba(76, 201, 240, 0.15));
   padding: 8px 12px;
   border-radius: 50%;
-  border: 2px solid var(--page-accent, #4cc9f0);
+  border: 2px solid var(--page-accent, var(--fwc-sky));
 }
 
 /* Result banner */
@@ -432,7 +432,7 @@
   margin-top: 20px;
   padding: 16px;
   border-radius: 12px;
-  background: var(--ink-2, #121a30);
+  background: var(--ink-2, var(--ink-2));
   border: 1px solid var(--ink-line, rgba(233, 238, 255, 0.1));
 }
 
@@ -440,7 +440,7 @@
   font-size: 1.1rem;
   font-weight: 700;
   text-align: center;
-  color: var(--ink-text, #eef1fb);
+  color: var(--ink-text, var(--ink-text));
 }
 
 .fz-sb-result--correct {
@@ -453,8 +453,8 @@
 
 /* Next button — now properly styled */
 .fz-sb-next-btn {
-  background: var(--page-accent, #4cc9f0) !important;
-  color: var(--ink, #0b0f1e) !important;
+  background: var(--page-accent, var(--fwc-sky)) !important;
+  color: var(--ink, var(--ink)) !important;
   border: none !important;
   padding: 12px 32px !important;
   border-radius: 10px !important;
@@ -484,7 +484,7 @@
 }
 
 .fz-sb-results-card {
-  background: var(--ink-2, #121a30);
+  background: var(--ink-2, var(--ink-2));
   border: 1px solid var(--ink-line, rgba(233, 238, 255, 0.1));
   border-radius: 16px;
   padding: 28px 24px;
@@ -495,13 +495,13 @@
   font-size: 1.4rem;
   font-weight: 800;
   margin: 0 0 8px;
-  color: var(--ink-text, #eef1fb);
+  color: var(--ink-text, var(--ink-text));
 }
 
 .fz-sb-results-score {
   font-size: 3rem;
   font-weight: 900;
-  color: var(--page-accent, #4cc9f0);
+  color: var(--page-accent, var(--fwc-sky));
   margin: 8px 0 16px;
   line-height: 1;
 }
@@ -523,7 +523,7 @@
 
 .fz-sb-results-stat-label {
   font-size: 0.75rem;
-  color: var(--ink-muted, #9aa3c4);
+  color: var(--ink-muted, var(--ink-muted));
   text-transform: uppercase;
   letter-spacing: 0.5px;
 }
@@ -531,7 +531,7 @@
 .fz-sb-results-stat-value {
   font-size: 1.2rem;
   font-weight: 700;
-  color: var(--ink-text, #eef1fb);
+  color: var(--ink-text, var(--ink-text));
 }
 
 /* Breakdown */
@@ -540,7 +540,7 @@
   font-weight: 700;
   margin: 20px 0 10px;
   text-align: left;
-  color: var(--ink-text, #eef1fb);
+  color: var(--ink-text, var(--ink-text));
 }
 
 .fz-sb-breakdown-list {
@@ -560,7 +560,7 @@
   border-radius: 8px;
   background: rgba(255, 255, 255, 0.02);
   font-size: 0.82rem;
-  color: var(--ink-text, #eef1fb);
+  color: var(--ink-text, var(--ink-text));
 }
 
 .fz-sb-breakdown-row--wrong {
@@ -580,13 +580,13 @@
 
 .fz-sb-breakdown-cat {
   font-size: 0.72rem;
-  color: var(--ink-muted, #9aa3c4);
+  color: var(--ink-muted, var(--ink-muted));
   white-space: nowrap;
 }
 
 .fz-sb-breakdown-pts {
   font-weight: 700;
-  color: var(--page-accent, #4cc9f0);
+  color: var(--page-accent, var(--fwc-sky));
   min-width: 30px;
   text-align: right;
 }

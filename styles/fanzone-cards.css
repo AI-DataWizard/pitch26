@@ -67,8 +67,8 @@
   color: #c0c0c0;
 }
 .fz-cards-rarity-chip.rarity-gold {
-  border-color: #f2b705;
-  color: #f2b705;
+  border-color: var(--fwc-amber);
+  color: var(--fwc-amber);
 }
 .fz-cards-rarity-chip.rarity-diamond {
   border-color: #b9f2ff;
@@ -79,12 +79,12 @@
   background: linear-gradient(
     90deg,
     #ff6b6b,
-    #f2b705,
-    #2bcf9c,
-    #4cc9f0,
+    var(--fwc-amber),
+    var(--fwc-green),
+    var(--fwc-sky),
     #a855f7
   );
-  color: #fff;
+  color: var(--true-white);
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
 }
 
@@ -100,7 +100,7 @@
   border: 2px solid var(--border, rgba(255, 255, 255, 0.1));
   border-radius: 24px;
   background: var(--surface-1, rgba(255, 255, 255, 0.03));
-  color: var(--text-primary, #fff);
+  color: var(--text-primary, var(--true-white));
   font-family: inherit;
   font-size: 0.9rem;
   transition: border-color 0.2s;
@@ -151,7 +151,7 @@
 .fz-cards-filter-btn[data-rarity="bronze"].selected {
   border-color: #cd7f32;
   background: #cd7f32;
-  color: #fff;
+  color: var(--true-white);
 }
 .fz-cards-filter-btn[data-rarity="silver"].selected {
   border-color: #c0c0c0;
@@ -159,8 +159,8 @@
   color: #0a0a0a;
 }
 .fz-cards-filter-btn[data-rarity="gold"].selected {
-  border-color: #f2b705;
-  background: #f2b705;
+  border-color: var(--fwc-amber);
+  background: var(--fwc-amber);
   color: #0a0a0a;
 }
 .fz-cards-filter-btn[data-rarity="diamond"].selected {
@@ -173,12 +173,12 @@
   background: linear-gradient(
     90deg,
     #ff6b6b,
-    #f2b705,
-    #2bcf9c,
-    #4cc9f0,
+    var(--fwc-amber),
+    var(--fwc-green),
+    var(--fwc-sky),
     #a855f7
   );
-  color: #fff;
+  color: var(--true-white);
 }
 
 /* ─── LEGEND BANNER ─── */
@@ -198,7 +198,7 @@
     rgba(242, 183, 5, 0.05),
     rgba(168, 85, 247, 0.1)
   );
-  border: 2px solid #f2b705;
+  border: 2px solid var(--fwc-amber);
   padding: var(--space-lg) var(--space-md);
   text-align: center;
   box-shadow: 0 0 30px rgba(242, 183, 5, 0.15);
@@ -213,7 +213,7 @@
 .fz-cards-legend-banner h2 {
   font-size: 1.5rem;
   font-weight: 800;
-  color: #f2b705;
+  color: var(--fwc-amber);
   margin-bottom: var(--space-xs);
   text-transform: uppercase;
   letter-spacing: 0.05em;
@@ -221,7 +221,7 @@
 
 .fz-cards-legend-banner .fz-cards-legend-name {
   font-size: 1.1rem;
-  color: var(--text-primary, #fff);
+  color: var(--text-primary, var(--true-white));
   font-weight: 600;
 }
 
@@ -233,10 +233,10 @@
 
 .fz-cards-legend-cert-btn {
   padding: 10px 24px;
-  border: 2px solid #f2b705;
+  border: 2px solid var(--fwc-amber);
   border-radius: 24px;
   background: rgba(242, 183, 5, 0.1);
-  color: #f2b705;
+  color: var(--fwc-amber);
   font-family: inherit;
   font-size: 0.85rem;
   font-weight: 700;
@@ -245,7 +245,7 @@
 }
 
 .fz-cards-legend-cert-btn:hover {
-  background: #f2b705;
+  background: var(--fwc-amber);
   color: #0a0a0a;
 }
 
@@ -278,7 +278,7 @@
 .fz-cards-legend-teaser-text strong {
   display: block;
   font-size: 0.95rem;
-  color: var(--text-primary, #fff);
+  color: var(--text-primary, var(--true-white));
   margin-bottom: 2px;
 }
 
@@ -299,7 +299,7 @@
 
 .fz-cards-legend-teaser-progress-fill {
   height: 100%;
-  background: linear-gradient(90deg, #f2b705, #ff6b6b);
+  background: linear-gradient(90deg, var(--fwc-amber), #ff6b6b);
   border-radius: 3px;
   transition: width 0.3s;
 }
@@ -423,16 +423,16 @@
   background: linear-gradient(
     135deg,
     #ff6b6b,
-    #f2b705,
-    #2bcf9c,
-    #4cc9f0,
+    var(--fwc-amber),
+    var(--fwc-green),
+    var(--fwc-sky),
     #a855f7,
     #ff6b6b
   );
   background-size: 300% 300%;
   -webkit-mask:
-    linear-gradient(#fff 0 0) content-box,
-    linear-gradient(#fff 0 0);
+    linear-gradient(var(--true-white) 0 0) content-box,
+    linear-gradient(var(--true-white) 0 0);
   -webkit-mask-composite: xor;
   mask-composite: exclude;
   animation: fz-rainbow-border 3s linear infinite;
@@ -493,7 +493,7 @@
   top: 10px;
   left: 6px;
   background: rgba(0, 0, 0, 0.7);
-  color: #fff;
+  color: var(--true-white);
   font-size: 0.65rem;
   font-weight: 700;
   padding: 2px 7px;
@@ -517,7 +517,7 @@
 
 .fz-card-rarity-badge.bronze {
   background: rgba(205, 127, 50, 0.9);
-  color: #fff;
+  color: var(--true-white);
 }
 .fz-card-rarity-badge.silver {
   background: rgba(192, 192, 192, 0.9);
@@ -535,12 +535,12 @@
   background: linear-gradient(
     90deg,
     #ff6b6b,
-    #f2b705,
-    #2bcf9c,
-    #4cc9f0,
+    var(--fwc-amber),
+    var(--fwc-green),
+    var(--fwc-sky),
     #a855f7
   );
-  color: #fff;
+  color: var(--true-white);
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
 }
 
@@ -554,7 +554,7 @@
 .fz-card-name {
   font-size: 0.78rem;
   font-weight: 700;
-  color: var(--text-primary, #fff);
+  color: var(--text-primary, var(--true-white));
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -600,14 +600,14 @@
 .fz-cards-sort,
 .fz-cards-filter-select {
   background-color: #1a1a2e;
-  color: #fff;
+  color: var(--true-white);
   border: 2px solid var(--border, rgba(255, 255, 255, 0.1));
 }
 
 .fz-cards-sort option,
 .fz-cards-filter-select option {
   background-color: #1a1a2e;
-  color: #fff;
+  color: var(--true-white);
   padding: 8px 12px;
 }
 
@@ -636,7 +636,7 @@
   border: 2px solid var(--border, rgba(255, 255, 255, 0.1));
   border-radius: 12px;
   background: var(--surface-1, rgba(255, 255, 255, 0.03));
-  color: var(--text-primary, #fff);
+  color: var(--text-primary, var(--true-white));
   font-family: inherit;
   font-size: 0.85rem;
   cursor: pointer;
@@ -659,7 +659,7 @@
   border: 2px solid var(--border, rgba(255, 255, 255, 0.1));
   border-radius: 12px;
   background: var(--surface-1, rgba(255, 255, 255, 0.03));
-  color: var(--text-primary, #fff);
+  color: var(--text-primary, var(--true-white));
   font-family: inherit;
   font-size: 0.85rem;
   font-weight: 600;
@@ -727,7 +727,7 @@
   border: 2px solid var(--border, rgba(255, 255, 255, 0.1));
   border-radius: 10px;
   background: var(--surface-1, rgba(255, 255, 255, 0.03));
-  color: var(--text-primary, #fff);
+  color: var(--text-primary, var(--true-white));
   font-family: inherit;
   font-size: 0.85rem;
   cursor: pointer;
@@ -833,12 +833,12 @@
 .fz-card-modal-link--wiki {
   background: rgba(76, 201, 240, 0.05);
   border: 1px solid rgba(76, 201, 240, 0.2);
-  color: #4cc9f0;
+  color: var(--fwc-sky);
 }
 
 .fz-card-modal-link--wiki:hover {
   background: rgba(76, 201, 240, 0.15);
-  border-color: #4cc9f0;
+  border-color: var(--fwc-sky);
 }
 
 /* ─── LOAD MORE ─── */
@@ -849,7 +849,7 @@
   border: 2px solid var(--border, rgba(255, 255, 255, 0.1));
   border-radius: 24px;
   background: var(--surface-1, rgba(255, 255, 255, 0.03));
-  color: var(--text-primary, #fff);
+  color: var(--text-primary, var(--true-white));
   font-family: inherit;
   font-size: 0.85rem;
   font-weight: 600;
@@ -910,7 +910,7 @@
   border: none;
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.12);
-  color: #fff;
+  color: var(--true-white);
   font-size: 22px;
   line-height: 1;
   cursor: pointer;
@@ -1002,7 +1002,7 @@
 .fz-card-modal-title {
   font-size: 1.4rem;
   font-weight: 800;
-  color: var(--text-primary, #fff);
+  color: var(--text-primary, var(--true-white));
   margin: 0;
   line-height: 1.2;
 }
@@ -1022,7 +1022,7 @@
   border-radius: 12px;
   font-size: 0.75rem;
   font-weight: 600;
-  color: #fff;
+  color: var(--true-white);
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
   align-self: flex-start;
 }
@@ -1053,8 +1053,8 @@
   color: #c0c0c0;
 }
 .fz-card-modal-badge.rarity-gold {
-  border-color: #f2b705;
-  color: #f2b705;
+  border-color: var(--fwc-amber);
+  color: var(--fwc-amber);
 }
 .fz-card-modal-badge.rarity-diamond {
   border-color: #b9f2ff;
@@ -1065,12 +1065,12 @@
   background: linear-gradient(
     90deg,
     #ff6b6b,
-    #f2b705,
-    #2bcf9c,
-    #4cc9f0,
+    var(--fwc-amber),
+    var(--fwc-green),
+    var(--fwc-sky),
     #a855f7
   );
-  color: #fff;
+  color: var(--true-white);
 }
 
 /* Flavor text */
@@ -1105,7 +1105,7 @@
   display: block;
   font-size: 1.2rem;
   font-weight: 800;
-  color: var(--text-primary, #fff);
+  color: var(--text-primary, var(--true-white));
 }
 
 .fz-card-modal-stat-label {
@@ -1158,7 +1158,7 @@
   border-radius: 20px;
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid var(--border, rgba(255, 255, 255, 0.1));
-  color: #4cc9f0;
+  color: var(--fwc-sky);
   font-size: 0.8rem;
   font-weight: 600;
   text-decoration: none;
@@ -1168,7 +1168,7 @@
 
 .fz-card-modal-link:hover {
   background: rgba(76, 201, 240, 0.1);
-  border-color: #4cc9f0;
+  border-color: var(--fwc-sky);
 }
 
 /* ─── LOCKED MODAL SPECIFIC ─── */
@@ -1181,7 +1181,7 @@
   border-radius: 10px;
   font-size: 0.85rem;
   font-weight: 600;
-  color: var(--text-primary, #fff);
+  color: var(--text-primary, var(--true-white));
 }
 
 /* Progress bar */
@@ -1211,7 +1211,7 @@
 .fz-card-modal-progress-value {
   font-size: 0.85rem;
   font-weight: 700;
-  color: var(--text-primary, #fff);
+  color: var(--text-primary, var(--true-white));
 }
 
 .fz-card-modal-progress-bar {
