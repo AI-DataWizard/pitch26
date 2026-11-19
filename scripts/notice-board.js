@@ -120,7 +120,7 @@
       "<div>" +
       '<p class="notice-board-eyebrow">Release Notes</p>' +
       '<h2 id="notice-board-title" class="notice-board-title">' +
-      "Welcome to the soft launch" +
+      "What’s new in Pitch26 v" + (data.version || "2") + " — Phase A" +
       "</h2>" +
       (data.intro
         ? '<p class="notice-board-intro">' + data.intro + "</p>"

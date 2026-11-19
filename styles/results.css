@@ -8725,7 +8725,7 @@
 @media (max-width: 768px) {
   .results-section-nav,
   .md-section-nav {
-    top: 81px;
+    top: var(--fz-nav-h, 72.5px);
   }
   .md-section-nav-container,
   .results-section-nav-container {

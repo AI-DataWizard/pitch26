@@ -8,11 +8,41 @@
    ============================================================ */
 
 window.PITCH26_RELEASE_NOTES = {
-  version: "1.0",
-  updated: "2026-09-04",
+  version: "2.1",
+  updated: "2026-11-19",
   intro:
-    "Pitch26 just went live — here's everything that shipped, and a peek at what's still being built.",
+    "Phase A of Pitch26 v2 has landed: 48 kit-accurate nation themes, light mode from the first page to the last, a leaner index and encyclopedia, and a Fan Zone that finally behaves.",
   notes: [
+/* PHASE-A:start — the Phase A release notes. Rewritten in place on every run. */
+    {
+      date: "2026-11-19",
+      tag: "NATION THEMES",
+      tone: "amber",
+      title: "48 Nations. 48 Identities.",
+      text: "Every Fan Zone theme is now built from that nation's real kit. The home shirt sets the colour, the second kit sets the trim, and the flag, crest and type follow it. Scotland is navy and white, DR Congo electric blue, Brazil canary and green. Pick a nation in Settings and the whole site repaints instantly, in light or dark, with no reload.",
+    },
+    {
+      date: "2026-11-19",
+      tag: "LIGHT MODE",
+      tone: "sky",
+      title: "Light Mode, Every Page",
+      text: "Light mode now runs the full length of the site: the home page, results, the encyclopedia, the About page and all twelve Fan Zone pages. The surfaces that used to stay dark in light mode have turned too, including the match simulator scoreboard and its match-details modal, the player card and achievement modals, the stat battle round breakdown, player pages, the nav and the footer.",
+    },
+    {
+      date: "2026-11-19",
+      tag: "LEANER PAGES",
+      tone: "green",
+      title: "A Leaner Index and Encyclopedia",
+      text: "Key Moments, The Fan Zone and By The Numbers have left the home page, and the A-Z Index and Did You Know? have left the encyclopedia. Both pages now open faster and get straight to the football, with the sections you actually used kept where they were.",
+    },
+    {
+      date: "2026-11-19",
+      tag: "FAN ZONE",
+      tone: "red",
+      title: "Fan Zone, Finished",
+      text: "Switching between light and dark repaints instantly, including back to Default. The secondary nav sits flush under the header on every screen size, its links carry no stray panels or rule lines, and the menu button on player pages stacks, follows the button colour and turns into a cross. Level badges and filter chips are readable in both modes.",
+    },
+/* PHASE-A:end */
     {
       date: "2026-09-04",
       tag: "LAUNCH DAY",

@@ -1181,3 +1181,24 @@ window.initAwardCardReveal = initAwardCardReveal;
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount);
   else mount();
 })();
+
+/* p26-nav-h:start — the sticky Fan Zone subnav must sit flush under the header on every
+   viewport. The header is 72.5px on desktop but shorter on phones, which left a gap. Measure
+   it and publish the height as --fz-nav-h; fanzone-games.css consumes it. */
+(function () {
+  function setNavH() {
+    var nav = document.querySelector('.nav');
+    if (!nav) return;
+    var h = Math.round(nav.getBoundingClientRect().height);
+    if (h > 0) document.documentElement.style.setProperty('--fz-nav-h', h + 'px');
+  }
+  setNavH();
+  window.addEventListener('resize', setNavH);
+  window.addEventListener('orientationchange', setNavH);
+  window.addEventListener('load', setNavH);
+  if (window.ResizeObserver) {
+    var nav = document.querySelector('.nav');
+    if (nav) new ResizeObserver(setNavH).observe(nav);
+  }
+})();
+/* p26-nav-h:end */

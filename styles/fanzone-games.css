@@ -32,7 +32,7 @@
    sub-nav sits directly below it instead of overlapping. */
 .fz-subnav {
   position: sticky;
-  top: 72.5px;
+  top: var(--fz-nav-h, 72.5px);
   z-index: 100;
   background: rgba(10, 15, 30, 0.95);
   backdrop-filter: blur(12px);
@@ -1437,11 +1437,10 @@ html {
   }
 }
 
-/* Sub-nav header offset — mobile header renders taller (81px),
-   matching the same breakpoint/value used on results.html. */
+/* Sub-nav header offset — follows the measured header height (see main.js). */
 @media (max-width: 768px) {
   .fz-subnav {
-    top: 81px;
+    top: var(--fz-nav-h, 72.5px);
   }
 }
 
