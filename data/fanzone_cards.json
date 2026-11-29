@@ -1,1797 +1,1779 @@
 {
- "total_cards": 64,
- "rarities": {
-  "bronze": 13,
-  "silver": 13,
-  "gold": 13,
-  "diamond": 13,
-  "rainbow": 12
- },
- "level_gate": {
-  "bronze": 1,
-  "silver": 5,
-  "gold": 10,
-  "diamond": 15,
-  "rainbow": 20
- },
- "cards": [
-  {
-   "id": "card_v2_0001",
-   "player_id": 10007,
-   "player_name": "Riyad Karim Mahrez",
-   "nation": "Algeria",
-   "rarity": "bronze",
-   "card_number": "01/64",
-   "min_level": 1,
-   "family": "skill",
-   "flavor_text": "Algeria's card",
-   "unlock_condition": "Score 7+ in trivia",
-   "unlock_rule": {
-    "type": "composite",
-    "family": "skill",
-    "label": "Score 7+ in trivia",
-    "all": [
-     {
-      "type": "score",
-      "game": "trivia",
-      "threshold": 7
-     }
-    ]
-   }
+  "total_cards": 64,
+  "rarities": {
+    "bronze": 13,
+    "silver": 13,
+    "gold": 13,
+    "diamond": 13,
+    "rainbow": 12
   },
-  {
-   "id": "card_v2_0002",
-   "player_id": 20010,
-   "player_name": "Lionel Messi",
-   "nation": "Argentina",
-   "rarity": "bronze",
-   "card_number": "02/64",
-   "min_level": 1,
-   "family": "mastery",
-   "flavor_text": "Argentina's card",
-   "unlock_condition": "Play trivia 3 times",
-   "unlock_rule": {
-    "type": "composite",
-    "family": "mastery",
-    "label": "Play trivia 3 times",
-    "all": [
-     {
-      "type": "game_plays",
-      "game": "trivia",
-      "threshold": 3
-     }
-    ]
-   }
+  "level_gate": {
+    "bronze": 1,
+    "silver": 5,
+    "gold": 10,
+    "diamond": 15,
+    "rainbow": 20
   },
-  {
-   "id": "card_v2_0003",
-   "player_id": 30001,
-   "player_name": "Mathew Ryan",
-   "nation": "Australia",
-   "rarity": "bronze",
-   "card_number": "03/64",
-   "min_level": 1,
-   "family": "exploration",
-   "flavor_text": "Australia's card",
-   "unlock_condition": "Play 3 modes and reach level 1",
-   "unlock_rule": {
-    "type": "composite",
-    "family": "exploration",
-    "label": "Play 3 modes and reach level 1",
-    "all": [
-     {
-      "type": "game_diversity",
-      "threshold": 3
-     },
-     {
-      "type": "level",
-      "threshold": 1
-     }
-    ]
-   }
-  },
-  {
-   "id": "card_v2_0004",
-   "player_id": 40007,
-   "player_name": "Marko Arnautovic",
-   "nation": "Austria",
-   "rarity": "bronze",
-   "card_number": "04/64",
-   "min_level": 1,
-   "family": "collection",
-   "flavor_text": "Austria's card",
-   "unlock_condition": "Own 6 cards",
-   "unlock_rule": {
-    "type": "composite",
-    "family": "collection",
-    "label": "Own 6 cards",
-    "all": [
-     {
-      "type": "card_count",
-      "threshold": 6
-     }
-    ]
-   }
-  },
-  {
-   "id": "card_v2_0005",
-   "player_id": 50007,
-   "player_name": "Kevin De Bruyne",
-   "nation": "Belgium",
-   "rarity": "bronze",
-   "card_number": "05/64",
-   "min_level": 1,
-   "family": "discovery",
-   "flavor_text": "Belgium's card",
-   "unlock_condition": "Unlock 4 achievements",
-   "unlock_rule": {
-    "type": "composite",
-    "family": "discovery",
-    "label": "Unlock 4 achievements",
-    "all": [
-     {
-      "type": "achievement_count",
-      "threshold": 4
-     }
-    ]
-   }
-  },
-  {
-   "id": "card_v2_0006",
-   "player_id": 70011,
-   "player_name": "Edin Džeko",
-   "nation": "Bosnia-Herzegovina",
-   "rarity": "bronze",
-   "card_number": "06/64",
-   "min_level": 1,
-   "family": "milestone",
-   "flavor_text": "Bosnia-Herzegovina's card",
-   "unlock_condition": "Play 12 games in total",
-   "unlock_rule": {
-    "type": "composite",
-    "family": "milestone",
-    "label": "Play 12 games in total",
-    "all": [
-     {
-      "type": "total_plays",
-      "threshold": 12
-     }
-    ]
-   }
-  },
-  {
-   "id": "card_v2_0007",
-   "player_id": 60007,
-   "player_name": "Vinicius Jr.",
-   "nation": "Brazil",
-   "rarity": "bronze",
-   "card_number": "07/64",
-   "min_level": 1,
-   "family": "nation",
-   "flavor_text": "Brazil's card",
-   "unlock_condition": "Set your nation to Algeria",
-   "unlock_rule": {
-    "type": "composite",
-    "family": "nation",
-    "label": "Switch to all 6 themes: Algeria, Egypt, Iran, Iraq, Jordan, Morocco",
-    "all": [
-     {
-      "type": "themes_all",
-      "values": [
-       "algeria",
-       "egypt",
-       "iran",
-       "iraq",
-       "jordan",
-       "morocco"
-      ]
-     }
-    ]
-   },
-   "requirement": "Switch to all 6 themes: Algeria, Egypt, Iran, Iraq, Jordan, Morocco",
-   "condition": "Switch to all 6 themes: Algeria, Egypt, Iran, Iraq, Jordan, Morocco"
-  },
-  {
-   "id": "card_v2_0008",
-   "player_id": 80019,
-   "player_name": "Alphonso Boyle Davies",
-   "nation": "Canada",
-   "rarity": "bronze",
-   "card_number": "08/64",
-   "min_level": 1,
-   "family": "skill",
-   "flavor_text": "Canada's card",
-   "unlock_condition": "Score 8+ in trivia",
-   "unlock_rule": {
-    "type": "composite",
-    "family": "skill",
-    "label": "Score 8+ in trivia",
-    "all": [
-     {
-      "type": "score",
-      "game": "trivia",
-      "threshold": 8
-     }
-    ]
-   }
-  },
-  {
-   "id": "card_v2_0009",
-   "player_id": 90001,
-   "player_name": "Vozinha",
-   "nation": "Cape Verde Islands",
-   "rarity": "bronze",
-   "card_number": "09/64",
-   "min_level": 1,
-   "family": "mastery",
-   "flavor_text": "Cape Verde Islands's card",
-   "unlock_condition": "Play trivia 4 times",
-   "unlock_rule": {
-    "type": "composite",
-    "family": "mastery",
-    "label": "Play trivia 4 times",
-    "all": [
-     {
-      "type": "game_plays",
-      "game": "trivia",
-      "threshold": 4
-     }
-    ]
-   }
-  },
-  {
-   "id": "card_v2_0010",
-   "player_id": 110007,
-   "player_name": "Luis Díaz",
-   "nation": "Colombia",
-   "rarity": "bronze",
-   "card_number": "10/64",
-   "min_level": 1,
-   "family": "exploration",
-   "flavor_text": "Colombia's card",
-   "unlock_condition": "Play 3 modes and reach level 5",
-   "unlock_rule": {
-    "type": "composite",
-    "family": "exploration",
-    "label": "Play 3 modes and reach level 5",
-    "all": [
-     {
-      "type": "game_diversity",
-      "threshold": 3
-     },
-     {
-      "type": "level",
-      "threshold": 5
-     }
-    ]
-   }
-  },
-  {
-   "id": "card_v2_0011",
-   "player_id": 100020,
-   "player_name": "Yoane Wissa",
-   "nation": "Congo DR",
-   "rarity": "bronze",
-   "card_number": "11/64",
-   "min_level": 1,
-   "family": "collection",
-   "flavor_text": "Congo DR's card",
-   "unlock_condition": "Own 8 cards",
-   "unlock_rule": {
-    "type": "composite",
-    "family": "collection",
-    "label": "Own 8 cards",
-    "all": [
-     {
-      "type": "card_count",
-      "threshold": 8
-     }
-    ]
-   }
-  },
-  {
-   "id": "card_v2_0012",
-   "player_id": 130012,
-   "player_name": "Luka Modrić",
-   "nation": "Croatia",
-   "rarity": "bronze",
-   "card_number": "12/64",
-   "min_level": 1,
-   "family": "discovery",
-   "flavor_text": "Croatia's card",
-   "unlock_condition": "Unlock 6 achievements",
-   "unlock_rule": {
-    "type": "composite",
-    "family": "discovery",
-    "label": "Unlock 6 achievements",
-    "all": [
-     {
-      "type": "achievement_count",
-      "threshold": 6
-     }
-    ]
-   }
-  },
-  {
-   "id": "card_v2_0013",
-   "player_id": 120021,
-   "player_name": "Tahith Chong",
-   "nation": "Curaçao",
-   "rarity": "bronze",
-   "card_number": "13/64",
-   "min_level": 1,
-   "family": "milestone",
-   "flavor_text": "Curaçao's card",
-   "unlock_condition": "Play 15 games in total",
-   "unlock_rule": {
-    "type": "composite",
-    "family": "milestone",
-    "label": "Play 15 games in total",
-    "all": [
-     {
-      "type": "total_plays",
-      "threshold": 15
-     }
-    ]
-   }
-  },
-  {
-   "id": "card_v2_0014",
-   "player_id": 140010,
-   "player_name": "Patrik Schick",
-   "nation": "Czechia",
-   "rarity": "silver",
-   "card_number": "14/64",
-   "min_level": 5,
-   "family": "nation",
-   "flavor_text": "Czechia's card",
-   "unlock_condition": "Set your nation to Argentina",
-   "unlock_rule": {
-    "type": "composite",
-    "family": "nation",
-    "label": "Switch to all 6 themes: Argentina, France, Netherlands, Portugal, Spain, Uruguay and reach level 5",
-    "all": [
-     {
-      "type": "themes_all",
-      "values": [
-       "argentina",
-       "france",
-       "netherlands",
-       "portugal",
-       "spain",
-       "uruguay"
-      ]
-     },
-     {
-      "type": "level",
-      "threshold": 5
-     }
-    ]
-   },
-   "requirement": "Switch to all 6 themes: Argentina, France, Netherlands, Portugal, Spain, Uruguay and reach level 5",
-   "condition": "Switch to all 6 themes: Argentina, France, Netherlands, Portugal, Spain, Uruguay and reach level 5"
-  },
-  {
-   "id": "card_v2_0015",
-   "player_id": 160008,
-   "player_name": "Moisés Caicedo",
-   "nation": "Ecuador",
-   "rarity": "silver",
-   "card_number": "15/64",
-   "min_level": 5,
-   "family": "skill",
-   "flavor_text": "Ecuador's card",
-   "unlock_condition": "Score 9+ in trivia",
-   "unlock_rule": {
-    "type": "composite",
-    "family": "skill",
-    "label": "Score 9+ in trivia",
-    "all": [
-     {
-      "type": "score",
-      "game": "trivia",
-      "threshold": 9
-     },
-     {
-      "type": "level",
-      "threshold": 5
-     }
-    ]
-   }
-  },
-  {
-   "id": "card_v2_0016",
-   "player_id": 170010,
-   "player_name": "Mohamed Salah",
-   "nation": "Egypt",
-   "rarity": "silver",
-   "card_number": "16/64",
-   "min_level": 5,
-   "family": "mastery",
-   "flavor_text": "Egypt's card",
-   "unlock_condition": "Play trivia 5 times",
-   "unlock_rule": {
-    "type": "composite",
-    "family": "mastery",
-    "label": "Play trivia 5 times",
-    "all": [
-     {
-      "type": "game_plays",
-      "game": "trivia",
-      "threshold": 5
-     },
-     {
-      "type": "level",
-      "threshold": 5
-     }
-    ]
-   }
-  },
-  {
-   "id": "card_v2_0017",
-   "player_id": 180009,
-   "player_name": "Harry Kane",
-   "nation": "England",
-   "rarity": "silver",
-   "card_number": "17/64",
-   "min_level": 5,
-   "family": "exploration",
-   "flavor_text": "England's card",
-   "unlock_condition": "Play 3 modes and reach level 10",
-   "unlock_rule": {
-    "type": "composite",
-    "family": "exploration",
-    "label": "Play 3 modes and reach level 10",
-    "all": [
-     {
-      "type": "game_diversity",
-      "threshold": 3
-     },
-     {
-      "type": "level",
-      "threshold": 10
-     }
-    ]
-   }
-  },
-  {
-   "id": "card_v2_0018",
-   "player_id": 190010,
-   "player_name": "Kylian Mbappé",
-   "nation": "France",
-   "rarity": "silver",
-   "card_number": "18/64",
-   "min_level": 5,
-   "family": "collection",
-   "flavor_text": "France's card",
-   "unlock_condition": "Own 10 cards",
-   "unlock_rule": {
-    "type": "composite",
-    "family": "collection",
-    "label": "Own 10 cards",
-    "all": [
-     {
-      "type": "card_count",
-      "threshold": 10
-     },
-     {
-      "type": "level",
-      "threshold": 5
-     }
-    ]
-   }
-  },
-  {
-   "id": "card_v2_0019",
-   "player_id": 200010,
-   "player_name": "Jamal Musiala",
-   "nation": "Germany",
-   "rarity": "silver",
-   "card_number": "19/64",
-   "min_level": 5,
-   "family": "discovery",
-   "flavor_text": "Germany's card",
-   "unlock_condition": "Unlock 8 achievements",
-   "unlock_rule": {
-    "type": "composite",
-    "family": "discovery",
-    "label": "Unlock 8 achievements",
-    "all": [
-     {
-      "type": "achievement_count",
-      "threshold": 8
-     },
-     {
-      "type": "level",
-      "threshold": 5
-     }
-    ]
-   }
-  },
-  {
-   "id": "card_v2_0020",
-   "player_id": 150011,
-   "player_name": "Antoine Semenyo",
-   "nation": "Ghana",
-   "rarity": "silver",
-   "card_number": "20/64",
-   "min_level": 5,
-   "family": "milestone",
-   "flavor_text": "Ghana's card",
-   "unlock_condition": "Play 20 games in total",
-   "unlock_rule": {
-    "type": "composite",
-    "family": "milestone",
-    "label": "Play 20 games in total",
-    "all": [
-     {
-      "type": "total_plays",
-      "threshold": 20
-     },
-     {
-      "type": "level",
-      "threshold": 5
-     }
-    ]
-   }
-  },
-  {
-   "id": "card_v2_0021",
-   "player_id": 210015,
-   "player_name": "Jean-Ricner Bellegarde",
-   "nation": "Haiti",
-   "rarity": "silver",
-   "card_number": "21/64",
-   "min_level": 5,
-   "family": "nation",
-   "flavor_text": "Haiti's card",
-   "unlock_condition": "Set your nation to Australia",
-   "unlock_rule": {
-    "type": "composite",
-    "family": "nation",
-    "label": "Switch to all 5 themes: Australia, Brazil, Mexico, Paraguay, United States and reach level 5",
-    "all": [
-     {
-      "type": "themes_all",
-      "values": [
-       "australia",
-       "brazil",
-       "mexico",
-       "paraguay",
-       "united-states"
-      ]
-     },
-     {
-      "type": "level",
-      "threshold": 5
-     }
-    ]
-   },
-   "requirement": "Switch to all 5 themes: Australia, Brazil, Mexico, Paraguay, United States and reach level 5",
-   "condition": "Switch to all 5 themes: Australia, Brazil, Mexico, Paraguay, United States and reach level 5"
-  },
-  {
-   "id": "card_v2_0022",
-   "player_id": 230009,
-   "player_name": "Mehdi Taremi",
-   "nation": "Iran",
-   "rarity": "silver",
-   "card_number": "22/64",
-   "min_level": 5,
-   "family": "skill",
-   "flavor_text": "Iran's card",
-   "unlock_condition": "Score 10+ in trivia",
-   "unlock_rule": {
-    "type": "composite",
-    "family": "skill",
-    "label": "Score 10+ in trivia",
-    "all": [
-     {
-      "type": "score",
-      "game": "trivia",
-      "threshold": 10
-     },
-     {
-      "type": "level",
-      "threshold": 5
-     }
-    ]
-   }
-  },
-  {
-   "id": "card_v2_0023",
-   "player_id": 220025,
-   "player_name": "Ali Al-Hamadi",
-   "nation": "Iraq",
-   "rarity": "silver",
-   "card_number": "23/64",
-   "min_level": 5,
-   "family": "mastery",
-   "flavor_text": "Iraq's card",
-   "unlock_condition": "Play trivia 6 times",
-   "unlock_rule": {
-    "type": "composite",
-    "family": "mastery",
-    "label": "Play trivia 6 times",
-    "all": [
-     {
-      "type": "game_plays",
-      "game": "trivia",
-      "threshold": 6
-     },
-     {
-      "type": "level",
-      "threshold": 5
-     }
-    ]
-   }
-  },
-  {
-   "id": "card_v2_0024",
-   "player_id": 24011,
-   "player_name": "Amad Diallo",
-   "nation": "Ivory Coast",
-   "rarity": "silver",
-   "card_number": "24/64",
-   "min_level": 5,
-   "family": "exploration",
-   "flavor_text": "Ivory Coast's card",
-   "unlock_condition": "Play 4 modes and reach level 1",
-   "unlock_rule": {
-    "type": "composite",
-    "family": "exploration",
-    "label": "Play 4 modes and reach level 1",
-    "all": [
-     {
-      "type": "game_diversity",
-      "threshold": 4
-     },
-     {
-      "type": "level",
-      "threshold": 1
-     }
-    ]
-   }
-  },
-  {
-   "id": "card_v2_0025",
-   "player_id": 250008,
-   "player_name": "Takefusa Kubo",
-   "nation": "Japan",
-   "rarity": "silver",
-   "card_number": "25/64",
-   "min_level": 5,
-   "family": "collection",
-   "flavor_text": "Japan's card",
-   "unlock_condition": "Own 12 cards",
-   "unlock_rule": {
-    "type": "composite",
-    "family": "collection",
-    "label": "Own 12 cards",
-    "all": [
-     {
-      "type": "card_count",
-      "threshold": 12
-     },
-     {
-      "type": "level",
-      "threshold": 5
-     }
-    ]
-   }
-  },
-  {
-   "id": "card_v2_0026",
-   "player_id": 260010,
-   "player_name": "Mousa Mohammad Mousa Suleiman Al Tamari",
-   "nation": "Jordan",
-   "rarity": "silver",
-   "card_number": "26/64",
-   "min_level": 5,
-   "family": "discovery",
-   "flavor_text": "Jordan's card",
-   "unlock_condition": "Unlock 10 achievements",
-   "unlock_rule": {
-    "type": "composite",
-    "family": "discovery",
-    "label": "Unlock 10 achievements",
-    "all": [
-     {
-      "type": "achievement_count",
-      "threshold": 10
-     },
-     {
-      "type": "level",
-      "threshold": 5
-     }
-    ]
-   }
-  },
-  {
-   "id": "card_v2_0027",
-   "player_id": 270011,
-   "player_name": "Santiago Giménez",
-   "nation": "Mexico",
-   "rarity": "gold",
-   "card_number": "27/64",
-   "min_level": 10,
-   "family": "milestone",
-   "flavor_text": "Mexico's card",
-   "unlock_condition": "Play 25 games in total",
-   "unlock_rule": {
-    "type": "composite",
-    "family": "milestone",
-    "label": "Play 25 games in total",
-    "all": [
-     {
-      "type": "total_plays",
-      "threshold": 25
-     },
-     {
-      "type": "level",
-      "threshold": 10
-     }
-    ]
-   }
-  },
-  {
-   "id": "card_v2_0028",
-   "player_id": 280002,
-   "player_name": "Achraf Hakimi",
-   "nation": "Morocco",
-   "rarity": "gold",
-   "card_number": "28/64",
-   "min_level": 10,
-   "family": "nation",
-   "flavor_text": "Morocco's card",
-   "unlock_condition": "Set your nation to Austria",
-   "unlock_rule": {
-    "type": "composite",
-    "family": "nation",
-    "label": "Switch to all 5 themes: Austria, Belgium, Czechia, England, Germany and reach level 10",
-    "all": [
-     {
-      "type": "themes_all",
-      "values": [
-       "austria",
-       "belgium",
-       "czechia",
-       "england",
-       "germany"
-      ]
-     },
-     {
-      "type": "level",
-      "threshold": 10
-     }
-    ]
-   },
-   "requirement": "Switch to all 5 themes: Austria, Belgium, Czechia, England, Germany and reach level 10",
-   "condition": "Switch to all 5 themes: Austria, Belgium, Czechia, England, Germany and reach level 10"
-  },
-  {
-   "id": "card_v2_0029",
-   "player_id": 290011,
-   "player_name": "Cody Gakpo",
-   "nation": "Netherlands",
-   "rarity": "gold",
-   "card_number": "29/64",
-   "min_level": 10,
-   "family": "skill",
-   "flavor_text": "Netherlands's card",
-   "unlock_condition": "Score 7+ in quiz",
-   "unlock_rule": {
-    "type": "composite",
-    "family": "skill",
-    "label": "Score 7+ in quiz",
-    "all": [
-     {
-      "type": "score",
-      "game": "quiz",
-      "threshold": 7
-     },
-     {
-      "type": "level",
-      "threshold": 10
-     }
-    ]
-   }
-  },
-  {
-   "id": "card_v2_0030",
-   "player_id": 300009,
-   "player_name": "Chris Wood",
-   "nation": "New Zealand",
-   "rarity": "gold",
-   "card_number": "30/64",
-   "min_level": 10,
-   "family": "mastery",
-   "flavor_text": "New Zealand's card",
-   "unlock_condition": "Play trivia 8 times",
-   "unlock_rule": {
-    "type": "composite",
-    "family": "mastery",
-    "label": "Play trivia 8 times",
-    "all": [
-     {
-      "type": "game_plays",
-      "game": "trivia",
-      "threshold": 8
-     },
-     {
-      "type": "level",
-      "threshold": 10
-     }
-    ]
-   }
-  },
-  {
-   "id": "card_v2_0031",
-   "player_id": 320009,
-   "player_name": "Erling Haaland",
-   "nation": "Norway",
-   "rarity": "gold",
-   "card_number": "31/64",
-   "min_level": 10,
-   "family": "exploration",
-   "flavor_text": "Norway's card",
-   "unlock_condition": "Play 4 modes and reach level 5",
-   "unlock_rule": {
-    "type": "composite",
-    "family": "exploration",
-    "label": "Play 4 modes and reach level 5",
-    "all": [
-     {
-      "type": "game_diversity",
-      "threshold": 4
-     },
-     {
-      "type": "level",
-      "threshold": 5
-     }
-    ]
-   }
-  },
-  {
-   "id": "card_v2_0032",
-   "player_id": 310012,
-   "player_name": "César Jair Samudio Murillo",
-   "nation": "Panama",
-   "rarity": "gold",
-   "card_number": "32/64",
-   "min_level": 10,
-   "family": "collection",
-   "flavor_text": "Panama's card",
-   "unlock_condition": "Own 15 cards",
-   "unlock_rule": {
-    "type": "composite",
-    "family": "collection",
-    "label": "Own 15 cards",
-    "all": [
-     {
-      "type": "card_count",
-      "threshold": 15
-     },
-     {
-      "type": "level",
-      "threshold": 10
-     }
-    ]
-   }
-  },
-  {
-   "id": "card_v2_0033",
-   "player_id": 330010,
-   "player_name": "Miguel Ángel Almirón Rejala",
-   "nation": "Paraguay",
-   "rarity": "gold",
-   "card_number": "33/64",
-   "min_level": 10,
-   "family": "discovery",
-   "flavor_text": "Paraguay's card",
-   "unlock_condition": "Unlock 12 achievements",
-   "unlock_rule": {
-    "type": "composite",
-    "family": "discovery",
-    "label": "Unlock 12 achievements",
-    "all": [
-     {
-      "type": "achievement_count",
-      "threshold": 12
-     },
-     {
-      "type": "level",
-      "threshold": 10
-     }
-    ]
-   }
-  },
-  {
-   "id": "card_v2_0034",
-   "player_id": 360007,
-   "player_name": "Cristiano Ronaldo",
-   "nation": "Portugal",
-   "rarity": "gold",
-   "card_number": "34/64",
-   "min_level": 10,
-   "family": "milestone",
-   "flavor_text": "Portugal's card",
-   "unlock_condition": "Play 30 games in total",
-   "unlock_rule": {
-    "type": "composite",
-    "family": "milestone",
-    "label": "Play 30 games in total",
-    "all": [
-     {
-      "type": "total_plays",
-      "threshold": 30
-     },
-     {
-      "type": "level",
-      "threshold": 10
-     }
-    ]
-   }
-  },
-  {
-   "id": "card_v2_0035",
-   "player_id": 340011,
-   "player_name": "Akram Hassan Afif Yahya Afif",
-   "nation": "Qatar",
-   "rarity": "gold",
-   "card_number": "35/64",
-   "min_level": 10,
-   "family": "nation",
-   "flavor_text": "Qatar's card",
-   "unlock_condition": "Set your nation to Belgium",
-   "unlock_rule": {
-    "type": "composite",
-    "family": "nation",
-    "label": "Switch to all 4 themes: Bosnia & Herzegovina, Croatia, Tunisia, Turkey and reach level 10",
-    "all": [
-     {
-      "type": "themes_all",
-      "values": [
-       "bosnia-herzegovina",
-       "croatia",
-       "tunisia",
-       "turkey"
-      ]
-     },
-     {
-      "type": "level",
-      "threshold": 10
-     }
-    ]
-   },
-   "requirement": "Switch to all 4 themes: Bosnia & Herzegovina, Croatia, Tunisia, Turkey and reach level 10",
-   "condition": "Switch to all 4 themes: Bosnia & Herzegovina, Croatia, Tunisia, Turkey and reach level 10"
-  },
-  {
-   "id": "card_v2_0036",
-   "player_id": 350016,
-   "player_name": "Nasser Essa Shafi Al-Shardan Al-Dawsari",
-   "nation": "Saudi Arabia",
-   "rarity": "gold",
-   "card_number": "36/64",
-   "min_level": 10,
-   "family": "skill",
-   "flavor_text": "Saudi Arabia's card",
-   "unlock_condition": "Score 8+ in quiz",
-   "unlock_rule": {
-    "type": "composite",
-    "family": "skill",
-    "label": "Score 8+ in quiz",
-    "all": [
-     {
-      "type": "score",
-      "game": "quiz",
-      "threshold": 8
-     },
-     {
-      "type": "level",
-      "threshold": 10
-     }
-    ]
-   }
-  },
-  {
-   "id": "card_v2_0037",
-   "player_id": 37003,
-   "player_name": "Andy Robertson",
-   "nation": "Scotland",
-   "rarity": "gold",
-   "card_number": "37/64",
-   "min_level": 10,
-   "family": "mastery",
-   "flavor_text": "Scotland's card",
-   "unlock_condition": "Play trivia 10 times",
-   "unlock_rule": {
-    "type": "composite",
-    "family": "mastery",
-    "label": "Play trivia 10 times",
-    "all": [
-     {
-      "type": "game_plays",
-      "game": "trivia",
-      "threshold": 10
-     },
-     {
-      "type": "level",
-      "threshold": 10
-     }
-    ]
-   }
-  },
-  {
-   "id": "card_v2_0038",
-   "player_id": 390019,
-   "player_name": "Sadio Mané",
-   "nation": "Senegal",
-   "rarity": "gold",
-   "card_number": "38/64",
-   "min_level": 10,
-   "family": "exploration",
-   "flavor_text": "Senegal's card",
-   "unlock_condition": "Play 4 modes and reach level 10",
-   "unlock_rule": {
-    "type": "composite",
-    "family": "exploration",
-    "label": "Play 4 modes and reach level 10",
-    "all": [
-     {
-      "type": "game_diversity",
-      "threshold": 4
-     },
-     {
-      "type": "level",
-      "threshold": 10
-     }
-    ]
-   }
-  },
-  {
-   "id": "card_v2_0039",
-   "player_id": 38001,
-   "player_name": "Ronwen Hayden Williams",
-   "nation": "South Africa",
-   "rarity": "gold",
-   "card_number": "39/64",
-   "min_level": 10,
-   "family": "collection",
-   "flavor_text": "South Africa's card",
-   "unlock_condition": "Own 18 cards",
-   "unlock_rule": {
-    "type": "composite",
-    "family": "collection",
-    "label": "Own 18 cards",
-    "all": [
-     {
-      "type": "card_count",
-      "threshold": 18
-     },
-     {
-      "type": "level",
-      "threshold": 10
-     }
-    ]
-   }
-  },
-  {
-   "id": "card_v2_0040",
-   "player_id": 400007,
-   "player_name": "Son Heung-min",
-   "nation": "South Korea",
-   "rarity": "diamond",
-   "card_number": "40/64",
-   "min_level": 15,
-   "family": "discovery",
-   "flavor_text": "South Korea's card",
-   "unlock_condition": "Unlock 15 achievements",
-   "unlock_rule": {
-    "type": "composite",
-    "family": "discovery",
-    "label": "Unlock 15 achievements",
-    "all": [
-     {
-      "type": "achievement_count",
-      "threshold": 15
-     },
-     {
-      "type": "level",
-      "threshold": 15
-     }
-    ]
-   }
-  },
-  {
-   "id": "card_v2_0041",
-   "player_id": 420019,
-   "player_name": "Lamine Yamal",
-   "nation": "Spain",
-   "rarity": "diamond",
-   "card_number": "41/64",
-   "min_level": 15,
-   "family": "milestone",
-   "flavor_text": "Spain's card",
-   "unlock_condition": "Play 35 games in total",
-   "unlock_rule": {
-    "type": "composite",
-    "family": "milestone",
-    "label": "Play 35 games in total",
-    "all": [
-     {
-      "type": "total_plays",
-      "threshold": 35
-     },
-     {
-      "type": "level",
-      "threshold": 15
-     }
-    ]
-   }
-  },
-  {
-   "id": "card_v2_0042",
-   "player_id": 41004,
-   "player_name": "Isak Hien",
-   "nation": "Sweden",
-   "rarity": "diamond",
-   "card_number": "42/64",
-   "min_level": 15,
-   "family": "nation",
-   "flavor_text": "Sweden's card",
-   "unlock_condition": "Set your nation to Bosnia-Herzegovina",
-   "unlock_rule": {
-    "type": "composite",
-    "family": "nation",
-    "label": "Switch to all 6 themes: Canada, New Zealand, Norway, Scotland, Sweden, Switzerland and reach level 15",
-    "all": [
-     {
-      "type": "themes_all",
-      "values": [
-       "canada",
-       "new-zealand",
-       "norway",
-       "scotland",
-       "sweden",
-       "switzerland"
-      ]
-     },
-     {
-      "type": "level",
-      "threshold": 15
-     }
-    ]
-   },
-   "requirement": "Switch to all 6 themes: Canada, New Zealand, Norway, Scotland, Sweden, Switzerland and reach level 15",
-   "condition": "Switch to all 6 themes: Canada, New Zealand, Norway, Scotland, Sweden, Switzerland and reach level 15"
-  },
-  {
-   "id": "card_v2_0043",
-   "player_id": 440010,
-   "player_name": "Granit Xhaka",
-   "nation": "Switzerland",
-   "rarity": "diamond",
-   "card_number": "43/64",
-   "min_level": 15,
-   "family": "skill",
-   "flavor_text": "Switzerland's card",
-   "unlock_condition": "Score 9+ in quiz",
-   "unlock_rule": {
-    "type": "composite",
-    "family": "skill",
-    "label": "Score 9+ in quiz",
-    "all": [
-     {
-      "type": "score",
-      "game": "quiz",
-      "threshold": 9
-     },
-     {
-      "type": "level",
-      "threshold": 15
-     }
-    ]
-   }
-  },
-  {
-   "id": "card_v2_0044",
-   "player_id": 430013,
-   "player_name": "Ellyes Skhiri",
-   "nation": "Tunisia",
-   "rarity": "diamond",
-   "card_number": "44/64",
-   "min_level": 15,
-   "family": "mastery",
-   "flavor_text": "Tunisia's card",
-   "unlock_condition": "Play trivia 12 times",
-   "unlock_rule": {
-    "type": "composite",
-    "family": "mastery",
-    "label": "Play trivia 12 times",
-    "all": [
-     {
-      "type": "game_plays",
-      "game": "trivia",
-      "threshold": 12
-     },
-     {
-      "type": "level",
-      "threshold": 15
-     }
-    ]
-   }
-  },
-  {
-   "id": "card_v2_0045",
-   "player_id": 450008,
-   "player_name": "Arda Güler",
-   "nation": "Turkey",
-   "rarity": "diamond",
-   "card_number": "45/64",
-   "min_level": 15,
-   "family": "exploration",
-   "flavor_text": "Turkey's card",
-   "unlock_condition": "Play 5 modes and reach level 1",
-   "unlock_rule": {
-    "type": "composite",
-    "family": "exploration",
-    "label": "Play 5 modes and reach level 1",
-    "all": [
-     {
-      "type": "game_diversity",
-      "threshold": 5
-     },
-     {
-      "type": "level",
-      "threshold": 1
-     }
-    ]
-   }
-  },
-  {
-   "id": "card_v2_0046",
-   "player_id": 460010,
-   "player_name": "Christian Pulisic",
-   "nation": "United States",
-   "rarity": "diamond",
-   "card_number": "46/64",
-   "min_level": 15,
-   "family": "collection",
-   "flavor_text": "United States's card",
-   "unlock_condition": "Own 20 cards",
-   "unlock_rule": {
-    "type": "composite",
-    "family": "collection",
-    "label": "Own 20 cards",
-    "all": [
-     {
-      "type": "card_count",
-      "threshold": 20
-     },
-     {
-      "type": "level",
-      "threshold": 15
-     }
-    ]
-   }
-  },
-  {
-   "id": "card_v2_0047",
-   "player_id": 470008,
-   "player_name": "Federico Valverde",
-   "nation": "Uruguay",
-   "rarity": "diamond",
-   "card_number": "47/64",
-   "min_level": 15,
-   "family": "discovery",
-   "flavor_text": "Uruguay's card",
-   "unlock_condition": "Unlock 18 achievements",
-   "unlock_rule": {
-    "type": "composite",
-    "family": "discovery",
-    "label": "Unlock 18 achievements",
-    "all": [
-     {
-      "type": "achievement_count",
-      "threshold": 18
-     },
-     {
-      "type": "level",
-      "threshold": 15
-     }
-    ]
-   }
-  },
-  {
-   "id": "card_v2_0048",
-   "player_id": 480002,
-   "player_name": "Abdukodir Khusanov",
-   "nation": "Uzbekistan",
-   "rarity": "diamond",
-   "card_number": "48/64",
-   "min_level": 15,
-   "family": "milestone",
-   "flavor_text": "Uzbekistan's card",
-   "unlock_condition": "Play 40 games in total",
-   "unlock_rule": {
-    "type": "composite",
-    "family": "milestone",
-    "label": "Play 40 games in total",
-    "all": [
-     {
-      "type": "total_plays",
-      "threshold": 40
-     },
-     {
-      "type": "level",
-      "threshold": 15
-     }
-    ]
-   }
-  },
-  {
-   "id": "card_v2_0049",
-   "player_id": 20024,
-   "player_name": "Enzo Fernández",
-   "nation": "Argentina",
-   "rarity": "diamond",
-   "card_number": "49/64",
-   "min_level": 15,
-   "family": "nation",
-   "flavor_text": "Showcase card",
-   "unlock_condition": "Set your nation to Brazil",
-   "unlock_rule": {
-    "type": "composite",
-    "family": "nation",
-    "label": "Switch to all 5 themes: Cape Verde, Colombia, Curaçao, Haiti, Panama and reach level 15",
-    "all": [
-     {
-      "type": "themes_all",
-      "values": [
-       "cape-verde-islands",
-       "colombia",
-       "curacao",
-       "haiti",
-       "panama"
-      ]
-     },
-     {
-      "type": "level",
-      "threshold": 15
-     }
-    ]
-   },
-   "requirement": "Switch to all 5 themes: Cape Verde, Colombia, Curaçao, Haiti, Panama and reach level 15",
-   "condition": "Switch to all 5 themes: Cape Verde, Colombia, Curaçao, Haiti, Panama and reach level 15"
-  },
-  {
-   "id": "card_v2_0050",
-   "player_id": 60010,
-   "player_name": "Neymar Jr.",
-   "nation": "Brazil",
-   "rarity": "diamond",
-   "card_number": "50/64",
-   "min_level": 15,
-   "family": "skill",
-   "flavor_text": "Showcase card",
-   "unlock_condition": "Score 10+ in quiz",
-   "unlock_rule": {
-    "type": "composite",
-    "family": "skill",
-    "label": "Score 10+ in quiz",
-    "all": [
-     {
-      "type": "score",
-      "game": "quiz",
-      "threshold": 10
-     },
-     {
-      "type": "level",
-      "threshold": 15
-     }
-    ]
-   }
-  },
-  {
-   "id": "card_v2_0051",
-   "player_id": 360015,
-   "player_name": "João Neves",
-   "nation": "Portugal",
-   "rarity": "diamond",
-   "card_number": "51/64",
-   "min_level": 15,
-   "family": "mastery",
-   "flavor_text": "Showcase card",
-   "unlock_condition": "Play quiz 3 times",
-   "unlock_rule": {
-    "type": "composite",
-    "family": "mastery",
-    "label": "Play quiz 3 times",
-    "all": [
-     {
-      "type": "game_plays",
-      "game": "quiz",
-      "threshold": 3
-     },
-     {
-      "type": "level",
-      "threshold": 15
-     }
-    ]
-   }
-  },
-  {
-   "id": "card_v2_0052",
-   "player_id": 190011,
-   "player_name": "Michael Olise",
-   "nation": "France",
-   "rarity": "diamond",
-   "card_number": "52/64",
-   "min_level": 15,
-   "family": "exploration",
-   "flavor_text": "Showcase card",
-   "unlock_condition": "Play 5 modes and reach level 5",
-   "unlock_rule": {
-    "type": "composite",
-    "family": "exploration",
-    "label": "Play 5 modes and reach level 5",
-    "all": [
-     {
-      "type": "game_diversity",
-      "threshold": 5
-     },
-     {
-      "type": "level",
-      "threshold": 5
-     }
-    ]
-   }
-  },
-  {
-   "id": "card_v2_0053",
-   "player_id": 420020,
-   "player_name": "Pedri",
-   "nation": "Spain",
-   "rarity": "rainbow",
-   "card_number": "53/64",
-   "min_level": 20,
-   "family": "collection",
-   "flavor_text": "Showcase card",
-   "unlock_condition": "Own 25 cards",
-   "unlock_rule": {
-    "type": "composite",
-    "family": "collection",
-    "label": "Own 25 cards",
-    "all": [
-     {
-      "type": "card_count",
-      "threshold": 25
-     },
-     {
-      "type": "level",
-      "threshold": 20
-     }
-    ]
-   }
-  },
-  {
-   "id": "card_v2_0054",
-   "player_id": 180010,
-   "player_name": "Jude Bellingham",
-   "nation": "England",
-   "rarity": "rainbow",
-   "card_number": "54/64",
-   "min_level": 20,
-   "family": "discovery",
-   "flavor_text": "Showcase card",
-   "unlock_condition": "Unlock 20 achievements",
-   "unlock_rule": {
-    "type": "composite",
-    "family": "discovery",
-    "label": "Unlock 20 achievements",
-    "all": [
-     {
-      "type": "achievement_count",
-      "threshold": 20
-     },
-     {
-      "type": "level",
-      "threshold": 20
-     }
-    ]
-   }
-  },
-  {
-   "id": "card_v2_0055",
-   "player_id": 200017,
-   "player_name": "Florian Wirtz",
-   "nation": "Germany",
-   "rarity": "rainbow",
-   "card_number": "55/64",
-   "min_level": 20,
-   "family": "milestone",
-   "flavor_text": "Showcase card",
-   "unlock_condition": "Play 50 games in total",
-   "unlock_rule": {
-    "type": "composite",
-    "family": "milestone",
-    "label": "Play 50 games in total",
-    "all": [
-     {
-      "type": "total_plays",
-      "threshold": 50
-     },
-     {
-      "type": "level",
-      "threshold": 20
-     }
-    ]
-   }
-  },
-  {
-   "id": "card_v2_0056",
-   "player_id": 290021,
-   "player_name": "Frenkie de Jong",
-   "nation": "Netherlands",
-   "rarity": "rainbow",
-   "card_number": "56/64",
-   "min_level": 20,
-   "family": "nation",
-   "flavor_text": "Showcase card",
-   "unlock_condition": "Set your nation to Canada",
-   "unlock_rule": {
-    "type": "composite",
-    "family": "nation",
-    "label": "Switch to all 6 themes: DR Congo, Ecuador, Ghana, Ivory Coast, Senegal, South Africa and reach level 20",
-    "all": [
-     {
-      "type": "themes_all",
-      "values": [
-       "congo-dr",
-       "ecuador",
-       "ghana",
-       "ivory-coast",
-       "senegal",
-       "south-africa"
-      ]
-     },
-     {
-      "type": "level",
-      "threshold": 20
-     }
-    ]
-   },
-   "requirement": "Switch to all 6 themes: DR Congo, Ecuador, Ghana, Ivory Coast, Senegal, South Africa and reach level 20",
-   "condition": "Switch to all 6 themes: DR Congo, Ecuador, Ghana, Ivory Coast, Senegal, South Africa and reach level 20"
-  },
-  {
-   "id": "card_v2_0057",
-   "player_id": 50011,
-   "player_name": "Jeremy Doku",
-   "nation": "Belgium",
-   "rarity": "rainbow",
-   "card_number": "57/64",
-   "min_level": 20,
-   "family": "skill",
-   "flavor_text": "Showcase card",
-   "unlock_condition": "Score 7+ in guess score",
-   "unlock_rule": {
-    "type": "composite",
-    "family": "skill",
-    "label": "Score 300+ points in Guess the Score and reach level 20",
-    "all": [
-     {
-      "type": "score",
-      "game": "guessscore",
-      "threshold": 300
-     },
-     {
-      "type": "level",
-      "threshold": 20
-     }
-    ]
-   }
-  },
-  {
-   "id": "card_v2_0058",
-   "player_id": 130004,
-   "player_name": "Joško Gvardiol",
-   "nation": "Croatia",
-   "rarity": "rainbow",
-   "card_number": "58/64",
-   "min_level": 20,
-   "family": "mastery",
-   "flavor_text": "Showcase card",
-   "unlock_condition": "Play quiz 4 times",
-   "unlock_rule": {
-    "type": "composite",
-    "family": "mastery",
-    "label": "play quiz 4 times and reach level 20",
-    "all": [
-     {
-      "type": "game_plays",
-      "game": "quiz",
-      "threshold": 4
-     },
-     {
-      "type": "level",
-      "threshold": 20
-     }
-    ]
-   }
-  },
-  {
-   "id": "card_v2_0059",
-   "player_id": 320010,
-   "player_name": "Martin Ødegaard",
-   "nation": "Norway",
-   "rarity": "rainbow",
-   "card_number": "59/64",
-   "min_level": 20,
-   "family": "exploration",
-   "flavor_text": "Showcase card",
-   "unlock_condition": "Play 5 modes and reach level 10",
-   "unlock_rule": {
-    "type": "composite",
-    "family": "exploration",
-    "label": "play 5 modes and reach level 10",
-    "all": [
-     {
-      "type": "game_diversity",
-      "threshold": 5
-     },
-     {
-      "type": "level",
-      "threshold": 10
-     }
-    ]
-   }
-  },
-  {
-   "id": "card_v2_0060",
-   "player_id": 41017,
-   "player_name": "Viktor Gyökeres",
-   "nation": "Sweden",
-   "rarity": "rainbow",
-   "card_number": "60/64",
-   "min_level": 20,
-   "family": "collection",
-   "flavor_text": "Showcase card",
-   "unlock_condition": "Own 30 cards",
-   "unlock_rule": {
-    "type": "composite",
-    "family": "collection",
-    "label": "own 30 cards and reach level 20",
-    "all": [
-     {
-      "type": "card_count",
-      "threshold": 30
-     },
-     {
-      "type": "level",
-      "threshold": 20
-     }
-    ]
-   }
-  },
-  {
-   "id": "card_v2_0061",
-   "player_id": 470009,
-   "player_name": "Darwin Núñez",
-   "nation": "Uruguay",
-   "rarity": "rainbow",
-   "card_number": "61/64",
-   "min_level": 20,
-   "family": "discovery",
-   "flavor_text": "Showcase card",
-   "unlock_condition": "Unlock 25 achievements",
-   "unlock_rule": {
-    "type": "composite",
-    "family": "discovery",
-    "label": "unlock 25 achievements and reach level 20",
-    "all": [
-     {
-      "type": "achievement_count",
-      "threshold": 25
-     },
-     {
-      "type": "level",
-      "threshold": 20
-     }
-    ]
-   }
-  },
-  {
-   "id": "card_v2_0062",
-   "player_id": 110010,
-   "player_name": "James Rodríguez",
-   "nation": "Colombia",
-   "rarity": "rainbow",
-   "card_number": "62/64",
-   "min_level": 20,
-   "family": "milestone",
-   "flavor_text": "Showcase card",
-   "unlock_condition": "Play 60 games in total",
-   "unlock_rule": {
-    "type": "composite",
-    "family": "milestone",
-    "label": "play 60 games in total and reach level 20",
-    "all": [
-     {
-      "type": "total_plays",
-      "threshold": 60
-     },
-     {
-      "type": "level",
-      "threshold": 20
-     }
-    ]
-   }
-  },
-  {
-   "id": "card_v2_0063",
-   "player_id": 270009,
-   "player_name": "Raúl Jiménez",
-   "nation": "Mexico",
-   "rarity": "rainbow",
-   "card_number": "63/64",
-   "min_level": 20,
-   "family": "nation",
-   "flavor_text": "Showcase card",
-   "unlock_condition": "Set your nation to Cape Verde Islands",
-   "unlock_rule": {
-    "type": "composite",
-    "family": "nation",
-    "label": "Switch to all 5 themes: Japan, Qatar, Saudi Arabia, South Korea, Uzbekistan and reach level 20",
-    "all": [
-     {
-      "type": "themes_all",
-      "values": [
-       "japan",
-       "qatar",
-       "saudi-arabia",
-       "south-korea",
-       "uzbekistan"
-      ]
-     },
-     {
-      "type": "level",
-      "threshold": 20
-     }
-    ]
-   },
-   "requirement": "Switch to all 5 themes: Japan, Qatar, Saudi Arabia, South Korea, Uzbekistan and reach level 20",
-   "condition": "Switch to all 5 themes: Japan, Qatar, Saudi Arabia, South Korea, Uzbekistan and reach level 20"
-  },
-  {
-   "id": "card_v2_0064",
-   "player_id": 400004,
-   "player_name": "Kim Min-jae",
-   "nation": "South Korea",
-   "rarity": "rainbow",
-   "card_number": "64/64",
-   "min_level": 20,
-   "family": "skill",
-   "flavor_text": "Showcase card",
-   "unlock_condition": "Score 8+ in guess score",
-   "unlock_rule": {
-    "type": "composite",
-    "family": "skill",
-    "label": "Score 500+ points in Guess the Score and reach level 20",
-    "all": [
-     {
-      "type": "score",
-      "game": "guessscore",
-      "threshold": 500
-     },
-     {
-      "type": "level",
-      "threshold": 20
-     }
-    ]
-   }
-  }
- ]
+  "cards": [
+    {
+      "id": "card_v2_0001",
+      "player_id": 10007,
+      "player_name": "Riyad Karim Mahrez",
+      "nation": "Algeria",
+      "rarity": "bronze",
+      "card_number": "01/64",
+      "min_level": 1,
+      "family": "skill",
+      "flavor_text": "Algeria's card",
+      "unlock_condition": "Score 7+ in trivia",
+      "unlock_rule": {
+        "type": "composite",
+        "family": "skill",
+        "label": "Score 7+ in trivia",
+        "all": [
+          {
+            "type": "score",
+            "game": "trivia",
+            "threshold": 7
+          }
+        ]
+      }
+    },
+    {
+      "id": "card_v2_0002",
+      "player_id": 20010,
+      "player_name": "Lionel Messi",
+      "nation": "Argentina",
+      "rarity": "bronze",
+      "card_number": "02/64",
+      "min_level": 1,
+      "family": "mastery",
+      "flavor_text": "Argentina's card",
+      "unlock_condition": "Play trivia 3 times",
+      "unlock_rule": {
+        "type": "composite",
+        "family": "mastery",
+        "label": "Play trivia 3 times",
+        "all": [
+          {
+            "type": "game_plays",
+            "game": "trivia",
+            "threshold": 3
+          }
+        ]
+      }
+    },
+    {
+      "id": "card_v2_0003",
+      "player_id": 30001,
+      "player_name": "Mathew Ryan",
+      "nation": "Australia",
+      "rarity": "bronze",
+      "card_number": "03/64",
+      "min_level": 1,
+      "family": "exploration",
+      "flavor_text": "Australia's card",
+      "unlock_condition": "Play 3 modes and reach level 1",
+      "unlock_rule": {
+        "type": "composite",
+        "family": "exploration",
+        "label": "Play 3 modes and reach level 1",
+        "all": [
+          {
+            "type": "game_diversity",
+            "threshold": 3
+          },
+          {
+            "type": "level",
+            "threshold": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "card_v2_0004",
+      "player_id": 40007,
+      "player_name": "Marko Arnautovic",
+      "nation": "Austria",
+      "rarity": "bronze",
+      "card_number": "04/64",
+      "min_level": 1,
+      "family": "collection",
+      "flavor_text": "Austria's card",
+      "unlock_condition": "Own 6 cards",
+      "unlock_rule": {
+        "type": "composite",
+        "family": "collection",
+        "label": "Own 6 cards",
+        "all": [
+          {
+            "type": "card_count",
+            "threshold": 6
+          }
+        ]
+      }
+    },
+    {
+      "id": "card_v2_0005",
+      "player_id": 50007,
+      "player_name": "Kevin De Bruyne",
+      "nation": "Belgium",
+      "rarity": "bronze",
+      "card_number": "05/64",
+      "min_level": 1,
+      "family": "discovery",
+      "flavor_text": "Belgium's card",
+      "unlock_condition": "Unlock 4 achievements",
+      "unlock_rule": {
+        "type": "composite",
+        "family": "discovery",
+        "label": "Unlock 4 achievements",
+        "all": [
+          {
+            "type": "achievement_count",
+            "threshold": 4
+          }
+        ]
+      }
+    },
+    {
+      "id": "card_v2_0006",
+      "player_id": 70011,
+      "player_name": "Edin Džeko",
+      "nation": "Bosnia-Herzegovina",
+      "rarity": "bronze",
+      "card_number": "06/64",
+      "min_level": 1,
+      "family": "milestone",
+      "flavor_text": "Bosnia-Herzegovina's card",
+      "unlock_condition": "Play 12 games in total",
+      "unlock_rule": {
+        "type": "composite",
+        "family": "milestone",
+        "label": "Play 12 games in total",
+        "all": [
+          {
+            "type": "total_plays",
+            "threshold": 12
+          }
+        ]
+      }
+    },
+    {
+      "id": "card_v2_0007",
+      "player_id": 60007,
+      "player_name": "Vinicius Jr.",
+      "nation": "Brazil",
+      "rarity": "bronze",
+      "card_number": "07/64",
+      "min_level": 1,
+      "family": "nation",
+      "flavor_text": "Brazil's card",
+      "unlock_condition": "Switch to all 6 themes: Algeria, Egypt, Iran, Iraq, Jordan, Morocco",
+      "unlock_rule": {
+        "type": "composite",
+        "family": "nation",
+        "label": "Switch to all 6 themes: Algeria, Egypt, Iran, Iraq, Jordan, Morocco",
+        "all": [
+          {
+            "type": "themes_all",
+            "values": ["algeria", "egypt", "iran", "iraq", "jordan", "morocco"]
+          }
+        ]
+      },
+      "requirement": "Switch to all 6 themes: Algeria, Egypt, Iran, Iraq, Jordan, Morocco",
+      "condition": "Switch to all 6 themes: Algeria, Egypt, Iran, Iraq, Jordan, Morocco"
+    },
+    {
+      "id": "card_v2_0008",
+      "player_id": 80019,
+      "player_name": "Alphonso Boyle Davies",
+      "nation": "Canada",
+      "rarity": "bronze",
+      "card_number": "08/64",
+      "min_level": 1,
+      "family": "skill",
+      "flavor_text": "Canada's card",
+      "unlock_condition": "Score 8+ in trivia",
+      "unlock_rule": {
+        "type": "composite",
+        "family": "skill",
+        "label": "Score 8+ in trivia",
+        "all": [
+          {
+            "type": "score",
+            "game": "trivia",
+            "threshold": 8
+          }
+        ]
+      }
+    },
+    {
+      "id": "card_v2_0009",
+      "player_id": 90001,
+      "player_name": "Vozinha",
+      "nation": "Cape Verde Islands",
+      "rarity": "bronze",
+      "card_number": "09/64",
+      "min_level": 1,
+      "family": "mastery",
+      "flavor_text": "Cape Verde Islands's card",
+      "unlock_condition": "Play trivia 4 times",
+      "unlock_rule": {
+        "type": "composite",
+        "family": "mastery",
+        "label": "Play trivia 4 times",
+        "all": [
+          {
+            "type": "game_plays",
+            "game": "trivia",
+            "threshold": 4
+          }
+        ]
+      }
+    },
+    {
+      "id": "card_v2_0010",
+      "player_id": 110007,
+      "player_name": "Luis Díaz",
+      "nation": "Colombia",
+      "rarity": "bronze",
+      "card_number": "10/64",
+      "min_level": 1,
+      "family": "exploration",
+      "flavor_text": "Colombia's card",
+      "unlock_condition": "Play 3 modes and reach level 5",
+      "unlock_rule": {
+        "type": "composite",
+        "family": "exploration",
+        "label": "Play 3 modes and reach level 5",
+        "all": [
+          {
+            "type": "game_diversity",
+            "threshold": 3
+          },
+          {
+            "type": "level",
+            "threshold": 5
+          }
+        ]
+      }
+    },
+    {
+      "id": "card_v2_0011",
+      "player_id": 100020,
+      "player_name": "Yoane Wissa",
+      "nation": "Congo DR",
+      "rarity": "bronze",
+      "card_number": "11/64",
+      "min_level": 1,
+      "family": "collection",
+      "flavor_text": "Congo DR's card",
+      "unlock_condition": "Own 8 cards",
+      "unlock_rule": {
+        "type": "composite",
+        "family": "collection",
+        "label": "Own 8 cards",
+        "all": [
+          {
+            "type": "card_count",
+            "threshold": 8
+          }
+        ]
+      }
+    },
+    {
+      "id": "card_v2_0012",
+      "player_id": 130012,
+      "player_name": "Luka Modrić",
+      "nation": "Croatia",
+      "rarity": "bronze",
+      "card_number": "12/64",
+      "min_level": 1,
+      "family": "discovery",
+      "flavor_text": "Croatia's card",
+      "unlock_condition": "Unlock 6 achievements",
+      "unlock_rule": {
+        "type": "composite",
+        "family": "discovery",
+        "label": "Unlock 6 achievements",
+        "all": [
+          {
+            "type": "achievement_count",
+            "threshold": 6
+          }
+        ]
+      }
+    },
+    {
+      "id": "card_v2_0013",
+      "player_id": 120021,
+      "player_name": "Tahith Chong",
+      "nation": "Curaçao",
+      "rarity": "bronze",
+      "card_number": "13/64",
+      "min_level": 1,
+      "family": "milestone",
+      "flavor_text": "Curaçao's card",
+      "unlock_condition": "Play 15 games in total",
+      "unlock_rule": {
+        "type": "composite",
+        "family": "milestone",
+        "label": "Play 15 games in total",
+        "all": [
+          {
+            "type": "total_plays",
+            "threshold": 15
+          }
+        ]
+      }
+    },
+    {
+      "id": "card_v2_0014",
+      "player_id": 140010,
+      "player_name": "Patrik Schick",
+      "nation": "Czechia",
+      "rarity": "silver",
+      "card_number": "14/64",
+      "min_level": 5,
+      "family": "nation",
+      "flavor_text": "Czechia's card",
+      "unlock_condition": "Switch to all 6 themes: Argentina, France, Netherlands, Portugal, Spain, Uruguay and reach level 5",
+      "unlock_rule": {
+        "type": "composite",
+        "family": "nation",
+        "label": "Switch to all 6 themes: Argentina, France, Netherlands, Portugal, Spain, Uruguay and reach level 5",
+        "all": [
+          {
+            "type": "themes_all",
+            "values": [
+              "argentina",
+              "france",
+              "netherlands",
+              "portugal",
+              "spain",
+              "uruguay"
+            ]
+          },
+          {
+            "type": "level",
+            "threshold": 5
+          }
+        ]
+      },
+      "requirement": "Switch to all 6 themes: Argentina, France, Netherlands, Portugal, Spain, Uruguay and reach level 5",
+      "condition": "Switch to all 6 themes: Argentina, France, Netherlands, Portugal, Spain, Uruguay and reach level 5"
+    },
+    {
+      "id": "card_v2_0015",
+      "player_id": 160008,
+      "player_name": "Moisés Caicedo",
+      "nation": "Ecuador",
+      "rarity": "silver",
+      "card_number": "15/64",
+      "min_level": 5,
+      "family": "skill",
+      "flavor_text": "Ecuador's card",
+      "unlock_condition": "Score 9+ in trivia",
+      "unlock_rule": {
+        "type": "composite",
+        "family": "skill",
+        "label": "Score 9+ in trivia",
+        "all": [
+          {
+            "type": "score",
+            "game": "trivia",
+            "threshold": 9
+          },
+          {
+            "type": "level",
+            "threshold": 5
+          }
+        ]
+      }
+    },
+    {
+      "id": "card_v2_0016",
+      "player_id": 170010,
+      "player_name": "Mohamed Salah",
+      "nation": "Egypt",
+      "rarity": "silver",
+      "card_number": "16/64",
+      "min_level": 5,
+      "family": "mastery",
+      "flavor_text": "Egypt's card",
+      "unlock_condition": "Play trivia 5 times",
+      "unlock_rule": {
+        "type": "composite",
+        "family": "mastery",
+        "label": "Play trivia 5 times",
+        "all": [
+          {
+            "type": "game_plays",
+            "game": "trivia",
+            "threshold": 5
+          },
+          {
+            "type": "level",
+            "threshold": 5
+          }
+        ]
+      }
+    },
+    {
+      "id": "card_v2_0017",
+      "player_id": 180009,
+      "player_name": "Harry Kane",
+      "nation": "England",
+      "rarity": "silver",
+      "card_number": "17/64",
+      "min_level": 5,
+      "family": "exploration",
+      "flavor_text": "England's card",
+      "unlock_condition": "Play 3 modes and reach level 10",
+      "unlock_rule": {
+        "type": "composite",
+        "family": "exploration",
+        "label": "Play 3 modes and reach level 10",
+        "all": [
+          {
+            "type": "game_diversity",
+            "threshold": 3
+          },
+          {
+            "type": "level",
+            "threshold": 10
+          }
+        ]
+      }
+    },
+    {
+      "id": "card_v2_0018",
+      "player_id": 190010,
+      "player_name": "Kylian Mbappé",
+      "nation": "France",
+      "rarity": "silver",
+      "card_number": "18/64",
+      "min_level": 5,
+      "family": "collection",
+      "flavor_text": "France's card",
+      "unlock_condition": "Own 10 cards",
+      "unlock_rule": {
+        "type": "composite",
+        "family": "collection",
+        "label": "Own 10 cards",
+        "all": [
+          {
+            "type": "card_count",
+            "threshold": 10
+          },
+          {
+            "type": "level",
+            "threshold": 5
+          }
+        ]
+      }
+    },
+    {
+      "id": "card_v2_0019",
+      "player_id": 200010,
+      "player_name": "Jamal Musiala",
+      "nation": "Germany",
+      "rarity": "silver",
+      "card_number": "19/64",
+      "min_level": 5,
+      "family": "discovery",
+      "flavor_text": "Germany's card",
+      "unlock_condition": "Unlock 8 achievements",
+      "unlock_rule": {
+        "type": "composite",
+        "family": "discovery",
+        "label": "Unlock 8 achievements",
+        "all": [
+          {
+            "type": "achievement_count",
+            "threshold": 8
+          },
+          {
+            "type": "level",
+            "threshold": 5
+          }
+        ]
+      }
+    },
+    {
+      "id": "card_v2_0020",
+      "player_id": 150011,
+      "player_name": "Antoine Semenyo",
+      "nation": "Ghana",
+      "rarity": "silver",
+      "card_number": "20/64",
+      "min_level": 5,
+      "family": "milestone",
+      "flavor_text": "Ghana's card",
+      "unlock_condition": "Play 20 games in total",
+      "unlock_rule": {
+        "type": "composite",
+        "family": "milestone",
+        "label": "Play 20 games in total",
+        "all": [
+          {
+            "type": "total_plays",
+            "threshold": 20
+          },
+          {
+            "type": "level",
+            "threshold": 5
+          }
+        ]
+      }
+    },
+    {
+      "id": "card_v2_0021",
+      "player_id": 210015,
+      "player_name": "Jean-Ricner Bellegarde",
+      "nation": "Haiti",
+      "rarity": "silver",
+      "card_number": "21/64",
+      "min_level": 5,
+      "family": "nation",
+      "flavor_text": "Haiti's card",
+      "unlock_condition": "Switch to all 5 themes: Australia, Brazil, Mexico, Paraguay, United States and reach level 5",
+      "unlock_rule": {
+        "type": "composite",
+        "family": "nation",
+        "label": "Switch to all 5 themes: Australia, Brazil, Mexico, Paraguay, United States and reach level 5",
+        "all": [
+          {
+            "type": "themes_all",
+            "values": [
+              "australia",
+              "brazil",
+              "mexico",
+              "paraguay",
+              "united-states"
+            ]
+          },
+          {
+            "type": "level",
+            "threshold": 5
+          }
+        ]
+      },
+      "requirement": "Switch to all 5 themes: Australia, Brazil, Mexico, Paraguay, United States and reach level 5",
+      "condition": "Switch to all 5 themes: Australia, Brazil, Mexico, Paraguay, United States and reach level 5"
+    },
+    {
+      "id": "card_v2_0022",
+      "player_id": 230009,
+      "player_name": "Mehdi Taremi",
+      "nation": "Iran",
+      "rarity": "silver",
+      "card_number": "22/64",
+      "min_level": 5,
+      "family": "skill",
+      "flavor_text": "Iran's card",
+      "unlock_condition": "Score 10+ in trivia",
+      "unlock_rule": {
+        "type": "composite",
+        "family": "skill",
+        "label": "Score 10+ in trivia",
+        "all": [
+          {
+            "type": "score",
+            "game": "trivia",
+            "threshold": 10
+          },
+          {
+            "type": "level",
+            "threshold": 5
+          }
+        ]
+      }
+    },
+    {
+      "id": "card_v2_0023",
+      "player_id": 220025,
+      "player_name": "Ali Al-Hamadi",
+      "nation": "Iraq",
+      "rarity": "silver",
+      "card_number": "23/64",
+      "min_level": 5,
+      "family": "mastery",
+      "flavor_text": "Iraq's card",
+      "unlock_condition": "Play trivia 6 times",
+      "unlock_rule": {
+        "type": "composite",
+        "family": "mastery",
+        "label": "Play trivia 6 times",
+        "all": [
+          {
+            "type": "game_plays",
+            "game": "trivia",
+            "threshold": 6
+          },
+          {
+            "type": "level",
+            "threshold": 5
+          }
+        ]
+      }
+    },
+    {
+      "id": "card_v2_0024",
+      "player_id": 24011,
+      "player_name": "Amad Diallo",
+      "nation": "Ivory Coast",
+      "rarity": "silver",
+      "card_number": "24/64",
+      "min_level": 5,
+      "family": "exploration",
+      "flavor_text": "Ivory Coast's card",
+      "unlock_condition": "Play 4 modes and reach level 1",
+      "unlock_rule": {
+        "type": "composite",
+        "family": "exploration",
+        "label": "Play 4 modes and reach level 1",
+        "all": [
+          {
+            "type": "game_diversity",
+            "threshold": 4
+          },
+          {
+            "type": "level",
+            "threshold": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "card_v2_0025",
+      "player_id": 250008,
+      "player_name": "Takefusa Kubo",
+      "nation": "Japan",
+      "rarity": "silver",
+      "card_number": "25/64",
+      "min_level": 5,
+      "family": "collection",
+      "flavor_text": "Japan's card",
+      "unlock_condition": "Own 12 cards",
+      "unlock_rule": {
+        "type": "composite",
+        "family": "collection",
+        "label": "Own 12 cards",
+        "all": [
+          {
+            "type": "card_count",
+            "threshold": 12
+          },
+          {
+            "type": "level",
+            "threshold": 5
+          }
+        ]
+      }
+    },
+    {
+      "id": "card_v2_0026",
+      "player_id": 260010,
+      "player_name": "Mousa Mohammad Mousa Suleiman Al Tamari",
+      "nation": "Jordan",
+      "rarity": "silver",
+      "card_number": "26/64",
+      "min_level": 5,
+      "family": "discovery",
+      "flavor_text": "Jordan's card",
+      "unlock_condition": "Unlock 10 achievements",
+      "unlock_rule": {
+        "type": "composite",
+        "family": "discovery",
+        "label": "Unlock 10 achievements",
+        "all": [
+          {
+            "type": "achievement_count",
+            "threshold": 10
+          },
+          {
+            "type": "level",
+            "threshold": 5
+          }
+        ]
+      }
+    },
+    {
+      "id": "card_v2_0027",
+      "player_id": 270011,
+      "player_name": "Santiago Giménez",
+      "nation": "Mexico",
+      "rarity": "gold",
+      "card_number": "27/64",
+      "min_level": 10,
+      "family": "milestone",
+      "flavor_text": "Mexico's card",
+      "unlock_condition": "Play 25 games in total",
+      "unlock_rule": {
+        "type": "composite",
+        "family": "milestone",
+        "label": "Play 25 games in total",
+        "all": [
+          {
+            "type": "total_plays",
+            "threshold": 25
+          },
+          {
+            "type": "level",
+            "threshold": 10
+          }
+        ]
+      }
+    },
+    {
+      "id": "card_v2_0028",
+      "player_id": 280002,
+      "player_name": "Achraf Hakimi",
+      "nation": "Morocco",
+      "rarity": "gold",
+      "card_number": "28/64",
+      "min_level": 10,
+      "family": "nation",
+      "flavor_text": "Morocco's card",
+      "unlock_condition": "Switch to all 5 themes: Austria, Belgium, Czechia, England, Germany and reach level 10",
+      "unlock_rule": {
+        "type": "composite",
+        "family": "nation",
+        "label": "Switch to all 5 themes: Austria, Belgium, Czechia, England, Germany and reach level 10",
+        "all": [
+          {
+            "type": "themes_all",
+            "values": ["austria", "belgium", "czechia", "england", "germany"]
+          },
+          {
+            "type": "level",
+            "threshold": 10
+          }
+        ]
+      },
+      "requirement": "Switch to all 5 themes: Austria, Belgium, Czechia, England, Germany and reach level 10",
+      "condition": "Switch to all 5 themes: Austria, Belgium, Czechia, England, Germany and reach level 10"
+    },
+    {
+      "id": "card_v2_0029",
+      "player_id": 290011,
+      "player_name": "Cody Gakpo",
+      "nation": "Netherlands",
+      "rarity": "gold",
+      "card_number": "29/64",
+      "min_level": 10,
+      "family": "skill",
+      "flavor_text": "Netherlands's card",
+      "unlock_condition": "Score 7+ in quiz",
+      "unlock_rule": {
+        "type": "composite",
+        "family": "skill",
+        "label": "Score 7+ in quiz",
+        "all": [
+          {
+            "type": "score",
+            "game": "quiz",
+            "threshold": 7
+          },
+          {
+            "type": "level",
+            "threshold": 10
+          }
+        ]
+      }
+    },
+    {
+      "id": "card_v2_0030",
+      "player_id": 300009,
+      "player_name": "Chris Wood",
+      "nation": "New Zealand",
+      "rarity": "gold",
+      "card_number": "30/64",
+      "min_level": 10,
+      "family": "mastery",
+      "flavor_text": "New Zealand's card",
+      "unlock_condition": "Play trivia 8 times",
+      "unlock_rule": {
+        "type": "composite",
+        "family": "mastery",
+        "label": "Play trivia 8 times",
+        "all": [
+          {
+            "type": "game_plays",
+            "game": "trivia",
+            "threshold": 8
+          },
+          {
+            "type": "level",
+            "threshold": 10
+          }
+        ]
+      }
+    },
+    {
+      "id": "card_v2_0031",
+      "player_id": 320009,
+      "player_name": "Erling Haaland",
+      "nation": "Norway",
+      "rarity": "gold",
+      "card_number": "31/64",
+      "min_level": 10,
+      "family": "exploration",
+      "flavor_text": "Norway's card",
+      "unlock_condition": "Play 4 modes and reach level 5",
+      "unlock_rule": {
+        "type": "composite",
+        "family": "exploration",
+        "label": "Play 4 modes and reach level 5",
+        "all": [
+          {
+            "type": "game_diversity",
+            "threshold": 4
+          },
+          {
+            "type": "level",
+            "threshold": 5
+          }
+        ]
+      }
+    },
+    {
+      "id": "card_v2_0032",
+      "player_id": 310012,
+      "player_name": "César Jair Samudio Murillo",
+      "nation": "Panama",
+      "rarity": "gold",
+      "card_number": "32/64",
+      "min_level": 10,
+      "family": "collection",
+      "flavor_text": "Panama's card",
+      "unlock_condition": "Own 15 cards",
+      "unlock_rule": {
+        "type": "composite",
+        "family": "collection",
+        "label": "Own 15 cards",
+        "all": [
+          {
+            "type": "card_count",
+            "threshold": 15
+          },
+          {
+            "type": "level",
+            "threshold": 10
+          }
+        ]
+      }
+    },
+    {
+      "id": "card_v2_0033",
+      "player_id": 330010,
+      "player_name": "Miguel Ángel Almirón Rejala",
+      "nation": "Paraguay",
+      "rarity": "gold",
+      "card_number": "33/64",
+      "min_level": 10,
+      "family": "discovery",
+      "flavor_text": "Paraguay's card",
+      "unlock_condition": "Unlock 12 achievements",
+      "unlock_rule": {
+        "type": "composite",
+        "family": "discovery",
+        "label": "Unlock 12 achievements",
+        "all": [
+          {
+            "type": "achievement_count",
+            "threshold": 12
+          },
+          {
+            "type": "level",
+            "threshold": 10
+          }
+        ]
+      }
+    },
+    {
+      "id": "card_v2_0034",
+      "player_id": 360007,
+      "player_name": "Cristiano Ronaldo",
+      "nation": "Portugal",
+      "rarity": "gold",
+      "card_number": "34/64",
+      "min_level": 10,
+      "family": "milestone",
+      "flavor_text": "Portugal's card",
+      "unlock_condition": "Play 30 games in total",
+      "unlock_rule": {
+        "type": "composite",
+        "family": "milestone",
+        "label": "Play 30 games in total",
+        "all": [
+          {
+            "type": "total_plays",
+            "threshold": 30
+          },
+          {
+            "type": "level",
+            "threshold": 10
+          }
+        ]
+      }
+    },
+    {
+      "id": "card_v2_0035",
+      "player_id": 340011,
+      "player_name": "Akram Hassan Afif Yahya Afif",
+      "nation": "Qatar",
+      "rarity": "gold",
+      "card_number": "35/64",
+      "min_level": 10,
+      "family": "nation",
+      "flavor_text": "Qatar's card",
+      "unlock_condition": "Switch to all 4 themes: Bosnia & Herzegovina, Croatia, Tunisia, Turkey and reach level 10",
+      "unlock_rule": {
+        "type": "composite",
+        "family": "nation",
+        "label": "Switch to all 4 themes: Bosnia & Herzegovina, Croatia, Tunisia, Turkey and reach level 10",
+        "all": [
+          {
+            "type": "themes_all",
+            "values": ["bosnia-herzegovina", "croatia", "tunisia", "turkey"]
+          },
+          {
+            "type": "level",
+            "threshold": 10
+          }
+        ]
+      },
+      "requirement": "Switch to all 4 themes: Bosnia & Herzegovina, Croatia, Tunisia, Turkey and reach level 10",
+      "condition": "Switch to all 4 themes: Bosnia & Herzegovina, Croatia, Tunisia, Turkey and reach level 10"
+    },
+    {
+      "id": "card_v2_0036",
+      "player_id": 350016,
+      "player_name": "Nasser Essa Shafi Al-Shardan Al-Dawsari",
+      "nation": "Saudi Arabia",
+      "rarity": "gold",
+      "card_number": "36/64",
+      "min_level": 10,
+      "family": "skill",
+      "flavor_text": "Saudi Arabia's card",
+      "unlock_condition": "Score 8+ in quiz",
+      "unlock_rule": {
+        "type": "composite",
+        "family": "skill",
+        "label": "Score 8+ in quiz",
+        "all": [
+          {
+            "type": "score",
+            "game": "quiz",
+            "threshold": 8
+          },
+          {
+            "type": "level",
+            "threshold": 10
+          }
+        ]
+      }
+    },
+    {
+      "id": "card_v2_0037",
+      "player_id": 37003,
+      "player_name": "Andy Robertson",
+      "nation": "Scotland",
+      "rarity": "gold",
+      "card_number": "37/64",
+      "min_level": 10,
+      "family": "mastery",
+      "flavor_text": "Scotland's card",
+      "unlock_condition": "Play trivia 10 times",
+      "unlock_rule": {
+        "type": "composite",
+        "family": "mastery",
+        "label": "Play trivia 10 times",
+        "all": [
+          {
+            "type": "game_plays",
+            "game": "trivia",
+            "threshold": 10
+          },
+          {
+            "type": "level",
+            "threshold": 10
+          }
+        ]
+      }
+    },
+    {
+      "id": "card_v2_0038",
+      "player_id": 390019,
+      "player_name": "Sadio Mané",
+      "nation": "Senegal",
+      "rarity": "gold",
+      "card_number": "38/64",
+      "min_level": 10,
+      "family": "exploration",
+      "flavor_text": "Senegal's card",
+      "unlock_condition": "Play 4 modes and reach level 10",
+      "unlock_rule": {
+        "type": "composite",
+        "family": "exploration",
+        "label": "Play 4 modes and reach level 10",
+        "all": [
+          {
+            "type": "game_diversity",
+            "threshold": 4
+          },
+          {
+            "type": "level",
+            "threshold": 10
+          }
+        ]
+      }
+    },
+    {
+      "id": "card_v2_0039",
+      "player_id": 38001,
+      "player_name": "Ronwen Hayden Williams",
+      "nation": "South Africa",
+      "rarity": "gold",
+      "card_number": "39/64",
+      "min_level": 10,
+      "family": "collection",
+      "flavor_text": "South Africa's card",
+      "unlock_condition": "Own 18 cards",
+      "unlock_rule": {
+        "type": "composite",
+        "family": "collection",
+        "label": "Own 18 cards",
+        "all": [
+          {
+            "type": "card_count",
+            "threshold": 18
+          },
+          {
+            "type": "level",
+            "threshold": 10
+          }
+        ]
+      }
+    },
+    {
+      "id": "card_v2_0040",
+      "player_id": 400007,
+      "player_name": "Son Heung-min",
+      "nation": "South Korea",
+      "rarity": "diamond",
+      "card_number": "40/64",
+      "min_level": 15,
+      "family": "discovery",
+      "flavor_text": "South Korea's card",
+      "unlock_condition": "Unlock 15 achievements",
+      "unlock_rule": {
+        "type": "composite",
+        "family": "discovery",
+        "label": "Unlock 15 achievements",
+        "all": [
+          {
+            "type": "achievement_count",
+            "threshold": 15
+          },
+          {
+            "type": "level",
+            "threshold": 15
+          }
+        ]
+      }
+    },
+    {
+      "id": "card_v2_0041",
+      "player_id": 420019,
+      "player_name": "Lamine Yamal",
+      "nation": "Spain",
+      "rarity": "diamond",
+      "card_number": "41/64",
+      "min_level": 15,
+      "family": "milestone",
+      "flavor_text": "Spain's card",
+      "unlock_condition": "Play 35 games in total",
+      "unlock_rule": {
+        "type": "composite",
+        "family": "milestone",
+        "label": "Play 35 games in total",
+        "all": [
+          {
+            "type": "total_plays",
+            "threshold": 35
+          },
+          {
+            "type": "level",
+            "threshold": 15
+          }
+        ]
+      }
+    },
+    {
+      "id": "card_v2_0042",
+      "player_id": 41004,
+      "player_name": "Isak Hien",
+      "nation": "Sweden",
+      "rarity": "diamond",
+      "card_number": "42/64",
+      "min_level": 15,
+      "family": "nation",
+      "flavor_text": "Sweden's card",
+      "unlock_condition": "Switch to all 6 themes: Canada, New Zealand, Norway, Scotland, Sweden, Switzerland and reach level 15",
+      "unlock_rule": {
+        "type": "composite",
+        "family": "nation",
+        "label": "Switch to all 6 themes: Canada, New Zealand, Norway, Scotland, Sweden, Switzerland and reach level 15",
+        "all": [
+          {
+            "type": "themes_all",
+            "values": [
+              "canada",
+              "new-zealand",
+              "norway",
+              "scotland",
+              "sweden",
+              "switzerland"
+            ]
+          },
+          {
+            "type": "level",
+            "threshold": 15
+          }
+        ]
+      },
+      "requirement": "Switch to all 6 themes: Canada, New Zealand, Norway, Scotland, Sweden, Switzerland and reach level 15",
+      "condition": "Switch to all 6 themes: Canada, New Zealand, Norway, Scotland, Sweden, Switzerland and reach level 15"
+    },
+    {
+      "id": "card_v2_0043",
+      "player_id": 440010,
+      "player_name": "Granit Xhaka",
+      "nation": "Switzerland",
+      "rarity": "diamond",
+      "card_number": "43/64",
+      "min_level": 15,
+      "family": "skill",
+      "flavor_text": "Switzerland's card",
+      "unlock_condition": "Score 9+ in quiz",
+      "unlock_rule": {
+        "type": "composite",
+        "family": "skill",
+        "label": "Score 9+ in quiz",
+        "all": [
+          {
+            "type": "score",
+            "game": "quiz",
+            "threshold": 9
+          },
+          {
+            "type": "level",
+            "threshold": 15
+          }
+        ]
+      }
+    },
+    {
+      "id": "card_v2_0044",
+      "player_id": 430013,
+      "player_name": "Ellyes Skhiri",
+      "nation": "Tunisia",
+      "rarity": "diamond",
+      "card_number": "44/64",
+      "min_level": 15,
+      "family": "mastery",
+      "flavor_text": "Tunisia's card",
+      "unlock_condition": "Play trivia 12 times",
+      "unlock_rule": {
+        "type": "composite",
+        "family": "mastery",
+        "label": "Play trivia 12 times",
+        "all": [
+          {
+            "type": "game_plays",
+            "game": "trivia",
+            "threshold": 12
+          },
+          {
+            "type": "level",
+            "threshold": 15
+          }
+        ]
+      }
+    },
+    {
+      "id": "card_v2_0045",
+      "player_id": 450008,
+      "player_name": "Arda Güler",
+      "nation": "Turkey",
+      "rarity": "diamond",
+      "card_number": "45/64",
+      "min_level": 15,
+      "family": "exploration",
+      "flavor_text": "Turkey's card",
+      "unlock_condition": "Play 5 modes and reach level 1",
+      "unlock_rule": {
+        "type": "composite",
+        "family": "exploration",
+        "label": "Play 5 modes and reach level 1",
+        "all": [
+          {
+            "type": "game_diversity",
+            "threshold": 5
+          },
+          {
+            "type": "level",
+            "threshold": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "card_v2_0046",
+      "player_id": 460010,
+      "player_name": "Christian Pulisic",
+      "nation": "United States",
+      "rarity": "diamond",
+      "card_number": "46/64",
+      "min_level": 15,
+      "family": "collection",
+      "flavor_text": "United States's card",
+      "unlock_condition": "Own 20 cards",
+      "unlock_rule": {
+        "type": "composite",
+        "family": "collection",
+        "label": "Own 20 cards",
+        "all": [
+          {
+            "type": "card_count",
+            "threshold": 20
+          },
+          {
+            "type": "level",
+            "threshold": 15
+          }
+        ]
+      }
+    },
+    {
+      "id": "card_v2_0047",
+      "player_id": 470008,
+      "player_name": "Federico Valverde",
+      "nation": "Uruguay",
+      "rarity": "diamond",
+      "card_number": "47/64",
+      "min_level": 15,
+      "family": "discovery",
+      "flavor_text": "Uruguay's card",
+      "unlock_condition": "Unlock 18 achievements",
+      "unlock_rule": {
+        "type": "composite",
+        "family": "discovery",
+        "label": "Unlock 18 achievements",
+        "all": [
+          {
+            "type": "achievement_count",
+            "threshold": 18
+          },
+          {
+            "type": "level",
+            "threshold": 15
+          }
+        ]
+      }
+    },
+    {
+      "id": "card_v2_0048",
+      "player_id": 480002,
+      "player_name": "Abdukodir Khusanov",
+      "nation": "Uzbekistan",
+      "rarity": "diamond",
+      "card_number": "48/64",
+      "min_level": 15,
+      "family": "milestone",
+      "flavor_text": "Uzbekistan's card",
+      "unlock_condition": "Play 40 games in total",
+      "unlock_rule": {
+        "type": "composite",
+        "family": "milestone",
+        "label": "Play 40 games in total",
+        "all": [
+          {
+            "type": "total_plays",
+            "threshold": 40
+          },
+          {
+            "type": "level",
+            "threshold": 15
+          }
+        ]
+      }
+    },
+    {
+      "id": "card_v2_0049",
+      "player_id": 20024,
+      "player_name": "Enzo Fernández",
+      "nation": "Argentina",
+      "rarity": "diamond",
+      "card_number": "49/64",
+      "min_level": 15,
+      "family": "nation",
+      "flavor_text": "Showcase card",
+      "unlock_condition": "Switch to all 5 themes: Cape Verde, Colombia, Curaçao, Haiti, Panama and reach level 15",
+      "unlock_rule": {
+        "type": "composite",
+        "family": "nation",
+        "label": "Switch to all 5 themes: Cape Verde, Colombia, Curaçao, Haiti, Panama and reach level 15",
+        "all": [
+          {
+            "type": "themes_all",
+            "values": [
+              "cape-verde-islands",
+              "colombia",
+              "curacao",
+              "haiti",
+              "panama"
+            ]
+          },
+          {
+            "type": "level",
+            "threshold": 15
+          }
+        ]
+      },
+      "requirement": "Switch to all 5 themes: Cape Verde, Colombia, Curaçao, Haiti, Panama and reach level 15",
+      "condition": "Switch to all 5 themes: Cape Verde, Colombia, Curaçao, Haiti, Panama and reach level 15"
+    },
+    {
+      "id": "card_v2_0050",
+      "player_id": 60010,
+      "player_name": "Neymar Jr.",
+      "nation": "Brazil",
+      "rarity": "diamond",
+      "card_number": "50/64",
+      "min_level": 15,
+      "family": "skill",
+      "flavor_text": "Showcase card",
+      "unlock_condition": "Score 10+ in quiz",
+      "unlock_rule": {
+        "type": "composite",
+        "family": "skill",
+        "label": "Score 10+ in quiz",
+        "all": [
+          {
+            "type": "score",
+            "game": "quiz",
+            "threshold": 10
+          },
+          {
+            "type": "level",
+            "threshold": 15
+          }
+        ]
+      }
+    },
+    {
+      "id": "card_v2_0051",
+      "player_id": 360015,
+      "player_name": "João Neves",
+      "nation": "Portugal",
+      "rarity": "diamond",
+      "card_number": "51/64",
+      "min_level": 15,
+      "family": "mastery",
+      "flavor_text": "Showcase card",
+      "unlock_condition": "Play quiz 3 times",
+      "unlock_rule": {
+        "type": "composite",
+        "family": "mastery",
+        "label": "Play quiz 3 times",
+        "all": [
+          {
+            "type": "game_plays",
+            "game": "quiz",
+            "threshold": 3
+          },
+          {
+            "type": "level",
+            "threshold": 15
+          }
+        ]
+      }
+    },
+    {
+      "id": "card_v2_0052",
+      "player_id": 190011,
+      "player_name": "Michael Olise",
+      "nation": "France",
+      "rarity": "diamond",
+      "card_number": "52/64",
+      "min_level": 15,
+      "family": "exploration",
+      "flavor_text": "Showcase card",
+      "unlock_condition": "Play 5 modes and reach level 5",
+      "unlock_rule": {
+        "type": "composite",
+        "family": "exploration",
+        "label": "Play 5 modes and reach level 5",
+        "all": [
+          {
+            "type": "game_diversity",
+            "threshold": 5
+          },
+          {
+            "type": "level",
+            "threshold": 5
+          }
+        ]
+      }
+    },
+    {
+      "id": "card_v2_0053",
+      "player_id": 420020,
+      "player_name": "Pedri",
+      "nation": "Spain",
+      "rarity": "rainbow",
+      "card_number": "53/64",
+      "min_level": 20,
+      "family": "collection",
+      "flavor_text": "Showcase card",
+      "unlock_condition": "Own 25 cards",
+      "unlock_rule": {
+        "type": "composite",
+        "family": "collection",
+        "label": "Own 25 cards",
+        "all": [
+          {
+            "type": "card_count",
+            "threshold": 25
+          },
+          {
+            "type": "level",
+            "threshold": 20
+          }
+        ]
+      }
+    },
+    {
+      "id": "card_v2_0054",
+      "player_id": 180010,
+      "player_name": "Jude Bellingham",
+      "nation": "England",
+      "rarity": "rainbow",
+      "card_number": "54/64",
+      "min_level": 20,
+      "family": "discovery",
+      "flavor_text": "Showcase card",
+      "unlock_condition": "Unlock 20 achievements",
+      "unlock_rule": {
+        "type": "composite",
+        "family": "discovery",
+        "label": "Unlock 20 achievements",
+        "all": [
+          {
+            "type": "achievement_count",
+            "threshold": 20
+          },
+          {
+            "type": "level",
+            "threshold": 20
+          }
+        ]
+      }
+    },
+    {
+      "id": "card_v2_0055",
+      "player_id": 200017,
+      "player_name": "Florian Wirtz",
+      "nation": "Germany",
+      "rarity": "rainbow",
+      "card_number": "55/64",
+      "min_level": 20,
+      "family": "milestone",
+      "flavor_text": "Showcase card",
+      "unlock_condition": "Play 50 games in total",
+      "unlock_rule": {
+        "type": "composite",
+        "family": "milestone",
+        "label": "Play 50 games in total",
+        "all": [
+          {
+            "type": "total_plays",
+            "threshold": 50
+          },
+          {
+            "type": "level",
+            "threshold": 20
+          }
+        ]
+      }
+    },
+    {
+      "id": "card_v2_0056",
+      "player_id": 290021,
+      "player_name": "Frenkie de Jong",
+      "nation": "Netherlands",
+      "rarity": "rainbow",
+      "card_number": "56/64",
+      "min_level": 20,
+      "family": "nation",
+      "flavor_text": "Showcase card",
+      "unlock_condition": "Switch to all 6 themes: DR Congo, Ecuador, Ghana, Ivory Coast, Senegal, South Africa and reach level 20",
+      "unlock_rule": {
+        "type": "composite",
+        "family": "nation",
+        "label": "Switch to all 6 themes: DR Congo, Ecuador, Ghana, Ivory Coast, Senegal, South Africa and reach level 20",
+        "all": [
+          {
+            "type": "themes_all",
+            "values": [
+              "congo-dr",
+              "ecuador",
+              "ghana",
+              "ivory-coast",
+              "senegal",
+              "south-africa"
+            ]
+          },
+          {
+            "type": "level",
+            "threshold": 20
+          }
+        ]
+      },
+      "requirement": "Switch to all 6 themes: DR Congo, Ecuador, Ghana, Ivory Coast, Senegal, South Africa and reach level 20",
+      "condition": "Switch to all 6 themes: DR Congo, Ecuador, Ghana, Ivory Coast, Senegal, South Africa and reach level 20"
+    },
+    {
+      "id": "card_v2_0057",
+      "player_id": 50011,
+      "player_name": "Jeremy Doku",
+      "nation": "Belgium",
+      "rarity": "rainbow",
+      "card_number": "57/64",
+      "min_level": 20,
+      "family": "skill",
+      "flavor_text": "Showcase card",
+      "unlock_condition": "Score 300+ points in Guess the Score and reach level 20",
+      "unlock_rule": {
+        "type": "composite",
+        "family": "skill",
+        "label": "Score 300+ points in Guess the Score and reach level 20",
+        "all": [
+          {
+            "type": "score",
+            "game": "guessscore",
+            "threshold": 300
+          },
+          {
+            "type": "level",
+            "threshold": 20
+          }
+        ]
+      }
+    },
+    {
+      "id": "card_v2_0058",
+      "player_id": 130004,
+      "player_name": "Joško Gvardiol",
+      "nation": "Croatia",
+      "rarity": "rainbow",
+      "card_number": "58/64",
+      "min_level": 20,
+      "family": "mastery",
+      "flavor_text": "Showcase card",
+      "unlock_condition": "play quiz 4 times and reach level 20",
+      "unlock_rule": {
+        "type": "composite",
+        "family": "mastery",
+        "label": "play quiz 4 times and reach level 20",
+        "all": [
+          {
+            "type": "game_plays",
+            "game": "quiz",
+            "threshold": 4
+          },
+          {
+            "type": "level",
+            "threshold": 20
+          }
+        ]
+      }
+    },
+    {
+      "id": "card_v2_0059",
+      "player_id": 320010,
+      "player_name": "Martin Ødegaard",
+      "nation": "Norway",
+      "rarity": "rainbow",
+      "card_number": "59/64",
+      "min_level": 20,
+      "family": "exploration",
+      "flavor_text": "Showcase card",
+      "unlock_condition": "play 5 modes and reach level 10",
+      "unlock_rule": {
+        "type": "composite",
+        "family": "exploration",
+        "label": "play 5 modes and reach level 10",
+        "all": [
+          {
+            "type": "game_diversity",
+            "threshold": 5
+          },
+          {
+            "type": "level",
+            "threshold": 10
+          }
+        ]
+      }
+    },
+    {
+      "id": "card_v2_0060",
+      "player_id": 41017,
+      "player_name": "Viktor Gyökeres",
+      "nation": "Sweden",
+      "rarity": "rainbow",
+      "card_number": "60/64",
+      "min_level": 20,
+      "family": "collection",
+      "flavor_text": "Showcase card",
+      "unlock_condition": "own 30 cards and reach level 20",
+      "unlock_rule": {
+        "type": "composite",
+        "family": "collection",
+        "label": "own 30 cards and reach level 20",
+        "all": [
+          {
+            "type": "card_count",
+            "threshold": 30
+          },
+          {
+            "type": "level",
+            "threshold": 20
+          }
+        ]
+      }
+    },
+    {
+      "id": "card_v2_0061",
+      "player_id": 470009,
+      "player_name": "Darwin Núñez",
+      "nation": "Uruguay",
+      "rarity": "rainbow",
+      "card_number": "61/64",
+      "min_level": 20,
+      "family": "discovery",
+      "flavor_text": "Showcase card",
+      "unlock_condition": "unlock 25 achievements and reach level 20",
+      "unlock_rule": {
+        "type": "composite",
+        "family": "discovery",
+        "label": "unlock 25 achievements and reach level 20",
+        "all": [
+          {
+            "type": "achievement_count",
+            "threshold": 25
+          },
+          {
+            "type": "level",
+            "threshold": 20
+          }
+        ]
+      }
+    },
+    {
+      "id": "card_v2_0062",
+      "player_id": 110010,
+      "player_name": "James Rodríguez",
+      "nation": "Colombia",
+      "rarity": "rainbow",
+      "card_number": "62/64",
+      "min_level": 20,
+      "family": "milestone",
+      "flavor_text": "Showcase card",
+      "unlock_condition": "play 60 games in total and reach level 20",
+      "unlock_rule": {
+        "type": "composite",
+        "family": "milestone",
+        "label": "play 60 games in total and reach level 20",
+        "all": [
+          {
+            "type": "total_plays",
+            "threshold": 60
+          },
+          {
+            "type": "level",
+            "threshold": 20
+          }
+        ]
+      }
+    },
+    {
+      "id": "card_v2_0063",
+      "player_id": 270009,
+      "player_name": "Raúl Jiménez",
+      "nation": "Mexico",
+      "rarity": "rainbow",
+      "card_number": "63/64",
+      "min_level": 20,
+      "family": "nation",
+      "flavor_text": "Showcase card",
+      "unlock_condition": "Switch to all 5 themes: Japan, Qatar, Saudi Arabia, South Korea, Uzbekistan and reach level 20",
+      "unlock_rule": {
+        "type": "composite",
+        "family": "nation",
+        "label": "Switch to all 5 themes: Japan, Qatar, Saudi Arabia, South Korea, Uzbekistan and reach level 20",
+        "all": [
+          {
+            "type": "themes_all",
+            "values": [
+              "japan",
+              "qatar",
+              "saudi-arabia",
+              "south-korea",
+              "uzbekistan"
+            ]
+          },
+          {
+            "type": "level",
+            "threshold": 20
+          }
+        ]
+      },
+      "requirement": "Switch to all 5 themes: Japan, Qatar, Saudi Arabia, South Korea, Uzbekistan and reach level 20",
+      "condition": "Switch to all 5 themes: Japan, Qatar, Saudi Arabia, South Korea, Uzbekistan and reach level 20"
+    },
+    {
+      "id": "card_v2_0064",
+      "player_id": 400004,
+      "player_name": "Kim Min-jae",
+      "nation": "South Korea",
+      "rarity": "rainbow",
+      "card_number": "64/64",
+      "min_level": 20,
+      "family": "skill",
+      "flavor_text": "Showcase card",
+      "unlock_condition": "Score 500+ points in Guess the Score and reach level 20",
+      "unlock_rule": {
+        "type": "composite",
+        "family": "skill",
+        "label": "Score 500+ points in Guess the Score and reach level 20",
+        "all": [
+          {
+            "type": "score",
+            "game": "guessscore",
+            "threshold": 500
+          },
+          {
+            "type": "level",
+            "threshold": 20
+          }
+        ]
+      }
+    }
+  ]
 }

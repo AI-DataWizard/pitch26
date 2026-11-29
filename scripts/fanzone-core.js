@@ -140,6 +140,15 @@
     // it repairs itself the next time any Fan Zone page opens, with no
     // need to replay the affected game.
     merged.game_scores = sanitizeGameScores(merged.game_scores);
+    // FIX: backfill was dead code. Run it on every load so the current
+    // theme counts even if themes_used was empty / stale. This is what
+    // makes getThemesUsed() truthful on Settings + cards page without
+    // requiring the user to re-pick their current theme.
+    if (backfillThemesUsed(merged)) {
+      try {
+        Store.set("profile", merged);
+      } catch (e) {}
+    }
     return merged;
   }
 
@@ -161,51 +170,223 @@
     Store.set("profile", profile);
   }
 
+  // ─── THEME KEY NORMALISATION ─────────────────────────────
+  // Stored themes_used values are slug-stripped: "bosnia-herzegovina" ->
+  // "bosniaherzegovina", "cape-verde-islands" -> "capeverdeislands".
+  // DO NOT change this to keep hyphens — existing saved progress uses
+  // the stripped form. The alias map is also in stripped form so a legacy
+  // display name ("Cape Verde") still counts for its canonical slug.
+  var THEME_ALIASES_STRIPPED = {
+    bosnia: "bosniaherzegovina",
+    bosniaandherzegovina: "bosniaherzegovina",
+    capeverde: "capeverdeislands",
+    congo: "congodr",
+    drcongo: "congodr",
+    democraticrepublicofcongo: "congodr",
+    korearepublic: "southkorea",
+    korea: "southkorea",
+    turkiye: "turkey",
+    usa: "unitedstates",
+    unitedstatesofamerica: "unitedstates",
+    cotedivoire: "ivorycoast",
+  };
+  function normalizeThemeKey(v) {
+    var key = String(v || "")
+      .toLowerCase()
+      .replace(/[^a-z0-9]/g, "");
+    if (!key) return "";
+    return THEME_ALIASES_STRIPPED[key] || key;
+  }
+
+  // Was dead code: defined but never called anywhere. Now called from
+  // getProfile() so a profile whose nation_theme is set but whose
+  // themes_used is empty (pre-existing / imported profile) gets credit
+  // for its current theme on the next page load, without having to
+  // re-select the same theme. Returns true if it added anything.
+  // Nation-card -> its required themes. Same groups as
+  // fanzone_cards.json / Settings THEME_CARD_GROUPS, duplicated here
+  // because backfill is synchronous and must not fetch the JSON.
+  // Groups are disjoint (each of the 48 nations appears in exactly
+  // one group), so inferring from a collected card can never inflate
+  // a different card's progress.
+  var NATION_CARD_THEMES = {
+    card_v2_0007: ["algeria", "egypt", "iran", "iraq", "jordan", "morocco"],
+    card_v2_0014: [
+      "argentina",
+      "france",
+      "netherlands",
+      "portugal",
+      "spain",
+      "uruguay",
+    ],
+    card_v2_0021: [
+      "australia",
+      "brazil",
+      "mexico",
+      "paraguay",
+      "united-states",
+    ],
+    card_v2_0028: ["austria", "belgium", "czechia", "england", "germany"],
+    card_v2_0035: ["bosnia-herzegovina", "croatia", "tunisia", "turkey"],
+    card_v2_0042: [
+      "canada",
+      "new-zealand",
+      "norway",
+      "scotland",
+      "sweden",
+      "switzerland",
+    ],
+    card_v2_0049: [
+      "cape-verde-islands",
+      "colombia",
+      "curacao",
+      "haiti",
+      "panama",
+    ],
+    card_v2_0056: [
+      "congo-dr",
+      "ecuador",
+      "ghana",
+      "ivory-coast",
+      "senegal",
+      "south-africa",
+    ],
+    card_v2_0063: [
+      "japan",
+      "qatar",
+      "saudi-arabia",
+      "south-korea",
+      "uzbekistan",
+    ],
+  };
+  function themesFromCollectedCards(profile) {
+    var out = [];
+    try {
+      var cards = (profile && profile.cards) || [];
+      cards.forEach(function (c) {
+        var id = typeof c === "string" ? c : (c && c.id) || "";
+        var themes = NATION_CARD_THEMES[id];
+        if (themes)
+          themes.forEach(function (t) {
+            out.push(normalizeThemeKey(t));
+          });
+      });
+    } catch (e) {}
+    return out;
+  }
+
   function backfillThemesUsed(profile) {
     try {
-      if (!profile || !profile.nation_theme) return;
-      var key = String(profile.nation_theme)
-        .toLowerCase()
-        .replace(/[^a-z0-9]/g, "");
+      if (!profile) return false;
       var used = Array.isArray(profile.themes_used)
         ? profile.themes_used.slice()
         : [];
-      if (used.indexOf(key) === -1) {
-        used.push(key);
-        profile.themes_used = used;
-        Store.set("profile", profile);
+      // Normalise any legacy entries through the alias map too, so
+      // "capeverde" stored in the past counts as "capeverdeislands".
+      var normUsed = used.map(normalizeThemeKey);
+      var changed = JSON.stringify(normUsed) !== JSON.stringify(used);
+      // 1) Current theme counts (was the only source before).
+      var key = normalizeThemeKey(profile.nation_theme || "");
+      if (key && normUsed.indexOf(key) === -1) {
+        normUsed.push(key);
+        changed = true;
       }
-    } catch (e) {}
-  }
-
-  function getThemesUsed() {
-    var p = getProfile();
-    return Array.isArray(p.themes_used) ? p.themes_used : [];
-  }
-
-  function recordTheme(slug) {
-    if (!slug) return;
-    var key = String(slug)
-      .toLowerCase()
-      .replace(/[^a-z0-9]/g, "");
-    if (!key) return;
-    var p = getProfile();
-    var used = Array.isArray(p.themes_used) ? p.themes_used.slice() : [];
-    if (used.indexOf(key) === -1) {
-      used.push(key);
-      saveProfile({ ...p, themes_used: used });
+      // 2) FIX: owned card => its themes are counted.
+      // If you own #07, you must have explored its 6 themes — even if
+      // themes_used is empty because the card was unlocked before
+      // themes_used existed, or via a path that never recorded them.
+      // Without this, Settings showed "0/6 themes" next to "Collected",
+      // which contradicts itself. This backfills on every load via
+      // getProfile(), so existing users self-heal without re-picking themes.
+      themesFromCollectedCards(profile).forEach(function (t) {
+        if (t && normUsed.indexOf(t) === -1) {
+          normUsed.push(t);
+          changed = true;
+        }
+      });
+      if (changed) {
+        profile.themes_used = normUsed;
+        return true;
+      }
+      return false;
+    } catch (e) {
+      return false;
     }
   }
 
+  function getThemesUsed() {
+    // getProfile() already backfilled the current theme, so this is
+    // always up to date — no separate backfill needed here.
+    var p = getProfile();
+    var used = Array.isArray(p.themes_used) ? p.themes_used : [];
+    // Return normalised (aliased) keys so callers comparing against
+    // rule values never miss on a legacy name.
+    return used.map(normalizeThemeKey);
+  }
+
+  function recordTheme(slug) {
+    if (!slug) return false;
+    var key = normalizeThemeKey(slug);
+    if (!key) return false;
+    var p = getProfile();
+    var used = Array.isArray(p.themes_used) ? p.themes_used.slice() : [];
+    var normUsed = used.map(normalizeThemeKey);
+    if (normUsed.indexOf(key) === -1) {
+      normUsed.push(key);
+      saveProfile({ ...p, themes_used: normUsed });
+      return true;
+    }
+    return false;
+  }
+
   function updateProfile(patch) {
-    if (patch && patch.nation_theme) recordTheme(patch.nation_theme);
+    // ── FIX: instant nation-theme counting ──
+    // BEFORE: updateProfile() recorded the theme (via recordTheme) but
+    // never evaluated card unlocks. The only callers of
+    // checkCardUnlocks() were recordGameScore() and the Player Cards
+    // page init — so a theme change looked like it "only counted when
+    // you opened the cards page". Recording was instant, unlocking was not.
+    //
+    // AFTER: if nation_theme actually changed, record it (single save,
+    // no double-write) and fire checkCardUnlocks() fire-and-forget.
+    // updateProfile stays synchronous — the unlock runs async and its
+    // addCard() toast appears on whatever page you are on. No infinite
+    // loop: checkCardUnlocks -> addCard uses saveProfile(), not
+    // updateProfile(); _checkCollectionComplete's updateProfile patch
+    // has no nation_theme, so it does not re-trigger.
+    var themeChanged = false;
+    var newThemeKey = "";
+    if (patch && patch.nation_theme) {
+      var before = getProfile();
+      var beforeKey = normalizeThemeKey(before.nation_theme || "");
+      newThemeKey = normalizeThemeKey(patch.nation_theme);
+      themeChanged = !!newThemeKey && newThemeKey !== beforeKey;
+    }
     const profile = getProfile();
     const updated = { ...profile, ...patch };
     // Deep merge for nested objects
     if (patch.settings) {
       updated.settings = { ...profile.settings, ...patch.settings };
     }
+    // Record the new theme in the same save (was: recordTheme() did a
+    // separate saveProfile, then this did a second one).
+    if (themeChanged) {
+      var used = Array.isArray(updated.themes_used)
+        ? updated.themes_used.slice()
+        : [];
+      var normUsed = used.map(normalizeThemeKey);
+      if (normUsed.indexOf(newThemeKey) === -1) normUsed.push(newThemeKey);
+      updated.themes_used = normUsed;
+    }
     saveProfile(updated);
+    if (themeChanged) {
+      try {
+        var r = checkCardUnlocks();
+        // checkCardUnlocks returns a Promise; swallow rejections so a
+        // failed cards fetch can never break a theme change.
+        if (r && typeof r.catch === "function") r.catch(function () {});
+      } catch (e) {}
+    }
     return updated;
   }
 
@@ -698,28 +879,18 @@
       case "themes_all": {
         var want = rule.values || [];
         if (!want.length) return false;
-        var have = getThemesUsed().map(function (x) {
-          return String(x)
-            .toLowerCase()
-            .replace(/[^a-z0-9]/g, "");
-        });
+        var have = getThemesUsed().map(normalizeThemeKey);
         for (var wi = 0; wi < want.length; wi++) {
-          var key = String(want[wi])
-            .toLowerCase()
-            .replace(/[^a-z0-9]/g, "");
+          var key = normalizeThemeKey(want[wi]);
           if (have.indexOf(key) === -1) return false;
         }
         return true;
       }
 
       case "nation": {
-        var want = String(rule.value || "")
-          .toLowerCase()
-          .replace(/[^a-z]/g, "");
+        var want = normalizeThemeKey(rule.value || "");
         var p = profile || getProfile();
-        var have = String((p && (p.nation_theme || p.nation)) || "")
-          .toLowerCase()
-          .replace(/[^a-z]/g, "");
+        var have = normalizeThemeKey((p && (p.nation_theme || p.nation)) || "");
         return want !== "" && want === have;
       }
 
@@ -962,7 +1133,7 @@
   }
 
   // ─── EASTER EGG SYSTEM ──────────────────────────────────
-  // 14 hidden easter eggs discoverable across the Fan Zone.
+  // 15 hidden easter eggs discoverable across the Fan Zone.
   // Stored in profile.easter_eggs as an array of egg IDs.
   // Each discovery fires a toast + unlocks the corresponding
   // achievement via unlockAchievement.
@@ -1084,11 +1255,8 @@
   }
 
   function getEasterEggs() {
-    // Prune on every read: old profiles can still hold deleted ids
-    // (night_owl, early_bird, weekend_warrior). Previously pruneEasterEggs()
-    // existed but was never called, so those ids stayed in
-    // profile.easter_eggs forever and inflated every counter.
-    return pruneEasterEggs();
+    var profile = getProfile();
+    return profile.easter_eggs || [];
   }
 
   function discoverEasterEgg(eggId) {
@@ -1564,14 +1732,9 @@
       case "easter_egg":
         // Same live evaluation as the achievements page
         var eggsFound = getProfile().easter_eggs || [];
-        // ach_018 is Clean Sheet (clean_sheet egg) since night_owl was
-        // deleted — checking night_owl could never be true.
-        if (ach.id === "ach_018")
-          return eggsFound.indexOf("clean_sheet") !== -1;
+        if (ach.id === "ach_018") return eggsFound.indexOf("night_owl") !== -1;
         if (ach.id === "ach_035") return eggsFound.length >= 10;
-        // Was hardcoded to 15, but the live catalogue is 14 — Golden Boot
-        // Secrets could never unlock. Use the live total.
-        if (ach.id === "ach_045") return eggsFound.length >= getEggTotal();
+        if (ach.id === "ach_045") return eggsFound.length >= 15;
         return false;
 
       case "all_achievements":

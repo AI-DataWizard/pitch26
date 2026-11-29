@@ -194,6 +194,268 @@
     }
   }
 
+  // ─── THEME-CARD PROGRESS (FIX: nation cards were invisible here) ──
+  // The 9 nation cards, grouped exactly as fanzone_cards.json defines them.
+  // Settings does not load the cards JSON, so the groups live here as the
+  // single source for the Settings progress panel. If you change the
+  // groups in the JSON, change them here too.
+  // id = the real card id in fanzone_cards.json — needed to check
+  // whether the user already OWNS the card (see renderThemeCardProgress).
+  var THEME_CARD_GROUPS = [
+    {
+      id: "card_v2_0007",
+      card: "07/64",
+      player: "Vinicius Jr.",
+      level: 1,
+      themes: ["algeria", "egypt", "iran", "iraq", "jordan", "morocco"],
+    },
+    {
+      id: "card_v2_0014",
+      card: "14/64",
+      player: "Patrik Schick",
+      level: 5,
+      themes: [
+        "argentina",
+        "france",
+        "netherlands",
+        "portugal",
+        "spain",
+        "uruguay",
+      ],
+    },
+    {
+      id: "card_v2_0021",
+      card: "21/64",
+      player: "Jean-Ricner Bellegarde",
+      level: 5,
+      themes: ["australia", "brazil", "mexico", "paraguay", "united-states"],
+    },
+    {
+      id: "card_v2_0028",
+      card: "28/64",
+      player: "Achraf Hakimi",
+      level: 10,
+      themes: ["austria", "belgium", "czechia", "england", "germany"],
+    },
+    {
+      id: "card_v2_0035",
+      card: "35/64",
+      player: "Akram Afif",
+      level: 10,
+      themes: ["bosnia-herzegovina", "croatia", "tunisia", "turkey"],
+    },
+    {
+      id: "card_v2_0042",
+      card: "42/64",
+      player: "Isak Hien",
+      level: 15,
+      themes: [
+        "canada",
+        "new-zealand",
+        "norway",
+        "scotland",
+        "sweden",
+        "switzerland",
+      ],
+    },
+    {
+      id: "card_v2_0049",
+      card: "49/64",
+      player: "Enzo Fernández",
+      level: 15,
+      themes: ["cape-verde-islands", "colombia", "curacao", "haiti", "panama"],
+    },
+    {
+      id: "card_v2_0056",
+      card: "56/64",
+      player: "Frenkie de Jong",
+      level: 20,
+      themes: [
+        "congo-dr",
+        "ecuador",
+        "ghana",
+        "ivory-coast",
+        "senegal",
+        "south-africa",
+      ],
+    },
+    {
+      id: "card_v2_0063",
+      card: "63/64",
+      player: "Raúl Jiménez",
+      level: 20,
+      themes: ["japan", "qatar", "saudi-arabia", "south-korea", "uzbekistan"],
+    },
+  ];
+
+  function themeDisplayNameSettings(slug) {
+    var nations = window.FZ_NATIONS || [];
+    for (var i = 0; i < nations.length; i++) {
+      if (nations[i] && nations[i].slug === slug) return nations[i].name;
+    }
+    var ALIAS = {
+      "bosnia-herzegovina": "Bosnia & Herzegovina",
+      "cape-verde-islands": "Cape Verde",
+      "congo-dr": "DR Congo",
+      "ivory-coast": "Ivory Coast",
+      "south-africa": "South Africa",
+      "south-korea": "South Korea",
+      "saudi-arabia": "Saudi Arabia",
+      "united-states": "United States",
+      "new-zealand": "New Zealand",
+      czechia: "Czechia",
+      curacao: "Curaçao",
+    };
+    if (ALIAS[slug]) return ALIAS[slug];
+    return String(slug || "")
+      .replace(/-/g, " ")
+      .replace(/\b\w/g, function (c) {
+        return c.toUpperCase();
+      });
+  }
+
+  // Renders "Card 07/64 Vinicius Jr. — 3/6 themes" + remaining list + a
+  // one-click "Apply next theme" button, directly under the theme picker.
+  // This is the fix for "I changed the theme and had no idea it counted".
+  function renderThemeCardProgress() {
+    var host = document.getElementById("fz-set-theme-card-progress");
+    var select = document.getElementById("fz-set-nation-theme");
+    if (!select) return;
+    if (!host) {
+      host = document.createElement("div");
+      host.id = "fz-set-theme-card-progress";
+      host.className = "fz-set-theme-card-progress";
+      // Insert right after the theme preview block, or after the select.
+      var preview = document.getElementById("fz-set-theme-preview");
+      if (preview && preview.parentNode)
+        preview.parentNode.insertBefore(host, preview.nextSibling);
+      else select.parentNode.insertBefore(host, select.nextSibling);
+    }
+    var usedRaw =
+      (typeof FZ.getThemesUsed === "function" ? FZ.getThemesUsed() : []) || [];
+    var used = usedRaw.map(function (x) {
+      return String(x)
+        .toLowerCase()
+        .replace(/[^a-z0-9]/g, "");
+    });
+    var norm = function (s) {
+      return String(s)
+        .toLowerCase()
+        .replace(/[^a-z0-9]/g, "");
+    };
+    var level = FZ.getLevel();
+    // FIX: sync with actual progress. BEFORE, "complete" only meant
+    // themes+level were met — it never checked whether the card was
+    // already in profile.cards. So an existing user who had already
+    // collected #07 / #14 / #21 (via Player Cards) still saw
+    // "Done — open Player Cards to collect it", which reads as if the
+    // card is still uncollected. New users never noticed because they
+    // hit "complete" before "collected" and the two states looked the same.
+    // Use FZ.hasCard() when available, fall back to profile.cards.
+    var owned = [];
+    try {
+      if (typeof FZ.hasCard === "function") {
+        owned = THEME_CARD_GROUPS.filter(function (g) {
+          return FZ.hasCard(g.id);
+        }).map(function (g) {
+          return g.id;
+        });
+      } else if (typeof FZ.getCards === "function") {
+        owned = FZ.getCards() || [];
+      } else if (typeof FZ.getProfile === "function") {
+        owned = FZ.getProfile().cards || [];
+      }
+    } catch (e) {
+      owned = [];
+    }
+    var html = '<h4 class="fz-set-theme-card-title">🎴 Nation-theme cards</h4>';
+    html +=
+      '<p class="fz-set-theme-card-sub">Changing the theme counts instantly. Each card needs its whole group, plus its level.</p>';
+    var anyIncomplete = false;
+    THEME_CARD_GROUPS.forEach(function (g) {
+      var collected = owned.indexOf(g.id) !== -1;
+      // FIX: owned => themes counted. If you own the card, its whole
+      // group counts as explored, even if themes_used is missing those
+      // entries (legacy unlock). Without this, a collected card could
+      // render as "2/6 themes" next to "Collected" — contradictory.
+      // Core v2 backfills themes_used from owned cards on load, so
+      // this is belt-and-braces for anyone still on the old core.
+      var done, left;
+      if (collected) {
+        done = g.themes.slice();
+        left = [];
+      } else {
+        done = g.themes.filter(function (t) {
+          return used.indexOf(norm(t)) !== -1;
+        });
+        left = g.themes.filter(function (t) {
+          return used.indexOf(norm(t)) === -1;
+        });
+      }
+      var levelOk = level >= g.level;
+      var complete = left.length === 0 && levelOk;
+      // Collected outranks complete: a collected card is never "to collect".
+      if (!complete && !collected) anyIncomplete = true;
+      html +=
+        '<div class="fz-set-theme-card-row' +
+        (collected ? " collected" : complete ? " complete" : "") +
+        '">';
+      html +=
+        '<div class="fz-set-theme-card-head"><strong>#' +
+        g.card +
+        " " +
+        g.player +
+        "</strong>";
+      html +=
+        "<span>" +
+        done.length +
+        " / " +
+        g.themes.length +
+        " themes" +
+        (levelOk ? "" : " · needs level " + g.level) +
+        "</span></div>";
+      if (collected) {
+        html +=
+          '<div class="fz-set-theme-card-left">✅ Collected — you own this card.</div>';
+      } else if (complete) {
+        html +=
+          '<div class="fz-set-theme-card-left">✅ Done — open Player Cards to collect it.</div>';
+      } else if (left.length) {
+        html +=
+          '<div class="fz-set-theme-card-left">Still to try: ' +
+          left.map(themeDisplayNameSettings).join(", ") +
+          "</div>";
+        // One-click next theme: the antidote to cycling 48 nations by hand.
+        html +=
+          '<button type="button" class="fz-set-theme-next-btn" data-theme-slug="' +
+          left[0] +
+          '">Apply next: ' +
+          themeDisplayNameSettings(left[0]) +
+          " →</button>";
+      } else {
+        html +=
+          '<div class="fz-set-theme-card-left">Themes done — reach level ' +
+          g.level +
+          " to unlock.</div>";
+      }
+      html += "</div>";
+    });
+    if (!anyIncomplete)
+      html +=
+        '<p class="fz-set-theme-card-sub">All theme groups tried. Collect any remaining cards on the Player Cards page.</p>';
+    host.innerHTML = html;
+    host.querySelectorAll(".fz-set-theme-next-btn").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var slug = btn.getAttribute("data-theme-slug");
+        var sel = document.getElementById("fz-set-nation-theme");
+        if (sel) {
+          sel.value = slug;
+          sel.dispatchEvent(new Event("change", { bubbles: true }));
+        }
+      });
+    });
+  }
+
   // ─── NATION THEME ─────────────────────────────────────────
   function loadNationTheme() {
     var select = document.getElementById("fz-set-nation-theme");
@@ -319,6 +581,7 @@
     }
     select.value = current;
     updateThemePreview(current);
+    renderThemeCardProgress();
   }
 
   function updateThemePreview(nationName) {
@@ -865,16 +1128,67 @@
     if (nationSelect) {
       nationSelect.addEventListener("change", function () {
         var nation = this.value;
+        // FIX: capture state BEFORE the update, so the toast can tell
+        // "new theme" apart from "reused theme". BEFORE, the handler
+        // always said "counted toward nation-theme cards" even when
+        // re-picking a theme already in themes_used.
+        var prevTheme = "";
+        var prevUsed = [];
+        try {
+          if (typeof FZ.getProfile === "function")
+            prevTheme = FZ.getProfile().nation_theme || "";
+          if (typeof FZ.getThemesUsed === "function")
+            prevUsed = FZ.getThemesUsed() || [];
+        } catch (e) {}
+        var normT = function (s) {
+          return String(s)
+            .toLowerCase()
+            .replace(/[^a-z0-9]/g, "");
+        };
+        var isNewTheme =
+          !!nation && prevUsed.map(normT).indexOf(normT(nation)) === -1;
+        var themeChanged = normT(nation || "") !== normT(prevTheme || "");
         FZ.updateProfile({ nation_theme: nation || null });
         /* Re-skin in place. The skins are attribute-keyed, so flipping data-fz-nation
            repaints every token, and the boot settle re-letters the atoms CSS cannot
            reach. Without this the page kept the old theme until a reload. */
         if (window.FZ_APPLY_NATION) window.FZ_APPLY_NATION(nation);
         updateThemePreview(nation);
-        showToast(
-          nation ? "Theme set to " + nation : "Theme reset to default",
-          "success",
-        );
+        renderThemeCardProgress();
+        // FIX: toast now reflects what actually happened.
+        // - No nation -> "Theme reset to default"
+        // - Same value re-picked -> "already set", NOT "counted"
+        // - Switched to a theme already in themes_used -> "already counted"
+        // - Switched to a brand-new theme -> "counted toward nation-theme cards"
+        // BEFORE, every change said "counted", even reusing Algeria for
+        // the 10th time. Card-unlock toasts come from addCard() in core,
+        // so this handler no longer invents a second "X cards unlocked"
+        // toast from checkCardUnlocks() — that double-toast + double-check
+        // was also why the count was unreliable (core already unlocked
+        // in updateProfile, so this second check usually returned 0).
+        if (!nation) {
+          showToast("Theme reset to default", "success");
+        } else if (!themeChanged) {
+          showToast("Theme already set to " + nation, "success");
+        } else if (isNewTheme) {
+          showToast(
+            "Theme set to " + nation + " — counted toward nation-theme cards",
+            "success",
+          );
+        } else {
+          // Reused theme: plain confirmation only, no "already counted" suffix.
+          showToast("Theme set to " + nation, "success");
+        }
+        // Keep one fire-and-forget unlock check for anyone still on the
+        // pre-fix core (which did not unlock inside updateProfile). On
+        // the fixed core this is a harmless no-op: cards are already
+        // collected, so it returns 0 and shows no toast.
+        if (typeof FZ.checkCardUnlocks === "function") {
+          try {
+            var r = FZ.checkCardUnlocks();
+            if (r && typeof r.catch === "function") r.catch(function () {});
+          } catch (e) {}
+        }
       });
     }
 

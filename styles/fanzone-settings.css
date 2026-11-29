@@ -656,3 +656,161 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* ─── NATION-THEME CARDS PROGRESS (FIX) ─────────────────────────
+   WHY THIS BLOCK EXISTS:
+   renderThemeCardProgress() in fanzone-settings.js emits
+   .fz-set-theme-card-* markup, but this stylesheet never defined
+   ANY of those classes. The only copy of them lived in
+   fanzone-cards-FIXED.css — a file the Settings page never loads.
+   So Settings rendered the rows with browser defaults: no padding,
+   no gap, no flex, <strong> and <span> jammed together
+   ("Vinicius Jr.6 / 6 themes"), and the "Apply next" button as a
+   grey UA button. That is exactly the screenshot.
+   This block lives HERE, in the file Settings actually loads, and
+   uses Settings' own tokens (--ink-*, --page-accent, --radius-*).
+   Do NOT rely on the copy in fanzone-cards-FIXED.css for this panel. */
+
+.fz-set-theme-card-progress {
+  margin-top: 16px;
+  padding: 16px;
+  border: 1px solid var(--ink-line, rgba(233, 238, 255, 0.1));
+  border-radius: var(--radius-md, 12px);
+  background: rgba(255, 255, 255, 0.03);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.fz-set-theme-card-title {
+  margin: 0;
+  font-family: var(--font-display, "Space Grotesk", sans-serif);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-text, var(--ink-text));
+}
+
+.fz-set-theme-card-sub {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--ink-muted, var(--ink-muted));
+}
+
+.fz-set-theme-card-row {
+  padding: 12px 14px;
+  border-radius: var(--radius-md, 12px);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* Themes + level met, not yet collected */
+.fz-set-theme-card-row.complete {
+  border-color: rgba(74, 222, 128, 0.4);
+  background: rgba(74, 222, 128, 0.06);
+}
+
+/* Already in profile.cards — outranks "complete" (see JS fix) */
+.fz-set-theme-card-row.collected {
+  border-color: rgba(74, 222, 128, 0.35);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.fz-set-theme-card-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.fz-set-theme-card-head strong {
+  font-weight: 700;
+  color: var(--ink-text, var(--ink-text));
+  /* gap + pill below do the separating — no reliance on a trailing space in JS */
+}
+
+.fz-set-theme-card-head span {
+  flex-shrink: 0;
+  font-family: var(--font-mono, "Space Mono", monospace);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-muted, var(--ink-muted));
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  padding: 2px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.fz-set-theme-card-row.complete .fz-set-theme-card-head span,
+.fz-set-theme-card-row.collected .fz-set-theme-card-head span {
+  color: #4ade80;
+  background: rgba(74, 222, 128, 0.1);
+  border-color: rgba(74, 222, 128, 0.25);
+}
+
+.fz-set-theme-card-left {
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--ink-muted, var(--ink-muted));
+}
+
+.fz-set-theme-card-row.complete .fz-set-theme-card-left,
+.fz-set-theme-card-row.collected .fz-set-theme-card-left {
+  color: var(--ink-text, var(--ink-text));
+}
+
+.fz-set-theme-next-btn {
+  align-self: flex-start;
+  margin-top: 2px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--page-accent, #8a9bb8);
+  background: var(--page-accent-soft, rgba(138, 155, 184, 0.15));
+  color: var(--ink-text, var(--ink-text));
+  font-size: 12px;
+  font-weight: 700;
+  font-family: var(--font-body, sans-serif);
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    color 0.2s,
+    border-color 0.2s;
+  /* Kill the grey UA button look from the screenshot */
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.fz-set-theme-next-btn:hover {
+  background: var(--page-accent, #8a9bb8);
+  color: var(--true-white, #fff);
+  border-color: var(--page-accent, #8a9bb8);
+}
+
+.fz-set-theme-next-btn:focus-visible {
+  outline: 2px solid var(--page-accent, #8a9bb8);
+  outline-offset: 2px;
+}
+
+@media (max-width: 480px) {
+  .fz-set-theme-card-progress {
+    padding: 12px;
+  }
+  .fz-set-theme-card-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+  .fz-set-theme-next-btn {
+    width: 100%;
+    text-align: center;
+  }
+}

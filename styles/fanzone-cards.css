@@ -1337,3 +1337,149 @@
     min-width: 170px;
   }
 }
+
+/* ─── FIX: nation-theme card visibility ─── */
+/* Grid: the old lock hint was a single 0.68rem line, easy to miss and
+   (for nation cards) factually wrong. The progress line under it makes
+   the real requirement visible without opening the modal. */
+.fz-card-lock-hint {
+  max-width: 150px;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.fz-card-lock-progress {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--page-accent, #eab308);
+  text-align: center;
+  line-height: 1.3;
+  max-width: 150px;
+}
+
+/* Modal checklist: one row per required theme */
+.fz-card-modal-theme-checklist {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: var(--space-xs) var(--space-sm);
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 10px;
+}
+.fz-card-modal-theme-checklist-title {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-secondary, #999);
+}
+.fz-card-modal-theme-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  padding: 4px 2px;
+}
+.fz-card-modal-theme-item.done {
+  color: var(--text-secondary, #ccc);
+}
+.fz-card-modal-theme-check {
+  width: 18px;
+  text-align: center;
+  flex-shrink: 0;
+}
+.fz-card-modal-theme-item.done .fz-card-modal-theme-check {
+  color: #22c55e;
+}
+.fz-card-modal-theme-name {
+  flex: 1;
+}
+.fz-card-modal-theme-state {
+  font-size: 0.7rem;
+  color: #22c55e;
+  font-weight: 700;
+}
+.fz-theme-apply-btn {
+  padding: 3px 10px;
+  border-radius: 14px;
+  border: 1px solid var(--page-accent, #eab308);
+  background: rgba(242, 183, 5, 0.12);
+  color: var(--page-accent, #eab308);
+  font-size: 0.7rem;
+  font-weight: 700;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.fz-theme-apply-btn:hover {
+  background: var(--page-accent, #eab308);
+  color: #0a0a0a;
+}
+.fz-card-modal-theme-note {
+  font-size: 0.75rem;
+  color: var(--text-tertiary, #888);
+  line-height: 1.4;
+  margin: 2px 0 0;
+}
+
+/* Settings page: theme-card progress panel (rendered by fanzone-settings.js) */
+.fz-set-theme-card-progress {
+  margin-top: 12px;
+  padding: 12px;
+  border: 1px solid var(--border, rgba(255, 255, 255, 0.1));
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.03);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.fz-set-theme-card-title {
+  margin: 0;
+  font-size: 0.9rem;
+}
+.fz-set-theme-card-sub {
+  margin: 0;
+  font-size: 0.75rem;
+  opacity: 0.75;
+  line-height: 1.4;
+}
+.fz-set-theme-card-row {
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.03);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.fz-set-theme-card-row.complete {
+  border: 1px solid rgba(34, 197, 94, 0.4);
+}
+.fz-set-theme-card-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.8rem;
+  flex-wrap: wrap;
+}
+.fz-set-theme-card-left {
+  font-size: 0.78rem;
+  opacity: 0.85;
+  line-height: 1.4;
+}
+.fz-set-theme-next-btn {
+  align-self: flex-start;
+  padding: 5px 12px;
+  border-radius: 16px;
+  border: 1px solid var(--page-accent, #eab308);
+  background: rgba(242, 183, 5, 0.12);
+  color: var(--page-accent, #eab308);
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.fz-set-theme-next-btn:hover {
+  background: var(--page-accent, #eab308);
+  color: #0a0a0a;
+}

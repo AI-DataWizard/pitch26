@@ -337,7 +337,7 @@
     if (!names.length) return;
     var html = '<option value="all">All Games</option>';
     names.forEach(function (g) {
-      html += '<option value="' + g + '">' + _gameLabel(g) + '</option>';
+      html += '<option value="' + g + '">' + _gameLabel(g) + "</option>";
     });
     el.unlockGameSelect.innerHTML = html;
     _gameFilterBuilt = true;
@@ -380,7 +380,7 @@
         var pl = playerLookup[card.player_id] || {};
         var playerName = (pl.name || "").toLowerCase();
         var flavor = (card.flavor_text || "").toLowerCase();
-        var condition = (card.unlock_condition || "").toLowerCase();
+        var condition = getDisplayCondition(card).toLowerCase();
         if (
           !playerName.includes(filters.search) &&
           !flavor.includes(filters.search) &&
@@ -552,8 +552,29 @@
         html += '<span class="fz-card-lock-icon">🔒</span>';
         html +=
           '<span class="fz-card-lock-hint">' +
-          FZ.escapeHtml(card.unlock_condition) +
+          FZ.escapeHtml(getDisplayCondition(card)) +
           "</span>";
+        // Nation cards: live "3 / 6 themes" under the hint, so the
+        // requirement is visible without opening the modal.
+        var _tp = getThemesProgress(card);
+        if (_tp) {
+          html +=
+            '<span class="fz-card-lock-progress">' +
+            _tp.current +
+            " / " +
+            _tp.target +
+            " themes" +
+            (_tp.remaining.length
+              ? " · " +
+                _tp.remaining.length +
+                " left: " +
+                FZ.escapeHtml(
+                  _tp.remaining.map(themeDisplayName).slice(0, 2).join(", ") +
+                    (_tp.remaining.length > 2 ? "…" : ""),
+                )
+              : " · done!") +
+            "</span>";
+        }
         html += "</div>";
       }
 
@@ -638,16 +659,41 @@
     var colors = getNationColors(nation);
     var primary = colors[0];
     var secondary = colors[1];
+    var _themeProg = getThemesProgress(card);
     var progress = getRuleProgress(card.unlock_rule);
     var floor = RARITY_LEVEL[card.rarity] || 1;
-    if (floor > FZ.getLevel()) progress = { current: 0, target: 1, levelGated: floor };
+    var _levelGated = floor > FZ.getLevel();
+    // FIX: composite rules used to collapse to a 0–1 fraction ("0.5 / 1"),
+    // which told a theme-card player nothing. Show the real theme count.
+    if (_themeProg) {
+      progress = {
+        current: _themeProg.current,
+        target: _themeProg.target,
+        levelGated: _levelGated ? floor : undefined,
+      };
+    } else if (_levelGated) {
+      progress = { current: 0, target: 1, levelGated: floor };
+    }
     var pct = Math.min(
       100,
       Math.round((progress.current / progress.target) * 100),
     );
-    var hint = progress.levelGated
-      ? "Reach level " + progress.levelGated + " to unlock"
-      : getRuleHint(card.unlock_rule, progress);
+    // If both a level gate AND missing themes block the card, say both.
+    var hint;
+    if (_themeProg && _levelGated && _themeProg.current < _themeProg.target) {
+      hint =
+        "Reach level " +
+        floor +
+        " to unlock. Also: " +
+        getRuleHint(_themeProg.part, {
+          current: _themeProg.current,
+          target: _themeProg.target,
+        });
+    } else if (progress.levelGated) {
+      hint = "Reach level " + progress.levelGated + " to unlock";
+    } else {
+      hint = getRuleHint(card.unlock_rule, progress);
+    }
 
     var html = "";
     html += '<div class="fz-card-modal-locked">';
@@ -701,11 +747,13 @@
       card.rarity.toUpperCase() +
       " RARITY</p>";
 
-    // Unlock condition
+    // Unlock condition — full rule label, never the stale single-nation string
     html += '<div class="fz-card-modal-unlock-condition">';
     html += '<span class="fz-card-modal-unlock-icon">🎯</span>';
-    html += "<span>" + FZ.escapeHtml(card.unlock_condition) + "</span>";
+    html += "<span>" + FZ.escapeHtml(getDisplayCondition(card)) + "</span>";
     html += "</div>";
+    // Nation cards: per-theme checklist with Apply buttons
+    html += renderThemeChecklist(card);
 
     // Progress bar
     html += '<div class="fz-card-modal-progress-section">';
@@ -738,6 +786,24 @@
     html += "</div>";
 
     showModal(html);
+    // Apply-a-theme buttons: change theme from the card, refresh this modal
+    // so the checklist ticks instantly. No Settings round-trip needed.
+    document.querySelectorAll(".fz-theme-apply-btn").forEach(function (btn) {
+      btn.addEventListener("click", function (e) {
+        e.stopPropagation();
+        var slug = btn.getAttribute("data-theme-slug");
+        if (!slug) return;
+        FZ.updateProfile({ nation_theme: slug });
+        if (window.FZ_APPLY_NATION) window.FZ_APPLY_NATION(slug);
+        // Unlock immediately if this was the last theme — do not wait
+        // for a later visit to the cards page.
+        if (FZ.checkCardUnlocks)
+          FZ.checkCardUnlocks().then(function () {
+            showLockedCardModal(card, player);
+          });
+        else showLockedCardModal(card, player);
+      });
+    });
   }
 
   // ─── UNLOCKED CARD MODAL ───────────────────────────────
@@ -881,7 +947,7 @@
     html += '<div class="fz-card-modal-unlock-row">';
     html += '<span class="fz-card-modal-unlock-icon">✅</span>';
     html +=
-      "<span>Unlocked: " + FZ.escapeHtml(card.unlock_condition) + "</span>";
+      "<span>Unlocked: " + FZ.escapeHtml(getDisplayCondition(card)) + "</span>";
     html += "</div>";
     if (unlockDate) {
       html += '<div class="fz-card-modal-unlock-row">';
@@ -980,7 +1046,139 @@
   }
 
   // ─── RARITY LEVEL FLOORS ───────────────────────────────
-  var RARITY_LEVEL = { bronze: 1, silver: 5, gold: 10, diamond: 15, rainbow: 20 };
+  var RARITY_LEVEL = {
+    bronze: 1,
+    silver: 5,
+    gold: 10,
+    diamond: 15,
+    rainbow: 20,
+  };
+
+  // ─── DISPLAY CONDITION + THEME HELPERS (FIX: nation cards) ──
+  // The JSON used to carry two different strings for the same card:
+  // unlock_condition = "Set your nation to Algeria" (single theme)
+  // unlock_rule.label = "Switch to all 6 themes: ..." (the real rule).
+  // The grid + modals rendered unlock_condition, so the real rule was
+  // invisible. Single source of truth is now the rule label.
+  function getDisplayCondition(card) {
+    if (!card) return "";
+    if (card.unlock_rule && card.unlock_rule.label)
+      return card.unlock_rule.label;
+    if (card.requirement) return card.requirement;
+    if (card.condition) return card.condition;
+    return card.unlock_condition || "";
+  }
+
+  // Slug -> display name. Prefers the live FZ_NATIONS data when present,
+  // so a rename there never leaves a stale label here.
+  function themeDisplayName(slug) {
+    var s = String(slug || "");
+    var nations = (typeof window !== "undefined" && window.FZ_NATIONS) || [];
+    for (var i = 0; i < nations.length; i++) {
+      if (nations[i] && nations[i].slug === s) return nations[i].name;
+    }
+    var ALIAS = {
+      "bosnia-herzegovina": "Bosnia & Herzegovina",
+      "cape-verde-islands": "Cape Verde",
+      "congo-dr": "DR Congo",
+      "ivory-coast": "Ivory Coast",
+      "south-africa": "South Africa",
+      "south-korea": "South Korea",
+      "saudi-arabia": "Saudi Arabia",
+      "united-states": "United States",
+      "new-zealand": "New Zealand",
+      czechia: "Czechia",
+      curacao: "Curaçao",
+    };
+    if (ALIAS[s]) return ALIAS[s];
+    return s.replace(/-/g, " ").replace(/\b\w/g, function (ch) {
+      return ch.toUpperCase();
+    });
+  }
+
+  function normalizeThemeSlug(v) {
+    return String(v || "")
+      .toLowerCase()
+      .replace(/[^a-z0-9]/g, "");
+  }
+
+  // Find the themes_all part of a card, whether it is the whole rule
+  // or one part of a composite (themes + level).
+  function getThemesPart(card) {
+    var r = card && card.unlock_rule;
+    if (!r) return null;
+    if (r.type === "themes_all") return r;
+    if (Array.isArray(r.all)) {
+      for (var i = 0; i < r.all.length; i++) {
+        if (r.all[i] && r.all[i].type === "themes_all") return r.all[i];
+      }
+    }
+    return null;
+  }
+
+  // Done / remaining themes for a nation card, from FZ.getThemesUsed().
+  function getThemesProgress(card) {
+    var part = getThemesPart(card);
+    if (!part) return null;
+    var used = (FZ.getThemesUsed ? FZ.getThemesUsed() : []).map(
+      normalizeThemeSlug,
+    );
+    var values = part.values || [];
+    var done = [],
+      remaining = [];
+    values.forEach(function (v) {
+      if (used.indexOf(normalizeThemeSlug(v)) !== -1) done.push(v);
+      else remaining.push(v);
+    });
+    return {
+      current: done.length,
+      target: values.length,
+      done: done,
+      remaining: remaining,
+      part: part,
+    };
+  }
+
+  // Checklist HTML for a nation card: every required theme, ticked or not.
+  // Each remaining theme gets an "Apply" button so the player can cycle
+  // themes from the card itself instead of Settings -> dropdown x48.
+  function renderThemeChecklist(card) {
+    var tp = getThemesProgress(card);
+    if (!tp) return "";
+    var html = '<div class="fz-card-modal-theme-checklist">';
+    html +=
+      '<div class="fz-card-modal-theme-checklist-title">Themes tried — ' +
+      tp.current +
+      " / " +
+      tp.target +
+      "</div>";
+    (tp.part.values || []).forEach(function (slug) {
+      var isDone = tp.done.indexOf(slug) !== -1;
+      html +=
+        '<div class="fz-card-modal-theme-item' + (isDone ? " done" : "") + '">';
+      html +=
+        '<span class="fz-card-modal-theme-check">' +
+        (isDone ? "✓" : "○") +
+        "</span>";
+      html +=
+        '<span class="fz-card-modal-theme-name">' +
+        FZ.escapeHtml(themeDisplayName(slug)) +
+        "</span>";
+      if (isDone) {
+        html += '<span class="fz-card-modal-theme-state">Done</span>';
+      } else {
+        html +=
+          '<button type="button" class="fz-theme-apply-btn" data-theme-slug="' +
+          FZ.escapeHtml(slug) +
+          '">Apply theme</button>';
+      }
+      html += "</div>";
+    });
+    html +=
+      '<p class="fz-card-modal-theme-note">Changing the theme counts instantly. You do not need to revisit this page for it to count — open it to collect the card.</p>';
+    html += "</div>";
+    return html;
+  }
 
   // ─── RULE PROGRESS CALCULATOR ──────────────────────────
   // A card's rule is composite; the filterable facts live in its parts.
@@ -992,14 +1190,14 @@
   }
 
   function cardMatchesType(card, type) {
-    if (type === 'all') return true;
+    if (type === "all") return true;
     return cardParts(card).some(function (p) {
       return p && p.type === type;
     });
   }
 
   function cardMatchesGame(card, game) {
-    if (game === 'all') return true;
+    if (game === "all") return true;
     return cardParts(card).some(function (p) {
       return p && p.game === game;
     });
@@ -1022,12 +1220,22 @@
         current = FZ.getGameHighScore(rule.game);
         break;
       case "themes_all":
-        var used = (FZ.getThemesUsed ? FZ.getThemesUsed() : []).map(function (x) {
-          return String(x).toLowerCase().replace(/[^a-z0-9]/g, "");
-        });
+        var used = (FZ.getThemesUsed ? FZ.getThemesUsed() : []).map(
+          function (x) {
+            return String(x)
+              .toLowerCase()
+              .replace(/[^a-z0-9]/g, "");
+          },
+        );
         target = (rule.values || []).length || 1;
         current = (rule.values || []).filter(function (v) {
-          return used.indexOf(String(v).toLowerCase().replace(/[^a-z0-9]/g, "")) !== -1;
+          return (
+            used.indexOf(
+              String(v)
+                .toLowerCase()
+                .replace(/[^a-z0-9]/g, ""),
+            ) !== -1
+          );
         }).length;
         break;
 
@@ -1054,7 +1262,10 @@
         // P26 composite rules — every card carries its own AND-combination of primitives
         (function () {
           var parts = rule.all || [];
-          if (!parts.length) { current = 0; return; }
+          if (!parts.length) {
+            current = 0;
+            return;
+          }
           var worst = 1;
           parts.forEach(function (part) {
             var pr = getRuleProgress(part);
@@ -1178,6 +1389,44 @@
           remaining +
           " more XP by playing games and unlocking achievements."
         );
+
+      case "themes_all": {
+        // FIX: this case was missing, so every nation card fell through
+        // to "Play games to unlock this card!" — the exact invisibility
+        // the player reported.
+        var _used = (FZ.getThemesUsed ? FZ.getThemesUsed() : []).map(
+          normalizeThemeSlug,
+        );
+        var _vals = rule.values || [];
+        var _left = _vals.filter(function (v) {
+          return _used.indexOf(normalizeThemeSlug(v)) === -1;
+        });
+        if (_left.length === 0)
+          return "All themes done! Reload the Player Cards page to collect this card.";
+        return (
+          "Switch to " +
+          _left.length +
+          " more theme" +
+          (_left.length > 1 ? "s" : "") +
+          " in Settings → Nation Theme: " +
+          _left.map(themeDisplayName).join(", ") +
+          "."
+        );
+      }
+
+      case "composite": {
+        // FIX: composite was also missing, so "themes + level" cards
+        // showed the generic hint. Spell out each unfinished part.
+        var _parts = rule.all || [];
+        var _bits = [];
+        _parts.forEach(function (part) {
+          var pr = getRuleProgress(part);
+          if (pr.current < pr.target) _bits.push(getRuleHint(part, pr));
+        });
+        if (!_bits.length)
+          return "All conditions met! Reload the Player Cards page to collect this card.";
+        return _bits.join(" ");
+      }
 
       default:
         return "Play games to unlock this card!";
