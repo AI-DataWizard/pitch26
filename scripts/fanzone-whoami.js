@@ -38,8 +38,130 @@
     classic: { puzzles: 5, maxClues: 5, label: "Classic" },
     expert: { puzzles: 10, maxClues: 3, label: "Expert" },
     endurance: { puzzles: 20, maxClues: 4, label: "Endurance" },
-    daily: { puzzles: 1, maxClues: 5, label: "Daily" },
+    // P26 daily mode removed — time-gated modes are out of scope for V2
   };
+
+  // ─── SEARCH: transliteration + aliases ─────────────────────
+  // Sole issue #1 (Ødegaard): normalizeString() used NFD + strip
+  // combining marks, then deleted anything not [a-z0-9 ]. NFD does NOT
+  // decompose Ø, Đ, Ł, Þ, ß, Æ, Œ, Ð — so they were DELETED, not
+  // transliterated. "Martin Ødegaard" became "martin degaard".
+  // Typing the correct "odegaard" then matched nothing, while typing
+  // the wrong "degaard" matched. Same class of bug deleted hyphens
+  // without a space ("Aït-Nouri" -> "aitnouri"), so typing the name
+  // with a space failed submitGuess too.
+  var TRANSLIT_MAP = {
+    Ø: "O",
+    ø: "o",
+    Đ: "D",
+    đ: "d",
+    Ł: "L",
+    ł: "l",
+    Þ: "Th",
+    þ: "th",
+    ß: "ss",
+    Æ: "Ae",
+    æ: "ae",
+    Œ: "Oe",
+    œ: "oe",
+    Ð: "D",
+    ð: "d",
+  };
+  // Fan spellings that are NOT a substring of the data name, so
+  // substring search alone can never find them. Keyed by the
+  // NORMALIZED data name (after the fixed normalizeString below).
+  // Everything else (nicknames in parentheses, "Vozinha", "Diney",
+  // "Kaku", "Gatito") is already a substring of the full name, so it
+  // needs no entry here — adding it would be redundant.
+  var PLAYER_ALIASES = {
+    // ONLY fan spellings that are NOT a substring of the data name.
+    // Everything else (nicknames in parentheses, "Vozinha", "Diney",
+    // "Kaku", "Gatito", "neymar", "saka", "mbappe", "modric") is
+    // already a substring, so substring search finds it with no entry.
+    // Keys are the NORMALIZED data names — verified against
+    // fanzone_whoami.json. In particular the data stores Son as
+    // "Son Heung-min" (surname first), so the key is "son heung min",
+    // not "heung min son". Dead entries were removed: Trent
+    // Alexander-Arnold and Phil Foden are NOT in the 1248-player
+    // dataset at all, so an alias for them could never match.
+    "kevin de bruyne": ["kdb"],
+    "virgil van dijk": ["vvd"],
+    "son heung min": ["sonny", "heung min son"],
+    "vinicius jr": ["vini jr"],
+    "bukayo saka": ["starboy"],
+    pedri: ["pedri gonzalez"],
+    gavi: ["pablo gavi"],
+  };
+  function getPlayerAliases(puzzle) {
+    if (!puzzle || !puzzle.player_name) return [];
+    var key = normalizeString(puzzle.player_name);
+    return PLAYER_ALIASES[key] || [];
+  }
+  // Full searchable text for club / nation fallback: name + aliases +
+  // club + nation, all normalized. Name matches rank first (buckets
+  // below); club/nation only fills leftover slots so "arsenal" does
+  // not crowd out "odegaard".
+  function getPlayerSearchText(puzzle) {
+    var parts = [puzzle.player_name || ""];
+    getPlayerAliases(puzzle).forEach(function (a) {
+      parts.push(a);
+    });
+    if (puzzle.club) parts.push(puzzle.club);
+    if (puzzle.nation) parts.push(puzzle.nation);
+    return normalizeString(parts.join(" "));
+  }
+  // Contrast helper for the View Player Page button — same luminance
+  // math as the FZATOMS settle in whoami.html, which force-sets
+  // .fz-btn colours but never touches .fz-wai-reveal-link.
+  function p26ParseColor(color) {
+    if (!color) return null;
+    color = String(color).trim();
+    var hex = color.match(/^#([0-9a-f]{3}|[0-9a-f]{6})$/i);
+    if (hex) {
+      var h = hex[1];
+      if (h.length === 3) h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2];
+      var n = parseInt(h, 16);
+      return [((n >> 16) & 255) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255];
+    }
+    var rgb = color.match(
+      /^rgba?\(\s*([0-9.]+)[,\s]+([0-9.]+)[,\s]+([0-9.]+)/i,
+    );
+    if (rgb)
+      return [
+        parseFloat(rgb[1]) / 255,
+        parseFloat(rgb[2]) / 255,
+        parseFloat(rgb[3]) / 255,
+      ];
+    return null;
+  }
+  function p26ContrastText(bgColor) {
+    var rgb = p26ParseColor(bgColor) || [168 / 255, 85 / 255, 247 / 255]; // fallback: #a855f7
+    var lum = function (c) {
+      return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+    };
+    var L = 0.2126 * lum(rgb[0]) + 0.7152 * lum(rgb[1]) + 0.0722 * lum(rgb[2]);
+    var vsWhite = (Math.max(L, 1) + 0.05) / (Math.min(L, 1) + 0.05);
+    var vsDark = (Math.max(L, 0.006) + 0.05) / (Math.min(L, 0.006) + 0.05);
+    return vsWhite >= vsDark ? "#FFFDF7" : "#12141A";
+  }
+  function p26ApplyRevealContrast() {
+    var link =
+      el.feedback && el.feedback.querySelector(".fz-wai-reveal-link--player");
+    if (!link) return;
+    var accent = "";
+    try {
+      accent = getComputedStyle(document.body)
+        .getPropertyValue("--page-accent")
+        .trim();
+    } catch (e) {}
+    if (!accent) accent = "#a855f7";
+    link.style.background = accent;
+    link.style.color = p26ContrastText(accent);
+    link.setAttribute(
+      "data-contrast",
+      p26ContrastText(accent) === "#12141A" ? "dark" : "light",
+    );
+  }
 
   // ─── DOM ────────────────────────────────────────────────
   var el = {};
@@ -154,25 +276,68 @@
 
   // ─── AUTOCOMPLETE ──────────────────────────────────────
   function handleAutoComplete() {
-    var query = normalizeString(el.guessInput.value.trim());
+    var rawQuery = el.guessInput.value.trim();
+    var query = normalizeString(rawQuery);
 
     if (query.length < 2) {
       hideAutoComplete();
       return;
     }
 
-    // Get all player names from the puzzle data (only those with images + wikipedia)
+    // Search EVERY puzzle player, never a subset. Buckets, in order:
+    //   1. prefix — name starts with the query ("odegaard" is NOT a
+    //      prefix of "martin odegaard", so it falls to bucket 2)
+    //   2. token — EVERY query token appears in the name or an alias
+    //      ("martin odegaard", "ait nouri", "wan bissaka", "kdb",
+    //      "vvd", "sonny"). This is the bucket that fixes Ødegaard,
+    //      hyphenated names, and initialisms.
+    //   3. loose — whole query is a substring of the name
+    //      ("vozinha", "diney", "mbappe", "odegaard" alone)
+    //   4. extra — EVERY query token appears in name+alias+club+nation
+    //      ("arsenal", "norway", "arsenal odegaard"). Club/nation only
+    //      fills leftover slots, so it never crowds out name hits.
+    // Within each bucket, sort by popularity_score desc so the famous
+    // "Emiliano Martínez" surfaces before the obscure "Cristian
+    // Martínez", instead of raw data order (Algeria first).
     var eligiblePuzzles = getEligiblePuzzles();
-    var matches = [];
+    var prefix = [],
+      token = [],
+      loose = [],
+      extra = [];
+    var qTokens = query.split(/\s+/).filter(Boolean);
 
-    for (var i = 0; i < eligiblePuzzles.length && matches.length < 8; i++) {
+    for (var i = 0; i < eligiblePuzzles.length; i++) {
       var p = eligiblePuzzles[i];
-      var nameLower = normalizeString(p.player_name);
-      // Match: starts with query OR contains query (accent-insensitive)
-      if (nameLower.startsWith(query) || nameLower.includes(query)) {
-        matches.push(p);
-      }
+      var nameNorm = normalizeString(p.player_name);
+      var aliasNorm = getPlayerAliases(p).map(normalizeString).join(" ");
+      var searchNorm = getPlayerSearchText(p);
+      if (nameNorm.indexOf(query) === 0) prefix.push(p);
+      else if (
+        qTokens.length &&
+        qTokens.every(function (t) {
+          return nameNorm.indexOf(t) !== -1 || aliasNorm.indexOf(t) !== -1;
+        })
+      )
+        token.push(p);
+      else if (nameNorm.indexOf(query) !== -1) loose.push(p);
+      else if (
+        qTokens.length &&
+        qTokens.every(function (t) {
+          return searchNorm.indexOf(t) !== -1;
+        })
+      )
+        extra.push(p);
     }
+    var byPopularity = function (a, b) {
+      var pa = (a.popularity_score || 0) - (b.popularity_score || 0);
+      if (pa !== 0) return -pa;
+      return String(a.player_name).localeCompare(String(b.player_name));
+    };
+    prefix.sort(byPopularity);
+    token.sort(byPopularity);
+    loose.sort(byPopularity);
+    extra.sort(byPopularity);
+    var matches = prefix.concat(token, loose, extra).slice(0, 10);
 
     if (matches.length === 0) {
       hideAutoComplete();
@@ -201,9 +366,10 @@
 
   function getAutoCompleteItemHTML(puzzle) {
     var html = "";
-    // Add flag if available
+    // Flag: nationToCode() is now normalized, so all 48 data nations
+    // resolve (see that function). onerror hides a broken flag instead
+    // of showing a broken-image icon.
     if (puzzle.nation) {
-      // Use flagcdn for the nation
       var flagCode = nationToCode(puzzle.nation);
       if (flagCode) {
         html +=
@@ -212,86 +378,112 @@
           flagCode +
           '.png" alt="' +
           FZ.escapeHtml(puzzle.nation) +
-          '" loading="lazy" /></span>';
+          '" loading="lazy" onerror="this.style.display=\'none\'" /></span>';
       }
     }
     html += FZ.escapeHtml(puzzle.player_name);
-    if (puzzle.position) {
+    // Disambiguator: duplicates ("Ederson" x2, "Danilo" x2) were
+    // identical rows before — same name, same position label. Show
+    // club + nation so the user can pick the right one.
+    var meta = [];
+    if (puzzle.position) meta.push(puzzle.position);
+    if (puzzle.club) meta.push(puzzle.club);
+    if (puzzle.nation) meta.push(puzzle.nation);
+    if (meta.length) {
       html +=
-        ' <span style="font-size:0.7rem;color:var(--ink-muted);">(' +
-        FZ.escapeHtml(puzzle.position) +
-        ")</span>";
+        ' <span class="fz-wai-autocomplete-item-meta">' +
+        FZ.escapeHtml(meta.join(" · ")) +
+        "</span>";
     }
     return html;
   }
 
   function nationToCode(nation) {
-    // Map common nation names to ISO 2-letter codes for flagcdn
+    // Sole issue #2 (missing flags): the old map did EXACT string
+    // matching against a hand-written list that did not match the
+    // data. Data nations vs old map keys:
+    //   "Bosnia-Herzegovina" vs "Bosnia" -> no flag (26 puzzles)
+    //   "Cape Verde Islands" vs "Cape Verde" -> no flag (26 puzzles)
+    //   "Curaçao" vs "Curacao" (accent) -> no flag (26 puzzles)
+    //   "South Africa" -> not in the map at all -> no flag (26 puzzles)
+    // = 104 / 1248 puzzles (8.3%) with no flag. Fix: normalize the
+    // input the same way as player names (transliterate, strip
+    // diacritics, hyphens->spaces) and look up a normalized key, with
+    // aliases for the common variants. Also removes the duplicate
+    // "Serbia" key that was in the old map twice.
+    if (!nation) return null;
+    var key = normalizeString(nation);
     var map = {
-      Argentina: "ar",
-      Brazil: "br",
-      France: "fr",
-      England: "gb-eng",
-      Spain: "es",
-      Germany: "de",
-      Portugal: "pt",
-      Netherlands: "nl",
-      Belgium: "be",
-      Italy: "it",
-      Croatia: "hr",
-      Uruguay: "uy",
-      Mexico: "mx",
-      "United States": "us",
-      Colombia: "co",
-      Japan: "jp",
-      "South Korea": "kr",
-      Morocco: "ma",
-      Senegal: "sn",
-      Switzerland: "ch",
-      Australia: "au",
-      Ghana: "gh",
-      Egypt: "eg",
-      Tunisia: "tn",
-      Turkey: "tr",
-      "Saudi Arabia": "sa",
-      Iran: "ir",
-      Canada: "ca",
-      Ecuador: "ec",
-      Paraguay: "py",
-      Algeria: "dz",
-      "Ivory Coast": "ci",
-      Austria: "at",
-      Sweden: "se",
-      Norway: "no",
-      Scotland: "gb-sct",
-      Czechia: "cz",
-      "DR Congo": "cd",
-      "Cape Verde": "cv",
-      Qatar: "qa",
-      Jordan: "jo",
-      Iraq: "iq",
-      Uzbekistan: "uz",
-      Bosnia: "ba",
-      Panama: "pa",
-      Haiti: "ht",
-      "New Zealand": "nz",
-      "Costa Rica": "cr",
-      Denmark: "dk",
-      Poland: "pl",
-      Chile: "cl",
-      Serbia: "rs",
-      Jamaica: "jm",
-      Ukraine: "ua",
-      Cameroon: "cm",
-      Bolivia: "bo",
-      Wales: "gb-wls",
-      Nigeria: "ng",
-      Peru: "pe",
-      Curacao: "cw",
-      Serbia: "rs",
-      "Congo DR": "cd",
+      algeria: "dz",
+      argentina: "ar",
+      australia: "au",
+      austria: "at",
+      belgium: "be",
+      "bosnia herzegovina": "ba",
+      bosnia: "ba",
+      brazil: "br",
+      canada: "ca",
+      "cape verde islands": "cv",
+      "cape verde": "cv",
+      colombia: "co",
+      "congo dr": "cd",
+      "dr congo": "cd",
+      congo: "cd",
+      croatia: "hr",
+      curacao: "cw",
+      czechia: "cz",
+      ecuador: "ec",
+      egypt: "eg",
+      england: "gb-eng",
+      france: "fr",
+      germany: "de",
+      ghana: "gh",
+      haiti: "ht",
+      iran: "ir",
+      iraq: "iq",
+      "ivory coast": "ci",
+      "cote d ivoire": "ci",
+      japan: "jp",
+      jordan: "jo",
+      mexico: "mx",
+      morocco: "ma",
+      netherlands: "nl",
+      "new zealand": "nz",
+      norway: "no",
+      panama: "pa",
+      paraguay: "py",
+      portugal: "pt",
+      qatar: "qa",
+      "saudi arabia": "sa",
+      scotland: "gb-sct",
+      senegal: "sn",
+      "south africa": "za",
+      "south korea": "kr",
+      "korea republic": "kr",
+      korea: "kr",
+      spain: "es",
+      sweden: "se",
+      switzerland: "ch",
+      tunisia: "tn",
+      turkey: "tr",
+      turkiye: "tr",
+      "united states": "us",
+      usa: "us",
+      uruguay: "uy",
+      uzbekistan: "uz",
+      wales: "gb-wls",
+      nigeria: "ng",
+      peru: "pe",
+      chile: "cl",
+      serbia: "rs",
+      jamaica: "jm",
+      ukraine: "ua",
+      cameroon: "cm",
+      bolivia: "bo",
+      denmark: "dk",
+      poland: "pl",
     };
-    return map[nation] || null;
+    return map[key] || null;
   }
 
   function updateAutoCompleteSelection(items) {
@@ -414,7 +606,40 @@
       console.error("[WhoAmI] No puzzles available");
       return;
     }
-    var pool = FZ.shuffle(eligible.slice());
+    // P26 ladder order — easiest tier first, shuffled inside each tier
+    var pool = FZ.shuffle(
+      eligible.slice().filter(function (p) {
+        return (p.tier || 3) === 1;
+      }),
+    )
+      .concat(
+        FZ.shuffle(
+          eligible.slice().filter(function (p) {
+            return (p.tier || 3) === 2;
+          }),
+        ),
+      )
+      .concat(
+        FZ.shuffle(
+          eligible.slice().filter(function (p) {
+            return (p.tier || 3) === 3;
+          }),
+        ),
+      )
+      .concat(
+        FZ.shuffle(
+          eligible.slice().filter(function (p) {
+            return (p.tier || 3) === 4;
+          }),
+        ),
+      )
+      .concat(
+        FZ.shuffle(
+          eligible.slice().filter(function (p) {
+            return (p.tier || 3) === 5;
+          }),
+        ),
+      );
     currentPuzzles = pool.slice(0, Math.min(config.puzzles, eligible.length));
     currentPuzzleIndex = 0;
     totalScore = 0;
@@ -531,7 +756,32 @@
     var normalizedGuess = normalizeString(guess);
     var normalizedAnswer = normalizeString(answer);
 
+    // Alias match: "kdb" -> Kevin De Bruyne, "vvd" -> Virgil van
+    // Dijk, "sonny" -> Son Heung-min. Substring logic alone can never
+    // match these because the alias is not in the full name.
+    var aliasMatch = getPlayerAliases(puzzle).some(function (alias) {
+      var aliasNorm = normalizeString(alias);
+      return (
+        normalizedGuess === aliasNorm ||
+        normalizedGuess === aliasNorm.split(" ").pop()
+      );
+    });
+    // Token match: every word in the guess appears in the answer,
+    // even if not contiguous. Fixes middle-name answers: the data
+    // stores "Riyad Karim Mahrez", fans type "Riyad Mahrez" — the
+    // old includes() check required the contiguous "riyad mahrez"
+    // and marked it WRONG. Same for "Luca Zidane" vs
+    // "Luca Zinedine Zidane Fernandez", or "Kevin Bruyne" (dropping
+    // "de") vs "Kevin De Bruyne".
+    var guessTokens = normalizedGuess.split(/\s+/).filter(Boolean);
+    var tokenMatch =
+      guessTokens.length >= 2 &&
+      guessTokens.every(function (t) {
+        return normalizedAnswer.indexOf(t) !== -1;
+      });
     var isCorrect =
+      aliasMatch ||
+      tokenMatch ||
       normalizedGuess === normalizedAnswer ||
       (normalizedAnswer.includes(normalizedGuess) &&
         normalizedGuess.length >= 4) ||
@@ -750,6 +1000,12 @@
     html += "</div>";
 
     el.feedback.innerHTML = html;
+    // View Player Page button: pick white vs dark text from the
+    // ACTUAL --page-accent at reveal time (see p26ContrastText).
+    // Without this the button kept white text on whatever accent the
+    // theme resolved to — amber / light nation colours wash white
+    // out (~1.9:1), so the label drowned in its own background.
+    p26ApplyRevealContrast();
   }
 
   // ─── NEXT PUZZLE ───────────────────────────────────────
@@ -890,12 +1146,27 @@
 
   // ─── HELPERS ──────────────────────────────────────────
   function normalizeString(str) {
-    return str
+    if (!str) return "";
+    // 1. Transliterate BEFORE NFD: Ø->o, Đ->d, Ł->l, Þ->th, ß->ss,
+    // Æ->ae, Œ->oe, Ð->d. NFD cannot decompose these, so the old code
+    // deleted them ("Ødegaard" -> "degaard").
+    var out = String(str).replace(/[ØøĐđŁłÞþßÆæŒœÐð]/g, function (ch) {
+      return TRANSLIT_MAP[ch] || ch;
+    });
+    // 2. Strip remaining diacritics (é->e, ï->i, ç->c, ñ->n, …).
+    out = out
       .toLowerCase()
       .normalize("NFD")
-      .replace(/[\u0300-\u036f]/g, "") // Remove accents
-      .replace(/[^a-z0-9 ]/g, "")
-      .trim();
+      .replace(/[\u0300-\u036f]/g, "");
+    // 3. Hyphens / apostrophes become SPACES, not nothing, so
+    // "Aït-Nouri" -> "ait nouri" and "Wan-Bissaka" -> "wan bissaka".
+    // Typing with a space, a hyphen, or neither now matches.
+    out = out.replace(/[-'’‘]/g, " ");
+    // 4. Parentheses / quotes become spaces so nicknames stay as
+    // separate tokens: "(Vozinha)" -> " vozinha ".
+    out = out.replace(/[()\"“”]/g, " ");
+    out = out.replace(/[^a-z0-9 ]/g, "");
+    return out.replace(/\s+/g, " ").trim();
   }
 
   // ─── BOOT ─────────────────────────────────────────────
@@ -905,3 +1176,12 @@
     init();
   }
 })();
+
+// P26 daily DOM strip — remove any daily mode control the markup still renders
+document.addEventListener("DOMContentLoaded", function () {
+  document
+    .querySelectorAll('[data-mode="daily"], [data-fz-mode="daily"]')
+    .forEach(function (b) {
+      (b.closest(".fz-mode-card, .mode-card, li, button") || b).remove();
+    });
+});

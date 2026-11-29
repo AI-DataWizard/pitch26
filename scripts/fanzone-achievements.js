@@ -182,15 +182,18 @@
       case "easter_egg":
         // ach_018 (Night Owl) — unlocked by playing at 0-2 AM
         // ach_035 (Secret Scout) — 10 eggs discovered
-        // ach_045 (Golden Boot Secrets) — all 15 eggs discovered
+        // ach_045 (Golden Boot Secrets) — all eggs in the live catalogue
         if (ach.id === "ach_018") {
-          return FZ.getEasterEggs().indexOf("night_owl") !== -1;
+          return FZ.getEasterEggs().indexOf("clean_sheet") !== -1;
         }
         if (ach.id === "ach_035") {
           return (FZ.getEasterEggs() || []).length >= 10;
         }
         if (ach.id === "ach_045") {
-          return (FZ.getEasterEggs() || []).length >= 15;
+          var eggStats = FZ.getEasterEggStats
+            ? FZ.getEasterEggStats()
+            : { found: (FZ.getEasterEggs() || []).length, total: 14 };
+          return eggStats.found >= eggStats.total;
         }
         return false;
 
@@ -301,14 +304,15 @@
       case "easter_egg":
         var eggCount = (FZ.getEasterEggs() || []).length;
         if (ach.id === "ach_018") {
-          current = FZ.getEasterEggs().indexOf("night_owl") !== -1 ? 1 : 0;
+          current = FZ.getEasterEggs().indexOf("clean_sheet") !== -1 ? 1 : 0;
           return { current: current, target: 1 };
         }
         if (ach.id === "ach_035") {
           return { current: Math.min(eggCount, 10), target: 10 };
         }
         if (ach.id === "ach_045") {
-          return { current: Math.min(eggCount, 15), target: 15 };
+          var eggTot = FZ.getEggTotal ? FZ.getEggTotal() : 14;
+          return { current: Math.min(eggCount, eggTot), target: eggTot };
         }
         return null;
 
@@ -433,6 +437,7 @@
     var noResults = document.getElementById("fz-ach-no-results");
 
     if (filtered.length === 0) {
+      paintEggProgressBar(grid);
       grid.innerHTML = "";
       if (noResults) noResults.hidden = false;
       return;
@@ -453,6 +458,7 @@
     });
 
     grid.innerHTML = html;
+    paintEggProgressBar(grid);
 
     grid.querySelectorAll(".fz-ach-badge").forEach(function (badge) {
       badge.addEventListener("click", function () {
@@ -761,3 +767,37 @@
     if (el) el.textContent = text;
   }
 })();
+
+  // Easter egg progress bar — reads the same numbers as the eggs page and hub.
+  function paintEggProgressBar(grid) {
+    try {
+      if (!grid || !grid.parentNode) return;
+      var stats = FZ.getEasterEggStats
+        ? FZ.getEasterEggStats()
+        : { found: 0, total: 14, pct: 0, remaining: 14 };
+      var id = "fz-ach-egg-progress";
+      var bar = document.getElementById(id);
+      if (!bar) {
+        bar = document.createElement("div");
+        bar.id = id;
+        bar.style.cssText = "margin:0 0 22px;padding:18px 20px;border-radius:14px;" +
+          "border:1px solid var(--fz-line, rgba(255,255,255,.14));" +
+          "background:var(--fz-surface, rgba(255,255,255,.04));";
+        grid.parentNode.insertBefore(bar, grid);
+      }
+      bar.innerHTML =
+        '<div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:10px;">' +
+          '<span style="font:700 13px/1.2 \'Space Grotesk\',sans-serif;letter-spacing:.08em;text-transform:uppercase;opacity:.75;">Easter eggs</span>' +
+          '<span style="font:700 15px/1 \'Space Grotesk\',sans-serif;">' + stats.found + " / " + stats.total + '</span>' +
+        '</div>' +
+        '<div role="progressbar" aria-valuemin="0" aria-valuemax="' + stats.total +
+          '" aria-valuenow="' + stats.found + '" aria-label="Easter eggs found" ' +
+          'style="height:10px;border-radius:999px;overflow:hidden;background:rgba(127,127,127,.28);">' +
+          '<span style="display:block;height:100%;width:' + stats.pct + '%;border-radius:999px;' +
+          'background:linear-gradient(90deg,#f2b705,#2bcf9c);transition:width .4s ease;"></span>' +
+        '</div>' +
+        '<div style="margin-top:8px;font:500 12px/1.3 \'Space Grotesk\',sans-serif;opacity:.7;">' +
+          (stats.complete ? "All secrets found." : stats.remaining + (stats.remaining === 1 ? " secret is still hiding" : " secrets are still hiding")) +
+        '</div>';
+    } catch (e) {}
+  }

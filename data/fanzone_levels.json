@@ -1,0 +1,179 @@
+{
+ "max_level": 30,
+ "xp_curve": "120 * level^1.45",
+ "levels": [
+  {
+   "level": 1,
+   "xp_required": 120,
+   "unlocks": [
+    "Quiz, Trivia, Guess the Score, Who Am I",
+    "bronze cards"
+   ]
+  },
+  {
+   "level": 2,
+   "xp_required": 328,
+   "unlocks": []
+  },
+  {
+   "level": 3,
+   "xp_required": 590,
+   "unlocks": [
+    "Stat Battle",
+    "Player Personality"
+   ]
+  },
+  {
+   "level": 4,
+   "xp_required": 896,
+   "unlocks": []
+  },
+  {
+   "level": 5,
+   "xp_required": 1238,
+   "unlocks": [
+    "silver cards",
+    "Detailed Match Simulator"
+   ]
+  },
+  {
+   "level": 6,
+   "xp_required": 1613,
+   "unlocks": []
+  },
+  {
+   "level": 7,
+   "xp_required": 2016,
+   "unlocks": []
+  },
+  {
+   "level": 8,
+   "xp_required": 2447,
+   "unlocks": [
+    "Full tournament sim"
+   ]
+  },
+  {
+   "level": 9,
+   "xp_required": 2903,
+   "unlocks": []
+  },
+  {
+   "level": 10,
+   "xp_required": 3382,
+   "unlocks": [
+    "gold cards"
+   ]
+  },
+  {
+   "level": 11,
+   "xp_required": 3883,
+   "unlocks": []
+  },
+  {
+   "level": 12,
+   "xp_required": 4405,
+   "unlocks": [
+    "Card gallery foil view"
+   ]
+  },
+  {
+   "level": 13,
+   "xp_required": 4948,
+   "unlocks": []
+  },
+  {
+   "level": 14,
+   "xp_required": 5509,
+   "unlocks": []
+  },
+  {
+   "level": 15,
+   "xp_required": 6089,
+   "unlocks": [
+    "diamond cards"
+   ]
+  },
+  {
+   "level": 16,
+   "xp_required": 6686,
+   "unlocks": []
+  },
+  {
+   "level": 17,
+   "xp_required": 7300,
+   "unlocks": []
+  },
+  {
+   "level": 18,
+   "xp_required": 7931,
+   "unlocks": []
+  },
+  {
+   "level": 19,
+   "xp_required": 8578,
+   "unlocks": []
+  },
+  {
+   "level": 20,
+   "xp_required": 9240,
+   "unlocks": [
+    "rainbow cards",
+    "legend badges"
+   ]
+  },
+  {
+   "level": 21,
+   "xp_required": 9917,
+   "unlocks": []
+  },
+  {
+   "level": 22,
+   "xp_required": 10609,
+   "unlocks": []
+  },
+  {
+   "level": 23,
+   "xp_required": 11316,
+   "unlocks": []
+  },
+  {
+   "level": 24,
+   "xp_required": 12036,
+   "unlocks": []
+  },
+  {
+   "level": 25,
+   "xp_required": 12770,
+   "unlocks": [
+    "Fan Zone cosmetic accents",
+    "profile titles"
+   ]
+  },
+  {
+   "level": 26,
+   "xp_required": 13517,
+   "unlocks": []
+  },
+  {
+   "level": 27,
+   "xp_required": 14278,
+   "unlocks": []
+  },
+  {
+   "level": 28,
+   "xp_required": 15051,
+   "unlocks": []
+  },
+  {
+   "level": 29,
+   "xp_required": 15836,
+   "unlocks": []
+  },
+  {
+   "level": 30,
+   "xp_required": 16634,
+   "unlocks": []
+  }
+ ]
+}

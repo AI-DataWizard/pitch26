@@ -90,7 +90,7 @@
         "Mexico City Stadium, Mexico City"
       ],
       "correct_index": 1,
-      "explanation": "The final was staged at the New York New Jersey Stadium in East Rutherford, in front of a tournament-record 82,500 fans."
+      "explanation": "The final was staged at the New York New Jersey Stadium in East Rutherford, in front of 80,663 fans."
     },
     {
       "id": "trivia_009",
@@ -158,8 +158,8 @@
       "difficulty": "hard",
       "question": "What was the total attendance figure for the 2026 World Cup?",
       "options": ["3.4 million", "4.6 million", "5.4 million", "6.8 million"],
-      "correct_index": 2,
-      "explanation": "Total attendance was 5,408,000 fans across 104 matches — an average of 52,000 per game."
+      "correct_index": 3,
+      "explanation": "Total attendance was 6,810,966 fans across 104 matches — an average of 65,490 per game."
     },
     {
       "id": "trivia_015",
@@ -231,9 +231,9 @@
       "category": "Tournament History",
       "difficulty": "expert",
       "question": "Who was named Man of the Match in the 2026 World Cup final?",
-      "options": ["Rodri", "Mikel Oyarzabal", "Unai Simón", "Lamine Yamal"],
+      "options": ["Rodri", "Ferran Torres", "Unai Simón", "Lamine Yamal"],
       "correct_index": 1,
-      "explanation": "Oyarzabal was named Man of the Match after scoring the only goal of the final — a 38th-minute strike against Argentina."
+      "explanation": "Ferran Torres was named Man of the Match after scoring the only goal of the final — a 106th-minute strike against Argentina."
     },
     {
       "id": "trivia_021",
@@ -352,7 +352,7 @@
         "England (Jordan Pickford)"
       ],
       "correct_index": 1,
-      "explanation": "Unai Simón went 519 minutes without conceding, breaking Walter Zenga's record of 517 minutes from 1990."
+      "explanation": "Unai Simón went 649 minutes without conceding, breaking Walter Zenga's record of 517 minutes from 1990."
     },
     {
       "id": "trivia_032",
@@ -388,7 +388,7 @@
       "question": "Which nation did Spain beat in the quarter-finals?",
       "options": ["France", "Belgium", "Portugal", "Morocco"],
       "correct_index": 1,
-      "explanation": "Spain beat Belgium 2-1 after extra time in the quarter-finals."
+      "explanation": "Spain beat Belgium 2-1 in the quarter-finals, with Mikel Merino scoring the 88th-minute winner."
     },
     {
       "id": "trivia_036",
@@ -438,7 +438,7 @@
       "question": "How many clean sheets did Unai Simón keep at the 2026 World Cup?",
       "options": ["5", "6", "7", "8"],
       "correct_index": 2,
-      "explanation": "Simón kept 7 clean sheets in 8 matches, with the only goal conceded ending his record streak at 519 minutes."
+      "explanation": "Simón kept 7 clean sheets in 8 matches, with the only goal conceded ending his record streak at 649 minutes."
     },
     {
       "id": "trivia_041",
@@ -552,17 +552,22 @@
       "difficulty": "medium",
       "question": "How many saves did Emiliano Martínez make in the 2026 World Cup final?",
       "options": ["3", "7", "11", "13"],
-      "correct_index": 0,
-      "explanation": "Martínez made 3 saves in the final — Spain managed just 4 shots on target, one of which was Torres's goal."
+      "correct_index": 2,
+      "explanation": "Martínez made 11 saves in the final — Spain managed 12 shots on target, one of which was Torres's goal."
     },
     {
       "id": "trivia_051",
       "category": "Players & Performances",
       "difficulty": "medium",
       "question": "Who was the youngest goalscorer at the 2026 World Cup?",
-      "options": ["Lamine Yamal", "Pau Cubarsí", "Gavi", "Endrick"],
+      "options": [
+        "Ibrahim Mbaye",
+        "Lamine Yamal",
+        "Kerim Alajbegović",
+        "Endrick"
+      ],
       "correct_index": 0,
-      "explanation": "Spain's Lamine Yamal, aged 18, was the tournament's youngest goalscorer."
+      "explanation": "Senegal's Ibrahim Mbaye scored at 18 years and 143 days against France, younger than Kerim Alajbegović (18 years and 276 days) and Lamine Yamal (18 years and 343 days)."
     },
     {
       "id": "trivia_052",
@@ -623,15 +628,10 @@
       "id": "trivia_057",
       "category": "Players & Performances",
       "difficulty": "hard",
-      "question": "Which player recorded the most tackles in a single match at the 2026 tournament (9)?",
-      "options": [
-        "Cristian Romero",
-        "Rodri",
-        "Joshua Kimmich",
-        "Aurélien Tchouaméni"
-      ],
+      "question": "How many tackles did Cristian Romero make against England in the 2026 semi-final?",
+      "options": ["4", "9", "6", "2"],
       "correct_index": 0,
-      "explanation": "Argentina's Cristian Romero made 9 tackles against England — the most by any player in a single match at the tournament."
+      "explanation": "Cristian Romero made 4 tackles and 2 interceptions against England in the semi-final."
     },
     {
       "id": "trivia_058",
@@ -826,21 +826,21 @@
       "id": "trivia_074",
       "category": "Matches & Moments",
       "difficulty": "hard",
-      "question": "Who scored both of Switzerland's goals in their 2-0 Round of 32 win over Algeria?",
+      "question": "Who scored Switzerland's goals in their 2-0 Round of 32 win over Algeria?",
       "options": [
-        "Nico Elvedi",
-        "Granit Xhaka",
-        "Breel Embolo",
-        "Remo Freuler"
+        "Breel Embolo and Dan Ndoye",
+        "Nico Elvedi (brace)",
+        "Granit Xhaka and Breel Embolo",
+        "Remo Freuler and Nico Elvedi"
       ],
       "correct_index": 0,
-      "explanation": "Nico Elvedi struck in the 10th and 21st minutes against Algeria in Kansas City."
+      "explanation": "Breel Embolo struck in the 10th minute and Dan Ndoye in the 46th minute against Algeria in Vancouver."
     },
     {
       "id": "trivia_075",
       "category": "Matches & Moments",
       "difficulty": "hard",
-      "question": "Which knockout match was played in Vancouver, Canada?",
+      "question": "Which Round of 16 match was played in Vancouver, Canada?",
       "options": [
         "Colombia vs Switzerland (Round of 16)",
         "Switzerland vs Algeria (Round of 32)",
@@ -848,7 +848,7 @@
         "England vs Norway (Quarter-final)"
       ],
       "correct_index": 0,
-      "explanation": "The only knockout match staged in Vancouver was Colombia vs Switzerland — 0-0 after extra time, with Switzerland progressing 4-3 on penalties."
+      "explanation": "Colombia vs Switzerland — 0-0 after extra time, with Switzerland progressing 4-3 on penalties — was the Round of 16 tie staged in Vancouver. Switzerland vs Algeria (Round of 32) was also played in Vancouver."
     },
     {
       "id": "trivia_076",
@@ -914,19 +914,24 @@
       "id": "trivia_081",
       "category": "Records & Stats",
       "difficulty": "easy",
-      "question": "Which nation scored the most goals at the 2026 World Cup (20)?",
-      "options": ["France", "Spain", "England", "Argentina"],
+      "question": "Which nations were joint-top scorers at the 2026 World Cup with 20 goals each?",
+      "options": [
+        "France and England (tied on 20)",
+        "Spain",
+        "Argentina",
+        "Brazil"
+      ],
       "correct_index": 0,
-      "explanation": "France's 20 goals in 8 matches (2.5 per game) made them the tournament's most prolific side — though they lost the third-place playoff."
+      "explanation": "France and England both scored 20 goals, the joint-most in the tournament."
     },
     {
       "id": "trivia_082",
       "category": "Records & Stats",
       "difficulty": "easy",
       "question": "How many own goals were scored at the 2026 World Cup?",
-      "options": ["5", "3", "8", "11"],
+      "options": ["14", "3", "8", "11"],
       "correct_index": 0,
-      "explanation": "Five own goals were scored across the tournament's 104 matches."
+      "explanation": "Fourteen own goals were scored across the tournament's 104 matches, a World Cup record."
     },
     {
       "id": "trivia_083",
@@ -941,10 +946,10 @@
       "id": "trivia_084",
       "category": "Records & Stats",
       "difficulty": "easy",
-      "question": "How many penalties were awarded at the 2026 World Cup?",
-      "options": ["28", "22", "18", "35"],
+      "question": "How many penalties were scored in open play at the 2026 World Cup?",
+      "options": ["16", "22", "18", "35"],
       "correct_index": 0,
-      "explanation": "28 penalties were awarded in open play, of which 22 were scored and 6 were missed."
+      "explanation": "16 penalties were scored in open play, shoot-outs not counted."
     },
     {
       "id": "trivia_085",
@@ -968,7 +973,7 @@
       "id": "trivia_087",
       "category": "Records & Stats",
       "difficulty": "medium",
-      "question": "Which player covered the most ground at the 2026 World Cup (78.4 km)?",
+      "question": "Which player covered the most ground at the 2026 World Cup (78.70 km)?",
       "options": [
         "Jude Bellingham",
         "Rodri",
@@ -976,16 +981,16 @@
         "Federico Valverde"
       ],
       "correct_index": 0,
-      "explanation": "England's Jude Bellingham covered 78.4 km across 8 matches — more than any other player at the tournament."
+      "explanation": "England's Jude Bellingham covered 78.70 km across 8 matches — more than any other player at the tournament."
     },
     {
       "id": "trivia_088",
       "category": "Records & Stats",
       "difficulty": "medium",
       "question": "How many minutes did Unai Simón go without conceding before his record streak ended?",
-      "options": ["491 minutes", "507 minutes", "519 minutes", "533 minutes"],
+      "options": ["491 minutes", "507 minutes", "649 minutes", "533 minutes"],
       "correct_index": 2,
-      "explanation": "Simón's streak ended at 519 consecutive minutes without conceding, surpassing Walter Zenga's previous record of 517."
+      "explanation": "Simón's streak ended at 649 consecutive minutes without conceding, surpassing Walter Zenga's previous record of 517."
     },
     {
       "id": "trivia_089",
@@ -993,8 +998,8 @@
       "difficulty": "medium",
       "question": "What was the average attendance per match at the 2026 World Cup?",
       "options": ["52,000", "58,500", "65,490", "72,300"],
-      "correct_index": 0,
-      "explanation": "Average attendance was 52,000 per match, from a total of 5,408,000 fans across the 104 games."
+      "correct_index": 2,
+      "explanation": "Average attendance was 65,490 per match, from a total of 6,810,966 fans across the 104 games."
     },
     {
       "id": "trivia_090",
@@ -1016,14 +1021,14 @@
       "difficulty": "medium",
       "question": "Which scoreline occurred most often at the 2026 World Cup?",
       "options": ["1-0", "2-1", "2-0", "1-1"],
-      "correct_index": 0,
-      "explanation": "1-0 was the tournament's most common result, occurring 22 times — including in the final itself."
+      "correct_index": 3,
+      "explanation": "1-1 was the tournament's most common result, occurring 12 times."
     },
     {
       "id": "trivia_092",
       "category": "Records & Stats",
       "difficulty": "medium",
-      "question": "Which France winger set up two goals against Sweden — the most assists in a single 2026 match?",
+      "question": "Which France winger set up two goals against Sweden?",
       "options": [
         "Michael Olise",
         "Ousmane Dembélé",
@@ -1031,7 +1036,7 @@
         "Antoine Griezmann"
       ],
       "correct_index": 0,
-      "explanation": "Michael Olise provided two assists in France's 3-0 Round of 32 win over Sweden — and no player recorded three or more assists in a single match at the tournament."
+      "explanation": "Michael Olise provided two assists in France's 3-0 Round of 32 win over Sweden, setting up Barcola and Mbappé."
     },
     {
       "id": "trivia_093",
@@ -1045,13 +1050,13 @@
         "Oliver Kahn (Germany, 2002)"
       ],
       "correct_index": 0,
-      "explanation": "Simón went 519 consecutive minutes without conceding, surpassing Walter Zenga's record of 517 straight scoreless minutes set at the 1990 World Cup."
+      "explanation": "Simón went 649 consecutive minutes without conceding, surpassing Walter Zenga's record of 517 straight scoreless minutes set at the 1990 World Cup."
     },
     {
       "id": "trivia_094",
       "category": "Records & Stats",
       "difficulty": "hard",
-      "question": "Whose pass completion record did Rodri break at the 2026 World Cup?",
+      "question": "Whose record for most completed passes in one edition did Rodri break at the 2026 World Cup?",
       "options": [
         "Xavi Hernández (599, 2010)",
         "Toni Kroos (612, 2014)",
@@ -1059,13 +1064,13 @@
         "His own record (638, 2022)"
       ],
       "correct_index": 3,
-      "explanation": "Rodri broke his own record of 638 passes from the 2022 World Cup, which had itself surpassed Xavi's 599 from 2010."
+      "explanation": "Rodri broke his own record of 638 completed passes from the 2022 World Cup. In 2026 he finished with 790 completed passes, the most in a single edition."
     },
     {
       "id": "trivia_095",
       "category": "Records & Stats",
       "difficulty": "hard",
-      "question": "Which goalkeeper made 8 saves against Germany — the most in a single match at the 2026 World Cup?",
+      "question": "Which goalkeeper made 15 saves against Ecuador — the most in a single match at the 2026 World Cup?",
       "options": [
         "Eloy Room (Curaçao)",
         "Unai Simón (Spain)",
@@ -1073,7 +1078,7 @@
         "Camilo Vargas (Colombia)"
       ],
       "correct_index": 0,
-      "explanation": "Curaçao's Eloy Room made 8 saves in the group-stage clash with Germany — the highest single-match save count of the tournament."
+      "explanation": "Curaçao's Eloy Room made 15 saves in the 0-0 draw with Ecuador, equalling Tim Howard's World Cup single-match record. He made 4 saves against Germany."
     },
     {
       "id": "trivia_096",
@@ -1088,7 +1093,7 @@
       "id": "trivia_097",
       "category": "Records & Stats",
       "difficulty": "hard",
-      "question": "Which match saw the most cards shown at the 2026 World Cup (8 yellows, 3 reds)?",
+      "question": "Which match saw the most cards shown at the 2026 World Cup (3 yellows, 3 reds)?",
       "options": [
         "Mexico vs South Africa",
         "Spain vs Argentina",
@@ -1096,16 +1101,16 @@
         "Germany vs Paraguay"
       ],
       "correct_index": 0,
-      "explanation": "The group-stage clash between Mexico and South Africa produced 8 yellow cards and 3 reds — the card-fest of the tournament."
+      "explanation": "The group-stage clash between Mexico and South Africa produced 3 yellow cards and 3 reds — the card-fest of the tournament."
     },
     {
       "id": "trivia_098",
       "category": "Records & Stats",
       "difficulty": "expert",
-      "question": "How many goals were scored in stoppage time across the 2026 tournament?",
-      "options": ["26", "12", "18", "31"],
+      "question": "How many saves did Unai Simón make across the entire 2026 tournament?",
+      "options": ["10", "18", "25", "32"],
       "correct_index": 0,
-      "explanation": "26 goals came in stoppage time, with another 12 in extra time."
+      "explanation": "Simón was only required to make 10 saves across Spain's 8 matches — one fewer than Martínez made in the final alone (11)."
     },
     {
       "id": "trivia_099",
@@ -1119,7 +1124,7 @@
         "Oliver Kahn (450 minutes)"
       ],
       "correct_index": 0,
-      "explanation": "Walter Zenga held the record with 517 consecutive minutes without conceding at the 1990 World Cup — Simón passed it with 519 minutes in 2026."
+      "explanation": "Walter Zenga held the record with 517 consecutive minutes without conceding at the 1990 World Cup — Simón passed it with 649 minutes in 2026."
     },
     {
       "id": "trivia_100",
@@ -1129,6 +1134,129 @@
       "options": ["2", "3", "4", "6"],
       "correct_index": 2,
       "explanation": "Four ties went to shoot-outs: Germany vs Paraguay, Netherlands vs Morocco and Egypt vs Australia (all Round of 32), plus Colombia vs Switzerland (Round of 16)."
+    },
+    {
+      "id": "trivia_h01",
+      "category": "Records & Stats",
+      "difficulty": "hard",
+      "question": "Which player scored the most goals at the 2026 World Cup?",
+      "options": [
+        "Ørjan Nyland",
+        "Kylian Mbappé",
+        "Lionel Messi",
+        "Jude Bellingham"
+      ],
+      "correct_index": 1,
+      "explanation": "Kylian Mbappé finished with 10 goals for France, the most at the tournament. Ørjan Nyland is Norway's goalkeeper and scored 0."
+    },
+    {
+      "id": "trivia_h02",
+      "category": "Records & Stats",
+      "difficulty": "hard",
+      "question": "How many goals did Norway score in total at the 2026 World Cup?",
+      "options": ["13", "20", "27", "11"],
+      "correct_index": 0,
+      "explanation": "Norway scored 13 goals in 6 matches."
+    },
+    {
+      "id": "trivia_h03",
+      "category": "Players & Performances",
+      "difficulty": "hard",
+      "question": "Which player provided the most assists at the 2026 World Cup?",
+      "options": [
+        "Michael Olise",
+        "Lionel Messi",
+        "Bruno Guimarães",
+        "Emam Ashour"
+      ],
+      "correct_index": 0,
+      "explanation": "Michael Olise set up 7 goals for France."
+    },
+    {
+      "id": "trivia_h04",
+      "category": "Players & Performances",
+      "difficulty": "hard",
+      "question": "Which player played the most minutes at the 2026 World Cup?",
+      "options": [
+        "Emiliano Martínez",
+        "Alexis Mac Allister",
+        "Rodri",
+        "Lamine Yamal"
+      ],
+      "correct_index": 0,
+      "explanation": "Emiliano Martínez played 810 minutes."
+    },
+    {
+      "id": "trivia_h10",
+      "category": "Nations & Squads",
+      "difficulty": "hard",
+      "question": "How many goals did Ørjan Nyland score for Norway at the 2026 World Cup?",
+      "options": ["0", "12", "10", "13"],
+      "correct_index": 0,
+      "explanation": "Ørjan Nyland scored 0 goals in 6 appearances — he is Norway's goalkeeper."
+    },
+    {
+      "id": "trivia_h11",
+      "category": "Nations & Squads",
+      "difficulty": "hard",
+      "question": "How many goals did Kylian Mbappé score for France at the 2026 World Cup?",
+      "options": ["10", "11", "9", "12"],
+      "correct_index": 0,
+      "explanation": "Kylian Mbappé scored 10 in 8 appearances."
+    },
+    {
+      "id": "trivia_h12",
+      "category": "Nations & Squads",
+      "difficulty": "hard",
+      "question": "How many goals did Lionel Messi score for Argentina at the 2026 World Cup?",
+      "options": ["8", "9", "7", "10"],
+      "correct_index": 0,
+      "explanation": "Lionel Messi scored 8 in 8 appearances."
+    },
+    {
+      "id": "trivia_h13",
+      "category": "Nations & Squads",
+      "difficulty": "hard",
+      "question": "How many goals did Jude Bellingham score for England at the 2026 World Cup?",
+      "options": ["7", "8", "6", "9"],
+      "correct_index": 0,
+      "explanation": "Jude Bellingham scored 7 in 8 appearances."
+    },
+    {
+      "id": "trivia_h14",
+      "category": "Nations & Squads",
+      "difficulty": "hard",
+      "question": "How many goals did Erling Haaland score for Norway at the 2026 World Cup?",
+      "options": ["7", "8", "6", "9"],
+      "correct_index": 0,
+      "explanation": "Erling Haaland scored 7 in 6 appearances."
+    },
+    {
+      "id": "trivia_h15",
+      "category": "Nations & Squads",
+      "difficulty": "hard",
+      "question": "How many goals did Ousmane Dembélé score for France at the 2026 World Cup?",
+      "options": ["6", "7", "5", "8"],
+      "correct_index": 0,
+      "explanation": "Ousmane Dembélé scored 6 in 6 appearances."
+    },
+    {
+      "id": "trivia_h16",
+      "category": "Nations & Squads",
+      "difficulty": "hard",
+      "question": "How many goals did Harry Kane score for England at the 2026 World Cup?",
+      "options": ["6", "7", "5", "8"],
+      "correct_index": 0,
+      "explanation": "Harry Kane scored 6 in 8 appearances."
+    },
+    {
+      "id": "trivia_h17",
+      "category": "Nations & Squads",
+      "difficulty": "hard",
+      "question": "How many goals did Mikel Oyarzabal score for Spain at the 2026 World Cup?",
+      "options": ["5", "6", "4", "7"],
+      "correct_index": 0,
+      "explanation": "Mikel Oyarzabal scored 5 in 8 appearances."
     }
   ]
 }

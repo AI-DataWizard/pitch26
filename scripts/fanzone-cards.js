@@ -1,6 +1,6 @@
 /* ============================================================
    FANZONE-CARDS.JS — Player Cards collection gallery
-   1,248 cards × 48 nations × 5 rarity tiers
+   64 cards × 48 nations × 5 rarity tiers
    Features: dual nation-colored cards, click modals with
    progress tracking, advanced filter & sort system, Legend reward
    ============================================================ */
@@ -15,7 +15,7 @@
   var collectedSet = {};
   var allNations = [];
   var visibleCount = 0;
-  var PAGE_SIZE = 60;
+  var PAGE_SIZE = 64;
 
   // Filter state
   var filters = {
@@ -323,8 +323,29 @@
   }
 
   // ─── APPLY FILTERS ─────────────────────────────────────
+  var _gameFilterBuilt = false;
+  function populateGameFilter() {
+    if (_gameFilterBuilt || !el.unlockGameSelect) return;
+    if (!cardsData || !cardsData.cards) return;
+    var games = {};
+    cardsData.cards.forEach(function (c) {
+      cardParts(c).forEach(function (p) {
+        if (p && p.game) games[p.game] = true;
+      });
+    });
+    var names = Object.keys(games).sort();
+    if (!names.length) return;
+    var html = '<option value="all">All Games</option>';
+    names.forEach(function (g) {
+      html += '<option value="' + g + '">' + _gameLabel(g) + '</option>';
+    });
+    el.unlockGameSelect.innerHTML = html;
+    _gameFilterBuilt = true;
+  }
+
   function getFilteredCards() {
     if (!cardsData || !cardsData.cards) return [];
+    populateGameFilter();
 
     var filtered = cardsData.cards.filter(function (card) {
       // Rarity / collection status filter
@@ -348,17 +369,11 @@
         if ((p.position || "") !== filters.position) return false;
       }
 
-      // Unlock type filter
-      if (filters.unlockType !== "all") {
-        if (!card.unlock_rule || card.unlock_rule.type !== filters.unlockType)
-          return false;
-      }
+      // Unlock type filter — composite rules, so test the parts
+      if (!cardMatchesType(card, filters.unlockType)) return false;
 
-      // Unlock game filter
-      if (filters.unlockGame !== "all") {
-        if (!card.unlock_rule || card.unlock_rule.game !== filters.unlockGame)
-          return false;
-      }
+      // Unlock game filter — same, keyed to each part's game
+      if (!cardMatchesGame(card, filters.unlockGame)) return false;
 
       // Search
       if (filters.search) {
@@ -624,11 +639,15 @@
     var primary = colors[0];
     var secondary = colors[1];
     var progress = getRuleProgress(card.unlock_rule);
+    var floor = RARITY_LEVEL[card.rarity] || 1;
+    if (floor > FZ.getLevel()) progress = { current: 0, target: 1, levelGated: floor };
     var pct = Math.min(
       100,
       Math.round((progress.current / progress.target) * 100),
     );
-    var hint = getRuleHint(card.unlock_rule, progress);
+    var hint = progress.levelGated
+      ? "Reach level " + progress.levelGated + " to unlock"
+      : getRuleHint(card.unlock_rule, progress);
 
     var html = "";
     html += '<div class="fz-card-modal-locked">';
@@ -960,7 +979,32 @@
     return modal;
   }
 
+  // ─── RARITY LEVEL FLOORS ───────────────────────────────
+  var RARITY_LEVEL = { bronze: 1, silver: 5, gold: 10, diamond: 15, rainbow: 20 };
+
   // ─── RULE PROGRESS CALCULATOR ──────────────────────────
+  // A card's rule is composite; the filterable facts live in its parts.
+  function cardParts(card) {
+    var r = card && card.unlock_rule;
+    if (!r) return [];
+    if (Array.isArray(r.all) && r.all.length) return r.all;
+    return [r];
+  }
+
+  function cardMatchesType(card, type) {
+    if (type === 'all') return true;
+    return cardParts(card).some(function (p) {
+      return p && p.type === type;
+    });
+  }
+
+  function cardMatchesGame(card, game) {
+    if (game === 'all') return true;
+    return cardParts(card).some(function (p) {
+      return p && p.game === game;
+    });
+  }
+
   function getRuleProgress(rule) {
     if (!rule || !rule.type) return { current: 0, target: 1 };
     var profile = FZ.getProfile();
@@ -977,6 +1021,16 @@
       case "score":
         current = FZ.getGameHighScore(rule.game);
         break;
+      case "themes_all":
+        var used = (FZ.getThemesUsed ? FZ.getThemesUsed() : []).map(function (x) {
+          return String(x).toLowerCase().replace(/[^a-z0-9]/g, "");
+        });
+        target = (rule.values || []).length || 1;
+        current = (rule.values || []).filter(function (v) {
+          return used.indexOf(String(v).toLowerCase().replace(/[^a-z0-9]/g, "")) !== -1;
+        }).length;
+        break;
+
       case "level":
         current = FZ.getLevel();
         break;
@@ -995,6 +1049,25 @@
         break;
       case "achievement_count":
         current = FZ.getLiveAchievementCount();
+        break;
+      case "composite":
+        // P26 composite rules — every card carries its own AND-combination of primitives
+        (function () {
+          var parts = rule.all || [];
+          if (!parts.length) { current = 0; return; }
+          var worst = 1;
+          parts.forEach(function (part) {
+            var pr = getRuleProgress(part);
+            var frac = pr.target > 0 ? Math.min(1, pr.current / pr.target) : 1;
+            if (frac < worst) worst = frac;
+          });
+          current = Math.floor(worst * 1000) / 1000;
+          target = 1;
+        })();
+        break;
+      case "nation":
+        current = (FZ.getProfile().nation || "default") === rule.value ? 1 : 0;
+        target = 1;
         break;
       case "xp":
         current = profile.xp || 0;
@@ -1154,10 +1227,15 @@
       }
     });
 
-    if (collected >= 10) FZ.unlockAchievement("cards_starter");
-    if (collected >= Math.floor(total / 2))
-      FZ.unlockAchievement("cards_halfway");
-    if (collected >= total) FZ.unlockAchievement("cards_collector");
+    // Card milestones scale with the live set (64), not the retired 1,248 curve.
+    var _milestones = [
+      { n: Math.max(1, Math.round(total * 0.08)), id: "cards_starter" },
+      { n: Math.round(total * 0.35), id: "cards_halfway" },
+      { n: total, id: "cards_collector" },
+    ];
+    _milestones.forEach(function (m) {
+      if (collected >= m.n) FZ.unlockAchievement(m.id);
+    });
   }
 
   // ─── RENDER LEGEND BANNER ──────────────────────────────
@@ -1168,7 +1246,7 @@
       var profile = FZ.getProfile();
       var name = profile.display_name || "Champion";
       var date = FZ.getLegendDate() || "";
-      var total = (cardsData && cardsData.total_cards) || 1248;
+      var total = (cardsData && cardsData.total_cards) || 64;
 
       el.legendBanner.style.display = "block";
       el.legendBanner.className = "fz-cards-legend-banner";
@@ -1191,7 +1269,7 @@
       if (certBtn) certBtn.addEventListener("click", generateCertificate);
     } else {
       var collected = FZ.getCardCount();
-      var total = (cardsData && cardsData.total_cards) || 1248;
+      var total = (cardsData && cardsData.total_cards) || 64;
       var remaining = total - collected;
       var pct = Math.round((collected / total) * 100);
 
@@ -1224,7 +1302,7 @@
     var profile = FZ.getProfile();
     var name = profile.display_name || "Champion";
     var date = FZ.getLegendDate() || new Date().toISOString().split("T")[0];
-    var total = (cardsData && cardsData.total_cards) || 1248;
+    var total = (cardsData && cardsData.total_cards) || 64;
 
     var canvas = document.createElement("canvas");
     canvas.width = 1200;

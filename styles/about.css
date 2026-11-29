@@ -3022,3 +3022,30 @@ html[data-theme="light"] body.about-page .about-code-window {
 }
 html[data-theme="light"] body.about-page .about-code-body { color: #1A2440 !important; }
 /*/P26ABOUTLIGHT*/
+
+/* P26:ROADMAP-LIGHT:START — managed by scripts/apply-v2-scope.js */
+html[data-theme="light"] body.about-page .about-roadmap-phase {
+  background: #FFFFFF !important;
+  background-image: none !important;
+  border-color: rgba(20, 26, 43, 0.12) !important;
+  color: #1A2440 !important;
+}
+html[data-theme="light"] body.about-page .about-roadmap-phase :is(.about-roadmap-phase-title, .about-roadmap-item, .about-roadmap-item a) {
+  color: #1A2440 !important;
+}
+html[data-theme="light"] body.about-page .about-roadmap-phase .about-roadmap-phase-tag--done {
+  color: #0F7B57 !important;
+  background: rgba(15, 123, 87, 0.08) !important;
+  border-color: rgba(15, 123, 87, 0.24) !important;
+}
+html[data-theme="light"] body.about-page .about-roadmap-phase .about-roadmap-phase-tag--current {
+  color: #7A5B00 !important;
+  background: rgba(122, 91, 0, 0.08) !important;
+  border-color: rgba(122, 91, 0, 0.24) !important;
+}
+html[data-theme="light"] body.about-page .about-roadmap-phase .about-roadmap-phase-tag--planned {
+  color: #0B5E7A !important;
+  background: rgba(11, 94, 122, 0.08) !important;
+  border-color: rgba(11, 94, 122, 0.24) !important;
+}
+/* P26:ROADMAP-LIGHT:END */

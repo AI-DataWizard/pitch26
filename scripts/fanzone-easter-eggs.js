@@ -10,15 +10,6 @@
   // but includes richer descriptions for the discovery page.
   var EGG_META = [
     {
-      id: "night_owl",
-      title: "Night Owl",
-      icon: "🦉",
-      hint: "The witching hour holds secrets. Try playing very late at night.",
-      detail:
-        "Play and finish any Fan Zone game between midnight and 2 AM local time. The egg triggers automatically when your game result is recorded.",
-      where: "Any Fan Zone game",
-    },
-    {
       id: "konami",
       title: "The Konami Code",
       icon: "🎮",
@@ -109,6 +100,24 @@
       where: "Personality Quiz",
     },
     {
+      id: "clean_sheet",
+      title: "Clean Sheet",
+      icon: "🧤",
+      hint: "Defence wins matches. Win a detailed simulation without conceding (Home Team).",
+      detail:
+        "Win a detailed Match Simulator game with a clean sheet (Home Team). The egg triggers when the result is recorded.",
+      where: "Match Simulator",
+    },
+    {
+      id: "big_win",
+      title: "Statement Win",
+      icon: "💥",
+      hint: "Some results speak for themselves. Win by four or more goals (Home Team).",
+      detail:
+        "Win a detailed Match Simulator game by four goals or more (Home Team). The egg triggers when the result is recorded.",
+      where: "Match Simulator",
+    },
+    {
       id: "simulator_god",
       title: "Simulator God",
       icon: "⚽",
@@ -117,24 +126,7 @@
         "Score 5 or more total goals (both teams combined) in a single Match Simulator game. The egg triggers after the simulation completes.",
       where: "Match Simulator",
     },
-    {
-      id: "early_bird",
-      title: "Early Bird",
-      icon: "🐦",
-      hint: "The early bird catches the worm. Rise and shine before most do.",
-      detail:
-        "Load any Fan Zone page between 5 AM and 7 AM local time. The egg triggers automatically on page load during those hours.",
-      where: "Any Fan Zone page",
-    },
-    {
-      id: "weekend_warrior",
-      title: "Weekend Warrior",
-      icon: "📅",
-      hint: "Weekends are for football. Play on a Saturday or Sunday.",
-      detail:
-        "Load any Fan Zone page on a Saturday or Sunday. The egg triggers automatically on page load during weekend days.",
-      where: "Any Fan Zone page",
-    },
+
     {
       id: "persistent",
       title: "Loyalist",
@@ -150,11 +142,11 @@
   var LINKED_ACHIEVEMENTS = [
     {
       id: "ach_018",
-      title: "Night Owl",
-      icon: "🌟",
-      description: "Play a game between midnight and 2 AM",
+      title: "Clean Sheet",
+      icon: "🧤",
+      description: "Win a detailed Match Simulator game without conceding",
       tier: "bronze",
-      eggId: "night_owl",
+      eggId: "clean_sheet",
     },
     {
       id: "ach_035",
@@ -281,7 +273,9 @@
       } else if (ach.id === "ach_035") {
         isUnlocked = eggCount >= 10 || achievements.indexOf(ach.id) !== -1;
       } else if (ach.id === "ach_045") {
-        isUnlocked = eggCount >= 15 || achievements.indexOf(ach.id) !== -1;
+        isUnlocked =
+          eggCount >= (FZ.getEggTotal ? FZ.getEggTotal() : 14) ||
+          achievements.indexOf(ach.id) !== -1;
       }
 
       var stateClass = isUnlocked ? "fz-egg-linked-card--unlocked" : "";
@@ -296,8 +290,10 @@
       } else if (ach.id === "ach_045" && !isUnlocked) {
         progressText =
           '<span class="fz-egg-linked-desc" style="margin-top:4px;">Progress: ' +
-          Math.min(eggCount, 15) +
-          " / 15 eggs</span>";
+          Math.min(eggCount, FZ.getEggTotal ? FZ.getEggTotal() : 14) +
+          " / " +
+          (FZ.getEggTotal ? FZ.getEggTotal() : 14) +
+          " eggs</span>";
       }
 
       html +=

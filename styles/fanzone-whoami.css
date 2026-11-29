@@ -268,7 +268,7 @@
   line-height: 24px;
   text-align: center;
   background: var(--page-accent, #a855f7);
-  color: var(--true-white);
+  color: #fff;
   border-radius: 50%;
   font-size: 0.75rem;
   font-weight: 700;
@@ -369,7 +369,7 @@
   font-family: inherit;
   font-weight: 700;
   font-size: 0.9rem;
-  color: var(--true-white);
+  color: #fff;
   cursor: pointer;
   transition: all 0.2s;
   min-height: 44px;
@@ -562,7 +562,7 @@
   width: 100%;
   min-height: 52px;
   background: var(--page-accent, #a855f7);
-  color: var(--true-white);
+  color: #fff;
   border: none;
   border-radius: 12px;
   font-size: 18px;
@@ -627,6 +627,20 @@
   color: var(--page-accent, #a855f7);
 }
 
+.fz-wai-autocomplete-item-meta {
+  font-size: 0.7rem;
+  color: var(--ink-muted, #8a9bb8);
+  margin-left: 6px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.fz-wai-autocomplete-item:hover .fz-wai-autocomplete-item-meta,
+.fz-wai-autocomplete-item.selected .fz-wai-autocomplete-item-meta {
+  color: inherit;
+  opacity: 0.8;
+}
+
 .fz-wai-autocomplete-item-flag {
   display: inline-block;
   margin-right: 6px;
@@ -660,9 +674,26 @@
   transition: all 0.2s;
 }
 
+/* View Player Page button — the text colour must be computed from
+   the background it actually sits on, not from a separate token.
+   Sole issue: background came from --page-accent (which can resolve
+   to amber #f2b705 / a light nation colour) while text came from
+   --true-white (never defined in the provided CSS, and redefined by
+   light / nation themes). White on amber is ~1.9:1 — the label
+   washes out / drowns in its own background. The JS in
+   showFeedback() (p26ApplyRevealContrast) now sets an inline
+   colour from the resolved --page-accent at reveal time, using the
+   same luminance math as the FZATOMS settle that already handles
+   .fz-btn. The CSS below is the safe fallback if JS has not run yet:
+   white on the Who Am I? purple, with a dark-text variant the JS
+   switches to when the accent is light. */
 .fz-wai-reveal-link--player {
   background: var(--page-accent, #a855f7);
-  color: var(--true-white);
+  color: #fff;
+  border: 1px solid transparent;
+}
+.fz-wai-reveal-link--player[data-contrast="dark"] {
+  color: #12141a;
 }
 
 .fz-wai-reveal-link--player:hover {

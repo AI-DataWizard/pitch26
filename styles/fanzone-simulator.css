@@ -524,7 +524,9 @@
   color: var(--page-accent, var(--fwc-green));
   line-height: 1;
   margin-bottom: var(--space-sm, 0.75rem);
-  transition: color 0.5s ease, text-shadow 0.5s ease;
+  transition:
+    color 0.5s ease,
+    text-shadow 0.5s ease;
 }
 
 .fz-sim-result-winner {
@@ -1486,7 +1488,9 @@
   border-radius: 6px;
   padding: var(--space-xs, 0.5rem);
   margin-bottom: var(--space-xs, 0.5rem);
-  transition: transform 0.15s, border-color 0.15s;
+  transition:
+    transform 0.15s,
+    border-color 0.15s;
   flex: 1;
   display: flex;
   flex-direction: column;
@@ -1658,18 +1662,30 @@
 
 .fz-podium--gold {
   border-color: #fbbf24;
-  background: linear-gradient(180deg, rgba(251, 191, 36, 0.08) 0%, var(--ink-2, var(--ink-2)) 100%);
+  background: linear-gradient(
+    180deg,
+    rgba(251, 191, 36, 0.08) 0%,
+    var(--ink-2, var(--ink-2)) 100%
+  );
   box-shadow: 0 0 0 1px rgba(251, 191, 36, 0.2);
 }
 
 .fz-podium--silver {
   border-color: #94a3b8;
-  background: linear-gradient(180deg, rgba(148, 163, 184, 0.08) 0%, var(--ink-2, var(--ink-2)) 100%);
+  background: linear-gradient(
+    180deg,
+    rgba(148, 163, 184, 0.08) 0%,
+    var(--ink-2, var(--ink-2)) 100%
+  );
 }
 
 .fz-podium--bronze {
   border-color: #c9744a;
-  background: linear-gradient(180deg, rgba(201, 116, 74, 0.08) 0%, var(--ink-2, var(--ink-2)) 100%);
+  background: linear-gradient(
+    180deg,
+    rgba(201, 116, 74, 0.08) 0%,
+    var(--ink-2, var(--ink-2)) 100%
+  );
 }
 
 .fz-podium-rank {
@@ -1681,9 +1697,15 @@
   color: var(--ink-muted, #8a9bb8);
 }
 
-.fz-podium--gold .fz-podium-rank { color: #fbbf24; }
-.fz-podium--silver .fz-podium-rank { color: #94a3b8; }
-.fz-podium--bronze .fz-podium-rank { color: #c9744a; }
+.fz-podium--gold .fz-podium-rank {
+  color: #fbbf24;
+}
+.fz-podium--silver .fz-podium-rank {
+  color: #94a3b8;
+}
+.fz-podium--bronze .fz-podium-rank {
+  color: #c9744a;
+}
 
 .fz-podium-flag {
   margin-bottom: var(--space-sm, 0.75rem);
@@ -1814,12 +1836,66 @@
 }
 
 .fz-all-results-row {
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
-  gap: var(--space-xs, 0.5rem);
-  padding: 6px 0;
+  gap: var(--space-sm, 0.75rem);
+  padding: 7px 4px;
   font-size: 0.85rem;
-  border-bottom: 1px solid rgba(233, 238, 255, 0.04);
+  border-bottom: 1px solid rgba(233, 238, 255, 0.06);
+}
+.fz-all-results-row:hover {
+  background: rgba(233, 238, 255, 0.04);
+}
+.fz-all-results-row .fz-all-results-team:first-child {
+  justify-content: flex-end;
+  text-align: right;
+}
+.fz-all-results-row .fz-all-results-team:last-child {
+  justify-content: flex-start;
+  text-align: left;
+}
+.fz-all-results-score {
+  min-width: 64px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.fz-all-results-stage {
+  margin: 18px 0 6px;
+  text-align: center;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0.72;
+}
+
+.fz-all-results-row:hover {
+  background: rgba(233, 238, 255, 0.04);
+}
+.fz-all-results-row .fz-all-results-team:first-child {
+  justify-content: flex-end;
+  text-align: right;
+}
+.fz-all-results-row .fz-all-results-team:last-child {
+  justify-content: flex-start;
+  text-align: left;
+}
+.fz-all-results-score {
+  min-width: 64px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.fz-all-results-stage {
+  margin: 18px 0 6px;
+  text-align: center;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0.72;
 }
 
 .fz-all-results-team {
@@ -2230,7 +2306,6 @@
   }
 }
 
-
 /* ─── FULL TOURNAMENT SUMMARY CARD ──────────────────── */
 /* Nation-accented overview of the user's team performance, shown on the
    result screen after a full 104-match bracket sim. The nation color is
@@ -2320,5 +2395,279 @@
   }
   .fz-sim-summary-value {
     text-align: left;
+  }
+}
+/* P26 journey panels — team sheets + match report */
+.fz-team-sheets,
+.fz-match-report {
+  margin: 18px 0;
+  padding: 16px 18px;
+  border-radius: 14px;
+  background: var(--ink-card, rgba(255, 255, 255, 0.04));
+  border: 1px solid var(--ink-line, rgba(233, 238, 255, 0.12));
+}
+.fz-team-sheets-title,
+.fz-report-title {
+  font-family: var(--font-mono, monospace);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.75;
+  margin-bottom: 12px;
+}
+.fz-team-sheets-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+.fz-sheet-team {
+  font-weight: 700;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.fz-sheet-list,
+.fz-report-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.fz-sheet-row {
+  display: grid;
+  grid-template-columns: 34px 1fr 34px;
+  gap: 8px;
+  font-size: 13px;
+}
+.fz-sheet-pos {
+  opacity: 0.6;
+  font-family: var(--font-mono, monospace);
+  font-size: 11px;
+}
+.fz-sheet-rating {
+  text-align: right;
+  font-family: var(--font-mono, monospace);
+  color: var(--fwc-amber, #f2b705);
+}
+.fz-report-score {
+  font-family: var(--font-heading, sans-serif);
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+.fz-report-row {
+  display: grid;
+  grid-template-columns: 46px 1fr 46px;
+  gap: 8px;
+  font-size: 13px;
+  text-align: center;
+  opacity: 0.9;
+}
+.fz-report-motm {
+  margin-top: 10px;
+  font-size: 13px;
+}
+@media (max-width: 640px) {
+  .fz-team-sheets-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ── P26 tournament journey ─────────────────────────── */
+.fz-run-panel {
+  margin-top: 18px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1px solid rgba(128, 128, 128, 0.28);
+}
+.fz-run-title {
+  font-weight: 700;
+  font-size: 0.95rem;
+  margin-bottom: 10px;
+}
+.fz-run-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+.fz-run-row {
+  display: grid;
+  grid-template-columns: 1.4fr 1.6fr auto auto;
+  gap: 10px;
+  align-items: center;
+  font-size: 0.86rem;
+}
+.fz-run-stage {
+  opacity: 0.75;
+}
+.fz-run-score {
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+.fz-run-res {
+  width: 22px;
+  text-align: center;
+  font-weight: 700;
+  border-radius: 6px;
+}
+.fz-run-res--W {
+  background: #1f9d55;
+  color: #fff;
+}
+.fz-run-res--D {
+  background: #b58105;
+  color: #fff;
+}
+.fz-run-res--L {
+  background: #b3261e;
+  color: #fff;
+}
+.fz-last-run {
+  font-size: 0.85rem;
+  opacity: 0.85;
+  margin-bottom: 14px;
+}
+
+/* ── P26 match report ratings ───────────────────────── */
+.fz-ratings {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(128, 128, 128, 0.28);
+}
+.fz-ratings-title {
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.75;
+  margin-bottom: 10px;
+}
+.fz-ratings-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.fz-ratings-team {
+  font-weight: 700;
+  font-size: 0.85rem;
+  margin-bottom: 6px;
+}
+.fz-ratings-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 3px;
+}
+.fz-rating-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+  font-size: 0.82rem;
+}
+.fz-rating-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.fz-rating-num {
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+@media (max-width: 520px) {
+  .fz-ratings-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Wide variant for the all-results list — prevents horizontal overflow
+   inside the narrow result card, which shifted the page when closing. */
+.fz-result-modal-card--wide {
+  max-width: 760px;
+}
+.fz-all-results-row {
+  overflow-x: hidden;
+}
+
+/* P26 last-run banner + instant toggle — nation themed, both modes */
+.fz-last-run {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  margin: 0 0 18px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  font-size: 0.88rem;
+  line-height: 1.45;
+  color: var(--ink-text, inherit);
+  background: color-mix(in srgb, var(--page-accent, #2a3a5c) 10%, transparent);
+  box-shadow: inset 0 0 0 1px
+    color-mix(in srgb, var(--page-accent, #2a3a5c) 28%, transparent);
+}
+.fz-last-run strong {
+  color: var(--page-accent, inherit);
+  font-weight: 700;
+}
+.fz-last-run-btn {
+  margin-left: auto;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid
+    color-mix(in srgb, var(--page-accent, #2a3a5c) 55%, transparent);
+  background: transparent;
+  color: var(--page-accent, inherit);
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition:
+    background 0.16s ease,
+    color 0.16s ease,
+    border-color 0.16s ease;
+}
+.fz-last-run-btn:hover,
+.fz-last-run-btn:focus-visible {
+  background: var(--page-accent, #2a3a5c);
+  color: var(--fz-on-accent, #fff);
+  border-color: var(--page-accent, #2a3a5c);
+  outline: none;
+}
+.fz-sim-instant-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin: 14px 0 4px;
+  padding: 9px 14px;
+  border-radius: 999px;
+  font-size: 0.84rem;
+  color: var(--ink-text, inherit);
+  background: color-mix(in srgb, var(--page-accent, #2a3a5c) 8%, transparent);
+  box-shadow: inset 0 0 0 1px
+    color-mix(in srgb, var(--page-accent, #2a3a5c) 22%, transparent);
+  cursor: pointer;
+}
+.fz-sim-instant-toggle input {
+  accent-color: var(--page-accent, #2a3a5c);
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+}
+.fz-sim-instant-toggle:hover {
+  box-shadow: inset 0 0 0 1px
+    color-mix(in srgb, var(--page-accent, #2a3a5c) 45%, transparent);
+}
+@media (max-width: 560px) {
+  .fz-last-run {
+    padding: 10px 12px;
+    font-size: 0.84rem;
+  }
+  .fz-last-run-btn {
+    margin-left: 0;
   }
 }

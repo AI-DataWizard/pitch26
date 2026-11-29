@@ -1,749 +1,749 @@
 {
-  "achievements": [
-    {
-      "id": "ach_001",
-      "title": "First Kick",
-      "description": "Play your first game in the Fan Zone",
-      "game": "global",
-      "tier": "bronze",
-      "xp_reward": 50,
-      "icon": "football",
-      "condition": {
-        "type": "games_played",
-        "target": 1
-      }
-    },
-    {
-      "id": "ach_002",
-      "title": "Quiz Rookie",
-      "description": "Play 1 Trivia game",
-      "game": "trivia",
-      "tier": "bronze",
-      "xp_reward": 50,
-      "icon": "brain",
-      "condition": {
-        "type": "games_played",
-        "target": 1
-      }
-    },
-    {
-      "id": "ach_003",
-      "title": "Fast Answer",
-      "description": "Answer a trivia question in under 3 seconds",
-      "game": "trivia",
-      "tier": "bronze",
-      "xp_reward": 50,
-      "icon": "lightning",
-      "condition": {
-        "type": "specific",
-        "stat": "fast_answers",
-        "target": 1
-      }
-    },
-    {
-      "id": "ach_004",
-      "title": "Tactician Kickoff",
-      "description": "Play 1 Match Simulator game",
-      "game": "simulator",
-      "tier": "bronze",
-      "xp_reward": 50,
-      "icon": "target",
-      "condition": {
-        "type": "games_played",
-        "target": 1
-      }
-    },
-    {
-      "id": "ach_005",
-      "title": "First Clue",
-      "description": "Solve your first Who Am I puzzle",
-      "game": "whoami",
-      "tier": "bronze",
-      "xp_reward": 50,
-      "icon": "eye",
-      "condition": {
-        "type": "specific",
-        "target": 1
-      }
-    },
-    {
-      "id": "ach_006",
-      "title": "First Clash",
-      "description": "Win your first Stat Battle",
-      "game": "statbattle",
-      "tier": "bronze",
-      "xp_reward": 50,
-      "icon": "shield",
-      "condition": {
-        "type": "specific",
-        "target": 1
-      }
-    },
-    {
-      "id": "ach_007",
-      "title": "Score Predictor",
-      "description": "Play 1 Guess the Score game",
-      "game": "guesscore",
-      "tier": "bronze",
-      "xp_reward": 50,
-      "icon": "target",
-      "condition": {
-        "type": "games_played",
-        "target": 1
-      }
-    },
-    {
-      "id": "ach_008",
-      "title": "Know Yourself",
-      "description": "Complete the Personality Quiz once",
-      "game": "personality",
-      "tier": "bronze",
-      "xp_reward": 50,
-      "icon": "brain",
-      "condition": {
-        "type": "games_played",
-        "target": 1
-      }
-    },
-    {
-      "id": "ach_010",
-      "title": "Card Collector",
-      "description": "Collect 5 player cards",
-      "game": "collection",
-      "tier": "bronze",
-      "xp_reward": 50,
-      "icon": "star",
-      "condition": {
-        "type": "collection",
-        "target": 5
-      }
-    },
-    {
-      "id": "ach_011",
-      "title": "Variety Player",
-      "description": "Play 3 different Fan Zone games",
-      "game": "global",
-      "tier": "bronze",
-      "xp_reward": 50,
-      "icon": "football",
-      "condition": {
-        "type": "specific",
-        "target": 3
-      }
-    },
-    {
-      "id": "ach_012",
-      "title": "Good Knowledge",
-      "description": "Score 500+ in Trivia",
-      "game": "trivia",
-      "tier": "bronze",
-      "xp_reward": 50,
-      "icon": "brain",
-      "condition": {
-        "type": "game_score",
-        "target": 500
-      }
-    },
-    {
-      "id": "ach_013",
-      "title": "Sim Enthusiast",
-      "description": "Play 5 Match Simulator games",
-      "game": "simulator",
-      "tier": "bronze",
-      "xp_reward": 50,
-      "icon": "target",
-      "condition": {
-        "type": "games_played",
-        "target": 5
-      }
-    },
-    {
-      "id": "ach_014",
-      "title": "Detective",
-      "description": "Solve 3 Who Am I puzzles",
-      "game": "whoami",
-      "tier": "bronze",
-      "xp_reward": 50,
-      "icon": "eye",
-      "condition": {
-        "type": "specific",
-        "target": 3
-      }
-    },
-    {
-      "id": "ach_015",
-      "title": "Battle Ready",
-      "description": "Play 5 Stat Battle games",
-      "game": "statbattle",
-      "tier": "bronze",
-      "xp_reward": 50,
-      "icon": "shield",
-      "condition": {
-        "type": "games_played",
-        "target": 5
-      }
-    },
-    {
-      "id": "ach_016",
-      "title": "Good Guess",
-      "description": "Get 1 exact score prediction",
-      "game": "guesscore",
-      "tier": "bronze",
-      "xp_reward": 50,
-      "icon": "target",
-      "condition": {
-        "type": "specific",
-        "target": 1
-      }
-    },
-    {
-      "id": "ach_017",
-      "title": "Soul Searcher",
-      "description": "Complete the Personality Quiz twice",
-      "game": "personality",
-      "tier": "bronze",
-      "xp_reward": 50,
-      "icon": "brain",
-      "condition": {
-        "type": "games_played",
-        "target": 2
-      }
-    },
-    {
-      "id": "ach_018",
-      "title": "Night Owl",
-      "description": "Play a game between midnight and 2 AM",
-      "game": "easter_egg",
-      "tier": "bronze",
-      "xp_reward": 50,
-      "icon": "star",
-      "condition": {
-        "type": "easter_egg",
-        "target": 1
-      }
-    },
-    {
-      "id": "ach_019",
-      "title": "Starter Deck",
-      "description": "Collect 10 player cards",
-      "game": "collection",
-      "tier": "bronze",
-      "xp_reward": 50,
-      "icon": "star",
-      "condition": {
-        "type": "collection",
-        "target": 10
-      }
-    },
-    {
-      "id": "ach_051",
-      "title": "Full Squad",
-      "description": "Collect all 26 player cards from one nation",
-      "game": "collection",
-      "tier": "bronze",
-      "xp_reward": 75,
-      "icon": "shield",
-      "condition": {
-        "type": "collection",
-        "target": 26
-      }
-    },
-    {
-      "id": "ach_052",
-      "title": "Quiz Apprentice",
-      "description": "Play 5 Trivia games",
-      "game": "trivia",
-      "tier": "bronze",
-      "xp_reward": 50,
-      "icon": "brain",
-      "condition": {
-        "type": "games_played",
-        "target": 5
-      }
-    },
-    {
-      "id": "ach_053",
-      "title": "Score Analyst",
-      "description": "Play 5 Guess the Score games",
-      "game": "guesscore",
-      "tier": "bronze",
-      "xp_reward": 50,
-      "icon": "target",
-      "condition": {
-        "type": "games_played",
-        "target": 5
-      }
-    },
-    {
-      "id": "ach_054",
-      "title": "Stat Scholar",
-      "description": "Play 10 Stat Battle games",
-      "game": "statbattle",
-      "tier": "bronze",
-      "xp_reward": 50,
-      "icon": "shield",
-      "condition": {
-        "type": "games_played",
-        "target": 10
-      }
-    },
-    {
-      "id": "ach_021",
-      "title": "All Rounder",
-      "description": "Play all 6 Fan Zone games",
-      "game": "global",
-      "tier": "silver",
-      "xp_reward": 100,
-      "icon": "football",
-      "condition": {
-        "type": "specific",
-        "target": 6
-      }
-    },
-    {
-      "id": "ach_022",
-      "title": "Quiz Regular",
-      "description": "Play 20 Trivia games",
-      "game": "trivia",
-      "tier": "silver",
-      "xp_reward": 100,
-      "icon": "brain",
-      "condition": {
-        "type": "games_played",
-        "target": 20
-      }
-    },
-    {
-      "id": "ach_023",
-      "title": "Sharpshooter",
-      "description": "Score 750+ in Trivia",
-      "game": "trivia",
-      "tier": "silver",
-      "xp_reward": 100,
-      "icon": "lightning",
-      "condition": {
-        "type": "game_score",
-        "target": 750
-      }
-    },
-    {
-      "id": "ach_024",
-      "title": "Upset Alert",
-      "description": "Win a Stat Battle as the underdog",
-      "game": "simulator",
-      "tier": "silver",
-      "xp_reward": 100,
-      "icon": "fire",
-      "condition": {
-        "type": "specific",
-        "target": 1
-      }
-    },
-    {
-      "id": "ach_025",
-      "title": "Master Detective",
-      "description": "Solve 10 Who Am I puzzles",
-      "game": "whoami",
-      "tier": "silver",
-      "xp_reward": 100,
-      "icon": "eye",
-      "condition": {
-        "type": "specific",
-        "target": 10
-      }
-    },
-    {
-      "id": "ach_026",
-      "title": "Stat Veteran",
-      "description": "Win 20 Stat Battle matches",
-      "game": "statbattle",
-      "tier": "silver",
-      "xp_reward": 100,
-      "icon": "shield",
-      "condition": {
-        "type": "specific",
-        "target": 20
-      }
-    },
-    {
-      "id": "ach_027",
-      "title": "Predictor Pro",
-      "description": "Get 3 exact score predictions",
-      "game": "guesscore",
-      "tier": "silver",
-      "xp_reward": 100,
-      "icon": "target",
-      "condition": {
-        "type": "specific",
-        "target": 3
-      }
-    },
-    {
-      "id": "ach_028",
-      "title": "True Identity",
-      "description": "Get the same Personality Quiz result twice",
-      "game": "personality",
-      "tier": "silver",
-      "xp_reward": 100,
-      "icon": "brain",
-      "condition": {
-        "type": "specific",
-        "target": 2
-      }
-    },
-    {
-      "id": "ach_030",
-      "title": "Deck Builder",
-      "description": "Collect 25 player cards",
-      "game": "collection",
-      "tier": "silver",
-      "xp_reward": 100,
-      "icon": "star",
-      "condition": {
-        "type": "collection",
-        "target": 25
-      }
-    },
-    {
-      "id": "ach_031",
-      "title": "Centurion",
-      "description": "Play 50 total games",
-      "game": "global",
-      "tier": "silver",
-      "xp_reward": 100,
-      "icon": "football",
-      "condition": {
-        "type": "games_played",
-        "target": 50
-      }
-    },
-    {
-      "id": "ach_032",
-      "title": "Scorefest",
-      "description": "Score 6+ goals in one Simulator match",
-      "game": "simulator",
-      "tier": "silver",
-      "xp_reward": 100,
-      "icon": "lightning",
-      "condition": {
-        "type": "specific",
-        "target": 1
-      }
-    },
-    {
-      "id": "ach_033",
-      "title": "Survivor",
-      "description": "Survive 10 consecutive rounds in Guess the Score",
-      "game": "guesscore",
-      "tier": "silver",
-      "xp_reward": 100,
-      "icon": "shield",
-      "condition": {
-        "type": "specific",
-        "target": 10
-      }
-    },
-    {
-      "id": "ach_034",
-      "title": "Explorer",
-      "description": "Take the Personality Quiz 3 times",
-      "game": "personality",
-      "tier": "silver",
-      "xp_reward": 100,
-      "icon": "brain",
-      "condition": {
-        "type": "games_played",
-        "target": 3
-      }
-    },
-    {
-      "id": "ach_035",
-      "title": "Secret Scout",
-      "description": "Discover 10 hidden easter eggs",
-      "game": "easter_egg",
-      "tier": "silver",
-      "xp_reward": 100,
-      "icon": "star",
-      "condition": {
-        "type": "easter_egg",
-        "target": 10
-      }
-    },
-    {
-      "id": "ach_055",
-      "title": "Squad Aspirant",
-      "description": "Collect 50 player cards",
-      "game": "collection",
-      "tier": "silver",
-      "xp_reward": 100,
-      "icon": "star",
-      "condition": {
-        "type": "collection",
-        "target": 50
-      }
-    },
-    {
-      "id": "ach_056",
-      "title": "Century Club",
-      "description": "Collect 100 player cards",
-      "game": "collection",
-      "tier": "silver",
-      "xp_reward": 100,
-      "icon": "star",
-      "condition": {
-        "type": "collection",
-        "target": 100
-      }
-    },
-    {
-      "id": "ach_057",
-      "title": "Dedicated Fan",
-      "description": "Play 75 total games across the Fan Zone",
-      "game": "global",
-      "tier": "silver",
-      "xp_reward": 100,
-      "icon": "football",
-      "condition": {
-        "type": "games_played",
-        "target": 75
-      }
-    },
-    {
-      "id": "ach_036",
-      "title": "Quiz Genius",
-      "description": "Score 900+ in Trivia",
-      "game": "trivia",
-      "tier": "gold",
-      "xp_reward": 250,
-      "icon": "brain",
-      "condition": {
-        "type": "game_score",
-        "target": 900
-      }
-    },
-    {
-      "id": "ach_037",
-      "title": "Perfect Mind",
-      "description": "Get 10 perfect trivia answers in one game",
-      "game": "trivia",
-      "tier": "gold",
-      "xp_reward": 250,
-      "icon": "lightning",
-      "condition": {
-        "type": "specific",
-        "stat": "best_game_correct",
-        "target": 10
-      }
-    },
-    {
-      "id": "ach_038",
-      "title": "Mind Reader",
-      "description": "Solve a Who Am I on the first clue",
-      "game": "whoami",
-      "tier": "gold",
-      "xp_reward": 250,
-      "icon": "eye",
-      "condition": {
-        "type": "specific",
-        "target": 1
-      }
-    },
-    {
-      "id": "ach_039",
-      "title": "Unstoppable",
-      "description": "Win 10 Stat Battle matches in a row",
-      "game": "statbattle",
-      "tier": "gold",
-      "xp_reward": 250,
-      "icon": "shield",
-      "condition": {
-        "type": "specific",
-        "target": 10
-      }
-    },
-    {
-      "id": "ach_040",
-      "title": "Champion",
-      "description": "Win 50 Stat Battle matches",
-      "game": "statbattle",
-      "tier": "gold",
-      "xp_reward": 250,
-      "icon": "trophy",
-      "condition": {
-        "type": "specific",
-        "target": 50
-      }
-    },
-    {
-      "id": "ach_041",
-      "title": "Halfway There",
-      "description": "Collect 624 player cards (half the full archive)",
-      "game": "collection",
-      "tier": "gold",
-      "xp_reward": 250,
-      "icon": "star",
-      "condition": {
-        "type": "collection",
-        "target": 624
-      }
-    },
-    {
-      "id": "ach_042",
-      "title": "Marathon Runner",
-      "description": "Play 100 total games",
-      "game": "global",
-      "tier": "gold",
-      "xp_reward": 250,
-      "icon": "football",
-      "condition": {
-        "type": "games_played",
-        "target": 100
-      }
-    },
-    {
-      "id": "ach_044",
-      "title": "Master Strategist",
-      "description": "Play 30 Match Simulator games",
-      "game": "simulator",
-      "tier": "gold",
-      "xp_reward": 250,
-      "icon": "target",
-      "condition": {
-        "type": "games_played",
-        "target": 30
-      }
-    },
-    {
-      "id": "ach_045",
-      "title": "Golden Boot Secrets",
-      "description": "Unlock all hidden easter eggs",
-      "game": "easter_egg",
-      "tier": "gold",
-      "xp_reward": 250,
-      "icon": "trophy",
-      "condition": {
-        "type": "easter_egg",
-        "target": 1
-      }
-    },
-    {
-      "id": "ach_059",
-      "title": "Quarter Master",
-      "description": "Collect 312 player cards (25% of the full archive)",
-      "game": "collection",
-      "tier": "gold",
-      "xp_reward": 250,
-      "icon": "star",
-      "condition": {
-        "type": "collection",
-        "target": 312
-      }
-    },
-    {
-      "id": "ach_060",
-      "title": "Quiz Champion",
-      "description": "Score 1000+ in Trivia",
-      "game": "trivia",
-      "tier": "gold",
-      "xp_reward": 250,
-      "icon": "brain",
-      "condition": {
-        "type": "game_score",
-        "target": 1000
-      }
-    },
-    {
-      "id": "ach_061",
-      "title": "Global Dominance",
-      "description": "Play 150 total games across the Fan Zone",
-      "game": "global",
-      "tier": "gold",
-      "xp_reward": 250,
-      "icon": "football",
-      "condition": {
-        "type": "games_played",
-        "target": 150
-      }
-    },
-    {
-      "id": "ach_046",
-      "title": "Encyclopedia",
-      "description": "Solve 50 Who Am I puzzles",
-      "game": "whoami",
-      "tier": "legendary",
-      "xp_reward": 500,
-      "icon": "eye",
-      "condition": {
-        "type": "specific",
-        "target": 50
-      }
-    },
-    {
-      "id": "ach_047",
-      "title": "Ultimate Collector",
-      "description": "Collect all 1248 player cards (48 nations x 26 players)",
-      "game": "collection",
-      "tier": "legendary",
-      "xp_reward": 500,
-      "icon": "trophy",
-      "condition": {
-        "type": "collection",
-        "target": 1248
-      }
-    },
-    {
-      "id": "ach_049",
-      "title": "Fan Zone Legend",
-      "description": "Play 50 games across all 6 game types",
-      "game": "global",
-      "tier": "legendary",
-      "xp_reward": 500,
-      "icon": "football",
-      "condition": {
-        "type": "specific",
-        "stat": "total_games",
-        "target": 50
-      }
-    },
-    {
-      "id": "ach_050",
-      "title": "Hall of Fame",
-      "description": "Play 40 games of each Fan Zone game type",
-      "game": "global",
-      "tier": "legendary",
-      "xp_reward": 500,
-      "icon": "trophy",
-      "condition": {
-        "type": "specific",
-        "stat": "min_game_plays",
-        "target": 40
-      }
-    },
-    {
-      "id": "ach_063",
-      "title": "Three Quarters",
-      "description": "Collect 936 player cards (75% of the full archive)",
-      "game": "collection",
-      "tier": "legendary",
-      "xp_reward": 500,
-      "icon": "star",
-      "condition": {
-        "type": "collection",
-        "target": 936
-      }
-    },
-    {
-      "id": "ach_065",
-      "title": "World Champion",
-      "description": "Unlock every other achievement in the Fan Zone. The ultimate honor — you have conquered it all.",
-      "game": "global",
-      "tier": "platinum",
-      "xp_reward": 5000,
-      "icon": "trophy",
-      "condition": {
-        "type": "all_achievements",
-        "target": 57
-      }
-    }
-  ]
+ "achievements": [
+  {
+   "id": "ach_001",
+   "title": "First Kick",
+   "description": "Play your first game in the Fan Zone",
+   "game": "global",
+   "tier": "bronze",
+   "xp_reward": 50,
+   "icon": "football",
+   "condition": {
+    "type": "games_played",
+    "target": 1
+   }
+  },
+  {
+   "id": "ach_002",
+   "title": "Quiz Rookie",
+   "description": "Play 1 Trivia game",
+   "game": "trivia",
+   "tier": "bronze",
+   "xp_reward": 50,
+   "icon": "brain",
+   "condition": {
+    "type": "games_played",
+    "target": 1
+   }
+  },
+  {
+   "id": "ach_003",
+   "title": "Fast Answer",
+   "description": "Answer a trivia question in under 3 seconds",
+   "game": "trivia",
+   "tier": "bronze",
+   "xp_reward": 50,
+   "icon": "lightning",
+   "condition": {
+    "type": "specific",
+    "stat": "fast_answers",
+    "target": 1
+   }
+  },
+  {
+   "id": "ach_004",
+   "title": "Tactician Kickoff",
+   "description": "Play 1 Match Simulator game",
+   "game": "simulator",
+   "tier": "bronze",
+   "xp_reward": 50,
+   "icon": "target",
+   "condition": {
+    "type": "games_played",
+    "target": 1
+   }
+  },
+  {
+   "id": "ach_005",
+   "title": "First Clue",
+   "description": "Solve your first Who Am I puzzle",
+   "game": "whoami",
+   "tier": "bronze",
+   "xp_reward": 50,
+   "icon": "eye",
+   "condition": {
+    "type": "specific",
+    "target": 1
+   }
+  },
+  {
+   "id": "ach_006",
+   "title": "First Clash",
+   "description": "Win your first Stat Battle",
+   "game": "statbattle",
+   "tier": "bronze",
+   "xp_reward": 50,
+   "icon": "shield",
+   "condition": {
+    "type": "specific",
+    "target": 1
+   }
+  },
+  {
+   "id": "ach_007",
+   "title": "Score Predictor",
+   "description": "Play 1 Guess the Score game",
+   "game": "guesscore",
+   "tier": "bronze",
+   "xp_reward": 50,
+   "icon": "target",
+   "condition": {
+    "type": "games_played",
+    "target": 1
+   }
+  },
+  {
+   "id": "ach_008",
+   "title": "Know Yourself",
+   "description": "Complete the Personality Quiz once",
+   "game": "personality",
+   "tier": "bronze",
+   "xp_reward": 50,
+   "icon": "brain",
+   "condition": {
+    "type": "games_played",
+    "target": 1
+   }
+  },
+  {
+   "id": "ach_010",
+   "title": "Card Collector",
+   "description": "Collect 5 player cards (the full set is 64)",
+   "game": "collection",
+   "tier": "bronze",
+   "xp_reward": 50,
+   "icon": "star",
+   "condition": {
+    "type": "collection",
+    "target": 5
+   }
+  },
+  {
+   "id": "ach_011",
+   "title": "Variety Player",
+   "description": "Play 3 different Fan Zone games",
+   "game": "global",
+   "tier": "bronze",
+   "xp_reward": 50,
+   "icon": "football",
+   "condition": {
+    "type": "specific",
+    "target": 3
+   }
+  },
+  {
+   "id": "ach_012",
+   "title": "Good Knowledge",
+   "description": "Score 500+ in Trivia",
+   "game": "trivia",
+   "tier": "bronze",
+   "xp_reward": 50,
+   "icon": "brain",
+   "condition": {
+    "type": "game_score",
+    "target": 500
+   }
+  },
+  {
+   "id": "ach_013",
+   "title": "Sim Enthusiast",
+   "description": "Play 5 Match Simulator games",
+   "game": "simulator",
+   "tier": "bronze",
+   "xp_reward": 50,
+   "icon": "target",
+   "condition": {
+    "type": "games_played",
+    "target": 5
+   }
+  },
+  {
+   "id": "ach_014",
+   "title": "Detective",
+   "description": "Solve 3 Who Am I puzzles",
+   "game": "whoami",
+   "tier": "bronze",
+   "xp_reward": 50,
+   "icon": "eye",
+   "condition": {
+    "type": "specific",
+    "target": 3
+   }
+  },
+  {
+   "id": "ach_015",
+   "title": "Battle Ready",
+   "description": "Play 5 Stat Battle games",
+   "game": "statbattle",
+   "tier": "bronze",
+   "xp_reward": 50,
+   "icon": "shield",
+   "condition": {
+    "type": "games_played",
+    "target": 5
+   }
+  },
+  {
+   "id": "ach_016",
+   "title": "Good Guess",
+   "description": "Get 1 exact score prediction",
+   "game": "guesscore",
+   "tier": "bronze",
+   "xp_reward": 50,
+   "icon": "target",
+   "condition": {
+    "type": "specific",
+    "target": 1
+   }
+  },
+  {
+   "id": "ach_017",
+   "title": "Soul Searcher",
+   "description": "Complete the Personality Quiz twice",
+   "game": "personality",
+   "tier": "bronze",
+   "xp_reward": 50,
+   "icon": "brain",
+   "condition": {
+    "type": "games_played",
+    "target": 2
+   }
+  },
+  {
+   "id": "ach_018",
+   "title": "Clean Sheet",
+   "description": "Win a detailed simulation without conceding",
+   "game": "easter_egg",
+   "tier": "bronze",
+   "xp_reward": 50,
+   "icon": "star",
+   "condition": {
+    "type": "easter_egg",
+    "target": 1
+   }
+  },
+  {
+   "id": "ach_019",
+   "title": "Starter Deck",
+   "description": "Collect 10 player cards (the full set is 64)",
+   "game": "collection",
+   "tier": "bronze",
+   "xp_reward": 50,
+   "icon": "star",
+   "condition": {
+    "type": "collection",
+    "target": 10
+   }
+  },
+  {
+   "id": "ach_051",
+   "title": "Full Squad",
+   "description": "Collect 16 player cards (the full set is 64)",
+   "game": "collection",
+   "tier": "bronze",
+   "xp_reward": 75,
+   "icon": "shield",
+   "condition": {
+    "type": "collection",
+    "target": 16
+   }
+  },
+  {
+   "id": "ach_052",
+   "title": "Quiz Apprentice",
+   "description": "Play 5 Trivia games",
+   "game": "trivia",
+   "tier": "bronze",
+   "xp_reward": 50,
+   "icon": "brain",
+   "condition": {
+    "type": "games_played",
+    "target": 5
+   }
+  },
+  {
+   "id": "ach_053",
+   "title": "Score Analyst",
+   "description": "Play 5 Guess the Score games",
+   "game": "guesscore",
+   "tier": "bronze",
+   "xp_reward": 50,
+   "icon": "target",
+   "condition": {
+    "type": "games_played",
+    "target": 5
+   }
+  },
+  {
+   "id": "ach_054",
+   "title": "Stat Scholar",
+   "description": "Play 10 Stat Battle games",
+   "game": "statbattle",
+   "tier": "bronze",
+   "xp_reward": 50,
+   "icon": "shield",
+   "condition": {
+    "type": "games_played",
+    "target": 10
+   }
+  },
+  {
+   "id": "ach_021",
+   "title": "All Rounder",
+   "description": "Play all 6 Fan Zone games",
+   "game": "global",
+   "tier": "silver",
+   "xp_reward": 100,
+   "icon": "football",
+   "condition": {
+    "type": "specific",
+    "target": 6
+   }
+  },
+  {
+   "id": "ach_022",
+   "title": "Quiz Regular",
+   "description": "Play 20 Trivia games",
+   "game": "trivia",
+   "tier": "silver",
+   "xp_reward": 100,
+   "icon": "brain",
+   "condition": {
+    "type": "games_played",
+    "target": 20
+   }
+  },
+  {
+   "id": "ach_023",
+   "title": "Sharpshooter",
+   "description": "Score 750+ in Trivia",
+   "game": "trivia",
+   "tier": "silver",
+   "xp_reward": 100,
+   "icon": "lightning",
+   "condition": {
+    "type": "game_score",
+    "target": 750
+   }
+  },
+  {
+   "id": "ach_024",
+   "title": "Upset Alert",
+   "description": "Win a Stat Battle as the underdog",
+   "game": "simulator",
+   "tier": "silver",
+   "xp_reward": 100,
+   "icon": "fire",
+   "condition": {
+    "type": "specific",
+    "target": 1
+   }
+  },
+  {
+   "id": "ach_025",
+   "title": "Master Detective",
+   "description": "Solve 10 Who Am I puzzles",
+   "game": "whoami",
+   "tier": "silver",
+   "xp_reward": 100,
+   "icon": "eye",
+   "condition": {
+    "type": "specific",
+    "target": 10
+   }
+  },
+  {
+   "id": "ach_026",
+   "title": "Stat Veteran",
+   "description": "Win 20 Stat Battle matches",
+   "game": "statbattle",
+   "tier": "silver",
+   "xp_reward": 100,
+   "icon": "shield",
+   "condition": {
+    "type": "specific",
+    "target": 20
+   }
+  },
+  {
+   "id": "ach_027",
+   "title": "Predictor Pro",
+   "description": "Get 3 exact score predictions",
+   "game": "guesscore",
+   "tier": "silver",
+   "xp_reward": 100,
+   "icon": "target",
+   "condition": {
+    "type": "specific",
+    "target": 3
+   }
+  },
+  {
+   "id": "ach_028",
+   "title": "True Identity",
+   "description": "Get the same Personality Quiz result twice",
+   "game": "personality",
+   "tier": "silver",
+   "xp_reward": 100,
+   "icon": "brain",
+   "condition": {
+    "type": "specific",
+    "target": 2
+   }
+  },
+  {
+   "id": "ach_030",
+   "title": "Deck Builder",
+   "description": "Collect 20 player cards (the full set is 64)",
+   "game": "collection",
+   "tier": "silver",
+   "xp_reward": 100,
+   "icon": "star",
+   "condition": {
+    "type": "collection",
+    "target": 20
+   }
+  },
+  {
+   "id": "ach_031",
+   "title": "Centurion",
+   "description": "Play 50 total games",
+   "game": "global",
+   "tier": "silver",
+   "xp_reward": 100,
+   "icon": "football",
+   "condition": {
+    "type": "games_played",
+    "target": 50
+   }
+  },
+  {
+   "id": "ach_032",
+   "title": "Scorefest",
+   "description": "Score 6+ goals in one Simulator match",
+   "game": "simulator",
+   "tier": "silver",
+   "xp_reward": 100,
+   "icon": "lightning",
+   "condition": {
+    "type": "specific",
+    "target": 1
+   }
+  },
+  {
+   "id": "ach_033",
+   "title": "Survivor",
+   "description": "Survive 10 consecutive rounds in Guess the Score",
+   "game": "guesscore",
+   "tier": "silver",
+   "xp_reward": 100,
+   "icon": "shield",
+   "condition": {
+    "type": "specific",
+    "target": 10
+   }
+  },
+  {
+   "id": "ach_034",
+   "title": "Explorer",
+   "description": "Take the Personality Quiz 3 times",
+   "game": "personality",
+   "tier": "silver",
+   "xp_reward": 100,
+   "icon": "brain",
+   "condition": {
+    "type": "games_played",
+    "target": 3
+   }
+  },
+  {
+   "id": "ach_035",
+   "title": "Secret Scout",
+   "description": "Discover 9 hidden easter eggs",
+   "game": "easter_egg",
+   "tier": "silver",
+   "xp_reward": 100,
+   "icon": "star",
+   "condition": {
+    "type": "easter_egg_count",
+    "target": 9
+   }
+  },
+  {
+   "id": "ach_055",
+   "title": "Squad Aspirant",
+   "description": "Collect 28 player cards (the full set is 64)",
+   "game": "collection",
+   "tier": "silver",
+   "xp_reward": 100,
+   "icon": "star",
+   "condition": {
+    "type": "collection",
+    "target": 28
+   }
+  },
+  {
+   "id": "ach_056",
+   "title": "Deep Collection",
+   "description": "Collect 40 player cards (the full set is 64)",
+   "game": "collection",
+   "tier": "silver",
+   "xp_reward": 100,
+   "icon": "star",
+   "condition": {
+    "type": "collection",
+    "target": 40
+   }
+  },
+  {
+   "id": "ach_057",
+   "title": "Dedicated Fan",
+   "description": "Play 75 total games across the Fan Zone",
+   "game": "global",
+   "tier": "silver",
+   "xp_reward": 100,
+   "icon": "football",
+   "condition": {
+    "type": "games_played",
+    "target": 75
+   }
+  },
+  {
+   "id": "ach_036",
+   "title": "Quiz Genius",
+   "description": "Score 900+ in Trivia",
+   "game": "trivia",
+   "tier": "gold",
+   "xp_reward": 250,
+   "icon": "brain",
+   "condition": {
+    "type": "game_score",
+    "target": 900
+   }
+  },
+  {
+   "id": "ach_037",
+   "title": "Perfect Mind",
+   "description": "Get 10 perfect trivia answers in one game",
+   "game": "trivia",
+   "tier": "gold",
+   "xp_reward": 250,
+   "icon": "lightning",
+   "condition": {
+    "type": "specific",
+    "stat": "best_game_correct",
+    "target": 10
+   }
+  },
+  {
+   "id": "ach_038",
+   "title": "Mind Reader",
+   "description": "Solve a Who Am I on the first clue",
+   "game": "whoami",
+   "tier": "gold",
+   "xp_reward": 250,
+   "icon": "eye",
+   "condition": {
+    "type": "specific",
+    "target": 1
+   }
+  },
+  {
+   "id": "ach_039",
+   "title": "Unstoppable",
+   "description": "Win 10 Stat Battle matches in a row",
+   "game": "statbattle",
+   "tier": "gold",
+   "xp_reward": 250,
+   "icon": "shield",
+   "condition": {
+    "type": "specific",
+    "target": 10
+   }
+  },
+  {
+   "id": "ach_040",
+   "title": "Champion",
+   "description": "Win 50 Stat Battle matches",
+   "game": "statbattle",
+   "tier": "gold",
+   "xp_reward": 250,
+   "icon": "trophy",
+   "condition": {
+    "type": "specific",
+    "target": 50
+   }
+  },
+  {
+   "id": "ach_041",
+   "title": "Halfway There",
+   "description": "Collect 32 player cards (the full set is 64)",
+   "game": "collection",
+   "tier": "gold",
+   "xp_reward": 250,
+   "icon": "star",
+   "condition": {
+    "type": "collection",
+    "target": 32
+   }
+  },
+  {
+   "id": "ach_042",
+   "title": "Marathon Runner",
+   "description": "Play 100 total games",
+   "game": "global",
+   "tier": "gold",
+   "xp_reward": 250,
+   "icon": "football",
+   "condition": {
+    "type": "games_played",
+    "target": 100
+   }
+  },
+  {
+   "id": "ach_044",
+   "title": "Master Strategist",
+   "description": "Play 30 Match Simulator games",
+   "game": "simulator",
+   "tier": "gold",
+   "xp_reward": 250,
+   "icon": "target",
+   "condition": {
+    "type": "games_played",
+    "target": 30
+   }
+  },
+  {
+   "id": "ach_045",
+   "title": "Golden Boot Secrets",
+   "description": "Unlock all 14 hidden easter eggs",
+   "game": "easter_egg",
+   "tier": "gold",
+   "xp_reward": 250,
+   "icon": "trophy",
+   "condition": {
+    "type": "easter_egg_count",
+    "target": 14
+   }
+  },
+  {
+   "id": "ach_059",
+   "title": "Final Stretch",
+   "description": "Collect 56 player cards (the full set is 64)",
+   "game": "collection",
+   "tier": "gold",
+   "xp_reward": 250,
+   "icon": "star",
+   "condition": {
+    "type": "collection",
+    "target": 56
+   }
+  },
+  {
+   "id": "ach_060",
+   "title": "Quiz Champion",
+   "description": "Score 1000+ in Trivia",
+   "game": "trivia",
+   "tier": "gold",
+   "xp_reward": 250,
+   "icon": "brain",
+   "condition": {
+    "type": "game_score",
+    "target": 1000
+   }
+  },
+  {
+   "id": "ach_061",
+   "title": "Global Dominance",
+   "description": "Play 150 total games across the Fan Zone",
+   "game": "global",
+   "tier": "gold",
+   "xp_reward": 250,
+   "icon": "football",
+   "condition": {
+    "type": "games_played",
+    "target": 150
+   }
+  },
+  {
+   "id": "ach_046",
+   "title": "Encyclopedia",
+   "description": "Solve 50 Who Am I puzzles",
+   "game": "whoami",
+   "tier": "legendary",
+   "xp_reward": 500,
+   "icon": "eye",
+   "condition": {
+    "type": "specific",
+    "target": 50
+   }
+  },
+  {
+   "id": "ach_047",
+   "title": "Ultimate Collector",
+   "description": "Collect 64 player cards (the full set is 64)",
+   "game": "collection",
+   "tier": "legendary",
+   "xp_reward": 500,
+   "icon": "trophy",
+   "condition": {
+    "type": "collection",
+    "target": 64
+   }
+  },
+  {
+   "id": "ach_049",
+   "title": "Fan Zone Legend",
+   "description": "Play 50 games across all 6 game types",
+   "game": "global",
+   "tier": "legendary",
+   "xp_reward": 500,
+   "icon": "football",
+   "condition": {
+    "type": "specific",
+    "stat": "total_games",
+    "target": 50
+   }
+  },
+  {
+   "id": "ach_050",
+   "title": "Hall of Fame",
+   "description": "Play 40 games of each Fan Zone game type",
+   "game": "global",
+   "tier": "legendary",
+   "xp_reward": 500,
+   "icon": "trophy",
+   "condition": {
+    "type": "specific",
+    "stat": "min_game_plays",
+    "target": 40
+   }
+  },
+  {
+   "id": "ach_063",
+   "title": "Three Quarters",
+   "description": "Collect 48 player cards (the full set is 64)",
+   "game": "collection",
+   "tier": "legendary",
+   "xp_reward": 500,
+   "icon": "star",
+   "condition": {
+    "type": "collection",
+    "target": 48
+   }
+  },
+  {
+   "id": "ach_065",
+   "title": "World Champion",
+   "description": "Unlock every other achievement in the Fan Zone. The ultimate honor — you have conquered it all.",
+   "game": "global",
+   "tier": "platinum",
+   "xp_reward": 5000,
+   "icon": "trophy",
+   "condition": {
+    "type": "all_achievements",
+    "target": 57
+   }
+  }
+ ]
 }

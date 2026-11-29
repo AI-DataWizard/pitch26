@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Pitch26 is a 591,000-line retrospective archive of the 2026 FIFA World Cup. 48 nations, 1,248 players, 104 matches, 9 ways to play in the Fan Zone, 1,248 player cards, and a complete progression system — built solo in vanilla HTML, CSS, and JavaScript with an AI-native workflow." />
+      content="Pitch26 is a 591,000-line retrospective archive of the 2026 FIFA World Cup. 48 nations, 1,248 players, 104 matches, 9 ways to play in the Fan Zone, 64 player cards, and a complete progression system — built solo in vanilla HTML, CSS, and JavaScript with an AI-native workflow." />
     <meta name="robots" content="index, follow" />
     <meta property="og:title" content="About — Pitch26" />
     <meta
@@ -43,9 +43,16 @@
       rel="stylesheet" />
     <link rel="stylesheet" href="styles/main.css" />
     <link rel="stylesheet" href="styles/about.css" />
-    <script id="p26-theme-boot">(function(){try{var t=localStorage.getItem('p26-theme')||'dark';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
-  <link rel="stylesheet" href="styles/theme-light.css" id="p26-theme-light" />
-</head>
+    <script id="p26-theme-boot">
+      (function () {
+        try {
+          var t = localStorage.getItem("p26-theme") || "dark";
+          document.documentElement.setAttribute("data-theme", t);
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="stylesheet" href="styles/theme-light.css" id="p26-theme-light" />
+  </head>
   <body class="about-page">
     <a href="#main-content" class="skip-to-content">Skip to main content</a>
 
@@ -94,7 +101,19 @@
             class="nav-toggle"
             aria-label="Toggle mobile menu"
             aria-expanded="false">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              aria-hidden="true">
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
           </button>
         </div>
       </div>
@@ -314,9 +333,9 @@
             </h1>
             <p class="about-hero-tagline">
               591,000 lines of code. 77 files. 48 nations. 1,248 players. 104
-              matches. 9 ways to play. 1,248 collectible cards. Built by one
-              person — three months of obsession, shipped seven weeks after the
-              final whistle.
+              matches. 9 ways to play. 64 collectible cards. Built by one person
+              — three months of obsession, shipped seven weeks after the final
+              whistle.
               <span class="about-hero-emphasis"
                 >No frameworks. No backend. No excuses.</span
               >
@@ -333,7 +352,8 @@
               >
               <span class="about-hero-chip about-hero-chip--red">6 Games</span>
               <span class="about-hero-chip about-hero-chip--purple"
-                >1,248 Cards</span
+                >64 Cards</span
+              >
               >
               <span class="about-hero-chip about-hero-chip--cyan"
                 >57 Achievements</span
@@ -394,8 +414,8 @@
                   <span class="about-what-highlight about-what-highlight--amber"
                     >9 ways to play in the Fan Zone</span
                   >
-                  — six games, a 1,248-card collection, and a 15-secret easter
-                  egg hunt — with localStorage-based progression and a unified
+                  — six games, a 64-card collection, and a 14-secret easter egg
+                  hunt — with localStorage-based progression and a unified
                   achievement system tracking
                   <span class="about-what-highlight about-what-highlight--amber"
                     >57 unlockable badges</span
@@ -836,7 +856,7 @@
                 </p>
                 <div class="about-timeline-tags">
                   <span class="about-timeline-tag">6 Games</span>
-                  <span class="about-timeline-tag">1,248 Cards</span>
+                  <span class="about-timeline-tag">64 Cards</span>>
                   <span class="about-timeline-tag">localStorage</span>
                 </div>
               </div>
@@ -1515,11 +1535,10 @@
                 <div class="about-fanzone-system-icon">🃏</div>
                 <h4 class="about-fanzone-system-name">Card Collection</h4>
                 <p class="about-fanzone-system-desc">
-                  1,248 player cards across 5 rarity tiers (Bronze, Silver,
-                  Gold, Rainbow, Diamond). Each card has a unique unlock
-                  condition — play games, unlock achievements, or reach level
-                  milestones. Collected cards are tracked in localStorage with
-                  timestamps.
+                  64 player cards across 5 rarity tiers (Bronze, Silver, Gold,
+                  Rainbow, Diamond). Each card has a unique unlock condition —
+                  play games, unlock achievements, or reach level milestones.
+                  Collected cards are tracked in localStorage with timestamps.
                 </p>
               </div>
               <div class="about-fanzone-system">
@@ -1548,10 +1567,10 @@
                   Settings &amp; Theming
                 </h4>
                 <p class="about-fanzone-system-desc">
-                  Dynamic nation theming lets users pick from 63 color pairs
-                  (one per nation). The selected nation's colors override every
-                  accent across all Fan Zone pages via CSS custom properties.
-                  Includes data export/import and double-confirm reset.
+                  48 nation themes, each with its own flag, kit colours and
+                  typeface, override every accent across all Fan Zone pages via
+                  CSS custom properties, in light and dark. Includes data
+                  export/import and double-confirm reset.
                 </p>
               </div>
               <div class="about-fanzone-system">
@@ -1578,7 +1597,7 @@
                 <div class="about-fanzone-system-icon">🥚</div>
                 <h4 class="about-fanzone-system-name">Easter Egg Hunt</h4>
                 <p class="about-fanzone-system-desc">
-                  15 secrets hidden across the entire site — the Konami code,
+                  14 secrets hidden across the entire site — the Konami code,
                   time-of-day triggers, comebacks, perfection, and pure
                   curiosity. Hints stay vague on purpose, and the hub tracks
                   your hunt with a live progress bar.
@@ -1679,7 +1698,7 @@
               </p>
               <div class="about-data-file-meta">
                 <span>15,555 lines</span>
-                <span>1,248 cards</span>
+                <span>64 cards</span>
               </div>
             </div>
             <div class="about-data-file">
@@ -2006,9 +2025,10 @@
                 CSS Custom Properties Changed Everything
               </h3>
               <p class="about-lesson-text">
-                The dynamic nation theming system — 63 color pairs that override
-                every accent on every Fan Zone page — works because of CSS
-                custom properties. One <code>setProperty()</code> call on
+                The nation theming system works because of CSS custom
+                properties: 48 identities, each built from that country's kit
+                and flag, overriding every accent on every Fan Zone page. One
+                <code>setProperty()</code> call on
                 <code>document.body</code> and the entire page transforms. No
                 class toggling. No JavaScript style logic. Just variables doing
                 what variables do.
@@ -2581,10 +2601,12 @@
             <p class="section-eyebrow">The Future</p>
             <h2 class="section-title">What's Next</h2>
             <p class="section-subtitle">
-              The site is built. The roadmap is about refinement, not features.
+              Three workstreams, then full launch. Everything else is out of
+              scope.
             </p>
           </div>
           <div class="about-roadmap-grid">
+            <!-- P26:ROADMAP:START — managed by scripts/apply-fanzone-phase-b.js -->
             <div class="about-roadmap-phase">
               <div
                 class="about-roadmap-phase-tag about-roadmap-phase-tag--done">
@@ -2605,13 +2627,13 @@
                   Fan Zone with 9 ways to play (6 games, cards, eggs)
                 </li>
                 <li class="about-roadmap-item about-roadmap-item--done">
-                  1,248-card collection system
-                </li>
-                <li class="about-roadmap-item about-roadmap-item--done">
                   57 achievements with 4 tiers + Platinum
                 </li>
                 <li class="about-roadmap-item about-roadmap-item--done">
-                  Dynamic nation theming (63 color pairs)
+                  48 nation identities: flag, kit colours and a typeface each
+                </li>
+                <li class="about-roadmap-item about-roadmap-item--done">
+                  Light mode across the site, switching with no reload
                 </li>
                 <li class="about-roadmap-item about-roadmap-item--done">
                   Stats dashboard with Fan Zone Score
@@ -2623,50 +2645,101 @@
                 class="about-roadmap-phase-tag about-roadmap-phase-tag--done">
                 Complete
               </div>
-              <h3 class="about-roadmap-phase-title">Launch Prep</h3>
+              <h3 class="about-roadmap-phase-title">Fan Zone Refinement</h3>
               <ul class="about-roadmap-list">
                 <li class="about-roadmap-item about-roadmap-item--done">
-                  Release notice board &amp; data-accuracy disclaimer
+                  Player cards cut to 64 with unique, earnable conditions
                 </li>
                 <li class="about-roadmap-item about-roadmap-item--done">
-                  About page audit — this page matches the real site
+                  Collection counts only live cards and unlocks at 100% progress
                 </li>
                 <li class="about-roadmap-item about-roadmap-item--done">
-                  Consistent nav &amp; footer across all 18 pages
+                  Nation theme cards cover all 48 identities as theme sets
                 </li>
                 <li class="about-roadmap-item about-roadmap-item--done">
-                  Console &amp; broken-image cleanup across all pages
+                  Easter eggs fixed at 14, retired secrets pruned from profiles
                 </li>
                 <li class="about-roadmap-item about-roadmap-item--done">
-                  Favicon, meta descriptions &amp; 404 page
+                  One egg count shared by the hub, achievements and eggs page
                 </li>
                 <li class="about-roadmap-item about-roadmap-item--done">
-                  Pre-launch QA sweep &amp; GitHub Pages deployment
+                  Egg progress bar added to the achievements page
+                </li>
+                <li class="about-roadmap-item about-roadmap-item--done">
+                  Total-egg achievement retargeted to 14, unlocking on
+                  completion
+                </li>
+                <li class="about-roadmap-item about-roadmap-item--done">
+                  Who Am I search covers every player, prefix matches first
+                </li>
+                <li class="about-roadmap-item about-roadmap-item--done">
+                  Simulator ratings derive from real data and match events
+                </li>
+                <li class="about-roadmap-item about-roadmap-item--done">
+                  Cards and key events name the player in ratings and timeline
+                </li>
+                <li class="about-roadmap-item about-roadmap-item--done">
+                  Match filters reflect the real unlock conditions
+                </li>
+                <li class="about-roadmap-item about-roadmap-item--done">
+                  Career mode tournament journey across 104 matches
+                </li>
+                <li class="about-roadmap-item about-roadmap-item--done">
+                  Harder World Cup trivia and a curated Who Am I ladder
+                </li>
+              </ul>
+            </div>
+            <div class="about-roadmap-phase">
+              <div
+                class="about-roadmap-phase-tag about-roadmap-phase-tag--current">
+                In Progress
+              </div>
+              <h3 class="about-roadmap-phase-title">
+                Player Image Optimisation
+              </h3>
+              <ul class="about-roadmap-list">
+                <li class="about-roadmap-item">
+                  Player image pipeline with multi-tier fallback
+                </li>
+                <li class="about-roadmap-item">
+                  Lazy loading and responsive sizes across squads
                 </li>
               </ul>
             </div>
             <div class="about-roadmap-phase">
               <div
                 class="about-roadmap-phase-tag about-roadmap-phase-tag--planned">
-                Planned
+                Next
               </div>
-              <h3 class="about-roadmap-phase-title">Post-Launch</h3>
+              <h3 class="about-roadmap-phase-title">Verified Data</h3>
               <ul class="about-roadmap-list">
                 <li class="about-roadmap-item">
-                  Verification passes on illustrative stats (see
-                  <a href="#data-accuracy">Data &amp; Accuracy</a>)
+                  Verified results and stats for a full launch
                 </li>
                 <li class="about-roadmap-item">
-                  Fixes driven by soft-launch feedback
+                  Two-source agreement gate on every promoted field
                 </li>
-                <li class="about-roadmap-item">
-                  Structured data (JSON-LD) for SEO
-                </li>
-                <li class="about-roadmap-item">Light Mode Theme</li>
-                <li class="about-roadmap-item">Fan Zone Game Refinement</li>
-                <li class="about-roadmap-item">More mobile optimization</li>
               </ul>
             </div>
+            <div class="about-roadmap-phase">
+              <div
+                class="about-roadmap-phase-tag about-roadmap-phase-tag--planned">
+                Not in V2
+              </div>
+              <h3 class="about-roadmap-phase-title">Out of Scope</h3>
+              <ul class="about-roadmap-list">
+                <li class="about-roadmap-item">
+                  Offline support and installable app
+                </li>
+                <li class="about-roadmap-item">
+                  Structured data (JSON-LD) for search
+                </li>
+                <li class="about-roadmap-item">
+                  Shareable Fan Zone Score cards
+                </li>
+              </ul>
+            </div>
+            <!-- P26:ROADMAP:END -->
           </div>
         </div>
       </section>

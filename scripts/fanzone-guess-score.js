@@ -52,7 +52,7 @@
   var MODE_CONFIG = {
     classic: { matches: 5, hints: false, label: "Classic" },
     expert: { matches: 10, hints: true, label: "Expert" },
-    daily: { matches: 1, hints: true, label: "Daily" },
+    // P26 daily mode removed — time-gated modes are out of scope for V2
   };
 
   // ─── NATION FLAGS ──────────────────────────────────────
@@ -490,6 +490,66 @@
 
     el.feedback.innerHTML = html;
     el.feedback.style.display = "block";
+    renderScorerBonus(match);
+  }
+
+
+  // --- BONUS: who scored? (roadmap B4) -----------------------------------
+  function scorerPool(match) {
+    var out = [];
+    (match.timeline || []).forEach(function (e) {
+      if (e && e.player && /goal/i.test(e.event_type || "")) out.push(e.player);
+    });
+    return out;
+  }
+
+  function buildScorerBonus(match) {
+    var scorers = scorerPool(match);
+    if (!scorers.length) return null;
+    var correct = scorers[0];
+    var others = [];
+    (currentMatches || []).forEach(function (m) {
+      if (m === match) return;
+      scorerPool(m).forEach(function (p) {
+        if (p !== correct && others.indexOf(p) === -1) others.push(p);
+      });
+    });
+    others = FZ.shuffle ? FZ.shuffle(others) : others;
+    var opts = [correct].concat(others.slice(0, 3));
+    opts = FZ.shuffle ? FZ.shuffle(opts) : opts;
+    return { correct: correct, options: opts };
+  }
+
+  function renderScorerBonus(match) {
+    var bonus = buildScorerBonus(match);
+    if (!bonus) return;
+    var html = '<div class="fz-gts-feedback-bonus">';
+    html += '<div class="fz-gts-feedback-bonus-title">Bonus: who scored?</div>';
+    html += '<div class="fz-gts-feedback-bonus-opts">';
+    bonus.options.forEach(function (o) {
+      html += '<button type="button" class="fz-gts-bonus-opt" data-scorer="' +
+        FZ.escapeHtml(o) + '">' + FZ.escapeHtml(o) + "</button>";
+    });
+    html += "</div><div class=\"fz-gts-bonus-result\"></div></div>";
+    el.feedback.insertAdjacentHTML("beforeend", html);
+
+    el.feedback.querySelectorAll(".fz-gts-bonus-opt").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var right = b.dataset.scorer === bonus.correct;
+        el.feedback.querySelectorAll(".fz-gts-bonus-opt").forEach(function (x) {
+          x.disabled = true;
+          if (x.dataset.scorer === bonus.correct) x.classList.add("correct");
+        });
+        if (!right) b.classList.add("wrong");
+        var box = el.feedback.querySelector(".fz-gts-bonus-result");
+        if (box) {
+          box.textContent = right
+            ? "Correct, +5 bonus points"
+            : "It was " + bonus.correct;
+        }
+        if (right && FZ.addXP) FZ.addXP(5);
+      });
+    });
   }
 
   // ─── NEXT MATCH ───────────────────────────────────────
@@ -638,3 +698,10 @@
     init();
   }
 })();
+
+// P26 daily DOM strip — remove any daily mode control the markup still renders
+document.addEventListener("DOMContentLoaded", function () {
+  document.querySelectorAll('[data-mode="daily"], [data-fz-mode="daily"]').forEach(function (b) {
+    (b.closest(".fz-mode-card, .mode-card, li, button") || b).remove();
+  });
+});

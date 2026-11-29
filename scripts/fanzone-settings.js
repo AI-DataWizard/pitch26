@@ -206,32 +206,94 @@
        a stale copy used to leak nations that did not qualify (Russia, Nigeria, Italy). These
        48 slugs are the qualified field, and anything not in this list is dropped on the way
        in, whatever window.FZ_NATIONS happens to contain. */
-    var QUALIFIED = ["algeria","argentina","australia","austria","belgium","bosnia-herzegovina","brazil","canada","cape-verde-islands","colombia","croatia","curacao","czechia","congo-dr","ecuador","egypt","england","france","germany","ghana","haiti","iran","iraq","ivory-coast","japan","jordan","mexico","morocco","netherlands","new-zealand","norway","panama","paraguay","portugal","qatar","saudi-arabia","scotland","senegal","south-africa","south-korea","spain","sweden","switzerland","tunisia","turkey","united-states","uruguay","uzbekistan"];
+    var QUALIFIED = [
+      "algeria",
+      "argentina",
+      "australia",
+      "austria",
+      "belgium",
+      "bosnia-herzegovina",
+      "brazil",
+      "canada",
+      "cape-verde-islands",
+      "colombia",
+      "croatia",
+      "curacao",
+      "czechia",
+      "congo-dr",
+      "ecuador",
+      "egypt",
+      "england",
+      "france",
+      "germany",
+      "ghana",
+      "haiti",
+      "iran",
+      "iraq",
+      "ivory-coast",
+      "japan",
+      "jordan",
+      "mexico",
+      "morocco",
+      "netherlands",
+      "new-zealand",
+      "norway",
+      "panama",
+      "paraguay",
+      "portugal",
+      "qatar",
+      "saudi-arabia",
+      "scotland",
+      "senegal",
+      "south-africa",
+      "south-korea",
+      "spain",
+      "sweden",
+      "switzerland",
+      "tunisia",
+      "turkey",
+      "united-states",
+      "uruguay",
+      "uzbekistan",
+    ];
     /* A data file may key nations by slug (current) or by display name (legacy copies).
        Matching on slug alone emptied the dropdown on a stale file, so every entry is
        normalised to a slug first, with the awkward names aliased. */
     function slugOf(n) {
       if (n.slug) return n.slug;
-      var raw = String(n.name || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+      var raw = String(n.name || "")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase();
       var s = raw.replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
       var ALIAS = {
-        "bosnia-and-herzegovina": "bosnia-herzegovina", "bosnia": "bosnia-herzegovina",
-        "cape-verde": "cape-verde-islands", "congo": "congo-dr", "dr-congo": "congo-dr",
-        "democratic-republic-of-congo": "congo-dr", "korea-republic": "south-korea",
-        "korea": "south-korea", "turkiye": "turkey", "usa": "united-states",
-        "united-states-of-america": "united-states", "cote-d-ivoire": "ivory-coast",
-        "curacao": "curacao"
+        "bosnia-and-herzegovina": "bosnia-herzegovina",
+        bosnia: "bosnia-herzegovina",
+        "cape-verde": "cape-verde-islands",
+        congo: "congo-dr",
+        "dr-congo": "congo-dr",
+        "democratic-republic-of-congo": "congo-dr",
+        "korea-republic": "south-korea",
+        korea: "south-korea",
+        turkiye: "turkey",
+        usa: "united-states",
+        "united-states-of-america": "united-states",
+        "cote-d-ivoire": "ivory-coast",
+        curacao: "curacao",
       };
       return ALIAS[s] || s;
     }
-    var nations = (window.FZ_NATIONS || []).map(function (n) {
-      if (!n) return null;
-      return n.slug ? n : Object.assign({}, n, { slug: slugOf(n) });
-    }).filter(function (n) {
-      return n && QUALIFIED.indexOf(n.slug) >= 0;
-    }).sort(function (a, b) {
-      return String(a.name).localeCompare(String(b.name));
-    });
+    var nations = (window.FZ_NATIONS || [])
+      .map(function (n) {
+        if (!n) return null;
+        return n.slug ? n : Object.assign({}, n, { slug: slugOf(n) });
+      })
+      .filter(function (n) {
+        return n && QUALIFIED.indexOf(n.slug) >= 0;
+      })
+      .sort(function (a, b) {
+        return String(a.name).localeCompare(String(b.name));
+      });
 
     select.innerHTML = '<option value="">None (Default)</option>';
     nations.forEach(function (n) {
@@ -244,7 +306,12 @@
     var profile = FZ.getProfile();
     var current = profile.nation_theme || "";
     // accept a legacy display name as well as a slug
-    if (current && !nations.some(function (n) { return n.slug === current; })) {
+    if (
+      current &&
+      !nations.some(function (n) {
+        return n.slug === current;
+      })
+    ) {
       var byName = nations.filter(function (n) {
         return n.name.toLowerCase() === String(current).toLowerCase();
       })[0];
@@ -258,7 +325,9 @@
     var labelNation = document.getElementById("fz-set-theme-nation");
     var wrap = document.querySelector(".fz-set-theme-preview-colors");
     var nations = window.FZ_NATIONS || [];
-    var n = nations.filter(function (x) { return x.slug === nationName; })[0];
+    var n = nations.filter(function (x) {
+      return x.slug === nationName;
+    })[0];
 
     // a third swatch for the kit's third colour, added once
     if (wrap && !document.getElementById("fz-set-theme-swatch-t")) {
@@ -283,7 +352,8 @@
         sw.style.background = row[2];
         sw.style.boxShadow = "0 0 12px " + row[2] + "66";
       }
-      if (lb) lb.textContent = row[1] + " \u00b7 " + String(row[2]).toUpperCase();
+      if (lb)
+        lb.textContent = row[1] + " \u00b7 " + String(row[2]).toUpperCase();
     });
 
     if (labelNation) {
@@ -297,7 +367,13 @@
       if (!x) return "";
       if (x.detail) return x.detail;
       var bits = [];
-      if (x.paper && x.night) bits.push("light " + x.paper.toUpperCase() + " \u00b7 night " + x.night.toUpperCase());
+      if (x.paper && x.night)
+        bits.push(
+          "light " +
+            x.paper.toUpperCase() +
+            " \u00b7 night " +
+            x.night.toUpperCase(),
+        );
       if (x.fonts) bits.push(x.fonts.display + " / " + x.fonts.body);
       if (x.frame) bits.push(x.frame + " crest \u00b7 " + x.weave + " weave");
       return bits.join(" \u00b7 ");
@@ -421,18 +497,15 @@
     setText("fz-granular-cards", (profile.cards || []).length);
 
     setText("fz-granular-xp", FZ.getLevel());
+    // Daily Challenge was removed from the site, so there is no daily
+    // count to show here. Do NOT re-add a dc / daily_challenge read here
+    // (via FZ.Store or FZ.getDailyChallenge) — that would resurrect a
+    // removed feature and keep reading the stale fz_daily_challenge key.
+    // If the settings HTML still has a #fz-granular-daily row, delete
+    // that row from the HTML — this JS no longer touches it.
 
-    // FIX: daily challenge state lives in the fz_daily_challenge Store
-    // key, NOT in profile.daily_challenge — the old code read the wrong
-    // place, so the badge always showed 0. Only count today's challenge.
-    var dc = FZ.Store.get("daily_challenge", null);
-    var today = new Date().toISOString().split("T")[0];
-    setText(
-      "fz-granular-daily",
-      dc && dc.date === today && dc.completed ? "1" : "0",
-    );
-
-    // Easter eggs (15-egg system) — stored in profile.easter_eggs.
+    // Easter eggs — stored in profile.easter_eggs, pruned to the live
+    // catalogue (14 eggs) by FZ.getEasterEggs() in fanzone-core.js.
     setText("fz-granular-eggs", (FZ.getEasterEggs() || []).length);
   }
 
@@ -523,7 +596,9 @@
 
     // Nation theme check
     if (profile.nation_theme !== null && profile.nation_theme !== "") {
-      var validSlugs = (window.FZ_NATIONS || []).map(function (n) { return n.slug; });
+      var validSlugs = (window.FZ_NATIONS || []).map(function (n) {
+        return n.slug;
+      });
       if (validSlugs.length && validSlugs.indexOf(profile.nation_theme) < 0) {
         issues.push(
           "\u26A0 Nation theme '" +
@@ -602,6 +677,14 @@
         merged.easter_eggs = Array.isArray(data.easter_eggs)
           ? data.easter_eggs
           : merged.easter_eggs || [];
+        // Drop deleted egg ids (night_owl, early_bird, ...) from imports
+        // so an old export can't resurrect them.
+        if (typeof FZ.getEggCatalog === "function") {
+          var liveEggs = FZ.getEggCatalog();
+          merged.easter_eggs = merged.easter_eggs.filter(function (id) {
+            return liveEggs.indexOf(id) !== -1;
+          });
+        }
         merged.visited_pages = Array.isArray(data.visited_pages)
           ? data.visited_pages
           : merged.visited_pages || [];
@@ -662,18 +745,10 @@
   }
 
   function granularReset(type) {
-    // FIX: the daily challenge lives in its own Store key
-    // (fz_daily_challenge), not in the profile — resetting
-    // profile.daily_challenge did nothing. Handle it separately.
-    if (type === "daily") {
-      FZ.Store.remove("daily_challenge");
-      showToast("Daily challenge cleared", "success");
-      loadProfile();
-      loadDebug();
-      updateSubNav();
-      return;
-    }
-
+    // No "daily" case: Daily Challenge was removed from the site, so
+    // there is nothing to clear. A button with data-reset="daily" would
+    // fall through to `default: return` below. Delete that button
+    // from the settings HTML.
     var profile = FZ.getProfile();
     var msg = "";
 
@@ -853,10 +928,6 @@
           xp: {
             title: "Reset XP & Level",
             noun: "your XP and level back to zero",
-          },
-          daily: {
-            title: "Clear Daily Challenge",
-            noun: "today's daily challenge",
           },
           eggs: {
             title: "Clear Easter Eggs",

@@ -8,12 +8,56 @@
    ============================================================ */
 
 window.PITCH26_RELEASE_NOTES = {
-  version: "2.1",
-  updated: "2026-11-19",
+  version: "2.2",
+  updated: "2026-11-29",
   intro:
-    "Phase A of Pitch26 v2 has landed: 48 kit-accurate nation themes, light mode from the first page to the last, a leaner index and encyclopedia, and a Fan Zone that finally behaves.",
+    "Fan Zone refinement has landed: 64 earnable cards, theme sets that cover all 48 nations, 14 easter eggs counted the same way everywhere, a search that finds every player, and a simulator whose ratings finally respond to the match.",
   notes: [
-/* PHASE-A:start — the Phase A release notes. Rewritten in place on every run. */
+    /* PHASE-B:start — Fan Zone refinement release notes. Rewritten in place on every run. */
+    {
+      date: "2026-11-29",
+      tag: "PLAYER CARDS",
+      tone: "amber",
+      title: "64 Cards, Every One Earnable",
+      text: "The collection was 1,248 cards, most of them gated behind numbers nobody could reach. It is now 64 cards with unique conditions that each state their own unit and threshold, unlock the moment the game ends, and count only cards that still exist. Progress shows the real target, and 100% actually unlocks.",
+    },
+    {
+      date: "2026-11-29",
+      tag: "NATION THEMES",
+      tone: "green",
+      title: "Nine Cards, All 48 Nations",
+      text: "Theme cards no longer ask for one nation and ignore the rest. Nine cards now require whole theme sets, and between them the nine sets cover all 48 nations exactly once. Switch through Algeria, Egypt, Iran, Iraq, Jordan and Morocco and one card is yours; finish the sets and you have seen every identity in the archive.",
+    },
+    {
+      date: "2026-11-29",
+      tag: "EASTER EGGS",
+      tone: "red",
+      title: "14 Secrets, One Truth",
+      text: "The catalogue is now the only source of truth. It holds 14 eggs, retired secrets are pruned from your profile so they can never inflate a count, and the hub, the achievements page and the eggs page all read the same live figure. The total-egg achievement targets 14 and completes the moment the last secret is found. The achievements page also gained a progress bar.",
+    },
+    {
+      date: "2026-11-29",
+      tag: "WHO AM I",
+      tone: "sky",
+      title: "Every Player, Searchable",
+      text: "The guess filter now covers every player record instead of a subset, ranks prefix matches ahead of loose substrings, and returns ten suggestions. Rodri and the Spanish squad are findable, and typing a surname no longer buries the right answer under eight near-misses.",
+    },
+    {
+      date: "2026-11-29",
+      tag: "SIMULATOR",
+      tone: "amber",
+      title: "Ratings That Respond",
+      text: "Player ratings no longer sit at a flat 6.0. They start from real tournament data and move with the match: a goal lifts, a booking costs, a red card hurts, and conceding drags a keeper down. Cards and key events name the responsible player in the timeline and the ratings table, and the results list shows every round in bracket order.",
+    },
+    {
+      date: "2026-11-29",
+      tag: "FAN ZONE",
+      tone: "green",
+      title: "Filters That Match the Rules",
+      text: "The player-card filters were reading fields that no longer exist, so every option returned nothing. They now read the actual unlock conditions, so you can browse by nation theme, by level, by game and by achievement, and the achievements page reflects the same rules.",
+    },
+    /* PHASE-B:end */
+    /* PHASE-A:start — the Phase A release notes. Rewritten in place on every run. */
     {
       date: "2026-11-19",
       tag: "NATION THEMES",
@@ -42,7 +86,7 @@ window.PITCH26_RELEASE_NOTES = {
       title: "Fan Zone, Finished",
       text: "Switching between light and dark repaints instantly, including back to Default. The secondary nav sits flush under the header on every screen size, its links carry no stray panels or rule lines, and the menu button on player pages stacks, follows the button colour and turns into a cross. Level badges and filter chips are readable in both modes.",
     },
-/* PHASE-A:end */
+    /* PHASE-A:end */
     {
       date: "2026-09-04",
       tag: "LAUNCH DAY",

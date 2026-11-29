@@ -5,6 +5,9 @@
    ============================================================ */
 
 (function () {
+  function FZ_EGG_TOTAL() {
+    return (window.FZ && FZ.getEggTotal) ? FZ.getEggTotal() : 14;
+  }
   "use strict";
 
   // ─── GAMES METADATA ────────────────────────────────────
@@ -133,17 +136,16 @@
     if (streakEl) streakEl.textContent = (profile.streak || {}).current || 0;
 
     // Easter Egg Hunt card (dashboard strip)
-    var EGG_TOTAL = 15;
     var eggCount = (profile.easter_eggs || []).length;
     var eggBadge = document.getElementById("fz-egg-badge");
     var eggBar = document.getElementById("fz-egg-bar");
     var eggCountEl = document.getElementById("fz-egg-found-count");
     var eggHint = document.getElementById("fz-egg-hint");
-    if (eggBadge) eggBadge.textContent = eggCount + " / " + EGG_TOTAL;
-    if (eggBar) eggBar.style.width = (eggCount / EGG_TOTAL) * 100 + "%";
+    if (eggBadge) eggBadge.textContent = eggCount + " / " + FZ_EGG_TOTAL();
+    if (eggBar) eggBar.style.width = (eggCount / FZ_EGG_TOTAL()) * 100 + "%";
     if (eggCountEl) eggCountEl.textContent = eggCount;
     if (eggHint) {
-      var remaining = EGG_TOTAL - eggCount;
+      var remaining = FZ_EGG_TOTAL() - eggCount;
       eggHint.textContent =
         remaining === 0
           ? "All secrets found. Legendary!"
@@ -189,7 +191,7 @@
     var achievementCount = document.getElementById("fz-achievement-count");
     var streakCount = document.getElementById("fz-streak-count");
     if (collectionCount)
-      collectionCount.textContent = FZ.getCardCount() + " / 1248";
+      collectionCount.textContent = FZ.getCardCount() + " / " + 64;
     if (achievementCount) {
       // Live count — identical to how the achievements page counts them
       FZ.getAchievementStats().then(function (stats) {
@@ -506,12 +508,65 @@
   document.addEventListener("visibilitychange", function () {
     if (document.visibilityState === "visible") refreshLiveStats();
   });
+
+  // keep the hub counter honest the moment an egg is discovered
+  window.addEventListener("fz:egg", function () { try { updateEggCount(); } catch (e) {} });
+  window.addEventListener("fz:easteregg", function () { try { updateEggCount(); } catch (e) {} });
   // Update easter egg count on hub
   (function updateEggCount() {
-    var eggCountEl = document.getElementById("fz-egg-count");
-    if (eggCountEl) {
-      var eggs = FZ.getEasterEggs() || [];
-      eggCountEl.textContent = eggs.length + " / 15";
-    }
+    try {
+      var total = FZ_EGG_TOTAL();
+      var found = window.FZ && FZ.getEasterEggStats
+        ? FZ.getEasterEggStats().found
+        : Math.min((window.FZ && FZ.getEasterEggs ? FZ.getEasterEggs() : []).length, total);
+      var label = found + " / " + total;
+      var countEl = document.getElementById("fz-egg-count");
+      if (countEl) countEl.textContent = label;
+      var badgeEl = document.getElementById("fz-egg-badge");
+      if (badgeEl) badgeEl.textContent = label;
+      var descEl = document.getElementById("fz-egg-desc");
+      if (descEl) descEl.textContent = total + " hidden secrets to discover across the Fan Zone.";
+    } catch (e) {}
   })();
+})();
+
+/* P26 hub progress strip — cards, level, next unlock and last run in one place */
+(function () {
+  function paintHubProgress() {
+    try {
+      if (document.getElementById("fz-hub-progress")) return;
+      if (!window.FZ) return;
+      var grid = document.querySelector(".fz-features-grid");
+      if (!grid) return;
+      var cards = FZ.getCardCount ? FZ.getCardCount() : 0;
+      var level = FZ.getLevel ? FZ.getLevel() : 1;
+      var title = FZ.getLevelTitle ? FZ.getLevelTitle(level) : "";
+      var next = null;
+      try { next = FZ.getNextLevelUnlock ? FZ.getNextLevelUnlock() : null; } catch (e) {}
+      var run = null;
+      try { run = FZ.Store.get("p26_tournament_run", null); } catch (e) {}
+
+      var wrap = document.createElement("div");
+      wrap.id = "fz-hub-progress";
+      wrap.className = "fz-hub-progress";
+      var items = [
+        ["Cards", cards + " / 64"],
+        ["Level " + level, title || ""],
+        ["Next unlock", next ? "Lv " + next.level + ": " + next.unlocks.slice(0, 2).join(", ") : "Max"],
+        ["Last run", run ? run.team + " — " + (run.stage || "group stage") : "No run yet"],
+      ];
+      wrap.innerHTML =
+        '<div class="fz-hub-progress-title">Your progress</div><div class="fz-hub-progress-grid">' +
+        items.map(function (it) {
+          return '<div class="fz-hub-progress-item"><span class="fz-hub-progress-label">' +
+            it[0] + '</span><span class="fz-hub-progress-value">' + it[1] + '</span></div>';
+        }).join("") + '</div>';
+      grid.parentNode.insertBefore(wrap, grid);
+    } catch (e) {}
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", function () { setTimeout(paintHubProgress, 700); });
+  } else {
+    setTimeout(paintHubProgress, 700);
+  }
 })();

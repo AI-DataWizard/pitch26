@@ -4,6 +4,13 @@
    Loads: data/fanzone_trivia.json (100 questions)
    ============================================================ */
 
+
+  // P26 daily removed — strip any daily mode button that the markup still renders
+  document.addEventListener("DOMContentLoaded", function () {
+    document.querySelectorAll('[data-mode="daily"], [data-fz-mode="daily"]').forEach(function (b) {
+      (b.closest(".fz-mode-card, .mode-card, li") || b).remove();
+    });
+  });
 (function () {
   "use strict";
 
@@ -31,7 +38,7 @@
   // ─── MODE CONFIG ───────────────────────────────────────
   var MODE_CONFIG = {
     classic: { questions: 10, time: 30, label: "Classic" },
-    daily: { questions: 5, time: 20, label: "Daily" },
+    // P26 daily removed — time-gated modes are out of scope for V2
     speed: { questions: 10, time: 10, label: "Speed" },
     marathon: { questions: 30, time: 20, label: "Marathon" },
   };

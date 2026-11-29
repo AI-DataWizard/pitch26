@@ -50,6 +50,7 @@
   const DEFAULT_PROFILE = {
     display_name: "Guest",
     nation_theme: null,
+    themes_used: [],
     anonymous_id: null,
     xp: 0,
     level: 1,
@@ -160,7 +161,44 @@
     Store.set("profile", profile);
   }
 
+  function backfillThemesUsed(profile) {
+    try {
+      if (!profile || !profile.nation_theme) return;
+      var key = String(profile.nation_theme)
+        .toLowerCase()
+        .replace(/[^a-z0-9]/g, "");
+      var used = Array.isArray(profile.themes_used)
+        ? profile.themes_used.slice()
+        : [];
+      if (used.indexOf(key) === -1) {
+        used.push(key);
+        profile.themes_used = used;
+        Store.set("profile", profile);
+      }
+    } catch (e) {}
+  }
+
+  function getThemesUsed() {
+    var p = getProfile();
+    return Array.isArray(p.themes_used) ? p.themes_used : [];
+  }
+
+  function recordTheme(slug) {
+    if (!slug) return;
+    var key = String(slug)
+      .toLowerCase()
+      .replace(/[^a-z0-9]/g, "");
+    if (!key) return;
+    var p = getProfile();
+    var used = Array.isArray(p.themes_used) ? p.themes_used.slice() : [];
+    if (used.indexOf(key) === -1) {
+      used.push(key);
+      saveProfile({ ...p, themes_used: used });
+    }
+  }
+
   function updateProfile(patch) {
+    if (patch && patch.nation_theme) recordTheme(patch.nation_theme);
     const profile = getProfile();
     const updated = { ...profile, ...patch };
     // Deep merge for nested objects
@@ -322,7 +360,6 @@
     // Night Owl easter egg: finish a game between midnight and 2 AM
     var hour = new Date().getHours();
     if (hour >= 0 && hour < 2) {
-      discoverEasterEgg("night_owl");
     }
 
     if (isNewHigh && prev.plays > 0) {
@@ -333,6 +370,10 @@
       });
     }
 
+    // P26 auto-unlock after any score so cards do not wait for the collection page
+    try {
+      checkCardUnlocks();
+    } catch (e) {}
     return { isNewHigh, ...updated };
   }
 
@@ -422,6 +463,10 @@
 
   // ─── PLAYER CARDS ────────────────────────────────────────
   function addCard(cardId, card) {
+    if (_validCardIds && !_validCardIds[cardId]) return false;
+    if (card && card.rarity && RARITY_LEVEL[card.rarity] > getLevel())
+      return false;
+    if (_validCardIds && !_validCardIds[cardId]) return false;
     var profile = getProfile();
     if (profile.cards.includes(cardId)) return false;
     profile.cards.push(cardId);
@@ -466,7 +511,48 @@
 
   function getCards() {
     var profile = getProfile();
-    return profile.cards || [];
+    return (profile.cards || []).filter(function (id) {
+      return typeof id === "string" && CARD_ID_RE.test(id);
+    });
+  }
+
+  // P26 card hygiene — stale ids from the old 1,248 set must not count, and a
+  // card may not be awarded above the player's level for its rarity.
+  var RARITY_LEVEL = {
+    bronze: 1,
+    silver: 5,
+    gold: 10,
+    diamond: 15,
+    rainbow: 20,
+  };
+  var _validCardIds = null;
+
+  function getValidCardIds() {
+    return _loadCardsData().then(function (d) {
+      _validCardIds = {};
+      (d.cards || []).forEach(function (c) {
+        _validCardIds[c.id] = 1;
+      });
+      return _validCardIds;
+    });
+  }
+
+  function pruneCards() {
+    return getValidCardIds().then(function (valid) {
+      var profile = getProfile();
+      var before = (profile.cards || []).length;
+      profile.cards = (profile.cards || []).filter(function (id) {
+        return valid[id];
+      });
+      if (profile.cards.length !== before) {
+        saveProfile(profile);
+        return {
+          removed: before - profile.cards.length,
+          kept: profile.cards.length,
+        };
+      }
+      return { removed: 0, kept: profile.cards.length };
+    });
   }
 
   function hasCard(cardId) {
@@ -474,16 +560,42 @@
   }
 
   function getCardCount() {
-    // Count only valid card IDs (strings starting with 'card_')
-    return getCards().filter(function (c) {
-      return typeof c === "string" && c.startsWith("card_");
-    }).length;
+    return getCards().length;
   }
 
   // ─── CARD UNLOCK ENGINE ─────────────────────────────────
   // Fetches fanzone_cards.json, evaluates unlock_rule for each
   // uncollected card, and unlocks any that are met.
   // Returns the number of newly unlocked cards.
+  // --- P26 CARD MIGRATION (v2 set) -------------------------
+  // Card ids are namespaced card_v2_####. Anything outside that namespace is from
+  // the retired 1,248-card set and must never count, unlock or persist.
+  var CARD_ID_RE = /^card_v2_\d{4}$/;
+  function migrateProfileCards() {
+    var profile = getProfile();
+    var before = (profile.cards || []).length;
+    var seen = {};
+    var kept = [];
+    (profile.cards || []).forEach(function (id) {
+      var s = typeof id === "string" ? id : (id && id.id) || "";
+      if (CARD_ID_RE.test(s) && !seen[s]) {
+        seen[s] = 1;
+        kept.push(s);
+      }
+    });
+    if (kept.length !== before) {
+      profile.cards = kept;
+      profile.card_schema = 2;
+      saveProfile(profile);
+    }
+    return {
+      before: before,
+      after: kept.length,
+      removed: before - kept.length,
+    };
+  }
+  migrateProfileCards();
+
   var _cardsCache = null;
   var _cardsFetching = false;
 
@@ -524,6 +636,15 @@
   }
 
   function _evaluateRule(rule, profile) {
+    try {
+      return _evaluateRuleInner(rule, profile);
+    } catch (e) {
+      // A missing data set (achievements, cards) must never block unlocking
+      return false;
+    }
+  }
+
+  function _evaluateRuleInner(rule, profile) {
     if (!rule || !rule.type) return false;
 
     switch (rule.type) {
@@ -564,6 +685,43 @@
 
       case "xp":
         return (profile.xp || 0) >= rule.threshold;
+
+      case "composite": {
+        var parts = rule.all || [];
+        if (!parts.length) return false;
+        for (var pi = 0; pi < parts.length; pi++) {
+          if (!_evaluateRule(parts[pi], profile)) return false;
+        }
+        return true;
+      }
+
+      case "themes_all": {
+        var want = rule.values || [];
+        if (!want.length) return false;
+        var have = getThemesUsed().map(function (x) {
+          return String(x)
+            .toLowerCase()
+            .replace(/[^a-z0-9]/g, "");
+        });
+        for (var wi = 0; wi < want.length; wi++) {
+          var key = String(want[wi])
+            .toLowerCase()
+            .replace(/[^a-z0-9]/g, "");
+          if (have.indexOf(key) === -1) return false;
+        }
+        return true;
+      }
+
+      case "nation": {
+        var want = String(rule.value || "")
+          .toLowerCase()
+          .replace(/[^a-z]/g, "");
+        var p = profile || getProfile();
+        var have = String((p && (p.nation_theme || p.nation)) || "")
+          .toLowerCase()
+          .replace(/[^a-z]/g, "");
+        return want !== "" && want === have;
+      }
 
       default:
         return false;
@@ -804,17 +962,12 @@
   }
 
   // ─── EASTER EGG SYSTEM ──────────────────────────────────
-  // 15 hidden easter eggs discoverable across the Fan Zone.
+  // 14 hidden easter eggs discoverable across the Fan Zone.
   // Stored in profile.easter_eggs as an array of egg IDs.
   // Each discovery fires a toast + unlocks the corresponding
   // achievement via unlockAchievement.
 
   var EASTER_EGGS = {
-    night_owl: {
-      achievement: "ach_018",
-      title: "Night Owl",
-      hint: "Something happens when you play very late at night...",
-    },
     konami: {
       achievement: null, // counts toward Secret Scout (ach_035) like the other eggs
       title: "The Konami Code",
@@ -865,21 +1018,22 @@
       title: "Campeones",
       hint: "The quiz matches you with a player. The new world champions are in there...",
     },
+    clean_sheet: {
+      achievement: "ach_018",
+      title: "Clean Sheet",
+      hint: "Win a detailed simulation without conceding a goal...",
+    },
+    big_win: {
+      achievement: null,
+      title: "Statement Win",
+      hint: "Win a detailed simulation by four goals or more...",
+    },
     simulator_god: {
       achievement: null,
       title: "Simulator God",
       hint: "Score 5+ goals in a single Match Simulator game...",
     },
-    early_bird: {
-      achievement: null,
-      title: "Early Bird",
-      hint: "Play a game between 5 AM and 7 AM...",
-    },
-    weekend_warrior: {
-      achievement: null,
-      title: "Weekend Warrior",
-      hint: "Play on a Saturday or Sunday...",
-    },
+
     persistent: {
       achievement: null,
       title: "Loyalist",
@@ -887,9 +1041,54 @@
     },
   };
 
-  function getEasterEggs() {
+  // Live egg catalogue — the single source of truth for every count on the
+  // site. Never hardcode a total in a page again.
+  function getEggCatalog() {
+    return Object.keys(EASTER_EGGS);
+  }
+
+  // The one place every page reads easter egg progress from.
+  function getEasterEggStats() {
+    var found = (getEasterEggs() || []).length;
+    var total = getEggTotal() || 14;
+    if (found > total) found = total;
+    return {
+      found: found,
+      total: total,
+      remaining: Math.max(0, total - found),
+      pct: total ? Math.round((found / total) * 100) : 0,
+      complete: found >= total,
+    };
+  }
+
+  function getEggTotal() {
+    return getEggCatalog().length;
+  }
+
+  // Old profiles can hold ids that no longer exist (Night Owl, Early Bird,
+  // Weekend Warrior). Drop them so the counter can never exceed reality.
+  function pruneEasterEggs() {
     var profile = getProfile();
-    return profile.easter_eggs || [];
+    var live = getEggCatalog();
+    var cur = Array.isArray(profile.easter_eggs) ? profile.easter_eggs : [];
+    var kept = [];
+    for (var i = 0; i < cur.length; i++) {
+      if (live.indexOf(cur[i]) !== -1 && kept.indexOf(cur[i]) === -1)
+        kept.push(cur[i]);
+    }
+    if (kept.length !== cur.length) {
+      profile.easter_eggs = kept;
+      saveProfile(profile);
+    }
+    return kept;
+  }
+
+  function getEasterEggs() {
+    // Prune on every read: old profiles can still hold deleted ids
+    // (night_owl, early_bird, weekend_warrior). Previously pruneEasterEggs()
+    // existed but was never called, so those ids stayed in
+    // profile.easter_eggs forever and inflated every counter.
+    return pruneEasterEggs();
   }
 
   function discoverEasterEgg(eggId) {
@@ -1021,22 +1220,6 @@
     );
   }
 
-  // Early Bird check — playing between 5-7 AM
-  function checkEarlyBird() {
-    var hour = new Date().getHours();
-    if (hour >= 5 && hour < 7) {
-      discoverEasterEgg("early_bird");
-    }
-  }
-
-  // Weekend Warrior check — playing on Saturday or Sunday
-  function checkWeekendWarrior() {
-    var day = new Date().getDay();
-    if (day === 0 || day === 6) {
-      discoverEasterEgg("weekend_warrior");
-    }
-  }
-
   // Globetrotter — track which Fan Zone pages have been visited
   function checkGlobetrotter() {
     var profile = getProfile();
@@ -1073,9 +1256,6 @@
     warmAchievementsCache();
     initKonamiCode();
     checkGlobetrotter();
-    // Night Owl and Early Bird are checked in recordGameScore / page init
-    checkEarlyBird();
-    checkWeekendWarrior();
   }
 
   // Auto-init on DOMContentLoaded
@@ -1384,9 +1564,14 @@
       case "easter_egg":
         // Same live evaluation as the achievements page
         var eggsFound = getProfile().easter_eggs || [];
-        if (ach.id === "ach_018") return eggsFound.indexOf("night_owl") !== -1;
+        // ach_018 is Clean Sheet (clean_sheet egg) since night_owl was
+        // deleted — checking night_owl could never be true.
+        if (ach.id === "ach_018")
+          return eggsFound.indexOf("clean_sheet") !== -1;
         if (ach.id === "ach_035") return eggsFound.length >= 10;
-        if (ach.id === "ach_045") return eggsFound.length >= 15;
+        // Was hardcoded to 15, but the live catalogue is 14 — Golden Boot
+        // Secrets could never unlock. Use the live total.
+        if (ach.id === "ach_045") return eggsFound.length >= getEggTotal();
         return false;
 
       case "all_achievements":
@@ -1542,6 +1727,41 @@
     return crumbs;
   }
 
+  // ─── P26 LEVEL SPINE ──────────────────────────────────
+  var LEVEL_TABLE = null;
+  function loadLevelTable() {
+    if (LEVEL_TABLE) return Promise.resolve(LEVEL_TABLE);
+    return fetch("data/fanzone_levels.json")
+      .then(function (r) {
+        return r.json();
+      })
+      .then(function (d) {
+        LEVEL_TABLE = d;
+        return d;
+      })
+      .catch(function () {
+        return null;
+      });
+  }
+  function getLevelTable() {
+    return LEVEL_TABLE;
+  }
+  function getLevelUnlocks(level) {
+    if (!LEVEL_TABLE || !LEVEL_TABLE.levels) return [];
+    var row = LEVEL_TABLE.levels.filter(function (l) {
+      return l.level === level;
+    })[0];
+    return row ? row.unlocks || [] : [];
+  }
+  function getNextLevelUnlock() {
+    if (!LEVEL_TABLE || !LEVEL_TABLE.levels) return null;
+    var lvl = getLevel();
+    var next = LEVEL_TABLE.levels.filter(function (l) {
+      return l.level > lvl;
+    })[0];
+    return next ? { level: next.level, unlocks: next.unlocks || [] } : null;
+  }
+
   function scrollToElement(element) {
     if (element && element.scrollIntoView) {
       element.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -1569,48 +1789,6 @@
   function applyNationTheme() {
     var profile = getProfile();
     var nation = profile.nation_theme;
-    if (window.FZ_PAINT) window.FZ_PAINT(nation);
-    if (window.FZ_PAINT) window.FZ_PAINT(nation);
-    if (window.FZ_PAINT) window.FZ_PAINT(nation);
-    if (window.FZ_PAINT) window.FZ_PAINT(nation);
-    if (window.FZ_PAINT) window.FZ_PAINT(nation);
-    if (window.FZ_PAINT) window.FZ_PAINT(nation);
-    if (window.FZ_PAINT) window.FZ_PAINT(nation);
-    if (window.FZ_PAINT) window.FZ_PAINT(nation);
-    if (window.FZ_PAINT) window.FZ_PAINT(nation);
-    if (window.FZ_PAINT) window.FZ_PAINT(nation);
-    if (window.FZ_PAINT) window.FZ_PAINT(nation);
-    if (window.FZ_PAINT) window.FZ_PAINT(nation);
-    if (window.FZ_PAINT) window.FZ_PAINT(nation);
-    if (window.FZ_PAINT) window.FZ_PAINT(nation);
-    if (window.FZ_PAINT) window.FZ_PAINT(nation);
-    if (window.FZ_PAINT) window.FZ_PAINT(nation);
-    if (window.FZ_PAINT) window.FZ_PAINT(nation);
-    if (window.FZ_PAINT) window.FZ_PAINT(nation);
-    if (window.FZ_PAINT) window.FZ_PAINT(nation);
-    if (window.FZ_PAINT) window.FZ_PAINT(nation);
-    if (window.FZ_PAINT) window.FZ_PAINT(nation);
-    if (window.FZ_PAINT) window.FZ_PAINT(nation);
-    if (window.FZ_PAINT) window.FZ_PAINT(nation);
-    if (window.FZ_PAINT) window.FZ_PAINT(nation);
-    if (window.FZ_PAINT) window.FZ_PAINT(nation);
-    if (window.FZ_PAINT) window.FZ_PAINT(nation);
-    if (window.FZ_PAINT) window.FZ_PAINT(nation);
-    if (window.FZ_PAINT) window.FZ_PAINT(nation);
-    if (window.FZ_PAINT) window.FZ_PAINT(nation);
-    if (window.FZ_PAINT) window.FZ_PAINT(nation);
-    if (window.FZ_PAINT) window.FZ_PAINT(nation);
-    if (window.FZ_PAINT) window.FZ_PAINT(nation);
-    if (window.FZ_PAINT) window.FZ_PAINT(nation);
-    if (window.FZ_PAINT) window.FZ_PAINT(nation);
-    if (window.FZ_PAINT) window.FZ_PAINT(nation);
-    if (window.FZ_PAINT) window.FZ_PAINT(nation);
-    if (window.FZ_PAINT) window.FZ_PAINT(nation);
-    if (window.FZ_PAINT) window.FZ_PAINT(nation);
-    if (window.FZ_PAINT) window.FZ_PAINT(nation);
-    if (window.FZ_PAINT) window.FZ_PAINT(nation);
-    if (window.FZ_PAINT) window.FZ_PAINT(nation);
-    if (window.FZ_PAINT) window.FZ_PAINT(nation);
     if (window.FZ_PAINT) window.FZ_PAINT(nation);
     if (!nation) return; // No theme set — let page default stand
 
@@ -1678,23 +1856,31 @@
     getMinGamePlays,
     // Cards
     addCard,
+    migrateProfileCards,
+    pruneCards,
+    RARITY_LEVEL,
+    pruneCards,
+    RARITY_LEVEL,
     getCards,
     hasCard,
     getCardCount,
+    getThemesUsed,
+    recordTheme,
     getCardDate,
     cleanCardsArray,
     checkCardUnlocks,
     // Legend Status
     isLegend,
     getLegendDate,
-    // Daily Challenge
-    getDailyChallenge,
-    completeDailyChallenge,
     // UI Helpers
     showToast,
     fireConfetti,
     showModal,
     scrollToElement,
+    loadLevelTable,
+    getLevelTable,
+    getLevelUnlocks,
+    getNextLevelUnlock,
     scrollResultsIntoView,
     // Data
     loadData,
@@ -1725,29 +1911,1724 @@
     // Easter Eggs
     getEasterEggs,
     discoverEasterEgg,
+    getEggCatalog: getEggCatalog,
+    getEggTotal: getEggTotal,
+    getEasterEggStats: getEasterEggStats,
+    pruneEasterEggs: pruneEasterEggs,
     EASTER_EGGS,
   };
 })();
 /* fz-nation-paint v1 */
-(function(){
-  var P={"light":{"algeria":{"footerLink":"#312700","page":"#E6F4EC","surface":"#D8EADF","raised":"#E8F0EB","ink":"#312700","muted":"#5A4800","accent":"#006233","accent2":"#D00A32","line":"#C4CBBD","fill":"#01F5A6","onFill":"#131313","soft":"#DBF1E4","strong":"#227645","heroDesc":"#3B3110","heroScrim":"rgba(1,0,1,0.20)"},"argentina":{"footerLink":"#292929","page":"#EAF4FD","surface":"#DDEBF8","raised":"#EDF3F8","ink":"#292929","muted":"#4D4D4D","accent":"#2E6F9E","accent2":"#2C6D9C","line":"#C4CCD3","fill":"#B0DDFF","onFill":"#131313","soft":"#E7F0F9","strong":"#2B6D9C","heroDesc":"#333334","heroScrim":"rgba(1,0,0,0.20)"},"australia":{"footerLink":"#352700","page":"#FCF3C7","surface":"#F3E6A8","raised":"#F4EED5","ink":"#352700","muted":"#5F4700","accent":"#765E00","accent2":"#5C5CC1","line":"#D5CAA0","fill":"#E7DC03","onFill":"#131313","soft":"#F4ECC5","strong":"#7E650A","heroDesc":"#3F320E","heroScrim":"rgba(1,1,1,0.20)"},"austria":{"footerLink":"#2D2416","page":"#FBE9EB","surface":"#F4D7DA","raised":"#EEE4E5","ink":"#2D2416","muted":"#514436","accent":"#B00020","accent2":"#CD0228","line":"#D2C2C0","fill":"#FFCAD1","onFill":"#131313","soft":"#F0E1E3","strong":"#C72730","heroDesc":"#382E21","heroScrim":"rgba(1,1,1,0.20)"},"belgium":{"footerLink":"#2D2315","page":"#FBE8EA","surface":"#F2D2D6","raised":"#EBE0E1","ink":"#2D2315","muted":"#4E4132","accent":"#A50021","accent2":"#CD0228","line":"#D2C1BF","fill":"#FFCAD0","onFill":"#131313","soft":"#EDDDDF","strong":"#C32D36","heroDesc":"#382D1F","heroScrim":"rgba(1,1,1,0.20)"},"bosnia-herzegovina":{"footerLink":"#2D2300","page":"#E3EDFA","surface":"#D2E0F2","raised":"#E2E8EF","ink":"#2D2300","muted":"#564500","accent":"#002F6C","accent2":"#786400","line":"#C1C5C8","fill":"#BADAFF","onFill":"#131313","soft":"#DEE6F1","strong":"#5065AA","heroDesc":"#372E11","heroScrim":"rgba(1,1,0,0.20)"},"brazil":{"footerLink":"#352800","page":"#FCF6CA","surface":"#F2E9A9","raised":"#F5F1D7","ink":"#352800","muted":"#614900","accent":"#786800","accent2":"#786800","line":"#D6CDA2","fill":"#DFDE04","onFill":"#131313","soft":"#F4EFC7","strong":"#786800","heroDesc":"#40320D","heroScrim":"rgba(1,0,1,0.20)"},"canada":{"footerLink":"#2C2111","page":"#FBE5E7","surface":"#F4D0D4","raised":"#EBDEDF","ink":"#2C2111","muted":"#4E402F","accent":"#A30616","accent2":"#CE001E","line":"#D2BEBC","fill":"#FFCACF","onFill":"#131313","soft":"#EDDCDE","strong":"#C2302C","heroDesc":"#372B1C","heroScrim":"rgba(1,1,1,0.20)"},"cape-verde-islands":{"footerLink":"#2F2500","page":"#E6EFFA","surface":"#D6E3F5","raised":"#E6EBF1","ink":"#2F2500","muted":"#584600","accent":"#003893","accent2":"#CC1C25","line":"#C3C6C8","fill":"#B8DBFF","onFill":"#131313","soft":"#E1E9F3","strong":"#4C60C3","heroDesc":"#392F11","heroScrim":"rgba(1,1,0,0.20)"},"colombia":{"footerLink":"#342700","page":"#FBF3C9","surface":"#F2E6A8","raised":"#F3EED6","ink":"#342700","muted":"#5F4700","accent":"#635100","accent2":"#7D6600","line":"#D4CAA1","fill":"#E5DC04","onFill":"#131313","soft":"#F4ECC6","strong":"#7B661A","heroDesc":"#3F310E","heroScrim":"rgba(1,0,1,0.20)"},"croatia":{"footerLink":"#29211A","page":"#FBE4E8","surface":"#F3CED5","raised":"#EADCDF","ink":"#29211A","muted":"#4B4039","accent":"#C50000","accent2":"#CA0000","line":"#D1BDBE","fill":"#FFC9D4","onFill":"#131313","soft":"#ECDBDE","strong":"#CF1607","heroDesc":"#342B24","heroScrim":"rgba(1,1,1,0.20)"},"curacao":{"footerLink":"#2D2300","page":"#E6ECFA","surface":"#D5DFF2","raised":"#E4E7EF","ink":"#2D2300","muted":"#564500","accent":"#002B7F","accent2":"#6F6700","line":"#C3C4C8","fill":"#C4D8FF","onFill":"#131313","soft":"#E1E5F1","strong":"#565FBD","heroDesc":"#372D11","heroScrim":"rgba(1,1,0,0.20)"},"czechia":{"footerLink":"#2E220D","page":"#FBE7E8","surface":"#F2D2D5","raised":"#EBDFE0","ink":"#2E220D","muted":"#51412C","accent":"#C90114","accent2":"#CE0114","line":"#D3C0BC","fill":"#FFCACD","onFill":"#131313","soft":"#EDDDDE","strong":"#D01219","heroDesc":"#382C18","heroScrim":"rgba(1,1,1,0.20)"},"congo-dr":{"footerLink":"#302600","page":"#E4F1FF","surface":"#D3E6FA","raised":"#E6EDF5","ink":"#302600","muted":"#594700","accent":"#0050A8","accent2":"#7B6700","line":"#C2C8CC","fill":"#B6DBFF","onFill":"#131313","soft":"#E1EBF6","strong":"#3365C0","heroDesc":"#3A3011","heroScrim":"rgba(1,1,0,0.20)"},"ecuador":{"footerLink":"#332600","page":"#FBF1C6","surface":"#F2E3A1","raised":"#F2EBD3","ink":"#332600","muted":"#5D4500","accent":"#6F5A00","accent2":"#7E6600","line":"#D4C89F","fill":"#EADB01","onFill":"#131313","soft":"#F3E9C3","strong":"#7C6611","heroDesc":"#3D300E","heroScrim":"rgba(1,0,1,0.20)"},"egypt":{"footerLink":"#2B200F","page":"#FBE3E5","surface":"#F2CED2","raised":"#EADCDD","ink":"#2B200F","muted":"#4E3F2D","accent":"#BB021F","accent2":"#C80222","line":"#D2BCBA","fill":"#FFCACF","onFill":"#131313","soft":"#ECDADC","strong":"#CB202A","heroDesc":"#362A1A","heroScrim":"rgba(1,1,1,0.20)"},"england":{"footerLink":"#2C2C2C","page":"#FAF7F2","surface":"#F0ECE3","raised":"#F6F5F2","ink":"#2C2C2C","muted":"#4E4E4E","accent":"#C8102E","accent2":"#CD1931","line":"#D1CECB","fill":"#FFD253","onFill":"#131313","soft":"#F9F1E2","strong":"#CD1931","heroDesc":"#363636","heroScrim":"rgba(1,1,1,0.20)"},"france":{"footerLink":"#2E2400","page":"#E6EDFB","surface":"#D5E0F4","raised":"#E4E8F0","ink":"#2E2400","muted":"#564500","accent":"#1A2B6B","accent2":"#C71E25","line":"#C3C5C9","fill":"#C2D8FF","onFill":"#131313","soft":"#E1E6F2","strong":"#5D61AA","heroDesc":"#382E11","heroScrim":"rgba(1,1,0,0.20)"},"germany":{"footerLink":"#2A2A2A","page":"#F7F4EC","surface":"#ECE7DC","raised":"#F2F0EB","ink":"#2A2A2A","muted":"#4C4C4C","accent":"#D30200","accent2":"#7F6500","line":"#CECCC5","fill":"#F3D803","onFill":"#131313","soft":"#F4EDD9","strong":"#D30100","heroDesc":"#353534","heroScrim":"rgba(1,1,1,0.20)"},"ghana":{"footerLink":"#352900","page":"#FAF5E8","surface":"#EFE8D4","raised":"#F4F1E9","ink":"#352900","muted":"#5E4A00","accent":"#CE1126","accent2":"#CF1327","line":"#D4CCBA","fill":"#F4D703","onFill":"#131313","soft":"#F6EED7","strong":"#CF1327","heroDesc":"#3F330F","heroScrim":"rgba(1,1,1,0.20)"},"haiti":{"footerLink":"#2D2300","page":"#E6ECFA","surface":"#D5DFF2","raised":"#E4E7EF","ink":"#2D2300","muted":"#564500","accent":"#00209F","accent2":"#5D50DA","line":"#C3C4C8","fill":"#C4D8FF","onFill":"#131313","soft":"#E1E5F1","strong":"#6053DD","heroDesc":"#372D11","heroScrim":"rgba(1,1,0,0.20)"},"iran":{"footerLink":"#2B2B2B","page":"#FAF6EE","surface":"#EFE9DD","raised":"#F4F2ED","ink":"#2B2B2B","muted":"#4C4C4C","accent":"#0B6B2A","accent2":"#D30100","line":"#D1CEC7","fill":"#FED400","onFill":"#131313","soft":"#F8EFDA","strong":"#1F7735","heroDesc":"#353535","heroScrim":"rgba(1,0,1,0.20)"},"iraq":{"footerLink":"#322700","page":"#E6F5EC","surface":"#D6EBDD","raised":"#E8F0EB","ink":"#322700","muted":"#5B4900","accent":"#007A3D","accent2":"#CF1327","line":"#C4CCBD","fill":"#08F5A1","onFill":"#131313","soft":"#DAF2E4","strong":"#00783C","heroDesc":"#3C3210","heroScrim":"rgba(1,0,1,0.20)"},"ivory-coast":{"footerLink":"#302400","page":"#FBEBDD","surface":"#F3DCC6","raised":"#F0E7DF","ink":"#302400","muted":"#5A4500","accent":"#864200","accent2":"#A05000","line":"#D3C3B1","fill":"#FFCE9D","onFill":"#131313","soft":"#F2E4D8","strong":"#9E5517","heroDesc":"#3A2E0F","heroScrim":"rgba(1,1,1,0.20)"},"japan":{"footerLink":"#2F2500","page":"#E8EEFA","surface":"#D7E1F2","raised":"#E6E9F0","ink":"#2F2500","muted":"#574600","accent":"#1A2B6B","accent2":"#C71935","line":"#C5C6C8","fill":"#C2D8FF","onFill":"#131313","soft":"#E2E7F1","strong":"#5D61AA","heroDesc":"#392F11","heroScrim":"rgba(1,1,0,0.20)"},"jordan":{"footerLink":"#2A2A2A","page":"#FAF5EC","surface":"#EFE7D8","raised":"#F3F0EB","ink":"#2A2A2A","muted":"#4C4C4C","accent":"#007A3D","accent2":"#CF1327","line":"#D1CDC5","fill":"#FFD23E","onFill":"#131313","soft":"#F7EDDB","strong":"#00783C","heroDesc":"#353534","heroScrim":"rgba(1,0,1,0.20)"},"mexico":{"footerLink":"#312700","page":"#E6F4EC","surface":"#D6EADF","raised":"#E8F0EB","ink":"#312700","muted":"#5A4800","accent":"#006847","accent2":"#CF1327","line":"#C4CBBD","fill":"#01F5A6","onFill":"#131313","soft":"#DAF1E4","strong":"#1B7654","heroDesc":"#3B3110","heroScrim":"rgba(1,0,1,0.20)"},"morocco":{"footerLink":"#2F2200","page":"#FBE7E6","surface":"#F2D2D1","raised":"#EBDFDF","ink":"#2F2200","muted":"#53411E","accent":"#920117","accent2":"#C2282E","line":"#D3C0B8","fill":"#FFCBC9","onFill":"#131313","soft":"#EDDDDC","strong":"#BD3735","heroDesc":"#392C10","heroScrim":"rgba(1,1,1,0.20)"},"netherlands":{"footerLink":"#2C2100","page":"#FBE6D6","surface":"#F4D4BB","raised":"#EDE0D7","ink":"#2C2100","muted":"#554100","accent":"#A14000","accent2":"#BB2B31","line":"#D2BFAC","fill":"#FFCEA4","onFill":"#131313","soft":"#EFDED2","strong":"#AD4A0C","heroDesc":"#372B0F","heroScrim":"rgba(1,1,1,0.20)"},"new-zealand":{"footerLink":"#2A2A2A","page":"#F8F5F1","surface":"#EDE9E2","raised":"#F3F2EF","ink":"#2A2A2A","muted":"#4D4D4D","accent":"#000000","accent2":"#CD1931","line":"#CFCDC9","fill":"#FFD079","onFill":"#131313","soft":"#F6EEE4","strong":"#8D5969","heroDesc":"#353434","heroScrim":"rgba(1,1,0,0.20)"},"norway":{"footerLink":"#2B2218","page":"#FBE6E9","surface":"#F2D2D8","raised":"#ECDFE1","ink":"#2B2218","muted":"#4D4137","accent":"#81001C","accent2":"#C51F37","line":"#D2BFBF","fill":"#FFCAD2","onFill":"#131313","soft":"#EEDDE0","strong":"#B73E43","heroDesc":"#362C22","heroScrim":"rgba(1,1,1,0.20)"},"panama":{"footerLink":"#2D220B","page":"#FBE6E7","surface":"#F2D2D4","raised":"#EBDFE0","ink":"#2D220B","muted":"#50412B","accent":"#C00012","accent2":"#CE0215","line":"#D3BFBB","fill":"#FFCACD","onFill":"#131313","soft":"#EEDDDE","strong":"#CD1B1B","heroDesc":"#382C18","heroScrim":"rgba(1,1,1,0.20)"},"paraguay":{"footerLink":"#2F2202","page":"#FBE6E6","surface":"#F2D1D1","raised":"#EBDEDE","ink":"#2F2202","muted":"#514124","accent":"#A10007","accent2":"#C81B15","line":"#D3BFB9","fill":"#FFCACB","onFill":"#131313","soft":"#EDDCDC","strong":"#C33020","heroDesc":"#392B12","heroScrim":"rgba(1,1,1,0.20)"},"portugal":{"footerLink":"#322700","page":"#E9F4E9","surface":"#DAEBD9","raised":"#EAF1EA","ink":"#322700","muted":"#5C4A00","accent":"#006600","accent2":"#746900","line":"#C6CBBB","fill":"#06F864","onFill":"#131313","soft":"#DDF2DD","strong":"#217817","heroDesc":"#3C310F","heroScrim":"rgba(1,0,1,0.20)"},"qatar":{"footerLink":"#2C2200","page":"#F7E6EC","surface":"#EFD2DC","raised":"#E9DFE3","ink":"#2C2200","muted":"#534200","accent":"#8A1538","accent2":"#B03C56","line":"#CFBFBD","fill":"#FFC8DD","onFill":"#131313","soft":"#ECDDE2","strong":"#B33F58","heroDesc":"#362C11","heroScrim":"rgba(1,1,1,0.20)"},"saudi-arabia":{"footerLink":"#322700","page":"#E6F5EC","surface":"#D6EADF","raised":"#E7F0EB","ink":"#322700","muted":"#5B4900","accent":"#005D2D","accent2":"#17773F","line":"#C4CCBD","fill":"#08F5A1","onFill":"#131313","soft":"#DAF1E3","strong":"#277644","heroDesc":"#3C3210","heroScrim":"rgba(1,0,1,0.20)"},"scotland":{"footerLink":"#242424","page":"#E7EBF3","surface":"#D7DEEC","raised":"#E4E6EB","ink":"#242424","muted":"#474747","accent":"#1A2B5C","accent2":"#1964BF","line":"#C0C3C9","fill":"#C2D8FF","onFill":"#131313","soft":"#E1E5ED","strong":"#5C649C","heroDesc":"#2D2E2E","heroScrim":"rgba(1,1,0,0.20)"},"senegal":{"footerLink":"#352900","page":"#FAF6E8","surface":"#EFE9D2","raised":"#F4F1E9","ink":"#352900","muted":"#5E4A00","accent":"#006B32","accent2":"#706A00","line":"#D4CDBA","fill":"#EBDA00","onFill":"#131313","soft":"#F5EFD7","strong":"#19773D","heroDesc":"#40340F","heroScrim":"rgba(1,0,1,0.20)"},"south-africa":{"footerLink":"#332600","page":"#FCF0C8","surface":"#F3E2A3","raised":"#F2EBD3","ink":"#332600","muted":"#5D4500","accent":"#7E5700","accent2":"#8A6100","line":"#D5C8A0","fill":"#F0D904","onFill":"#131313","soft":"#F4E9C3","strong":"#89610D","heroDesc":"#3D300E","heroScrim":"rgba(1,1,1,0.20)"},"south-korea":{"footerLink":"#2B2218","page":"#FBE6E9","surface":"#F2D2D8","raised":"#ECDFE1","ink":"#2B2218","muted":"#4D4137","accent":"#85001A","accent2":"#C42333","line":"#D2BFBF","fill":"#FFCAD2","onFill":"#131313","soft":"#EEDDE0","strong":"#B83C3F","heroDesc":"#362C22","heroScrim":"rgba(1,1,1,0.20)"},"spain":{"footerLink":"#2D220B","page":"#FBE6E7","surface":"#F2D2D4","raised":"#EBDFE0","ink":"#2D220B","muted":"#50412B","accent":"#B00018","accent2":"#7E6200","line":"#D3BFBB","fill":"#FFCACD","onFill":"#131313","soft":"#EEDDDE","strong":"#C82728","heroDesc":"#382C18","heroScrim":"rgba(1,1,1,0.20)"},"sweden":{"footerLink":"#282828","page":"#E6F3FA","surface":"#D5E9F5","raised":"#E8F0F4","ink":"#282828","muted":"#4A4A4A","accent":"#006AA7","accent2":"#7F6500","line":"#C0CAD0","fill":"#9EE0FF","onFill":"#131313","soft":"#E2EEF5","strong":"#0B6DAA","heroDesc":"#323233","heroScrim":"rgba(1,0,0,0.20)"},"switzerland":{"footerLink":"#2E2200","page":"#FBE6E4","surface":"#F2D2CF","raised":"#EBDFDE","ink":"#2E2200","muted":"#534017","accent":"#8B0003","accent2":"#C81B15","line":"#D3BFB7","fill":"#FFCBC6","onFill":"#131313","soft":"#EDDDDB","strong":"#BC3A28","heroDesc":"#382C10","heroScrim":"rgba(1,1,1,0.20)"},"tunisia":{"footerLink":"#2C2110","page":"#FBE4E6","surface":"#F2CED3","raised":"#E9DCDD","ink":"#2C2110","muted":"#4E3F2E","accent":"#AE000B","accent2":"#C9020F","line":"#D2BDBB","fill":"#FFCACF","onFill":"#131313","soft":"#ECDADC","strong":"#C7291E","heroDesc":"#362A1B","heroScrim":"rgba(1,1,1,0.20)"},"turkey":{"footerLink":"#2D210A","page":"#FBE5E6","surface":"#F2D1D3","raised":"#EBDEDF","ink":"#2D210A","muted":"#51412B","accent":"#B00012","accent2":"#CE0012","line":"#D3BEBA","fill":"#FFCACD","onFill":"#131313","soft":"#EDDCDD","strong":"#C82723","heroDesc":"#382B17","heroScrim":"rgba(1,1,1,0.20)"},"united-states":{"footerLink":"#2B2B2B","page":"#F8F7F2","surface":"#EDEBE3","raised":"#F4F4F1","ink":"#2B2B2B","muted":"#4E4E4E","accent":"#3C3B6E","accent2":"#C0313E","line":"#CFCECA","fill":"#E1DE02","onFill":"#131313","soft":"#F5F1DE","strong":"#666299","heroDesc":"#363635","heroScrim":"rgba(1,1,0,0.20)"},"uruguay":{"footerLink":"#292929","page":"#EAF4FA","surface":"#DAEAF4","raised":"#EBF1F4","ink":"#292929","muted":"#4C4C4C","accent":"#2E6F9E","accent2":"#4C5CD3","line":"#C4CCD0","fill":"#A1E0FF","onFill":"#131313","soft":"#E5EFF6","strong":"#2B6D9C","heroDesc":"#333334","heroScrim":"rgba(1,0,0,0.20)"},"uzbekistan":{"footerLink":"#342900","page":"#E3F7FB","surface":"#D2EEF5","raised":"#E8F4F6","ink":"#342900","muted":"#5D4A00","accent":"#006B80","accent2":"#027920","line":"#C3CEC9","fill":"#61E9FF","onFill":"#131313","soft":"#DEF3F7","strong":"#137287","heroDesc":"#3E3311","heroScrim":"rgba(1,0,0,0.20)"}},"dark":{"algeria":{"footerLink":"#FEF0D6","page":"#0E2E1F","surface":"#163B29","raised":"#2B4839","ink":"#FEF0D6","muted":"#F8CA3D","accent":"#8FE0B0","accent2":"#FFABA6","line":"#364D3B","fill":"#06AB71","onFill":"#131313","soft":"#2C513E","strong":"#81D2A2","heroDesc":"#EEE3C9","heroScrim":"rgba(1,0,1,0.26)"},"argentina":{"footerLink":"#FEF0D4","page":"#07294B","surface":"#0E365F","raised":"#2E4364","ink":"#FEF0D4","muted":"#FACC37","accent":"#9CCBFF","accent2":"#8FC6FA","line":"#3A4862","fill":"#2E98FF","onFill":"#131313","soft":"#304B72","strong":"#96C5F9","heroDesc":"#EFE2CB","heroScrim":"rgba(1,0,0,0.26)"},"australia":{"footerLink":"#FCE9C5","page":"#051E5C","surface":"#0A2A73","raised":"#323874","ink":"#FCE9C5","muted":"#F5C31F","accent":"#FFD84D","accent2":"#C2B9FF","line":"#403D6F","fill":"#838BFF","onFill":"#131313","soft":"#393F81","strong":"#E2BE31","heroDesc":"#EEDBBE","heroScrim":"rgba(1,0,1,0.26)"},"austria":{"footerLink":"#F5EBE2","page":"#43161B","surface":"#552029","raised":"#5E3235","ink":"#F5EBE2","muted":"#E9C4A9","accent":"#FFABA2","accent2":"#FFABA2","line":"#623939","fill":"#FF5D72","onFill":"#131313","soft":"#6D373B","strong":"#FFABA2","heroDesc":"#EADDD4","heroScrim":"rgba(1,1,1,0.26)"},"belgium":{"footerLink":"#F7EDE1","page":"#3C1D1F","surface":"#4E2629","raised":"#563738","ink":"#F7EDE1","muted":"#E6C7A9","accent":"#FFABA2","accent2":"#FFABA2","line":"#5B3E3D","fill":"#FF5D72","onFill":"#131313","soft":"#663C3E","strong":"#FFABA2","heroDesc":"#EBDFD4","heroScrim":"rgba(1,1,1,0.26)"},"bosnia-herzegovina":{"footerLink":"#FDE2A3","page":"#0B1F3A","surface":"#142B4A","raised":"#2A3852","ink":"#FDE2A3","muted":"#E9BC00","accent":"#9CCBFF","accent2":"#E2BF01","line":"#393D4D","fill":"#4297FF","onFill":"#131313","soft":"#2E4062","strong":"#96C5F9","heroDesc":"#EDD49D","heroScrim":"rgba(1,0,0,0.26)"},"brazil":{"footerLink":"#FBDD93","page":"#051F14","surface":"#0A2E1F","raised":"#233A2F","ink":"#FBDD93","muted":"#E4B800","accent":"#FFD84D","accent2":"#DCC102","line":"#2E3D28","fill":"#00AB76","onFill":"#131313","soft":"#254435","strong":"#E2BE31","heroDesc":"#EBD08A","heroScrim":"rgba(1,0,1,0.26)"},"canada":{"footerLink":"#F7EFE8","page":"#55040F","surface":"#6A0A18","raised":"#71292A","ink":"#F7EFE8","muted":"#E9C8B3","accent":"#FFAC97","accent2":"#FFAC9E","line":"#743230","fill":"#FF5F62","onFill":"#131313","soft":"#7E2E2F","strong":"#FFAC97","heroDesc":"#EEE0D9","heroScrim":"rgba(1,1,1,0.26)"},"cape-verde-islands":{"footerLink":"#FBD037","page":"#020E22","surface":"#081A33","raised":"#1D2638","ink":"#FBD037","muted":"#CEA700","accent":"#9CCBFF","accent2":"#FFAC9F","line":"#312C2B","fill":"#3E97FF","onFill":"#131313","soft":"#22304A","strong":"#96C5F9","heroDesc":"#EBC338","heroScrim":"rgba(1,0,0,0.26)"},"colombia":{"footerLink":"#FDF1D9","page":"#05265C","surface":"#0A3270","raised":"#313F73","ink":"#FDF1D9","muted":"#F8CB4F","accent":"#FFD84D","accent2":"#E5BD02","line":"#3F4572","fill":"#6F8FFF","onFill":"#131313","soft":"#374780","strong":"#E2BE31","heroDesc":"#EFE3D1","heroScrim":"rgba(1,0,1,0.26)"},"croatia":{"footerLink":"#FFF5E3","page":"#1A2B46","surface":"#243B5E","raised":"#3B4863","ink":"#FFF5E3","muted":"#FCD777","accent":"#FFAC97","accent2":"#FFAC97","line":"#424B60","fill":"#3A97FF","onFill":"#131313","soft":"#3E5071","strong":"#FFAC97","heroDesc":"#F0E8D9","heroScrim":"rgba(1,1,1,0.26)"},"curacao":{"footerLink":"#FBE2AA","page":"#061A4A","surface":"#0C255E","raised":"#2C3261","ink":"#FBE2AA","muted":"#E8B900","accent":"#9CCBFF","accent2":"#D2C400","line":"#3C385C","fill":"#7C8CFF","onFill":"#131313","soft":"#333A6F","strong":"#96C5F9","heroDesc":"#ECD4A5","heroScrim":"rgba(1,0,0,0.26)"},"czechia":{"footerLink":"#FCE6B5","page":"#0B2046","surface":"#132D5A","raised":"#2F3A5F","ink":"#FCE6B5","muted":"#F0C100","accent":"#FFAC9B","accent2":"#FFAC9B","line":"#3C3E5A","fill":"#6492FF","onFill":"#131313","soft":"#34426E","strong":"#FFAC9B","heroDesc":"#EDD8AE","heroScrim":"rgba(1,1,1,0.26)"},"congo-dr":{"footerLink":"#FFF8EB","page":"#0A2C57","surface":"#123A6A","raised":"#334770","ink":"#FFF8EB","muted":"#FAD579","accent":"#6FB8FF","accent2":"#E2BF01","line":"#3E4C70","fill":"#5295FF","onFill":"#131313","soft":"#374E7E","strong":"#91C5FF","heroDesc":"#F0EAE1","heroScrim":"rgba(1,0,0,0.26)"},"ecuador":{"footerLink":"#FBE2AB","page":"#071C4A","surface":"#0E2A63","raised":"#2F3764","ink":"#FBE2AB","muted":"#EFBF00","accent":"#FFD84D","accent2":"#E7BD02","line":"#3C3A5C","fill":"#778EFF","onFill":"#131313","soft":"#363F73","strong":"#E2BE31","heroDesc":"#EDD4A5","heroScrim":"rgba(1,0,1,0.26)"},"egypt":{"footerLink":"#DFCFBC","page":"#1A0205","surface":"#2A060B","raised":"#2A1B1D","ink":"#DFCFBC","muted":"#B2A08E","accent":"#FFABA0","accent2":"#FFABA0","line":"#372625","fill":"#FF5B81","onFill":"#131313","soft":"#3D2226","strong":"#FFABA0","heroDesc":"#D1C1AF","heroScrim":"rgba(1,1,1,0.26)"},"england":{"footerLink":"#EBD8C8","page":"#2B0A10","surface":"#3D1118","raised":"#432428","ink":"#EBD8C8","muted":"#C9AE9D","accent":"#FFAB9F","accent2":"#FFABA4","line":"#4A2B2D","fill":"#FF5B81","onFill":"#131313","soft":"#542930","strong":"#FFACA0","heroDesc":"#DECABB","heroScrim":"rgba(1,1,1,0.26)"},"france":{"footerLink":"#FEE4A8","page":"#13222F","surface":"#1C3245","raised":"#323F4C","ink":"#FEE4A8","muted":"#F1C500","accent":"#9CCBFF","accent2":"#FFAB9E","line":"#3B4043","fill":"#019EE8","onFill":"#131313","soft":"#34475A","strong":"#96C5F9","heroDesc":"#EFD7A0","heroScrim":"rgba(1,0,0,0.26)"},"germany":{"footerLink":"#E2E2E2","page":"#1C1C1C","surface":"#2A2A2A","raised":"#373737","ink":"#E2E2E2","muted":"#C0C0C0","accent":"#FFAC96","accent2":"#E9BC03","line":"#3A3A3A","fill":"#8989FF","onFill":"#131313","soft":"#403F49","strong":"#FFAC96","heroDesc":"#D4D4D4","heroScrim":"rgba(1,1,1,0.26)"},"ghana":{"footerLink":"#FDF0D8","page":"#052F1D","surface":"#0A3D27","raised":"#264937","ink":"#FDF0D8","muted":"#F8CC56","accent":"#FFAC9D","accent2":"#FFABA0","line":"#314E3A","fill":"#03AB71","onFill":"#131313","soft":"#27523D","strong":"#FFAC9D","heroDesc":"#EDE3CB","heroScrim":"rgba(1,1,1,0.26)"},"haiti":{"footerLink":"#FAE2B3","page":"#05165C","surface":"#0A2075","raised":"#312F72","ink":"#FAE2B3","muted":"#EEBB00","accent":"#9CCBFF","accent2":"#C9B6FF","line":"#41356C","fill":"#9186FF","onFill":"#131313","soft":"#3A3780","strong":"#96C5F9","heroDesc":"#ECD4AE","heroScrim":"rgba(1,0,0,0.26)"},"iran":{"footerLink":"#F5EBE2","page":"#491016","surface":"#5C1820","raised":"#642E2F","ink":"#F5EBE2","muted":"#E8C2A8","accent":"#7BD494","accent2":"#FFAC96","line":"#683535","fill":"#FF5E6B","onFill":"#131313","soft":"#723235","strong":"#7BD494","heroDesc":"#EBDDD4","heroScrim":"rgba(1,0,1,0.26)"},"iraq":{"footerLink":"#FDF0D8","page":"#062F1C","surface":"#0C3E27","raised":"#284A37","ink":"#FDF0D8","muted":"#F8CD60","accent":"#7BD494","accent2":"#FFABA0","line":"#324E39","fill":"#06AB6D","onFill":"#131313","soft":"#29533C","strong":"#7BD494","heroDesc":"#EDE3CB","heroScrim":"rgba(1,0,1,0.26)"},"ivory-coast":{"footerLink":"#FEF9EF","page":"#063517","surface":"#0A4620","raised":"#2B5235","ink":"#FEF9EF","muted":"#F9D99B","accent":"#FFAF73","accent2":"#FFAF73","line":"#335538","fill":"#04AD53","onFill":"#131313","soft":"#2C5B38","strong":"#FFAF73","heroDesc":"#EEECE1","heroScrim":"rgba(1,1,1,0.26)"},"japan":{"footerLink":"#D7D7D7","page":"#111113","surface":"#1F1F23","raised":"#2C2C2D","ink":"#D7D7D7","muted":"#B1B1B1","accent":"#9CCBFF","accent2":"#FFABA6","line":"#303031","fill":"#738FFF","onFill":"#131313","soft":"#34353F","strong":"#96C5F9","heroDesc":"#CACACA","heroScrim":"rgba(1,0,0,0.26)"},"jordan":{"footerLink":"#D9D9D9","page":"#141414","surface":"#222222","raised":"#2F2F2F","ink":"#D9D9D9","muted":"#B5B5B5","accent":"#7BD494","accent2":"#FFABA0","line":"#323232","fill":"#8989FF","onFill":"#131313","soft":"#383741","strong":"#7BD494","heroDesc":"#CCCCCC","heroScrim":"rgba(1,0,1,0.26)"},"mexico":{"footerLink":"#FDF0D8","page":"#062F1E","surface":"#0B4029","raised":"#2A4C3B","ink":"#FDF0D8","muted":"#F9D16D","accent":"#7BD494","accent2":"#FFABA0","line":"#324E3B","fill":"#03AB73","onFill":"#131313","soft":"#2A5540","strong":"#7BD494","heroDesc":"#EDE4CB","heroScrim":"rgba(1,0,1,0.26)"},"morocco":{"footerLink":"#FCFCFC","page":"#1D352D","surface":"#27473C","raised":"#3D534B","ink":"#FCFCFC","muted":"#FDE3A8","accent":"#FFABA1","accent2":"#FFABA1","line":"#41554E","fill":"#00AA86","onFill":"#131313","soft":"#3D5C51","strong":"#FFABA1","heroDesc":"#EDEFEE","heroScrim":"rgba(1,1,1,0.26)"},"netherlands":{"footerLink":"#FCD877","page":"#06152E","surface":"#0C2144","raised":"#242E47","ink":"#FCD877","muted":"#DAB000","accent":"#FFAE82","accent2":"#FFABA2","line":"#35323C","fill":"#5594FF","onFill":"#131313","soft":"#2A3757","strong":"#FFAE82","heroDesc":"#ECCA73","heroScrim":"rgba(1,1,1,0.26)"},"new-zealand":{"footerLink":"#D6D6D6","page":"#101010","surface":"#1E1E1E","raised":"#2A2A2A","ink":"#D6D6D6","muted":"#B0B0B0","accent":"#FFABA2","accent2":"#FFABA4","line":"#2F2F2F","fill":"#8989FF","onFill":"#131313","soft":"#34333D","strong":"#FFABA2","heroDesc":"#C9C9C9","heroScrim":"rgba(1,1,1,0.26)"},"norway":{"footerLink":"#FDE4A9","page":"#152035","surface":"#1F2D47","raised":"#323A4F","ink":"#FDE4A9","muted":"#ECC000","accent":"#FFABA7","accent2":"#FFABA7","line":"#3D3E49","fill":"#4696FF","onFill":"#131313","soft":"#36425F","strong":"#FFABA7","heroDesc":"#EED6A1","heroScrim":"rgba(1,1,1,0.26)"},"panama":{"footerLink":"#FCFCFC","page":"#05355C","surface":"#0B4472","raised":"#345177","ink":"#FCFCFC","muted":"#FDE4B1","accent":"#FFAC9C","accent2":"#FFAC9C","line":"#3C5477","fill":"#0A9AFE","onFill":"#131313","soft":"#355883","strong":"#FFAC9C","heroDesc":"#EDEFF2","heroScrim":"rgba(1,1,1,0.26)"},"paraguay":{"footerLink":"#FAD881","page":"#041537","surface":"#0A2350","raised":"#283052","ink":"#FAD881","muted":"#E0B400","accent":"#FFAC99","accent2":"#FFAC99","line":"#373245","fill":"#6E90FF","onFill":"#131313","soft":"#2F3961","strong":"#FFAC99","heroDesc":"#EBCB7D","heroScrim":"rgba(1,1,1,0.26)"},"portugal":{"footerLink":"#FDF0D5","page":"#0A2E20","surface":"#123D2B","raised":"#2A493B","ink":"#FDF0D5","muted":"#F9CD51","accent":"#7BD494","accent2":"#D6C301","line":"#344D3C","fill":"#04AB79","onFill":"#131313","soft":"#2B5241","strong":"#7BD494","heroDesc":"#EDE3C9","heroScrim":"rgba(1,0,1,0.26)"},"qatar":{"footerLink":"#F7F1F0","page":"#510F25","surface":"#631632","raised":"#6A2E3E","ink":"#F7F1F0","muted":"#E6CAC8","accent":"#FFA9B4","accent2":"#FFA9B4","line":"#6F3744","fill":"#FF598B","onFill":"#131313","soft":"#783245","strong":"#FFA9B4","heroDesc":"#EDE3E2","heroScrim":"rgba(1,1,1,0.26)"},"saudi-arabia":{"footerLink":"#FDECCD","page":"#072C19","surface":"#0D3D24","raised":"#294936","ink":"#FDECCD","muted":"#F8CC5B","accent":"#7BD494","accent2":"#7BD494","line":"#314B35","fill":"#02AC67","onFill":"#131313","soft":"#2A523B","strong":"#7BD494","heroDesc":"#ECE0C1","heroScrim":"rgba(1,0,1,0.26)"},"scotland":{"footerLink":"#FDDE94","page":"#101B33","surface":"#1A2A4A","raised":"#2F374F","ink":"#FDDE94","muted":"#E8BC00","accent":"#9CCBFF","accent2":"#ABBFFF","line":"#3A3944","fill":"#5A93FF","onFill":"#131313","soft":"#353F5F","strong":"#96C5F9","heroDesc":"#EDD18E","heroScrim":"rgba(1,0,0,0.26)"},"senegal":{"footerLink":"#FDF0D8","page":"#062F15","surface":"#0C421F","raised":"#2B4E34","ink":"#FDF0D8","muted":"#F8D382","accent":"#7BD494","accent2":"#CFC503","line":"#314E33","fill":"#03AD55","onFill":"#131313","soft":"#2C5737","strong":"#7BD494","heroDesc":"#ECE3CB","heroScrim":"rgba(1,0,1,0.26)"},"south-africa":{"footerLink":"#FDD86A","page":"#0B1914","surface":"#142A20","raised":"#293530","ink":"#FDD86A","muted":"#DEB602","accent":"#FCB40C","accent2":"#FBB415","line":"#333623","fill":"#05AA83","onFill":"#131313","soft":"#2B4038","strong":"#FCB40B","heroDesc":"#EDCB65","heroScrim":"rgba(1,1,1,0.26)"},"south-korea":{"footerLink":"#EEEEEE","page":"#25252D","surface":"#33333D","raised":"#414148","ink":"#EEEEEE","muted":"#CFCFCF","accent":"#FFABA4","accent2":"#FFABA4","line":"#44444B","fill":"#788DFF","onFill":"#131313","soft":"#474859","strong":"#FFABA4","heroDesc":"#E0E0E1","heroScrim":"rgba(1,1,1,0.26)"},"spain":{"footerLink":"#E6E6E6","page":"#231F1F","surface":"#332D2D","raised":"#3F3B3B","ink":"#E6E6E6","muted":"#C7C7C7","accent":"#FFAC99","accent2":"#ECBB01","line":"#413E3E","fill":"#FF5D71","onFill":"#131313","soft":"#524040","strong":"#FFAC99","heroDesc":"#D9D8D8","heroScrim":"rgba(1,1,1,0.26)"},"sweden":{"footerLink":"#FEF1D7","page":"#062A4A","surface":"#0C3A63","raised":"#314766","ink":"#FEF1D7","muted":"#FBD366","accent":"#7CC7FF","accent2":"#EABC03","line":"#3A4962","fill":"#089AFF","onFill":"#131313","soft":"#324F74","strong":"#7FC8FF","heroDesc":"#EFE3CE","heroScrim":"rgba(1,0,0,0.26)"},"switzerland":{"footerLink":"#F2E3D0","page":"#3D100C","surface":"#4F1813","raised":"#572B27","ink":"#F2E3D0","muted":"#E6B887","accent":"#FFAC99","accent2":"#FFAC99","line":"#5D322B","fill":"#FF5F58","onFill":"#131313","soft":"#66302B","strong":"#FFAC99","heroDesc":"#E7D5C2","heroScrim":"rgba(1,1,1,0.26)"},"tunisia":{"footerLink":"#F3E7DC","page":"#4A070D","surface":"#5C0C15","raised":"#632626","ink":"#F3E7DC","muted":"#E5BB9D","accent":"#FFAC9A","accent2":"#FFAC9A","line":"#6A302D","fill":"#FF5E62","onFill":"#131313","soft":"#712C2C","strong":"#FFAC9A","heroDesc":"#E9D9CE","heroScrim":"rgba(1,1,1,0.26)"},"turkey":{"footerLink":"#FAF6F2","page":"#5C050A","surface":"#700A12","raised":"#772A26","ink":"#FAF6F2","muted":"#ECCDB9","accent":"#FFAC9B","accent2":"#FFAC9B","line":"#7C352E","fill":"#FF6057","onFill":"#131313","soft":"#832F2A","strong":"#FFAC9B","heroDesc":"#F2E7E2","heroScrim":"rgba(1,1,1,0.26)"},"united-states":{"footerLink":"#FDE4AD","page":"#151F3D","surface":"#1F2C52","raised":"#333957","ink":"#FDE4AD","muted":"#EFC100","accent":"#9CCBFF","accent2":"#FFABA7","line":"#3F3D51","fill":"#6991FF","onFill":"#131313","soft":"#394166","strong":"#96C5F9","heroDesc":"#EED7A6","heroScrim":"rgba(1,0,0,0.26)"},"uruguay":{"footerLink":"#FCFCFC","page":"#0B3F56","surface":"#12516E","raised":"#395E74","ink":"#FCFCFC","muted":"#F1F1F1","accent":"#8FD0FF","accent2":"#BFB9FF","line":"#3D5D72","fill":"#00A1D9","onFill":"#131313","soft":"#39647E","strong":"#87C8F7","heroDesc":"#EDF0F1","heroScrim":"rgba(1,0,0,0.26)"},"uzbekistan":{"footerLink":"#FCCF00","page":"#030E19","surface":"#0A1B2A","raised":"#1F2730","ink":"#FCCF00","muted":"#CCA702","accent":"#6FD8EA","accent2":"#53DB5D","line":"#312C1F","fill":"#099DF1","onFill":"#131313","soft":"#243140","strong":"#66D0E2","heroDesc":"#EBC20E","heroScrim":"rgba(1,0,0,0.26)"}}};
-  var EXC={"bosnia-and-herzegovina":"bosnia-herzegovina","bosnia":"bosnia-herzegovina","cape-verde":"cape-verde-islands","dr-congo":"congo-dr","congo":"congo-dr","korea-republic":"south-korea","korea":"south-korea","turkiye":"turkey","usa":"united-states","cote-d-ivoire":"ivory-coast","curacao":"curacao"};
-  function norm(v){var s=String(v||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"");return EXC[s]||s;}
-  var KEYS=[["page","--fz-page"],["surface","--fz-surface"],["raised","--fz-raised"],["ink","--fz-ink"],["muted","--fz-muted"],["accent","--fz-accent"],["accent2","--fz-accent-2"],["line","--fz-line"],["fill","--fz-accent-fill"],["onFill","--fz-on-fill"],["soft","--fz-soft"],["strong","--fz-strong"]];
-  window.FZ_PAINT=function(v){
-    try{
-      var slug=norm(v),h=document.documentElement,b=document.body;
-      var theme=h.getAttribute("data-theme")==="dark"?"dark":"light";
-      var m=P[theme]&&P[theme][slug];
-      if(!slug||!m){h.removeAttribute("data-fz-nation");return;}
-      h.setAttribute("data-fz-nation",slug);
-      h.setAttribute("data-fz-mode",theme);
-      if(b&&b.classList&&!b.classList.contains("fz-page")&&!b.classList.contains("fz-hub"))b.classList.add("fz-page");
-      var st=h.style;
-      KEYS.forEach(function(k){if(m[k[0]])st.setProperty(k[1],m[k[0]]);});
-      if(b){b.style.setProperty("background-color",m.page,"important");b.style.setProperty("color",m.ink,"important");}
-    }catch(e){}
+(function () {
+  var P = {
+    light: {
+      algeria: {
+        footerLink: "#312700",
+        page: "#E6F4EC",
+        surface: "#D8EADF",
+        raised: "#E8F0EB",
+        ink: "#312700",
+        muted: "#5A4800",
+        accent: "#006233",
+        accent2: "#D00A32",
+        line: "#C4CBBD",
+        fill: "#01F5A6",
+        onFill: "#131313",
+        soft: "#DBF1E4",
+        strong: "#227645",
+        heroDesc: "#3B3110",
+        heroScrim: "rgba(1,0,1,0.20)",
+      },
+      argentina: {
+        footerLink: "#292929",
+        page: "#EAF4FD",
+        surface: "#DDEBF8",
+        raised: "#EDF3F8",
+        ink: "#292929",
+        muted: "#4D4D4D",
+        accent: "#2E6F9E",
+        accent2: "#2C6D9C",
+        line: "#C4CCD3",
+        fill: "#B0DDFF",
+        onFill: "#131313",
+        soft: "#E7F0F9",
+        strong: "#2B6D9C",
+        heroDesc: "#333334",
+        heroScrim: "rgba(1,0,0,0.20)",
+      },
+      australia: {
+        footerLink: "#352700",
+        page: "#FCF3C7",
+        surface: "#F3E6A8",
+        raised: "#F4EED5",
+        ink: "#352700",
+        muted: "#5F4700",
+        accent: "#765E00",
+        accent2: "#5C5CC1",
+        line: "#D5CAA0",
+        fill: "#E7DC03",
+        onFill: "#131313",
+        soft: "#F4ECC5",
+        strong: "#7E650A",
+        heroDesc: "#3F320E",
+        heroScrim: "rgba(1,1,1,0.20)",
+      },
+      austria: {
+        footerLink: "#2D2416",
+        page: "#FBE9EB",
+        surface: "#F4D7DA",
+        raised: "#EEE4E5",
+        ink: "#2D2416",
+        muted: "#514436",
+        accent: "#B00020",
+        accent2: "#CD0228",
+        line: "#D2C2C0",
+        fill: "#FFCAD1",
+        onFill: "#131313",
+        soft: "#F0E1E3",
+        strong: "#C72730",
+        heroDesc: "#382E21",
+        heroScrim: "rgba(1,1,1,0.20)",
+      },
+      belgium: {
+        footerLink: "#2D2315",
+        page: "#FBE8EA",
+        surface: "#F2D2D6",
+        raised: "#EBE0E1",
+        ink: "#2D2315",
+        muted: "#4E4132",
+        accent: "#A50021",
+        accent2: "#CD0228",
+        line: "#D2C1BF",
+        fill: "#FFCAD0",
+        onFill: "#131313",
+        soft: "#EDDDDF",
+        strong: "#C32D36",
+        heroDesc: "#382D1F",
+        heroScrim: "rgba(1,1,1,0.20)",
+      },
+      "bosnia-herzegovina": {
+        footerLink: "#2D2300",
+        page: "#E3EDFA",
+        surface: "#D2E0F2",
+        raised: "#E2E8EF",
+        ink: "#2D2300",
+        muted: "#564500",
+        accent: "#002F6C",
+        accent2: "#786400",
+        line: "#C1C5C8",
+        fill: "#BADAFF",
+        onFill: "#131313",
+        soft: "#DEE6F1",
+        strong: "#5065AA",
+        heroDesc: "#372E11",
+        heroScrim: "rgba(1,1,0,0.20)",
+      },
+      brazil: {
+        footerLink: "#352800",
+        page: "#FCF6CA",
+        surface: "#F2E9A9",
+        raised: "#F5F1D7",
+        ink: "#352800",
+        muted: "#614900",
+        accent: "#786800",
+        accent2: "#786800",
+        line: "#D6CDA2",
+        fill: "#DFDE04",
+        onFill: "#131313",
+        soft: "#F4EFC7",
+        strong: "#786800",
+        heroDesc: "#40320D",
+        heroScrim: "rgba(1,0,1,0.20)",
+      },
+      canada: {
+        footerLink: "#2C2111",
+        page: "#FBE5E7",
+        surface: "#F4D0D4",
+        raised: "#EBDEDF",
+        ink: "#2C2111",
+        muted: "#4E402F",
+        accent: "#A30616",
+        accent2: "#CE001E",
+        line: "#D2BEBC",
+        fill: "#FFCACF",
+        onFill: "#131313",
+        soft: "#EDDCDE",
+        strong: "#C2302C",
+        heroDesc: "#372B1C",
+        heroScrim: "rgba(1,1,1,0.20)",
+      },
+      "cape-verde-islands": {
+        footerLink: "#2F2500",
+        page: "#E6EFFA",
+        surface: "#D6E3F5",
+        raised: "#E6EBF1",
+        ink: "#2F2500",
+        muted: "#584600",
+        accent: "#003893",
+        accent2: "#CC1C25",
+        line: "#C3C6C8",
+        fill: "#B8DBFF",
+        onFill: "#131313",
+        soft: "#E1E9F3",
+        strong: "#4C60C3",
+        heroDesc: "#392F11",
+        heroScrim: "rgba(1,1,0,0.20)",
+      },
+      colombia: {
+        footerLink: "#342700",
+        page: "#FBF3C9",
+        surface: "#F2E6A8",
+        raised: "#F3EED6",
+        ink: "#342700",
+        muted: "#5F4700",
+        accent: "#635100",
+        accent2: "#7D6600",
+        line: "#D4CAA1",
+        fill: "#E5DC04",
+        onFill: "#131313",
+        soft: "#F4ECC6",
+        strong: "#7B661A",
+        heroDesc: "#3F310E",
+        heroScrim: "rgba(1,0,1,0.20)",
+      },
+      croatia: {
+        footerLink: "#29211A",
+        page: "#FBE4E8",
+        surface: "#F3CED5",
+        raised: "#EADCDF",
+        ink: "#29211A",
+        muted: "#4B4039",
+        accent: "#C50000",
+        accent2: "#CA0000",
+        line: "#D1BDBE",
+        fill: "#FFC9D4",
+        onFill: "#131313",
+        soft: "#ECDBDE",
+        strong: "#CF1607",
+        heroDesc: "#342B24",
+        heroScrim: "rgba(1,1,1,0.20)",
+      },
+      curacao: {
+        footerLink: "#2D2300",
+        page: "#E6ECFA",
+        surface: "#D5DFF2",
+        raised: "#E4E7EF",
+        ink: "#2D2300",
+        muted: "#564500",
+        accent: "#002B7F",
+        accent2: "#6F6700",
+        line: "#C3C4C8",
+        fill: "#C4D8FF",
+        onFill: "#131313",
+        soft: "#E1E5F1",
+        strong: "#565FBD",
+        heroDesc: "#372D11",
+        heroScrim: "rgba(1,1,0,0.20)",
+      },
+      czechia: {
+        footerLink: "#2E220D",
+        page: "#FBE7E8",
+        surface: "#F2D2D5",
+        raised: "#EBDFE0",
+        ink: "#2E220D",
+        muted: "#51412C",
+        accent: "#C90114",
+        accent2: "#CE0114",
+        line: "#D3C0BC",
+        fill: "#FFCACD",
+        onFill: "#131313",
+        soft: "#EDDDDE",
+        strong: "#D01219",
+        heroDesc: "#382C18",
+        heroScrim: "rgba(1,1,1,0.20)",
+      },
+      "congo-dr": {
+        footerLink: "#302600",
+        page: "#E4F1FF",
+        surface: "#D3E6FA",
+        raised: "#E6EDF5",
+        ink: "#302600",
+        muted: "#594700",
+        accent: "#0050A8",
+        accent2: "#7B6700",
+        line: "#C2C8CC",
+        fill: "#B6DBFF",
+        onFill: "#131313",
+        soft: "#E1EBF6",
+        strong: "#3365C0",
+        heroDesc: "#3A3011",
+        heroScrim: "rgba(1,1,0,0.20)",
+      },
+      ecuador: {
+        footerLink: "#332600",
+        page: "#FBF1C6",
+        surface: "#F2E3A1",
+        raised: "#F2EBD3",
+        ink: "#332600",
+        muted: "#5D4500",
+        accent: "#6F5A00",
+        accent2: "#7E6600",
+        line: "#D4C89F",
+        fill: "#EADB01",
+        onFill: "#131313",
+        soft: "#F3E9C3",
+        strong: "#7C6611",
+        heroDesc: "#3D300E",
+        heroScrim: "rgba(1,0,1,0.20)",
+      },
+      egypt: {
+        footerLink: "#2B200F",
+        page: "#FBE3E5",
+        surface: "#F2CED2",
+        raised: "#EADCDD",
+        ink: "#2B200F",
+        muted: "#4E3F2D",
+        accent: "#BB021F",
+        accent2: "#C80222",
+        line: "#D2BCBA",
+        fill: "#FFCACF",
+        onFill: "#131313",
+        soft: "#ECDADC",
+        strong: "#CB202A",
+        heroDesc: "#362A1A",
+        heroScrim: "rgba(1,1,1,0.20)",
+      },
+      england: {
+        footerLink: "#2C2C2C",
+        page: "#FAF7F2",
+        surface: "#F0ECE3",
+        raised: "#F6F5F2",
+        ink: "#2C2C2C",
+        muted: "#4E4E4E",
+        accent: "#C8102E",
+        accent2: "#CD1931",
+        line: "#D1CECB",
+        fill: "#FFD253",
+        onFill: "#131313",
+        soft: "#F9F1E2",
+        strong: "#CD1931",
+        heroDesc: "#363636",
+        heroScrim: "rgba(1,1,1,0.20)",
+      },
+      france: {
+        footerLink: "#2E2400",
+        page: "#E6EDFB",
+        surface: "#D5E0F4",
+        raised: "#E4E8F0",
+        ink: "#2E2400",
+        muted: "#564500",
+        accent: "#1A2B6B",
+        accent2: "#C71E25",
+        line: "#C3C5C9",
+        fill: "#C2D8FF",
+        onFill: "#131313",
+        soft: "#E1E6F2",
+        strong: "#5D61AA",
+        heroDesc: "#382E11",
+        heroScrim: "rgba(1,1,0,0.20)",
+      },
+      germany: {
+        footerLink: "#2A2A2A",
+        page: "#F7F4EC",
+        surface: "#ECE7DC",
+        raised: "#F2F0EB",
+        ink: "#2A2A2A",
+        muted: "#4C4C4C",
+        accent: "#D30200",
+        accent2: "#7F6500",
+        line: "#CECCC5",
+        fill: "#F3D803",
+        onFill: "#131313",
+        soft: "#F4EDD9",
+        strong: "#D30100",
+        heroDesc: "#353534",
+        heroScrim: "rgba(1,1,1,0.20)",
+      },
+      ghana: {
+        footerLink: "#352900",
+        page: "#FAF5E8",
+        surface: "#EFE8D4",
+        raised: "#F4F1E9",
+        ink: "#352900",
+        muted: "#5E4A00",
+        accent: "#CE1126",
+        accent2: "#CF1327",
+        line: "#D4CCBA",
+        fill: "#F4D703",
+        onFill: "#131313",
+        soft: "#F6EED7",
+        strong: "#CF1327",
+        heroDesc: "#3F330F",
+        heroScrim: "rgba(1,1,1,0.20)",
+      },
+      haiti: {
+        footerLink: "#2D2300",
+        page: "#E6ECFA",
+        surface: "#D5DFF2",
+        raised: "#E4E7EF",
+        ink: "#2D2300",
+        muted: "#564500",
+        accent: "#00209F",
+        accent2: "#5D50DA",
+        line: "#C3C4C8",
+        fill: "#C4D8FF",
+        onFill: "#131313",
+        soft: "#E1E5F1",
+        strong: "#6053DD",
+        heroDesc: "#372D11",
+        heroScrim: "rgba(1,1,0,0.20)",
+      },
+      iran: {
+        footerLink: "#2B2B2B",
+        page: "#FAF6EE",
+        surface: "#EFE9DD",
+        raised: "#F4F2ED",
+        ink: "#2B2B2B",
+        muted: "#4C4C4C",
+        accent: "#0B6B2A",
+        accent2: "#D30100",
+        line: "#D1CEC7",
+        fill: "#FED400",
+        onFill: "#131313",
+        soft: "#F8EFDA",
+        strong: "#1F7735",
+        heroDesc: "#353535",
+        heroScrim: "rgba(1,0,1,0.20)",
+      },
+      iraq: {
+        footerLink: "#322700",
+        page: "#E6F5EC",
+        surface: "#D6EBDD",
+        raised: "#E8F0EB",
+        ink: "#322700",
+        muted: "#5B4900",
+        accent: "#007A3D",
+        accent2: "#CF1327",
+        line: "#C4CCBD",
+        fill: "#08F5A1",
+        onFill: "#131313",
+        soft: "#DAF2E4",
+        strong: "#00783C",
+        heroDesc: "#3C3210",
+        heroScrim: "rgba(1,0,1,0.20)",
+      },
+      "ivory-coast": {
+        footerLink: "#302400",
+        page: "#FBEBDD",
+        surface: "#F3DCC6",
+        raised: "#F0E7DF",
+        ink: "#302400",
+        muted: "#5A4500",
+        accent: "#864200",
+        accent2: "#A05000",
+        line: "#D3C3B1",
+        fill: "#FFCE9D",
+        onFill: "#131313",
+        soft: "#F2E4D8",
+        strong: "#9E5517",
+        heroDesc: "#3A2E0F",
+        heroScrim: "rgba(1,1,1,0.20)",
+      },
+      japan: {
+        footerLink: "#2F2500",
+        page: "#E8EEFA",
+        surface: "#D7E1F2",
+        raised: "#E6E9F0",
+        ink: "#2F2500",
+        muted: "#574600",
+        accent: "#1A2B6B",
+        accent2: "#C71935",
+        line: "#C5C6C8",
+        fill: "#C2D8FF",
+        onFill: "#131313",
+        soft: "#E2E7F1",
+        strong: "#5D61AA",
+        heroDesc: "#392F11",
+        heroScrim: "rgba(1,1,0,0.20)",
+      },
+      jordan: {
+        footerLink: "#2A2A2A",
+        page: "#FAF5EC",
+        surface: "#EFE7D8",
+        raised: "#F3F0EB",
+        ink: "#2A2A2A",
+        muted: "#4C4C4C",
+        accent: "#007A3D",
+        accent2: "#CF1327",
+        line: "#D1CDC5",
+        fill: "#FFD23E",
+        onFill: "#131313",
+        soft: "#F7EDDB",
+        strong: "#00783C",
+        heroDesc: "#353534",
+        heroScrim: "rgba(1,0,1,0.20)",
+      },
+      mexico: {
+        footerLink: "#312700",
+        page: "#E6F4EC",
+        surface: "#D6EADF",
+        raised: "#E8F0EB",
+        ink: "#312700",
+        muted: "#5A4800",
+        accent: "#006847",
+        accent2: "#CF1327",
+        line: "#C4CBBD",
+        fill: "#01F5A6",
+        onFill: "#131313",
+        soft: "#DAF1E4",
+        strong: "#1B7654",
+        heroDesc: "#3B3110",
+        heroScrim: "rgba(1,0,1,0.20)",
+      },
+      morocco: {
+        footerLink: "#2F2200",
+        page: "#FBE7E6",
+        surface: "#F2D2D1",
+        raised: "#EBDFDF",
+        ink: "#2F2200",
+        muted: "#53411E",
+        accent: "#920117",
+        accent2: "#C2282E",
+        line: "#D3C0B8",
+        fill: "#FFCBC9",
+        onFill: "#131313",
+        soft: "#EDDDDC",
+        strong: "#BD3735",
+        heroDesc: "#392C10",
+        heroScrim: "rgba(1,1,1,0.20)",
+      },
+      netherlands: {
+        footerLink: "#2C2100",
+        page: "#FBE6D6",
+        surface: "#F4D4BB",
+        raised: "#EDE0D7",
+        ink: "#2C2100",
+        muted: "#554100",
+        accent: "#A14000",
+        accent2: "#BB2B31",
+        line: "#D2BFAC",
+        fill: "#FFCEA4",
+        onFill: "#131313",
+        soft: "#EFDED2",
+        strong: "#AD4A0C",
+        heroDesc: "#372B0F",
+        heroScrim: "rgba(1,1,1,0.20)",
+      },
+      "new-zealand": {
+        footerLink: "#2A2A2A",
+        page: "#F8F5F1",
+        surface: "#EDE9E2",
+        raised: "#F3F2EF",
+        ink: "#2A2A2A",
+        muted: "#4D4D4D",
+        accent: "#000000",
+        accent2: "#CD1931",
+        line: "#CFCDC9",
+        fill: "#FFD079",
+        onFill: "#131313",
+        soft: "#F6EEE4",
+        strong: "#8D5969",
+        heroDesc: "#353434",
+        heroScrim: "rgba(1,1,0,0.20)",
+      },
+      norway: {
+        footerLink: "#2B2218",
+        page: "#FBE6E9",
+        surface: "#F2D2D8",
+        raised: "#ECDFE1",
+        ink: "#2B2218",
+        muted: "#4D4137",
+        accent: "#81001C",
+        accent2: "#C51F37",
+        line: "#D2BFBF",
+        fill: "#FFCAD2",
+        onFill: "#131313",
+        soft: "#EEDDE0",
+        strong: "#B73E43",
+        heroDesc: "#362C22",
+        heroScrim: "rgba(1,1,1,0.20)",
+      },
+      panama: {
+        footerLink: "#2D220B",
+        page: "#FBE6E7",
+        surface: "#F2D2D4",
+        raised: "#EBDFE0",
+        ink: "#2D220B",
+        muted: "#50412B",
+        accent: "#C00012",
+        accent2: "#CE0215",
+        line: "#D3BFBB",
+        fill: "#FFCACD",
+        onFill: "#131313",
+        soft: "#EEDDDE",
+        strong: "#CD1B1B",
+        heroDesc: "#382C18",
+        heroScrim: "rgba(1,1,1,0.20)",
+      },
+      paraguay: {
+        footerLink: "#2F2202",
+        page: "#FBE6E6",
+        surface: "#F2D1D1",
+        raised: "#EBDEDE",
+        ink: "#2F2202",
+        muted: "#514124",
+        accent: "#A10007",
+        accent2: "#C81B15",
+        line: "#D3BFB9",
+        fill: "#FFCACB",
+        onFill: "#131313",
+        soft: "#EDDCDC",
+        strong: "#C33020",
+        heroDesc: "#392B12",
+        heroScrim: "rgba(1,1,1,0.20)",
+      },
+      portugal: {
+        footerLink: "#322700",
+        page: "#E9F4E9",
+        surface: "#DAEBD9",
+        raised: "#EAF1EA",
+        ink: "#322700",
+        muted: "#5C4A00",
+        accent: "#006600",
+        accent2: "#746900",
+        line: "#C6CBBB",
+        fill: "#06F864",
+        onFill: "#131313",
+        soft: "#DDF2DD",
+        strong: "#217817",
+        heroDesc: "#3C310F",
+        heroScrim: "rgba(1,0,1,0.20)",
+      },
+      qatar: {
+        footerLink: "#2C2200",
+        page: "#F7E6EC",
+        surface: "#EFD2DC",
+        raised: "#E9DFE3",
+        ink: "#2C2200",
+        muted: "#534200",
+        accent: "#8A1538",
+        accent2: "#B03C56",
+        line: "#CFBFBD",
+        fill: "#FFC8DD",
+        onFill: "#131313",
+        soft: "#ECDDE2",
+        strong: "#B33F58",
+        heroDesc: "#362C11",
+        heroScrim: "rgba(1,1,1,0.20)",
+      },
+      "saudi-arabia": {
+        footerLink: "#322700",
+        page: "#E6F5EC",
+        surface: "#D6EADF",
+        raised: "#E7F0EB",
+        ink: "#322700",
+        muted: "#5B4900",
+        accent: "#005D2D",
+        accent2: "#17773F",
+        line: "#C4CCBD",
+        fill: "#08F5A1",
+        onFill: "#131313",
+        soft: "#DAF1E3",
+        strong: "#277644",
+        heroDesc: "#3C3210",
+        heroScrim: "rgba(1,0,1,0.20)",
+      },
+      scotland: {
+        footerLink: "#242424",
+        page: "#E7EBF3",
+        surface: "#D7DEEC",
+        raised: "#E4E6EB",
+        ink: "#242424",
+        muted: "#474747",
+        accent: "#1A2B5C",
+        accent2: "#1964BF",
+        line: "#C0C3C9",
+        fill: "#C2D8FF",
+        onFill: "#131313",
+        soft: "#E1E5ED",
+        strong: "#5C649C",
+        heroDesc: "#2D2E2E",
+        heroScrim: "rgba(1,1,0,0.20)",
+      },
+      senegal: {
+        footerLink: "#352900",
+        page: "#FAF6E8",
+        surface: "#EFE9D2",
+        raised: "#F4F1E9",
+        ink: "#352900",
+        muted: "#5E4A00",
+        accent: "#006B32",
+        accent2: "#706A00",
+        line: "#D4CDBA",
+        fill: "#EBDA00",
+        onFill: "#131313",
+        soft: "#F5EFD7",
+        strong: "#19773D",
+        heroDesc: "#40340F",
+        heroScrim: "rgba(1,0,1,0.20)",
+      },
+      "south-africa": {
+        footerLink: "#332600",
+        page: "#FCF0C8",
+        surface: "#F3E2A3",
+        raised: "#F2EBD3",
+        ink: "#332600",
+        muted: "#5D4500",
+        accent: "#7E5700",
+        accent2: "#8A6100",
+        line: "#D5C8A0",
+        fill: "#F0D904",
+        onFill: "#131313",
+        soft: "#F4E9C3",
+        strong: "#89610D",
+        heroDesc: "#3D300E",
+        heroScrim: "rgba(1,1,1,0.20)",
+      },
+      "south-korea": {
+        footerLink: "#2B2218",
+        page: "#FBE6E9",
+        surface: "#F2D2D8",
+        raised: "#ECDFE1",
+        ink: "#2B2218",
+        muted: "#4D4137",
+        accent: "#85001A",
+        accent2: "#C42333",
+        line: "#D2BFBF",
+        fill: "#FFCAD2",
+        onFill: "#131313",
+        soft: "#EEDDE0",
+        strong: "#B83C3F",
+        heroDesc: "#362C22",
+        heroScrim: "rgba(1,1,1,0.20)",
+      },
+      spain: {
+        footerLink: "#2D220B",
+        page: "#FBE6E7",
+        surface: "#F2D2D4",
+        raised: "#EBDFE0",
+        ink: "#2D220B",
+        muted: "#50412B",
+        accent: "#B00018",
+        accent2: "#7E6200",
+        line: "#D3BFBB",
+        fill: "#FFCACD",
+        onFill: "#131313",
+        soft: "#EEDDDE",
+        strong: "#C82728",
+        heroDesc: "#382C18",
+        heroScrim: "rgba(1,1,1,0.20)",
+      },
+      sweden: {
+        footerLink: "#282828",
+        page: "#E6F3FA",
+        surface: "#D5E9F5",
+        raised: "#E8F0F4",
+        ink: "#282828",
+        muted: "#4A4A4A",
+        accent: "#006AA7",
+        accent2: "#7F6500",
+        line: "#C0CAD0",
+        fill: "#9EE0FF",
+        onFill: "#131313",
+        soft: "#E2EEF5",
+        strong: "#0B6DAA",
+        heroDesc: "#323233",
+        heroScrim: "rgba(1,0,0,0.20)",
+      },
+      switzerland: {
+        footerLink: "#2E2200",
+        page: "#FBE6E4",
+        surface: "#F2D2CF",
+        raised: "#EBDFDE",
+        ink: "#2E2200",
+        muted: "#534017",
+        accent: "#8B0003",
+        accent2: "#C81B15",
+        line: "#D3BFB7",
+        fill: "#FFCBC6",
+        onFill: "#131313",
+        soft: "#EDDDDB",
+        strong: "#BC3A28",
+        heroDesc: "#382C10",
+        heroScrim: "rgba(1,1,1,0.20)",
+      },
+      tunisia: {
+        footerLink: "#2C2110",
+        page: "#FBE4E6",
+        surface: "#F2CED3",
+        raised: "#E9DCDD",
+        ink: "#2C2110",
+        muted: "#4E3F2E",
+        accent: "#AE000B",
+        accent2: "#C9020F",
+        line: "#D2BDBB",
+        fill: "#FFCACF",
+        onFill: "#131313",
+        soft: "#ECDADC",
+        strong: "#C7291E",
+        heroDesc: "#362A1B",
+        heroScrim: "rgba(1,1,1,0.20)",
+      },
+      turkey: {
+        footerLink: "#2D210A",
+        page: "#FBE5E6",
+        surface: "#F2D1D3",
+        raised: "#EBDEDF",
+        ink: "#2D210A",
+        muted: "#51412B",
+        accent: "#B00012",
+        accent2: "#CE0012",
+        line: "#D3BEBA",
+        fill: "#FFCACD",
+        onFill: "#131313",
+        soft: "#EDDCDD",
+        strong: "#C82723",
+        heroDesc: "#382B17",
+        heroScrim: "rgba(1,1,1,0.20)",
+      },
+      "united-states": {
+        footerLink: "#2B2B2B",
+        page: "#F8F7F2",
+        surface: "#EDEBE3",
+        raised: "#F4F4F1",
+        ink: "#2B2B2B",
+        muted: "#4E4E4E",
+        accent: "#3C3B6E",
+        accent2: "#C0313E",
+        line: "#CFCECA",
+        fill: "#E1DE02",
+        onFill: "#131313",
+        soft: "#F5F1DE",
+        strong: "#666299",
+        heroDesc: "#363635",
+        heroScrim: "rgba(1,1,0,0.20)",
+      },
+      uruguay: {
+        footerLink: "#292929",
+        page: "#EAF4FA",
+        surface: "#DAEAF4",
+        raised: "#EBF1F4",
+        ink: "#292929",
+        muted: "#4C4C4C",
+        accent: "#2E6F9E",
+        accent2: "#4C5CD3",
+        line: "#C4CCD0",
+        fill: "#A1E0FF",
+        onFill: "#131313",
+        soft: "#E5EFF6",
+        strong: "#2B6D9C",
+        heroDesc: "#333334",
+        heroScrim: "rgba(1,0,0,0.20)",
+      },
+      uzbekistan: {
+        footerLink: "#342900",
+        page: "#E3F7FB",
+        surface: "#D2EEF5",
+        raised: "#E8F4F6",
+        ink: "#342900",
+        muted: "#5D4A00",
+        accent: "#006B80",
+        accent2: "#027920",
+        line: "#C3CEC9",
+        fill: "#61E9FF",
+        onFill: "#131313",
+        soft: "#DEF3F7",
+        strong: "#137287",
+        heroDesc: "#3E3311",
+        heroScrim: "rgba(1,0,0,0.20)",
+      },
+    },
+    dark: {
+      algeria: {
+        footerLink: "#FEF0D6",
+        page: "#0E2E1F",
+        surface: "#163B29",
+        raised: "#2B4839",
+        ink: "#FEF0D6",
+        muted: "#F8CA3D",
+        accent: "#8FE0B0",
+        accent2: "#FFABA6",
+        line: "#364D3B",
+        fill: "#06AB71",
+        onFill: "#131313",
+        soft: "#2C513E",
+        strong: "#81D2A2",
+        heroDesc: "#EEE3C9",
+        heroScrim: "rgba(1,0,1,0.26)",
+      },
+      argentina: {
+        footerLink: "#FEF0D4",
+        page: "#07294B",
+        surface: "#0E365F",
+        raised: "#2E4364",
+        ink: "#FEF0D4",
+        muted: "#FACC37",
+        accent: "#9CCBFF",
+        accent2: "#8FC6FA",
+        line: "#3A4862",
+        fill: "#2E98FF",
+        onFill: "#131313",
+        soft: "#304B72",
+        strong: "#96C5F9",
+        heroDesc: "#EFE2CB",
+        heroScrim: "rgba(1,0,0,0.26)",
+      },
+      australia: {
+        footerLink: "#FCE9C5",
+        page: "#051E5C",
+        surface: "#0A2A73",
+        raised: "#323874",
+        ink: "#FCE9C5",
+        muted: "#F5C31F",
+        accent: "#FFD84D",
+        accent2: "#C2B9FF",
+        line: "#403D6F",
+        fill: "#838BFF",
+        onFill: "#131313",
+        soft: "#393F81",
+        strong: "#E2BE31",
+        heroDesc: "#EEDBBE",
+        heroScrim: "rgba(1,0,1,0.26)",
+      },
+      austria: {
+        footerLink: "#F5EBE2",
+        page: "#43161B",
+        surface: "#552029",
+        raised: "#5E3235",
+        ink: "#F5EBE2",
+        muted: "#E9C4A9",
+        accent: "#FFABA2",
+        accent2: "#FFABA2",
+        line: "#623939",
+        fill: "#FF5D72",
+        onFill: "#131313",
+        soft: "#6D373B",
+        strong: "#FFABA2",
+        heroDesc: "#EADDD4",
+        heroScrim: "rgba(1,1,1,0.26)",
+      },
+      belgium: {
+        footerLink: "#F7EDE1",
+        page: "#3C1D1F",
+        surface: "#4E2629",
+        raised: "#563738",
+        ink: "#F7EDE1",
+        muted: "#E6C7A9",
+        accent: "#FFABA2",
+        accent2: "#FFABA2",
+        line: "#5B3E3D",
+        fill: "#FF5D72",
+        onFill: "#131313",
+        soft: "#663C3E",
+        strong: "#FFABA2",
+        heroDesc: "#EBDFD4",
+        heroScrim: "rgba(1,1,1,0.26)",
+      },
+      "bosnia-herzegovina": {
+        footerLink: "#FDE2A3",
+        page: "#0B1F3A",
+        surface: "#142B4A",
+        raised: "#2A3852",
+        ink: "#FDE2A3",
+        muted: "#E9BC00",
+        accent: "#9CCBFF",
+        accent2: "#E2BF01",
+        line: "#393D4D",
+        fill: "#4297FF",
+        onFill: "#131313",
+        soft: "#2E4062",
+        strong: "#96C5F9",
+        heroDesc: "#EDD49D",
+        heroScrim: "rgba(1,0,0,0.26)",
+      },
+      brazil: {
+        footerLink: "#FBDD93",
+        page: "#051F14",
+        surface: "#0A2E1F",
+        raised: "#233A2F",
+        ink: "#FBDD93",
+        muted: "#E4B800",
+        accent: "#FFD84D",
+        accent2: "#DCC102",
+        line: "#2E3D28",
+        fill: "#00AB76",
+        onFill: "#131313",
+        soft: "#254435",
+        strong: "#E2BE31",
+        heroDesc: "#EBD08A",
+        heroScrim: "rgba(1,0,1,0.26)",
+      },
+      canada: {
+        footerLink: "#F7EFE8",
+        page: "#55040F",
+        surface: "#6A0A18",
+        raised: "#71292A",
+        ink: "#F7EFE8",
+        muted: "#E9C8B3",
+        accent: "#FFAC97",
+        accent2: "#FFAC9E",
+        line: "#743230",
+        fill: "#FF5F62",
+        onFill: "#131313",
+        soft: "#7E2E2F",
+        strong: "#FFAC97",
+        heroDesc: "#EEE0D9",
+        heroScrim: "rgba(1,1,1,0.26)",
+      },
+      "cape-verde-islands": {
+        footerLink: "#FBD037",
+        page: "#020E22",
+        surface: "#081A33",
+        raised: "#1D2638",
+        ink: "#FBD037",
+        muted: "#CEA700",
+        accent: "#9CCBFF",
+        accent2: "#FFAC9F",
+        line: "#312C2B",
+        fill: "#3E97FF",
+        onFill: "#131313",
+        soft: "#22304A",
+        strong: "#96C5F9",
+        heroDesc: "#EBC338",
+        heroScrim: "rgba(1,0,0,0.26)",
+      },
+      colombia: {
+        footerLink: "#FDF1D9",
+        page: "#05265C",
+        surface: "#0A3270",
+        raised: "#313F73",
+        ink: "#FDF1D9",
+        muted: "#F8CB4F",
+        accent: "#FFD84D",
+        accent2: "#E5BD02",
+        line: "#3F4572",
+        fill: "#6F8FFF",
+        onFill: "#131313",
+        soft: "#374780",
+        strong: "#E2BE31",
+        heroDesc: "#EFE3D1",
+        heroScrim: "rgba(1,0,1,0.26)",
+      },
+      croatia: {
+        footerLink: "#FFF5E3",
+        page: "#1A2B46",
+        surface: "#243B5E",
+        raised: "#3B4863",
+        ink: "#FFF5E3",
+        muted: "#FCD777",
+        accent: "#FFAC97",
+        accent2: "#FFAC97",
+        line: "#424B60",
+        fill: "#3A97FF",
+        onFill: "#131313",
+        soft: "#3E5071",
+        strong: "#FFAC97",
+        heroDesc: "#F0E8D9",
+        heroScrim: "rgba(1,1,1,0.26)",
+      },
+      curacao: {
+        footerLink: "#FBE2AA",
+        page: "#061A4A",
+        surface: "#0C255E",
+        raised: "#2C3261",
+        ink: "#FBE2AA",
+        muted: "#E8B900",
+        accent: "#9CCBFF",
+        accent2: "#D2C400",
+        line: "#3C385C",
+        fill: "#7C8CFF",
+        onFill: "#131313",
+        soft: "#333A6F",
+        strong: "#96C5F9",
+        heroDesc: "#ECD4A5",
+        heroScrim: "rgba(1,0,0,0.26)",
+      },
+      czechia: {
+        footerLink: "#FCE6B5",
+        page: "#0B2046",
+        surface: "#132D5A",
+        raised: "#2F3A5F",
+        ink: "#FCE6B5",
+        muted: "#F0C100",
+        accent: "#FFAC9B",
+        accent2: "#FFAC9B",
+        line: "#3C3E5A",
+        fill: "#6492FF",
+        onFill: "#131313",
+        soft: "#34426E",
+        strong: "#FFAC9B",
+        heroDesc: "#EDD8AE",
+        heroScrim: "rgba(1,1,1,0.26)",
+      },
+      "congo-dr": {
+        footerLink: "#FFF8EB",
+        page: "#0A2C57",
+        surface: "#123A6A",
+        raised: "#334770",
+        ink: "#FFF8EB",
+        muted: "#FAD579",
+        accent: "#6FB8FF",
+        accent2: "#E2BF01",
+        line: "#3E4C70",
+        fill: "#5295FF",
+        onFill: "#131313",
+        soft: "#374E7E",
+        strong: "#91C5FF",
+        heroDesc: "#F0EAE1",
+        heroScrim: "rgba(1,0,0,0.26)",
+      },
+      ecuador: {
+        footerLink: "#FBE2AB",
+        page: "#071C4A",
+        surface: "#0E2A63",
+        raised: "#2F3764",
+        ink: "#FBE2AB",
+        muted: "#EFBF00",
+        accent: "#FFD84D",
+        accent2: "#E7BD02",
+        line: "#3C3A5C",
+        fill: "#778EFF",
+        onFill: "#131313",
+        soft: "#363F73",
+        strong: "#E2BE31",
+        heroDesc: "#EDD4A5",
+        heroScrim: "rgba(1,0,1,0.26)",
+      },
+      egypt: {
+        footerLink: "#DFCFBC",
+        page: "#1A0205",
+        surface: "#2A060B",
+        raised: "#2A1B1D",
+        ink: "#DFCFBC",
+        muted: "#B2A08E",
+        accent: "#FFABA0",
+        accent2: "#FFABA0",
+        line: "#372625",
+        fill: "#FF5B81",
+        onFill: "#131313",
+        soft: "#3D2226",
+        strong: "#FFABA0",
+        heroDesc: "#D1C1AF",
+        heroScrim: "rgba(1,1,1,0.26)",
+      },
+      england: {
+        footerLink: "#EBD8C8",
+        page: "#2B0A10",
+        surface: "#3D1118",
+        raised: "#432428",
+        ink: "#EBD8C8",
+        muted: "#C9AE9D",
+        accent: "#FFAB9F",
+        accent2: "#FFABA4",
+        line: "#4A2B2D",
+        fill: "#FF5B81",
+        onFill: "#131313",
+        soft: "#542930",
+        strong: "#FFACA0",
+        heroDesc: "#DECABB",
+        heroScrim: "rgba(1,1,1,0.26)",
+      },
+      france: {
+        footerLink: "#FEE4A8",
+        page: "#13222F",
+        surface: "#1C3245",
+        raised: "#323F4C",
+        ink: "#FEE4A8",
+        muted: "#F1C500",
+        accent: "#9CCBFF",
+        accent2: "#FFAB9E",
+        line: "#3B4043",
+        fill: "#019EE8",
+        onFill: "#131313",
+        soft: "#34475A",
+        strong: "#96C5F9",
+        heroDesc: "#EFD7A0",
+        heroScrim: "rgba(1,0,0,0.26)",
+      },
+      germany: {
+        footerLink: "#E2E2E2",
+        page: "#1C1C1C",
+        surface: "#2A2A2A",
+        raised: "#373737",
+        ink: "#E2E2E2",
+        muted: "#C0C0C0",
+        accent: "#FFAC96",
+        accent2: "#E9BC03",
+        line: "#3A3A3A",
+        fill: "#8989FF",
+        onFill: "#131313",
+        soft: "#403F49",
+        strong: "#FFAC96",
+        heroDesc: "#D4D4D4",
+        heroScrim: "rgba(1,1,1,0.26)",
+      },
+      ghana: {
+        footerLink: "#FDF0D8",
+        page: "#052F1D",
+        surface: "#0A3D27",
+        raised: "#264937",
+        ink: "#FDF0D8",
+        muted: "#F8CC56",
+        accent: "#FFAC9D",
+        accent2: "#FFABA0",
+        line: "#314E3A",
+        fill: "#03AB71",
+        onFill: "#131313",
+        soft: "#27523D",
+        strong: "#FFAC9D",
+        heroDesc: "#EDE3CB",
+        heroScrim: "rgba(1,1,1,0.26)",
+      },
+      haiti: {
+        footerLink: "#FAE2B3",
+        page: "#05165C",
+        surface: "#0A2075",
+        raised: "#312F72",
+        ink: "#FAE2B3",
+        muted: "#EEBB00",
+        accent: "#9CCBFF",
+        accent2: "#C9B6FF",
+        line: "#41356C",
+        fill: "#9186FF",
+        onFill: "#131313",
+        soft: "#3A3780",
+        strong: "#96C5F9",
+        heroDesc: "#ECD4AE",
+        heroScrim: "rgba(1,0,0,0.26)",
+      },
+      iran: {
+        footerLink: "#F5EBE2",
+        page: "#491016",
+        surface: "#5C1820",
+        raised: "#642E2F",
+        ink: "#F5EBE2",
+        muted: "#E8C2A8",
+        accent: "#7BD494",
+        accent2: "#FFAC96",
+        line: "#683535",
+        fill: "#FF5E6B",
+        onFill: "#131313",
+        soft: "#723235",
+        strong: "#7BD494",
+        heroDesc: "#EBDDD4",
+        heroScrim: "rgba(1,0,1,0.26)",
+      },
+      iraq: {
+        footerLink: "#FDF0D8",
+        page: "#062F1C",
+        surface: "#0C3E27",
+        raised: "#284A37",
+        ink: "#FDF0D8",
+        muted: "#F8CD60",
+        accent: "#7BD494",
+        accent2: "#FFABA0",
+        line: "#324E39",
+        fill: "#06AB6D",
+        onFill: "#131313",
+        soft: "#29533C",
+        strong: "#7BD494",
+        heroDesc: "#EDE3CB",
+        heroScrim: "rgba(1,0,1,0.26)",
+      },
+      "ivory-coast": {
+        footerLink: "#FEF9EF",
+        page: "#063517",
+        surface: "#0A4620",
+        raised: "#2B5235",
+        ink: "#FEF9EF",
+        muted: "#F9D99B",
+        accent: "#FFAF73",
+        accent2: "#FFAF73",
+        line: "#335538",
+        fill: "#04AD53",
+        onFill: "#131313",
+        soft: "#2C5B38",
+        strong: "#FFAF73",
+        heroDesc: "#EEECE1",
+        heroScrim: "rgba(1,1,1,0.26)",
+      },
+      japan: {
+        footerLink: "#D7D7D7",
+        page: "#111113",
+        surface: "#1F1F23",
+        raised: "#2C2C2D",
+        ink: "#D7D7D7",
+        muted: "#B1B1B1",
+        accent: "#9CCBFF",
+        accent2: "#FFABA6",
+        line: "#303031",
+        fill: "#738FFF",
+        onFill: "#131313",
+        soft: "#34353F",
+        strong: "#96C5F9",
+        heroDesc: "#CACACA",
+        heroScrim: "rgba(1,0,0,0.26)",
+      },
+      jordan: {
+        footerLink: "#D9D9D9",
+        page: "#141414",
+        surface: "#222222",
+        raised: "#2F2F2F",
+        ink: "#D9D9D9",
+        muted: "#B5B5B5",
+        accent: "#7BD494",
+        accent2: "#FFABA0",
+        line: "#323232",
+        fill: "#8989FF",
+        onFill: "#131313",
+        soft: "#383741",
+        strong: "#7BD494",
+        heroDesc: "#CCCCCC",
+        heroScrim: "rgba(1,0,1,0.26)",
+      },
+      mexico: {
+        footerLink: "#FDF0D8",
+        page: "#062F1E",
+        surface: "#0B4029",
+        raised: "#2A4C3B",
+        ink: "#FDF0D8",
+        muted: "#F9D16D",
+        accent: "#7BD494",
+        accent2: "#FFABA0",
+        line: "#324E3B",
+        fill: "#03AB73",
+        onFill: "#131313",
+        soft: "#2A5540",
+        strong: "#7BD494",
+        heroDesc: "#EDE4CB",
+        heroScrim: "rgba(1,0,1,0.26)",
+      },
+      morocco: {
+        footerLink: "#FCFCFC",
+        page: "#1D352D",
+        surface: "#27473C",
+        raised: "#3D534B",
+        ink: "#FCFCFC",
+        muted: "#FDE3A8",
+        accent: "#FFABA1",
+        accent2: "#FFABA1",
+        line: "#41554E",
+        fill: "#00AA86",
+        onFill: "#131313",
+        soft: "#3D5C51",
+        strong: "#FFABA1",
+        heroDesc: "#EDEFEE",
+        heroScrim: "rgba(1,1,1,0.26)",
+      },
+      netherlands: {
+        footerLink: "#FCD877",
+        page: "#06152E",
+        surface: "#0C2144",
+        raised: "#242E47",
+        ink: "#FCD877",
+        muted: "#DAB000",
+        accent: "#FFAE82",
+        accent2: "#FFABA2",
+        line: "#35323C",
+        fill: "#5594FF",
+        onFill: "#131313",
+        soft: "#2A3757",
+        strong: "#FFAE82",
+        heroDesc: "#ECCA73",
+        heroScrim: "rgba(1,1,1,0.26)",
+      },
+      "new-zealand": {
+        footerLink: "#D6D6D6",
+        page: "#101010",
+        surface: "#1E1E1E",
+        raised: "#2A2A2A",
+        ink: "#D6D6D6",
+        muted: "#B0B0B0",
+        accent: "#FFABA2",
+        accent2: "#FFABA4",
+        line: "#2F2F2F",
+        fill: "#8989FF",
+        onFill: "#131313",
+        soft: "#34333D",
+        strong: "#FFABA2",
+        heroDesc: "#C9C9C9",
+        heroScrim: "rgba(1,1,1,0.26)",
+      },
+      norway: {
+        footerLink: "#FDE4A9",
+        page: "#152035",
+        surface: "#1F2D47",
+        raised: "#323A4F",
+        ink: "#FDE4A9",
+        muted: "#ECC000",
+        accent: "#FFABA7",
+        accent2: "#FFABA7",
+        line: "#3D3E49",
+        fill: "#4696FF",
+        onFill: "#131313",
+        soft: "#36425F",
+        strong: "#FFABA7",
+        heroDesc: "#EED6A1",
+        heroScrim: "rgba(1,1,1,0.26)",
+      },
+      panama: {
+        footerLink: "#FCFCFC",
+        page: "#05355C",
+        surface: "#0B4472",
+        raised: "#345177",
+        ink: "#FCFCFC",
+        muted: "#FDE4B1",
+        accent: "#FFAC9C",
+        accent2: "#FFAC9C",
+        line: "#3C5477",
+        fill: "#0A9AFE",
+        onFill: "#131313",
+        soft: "#355883",
+        strong: "#FFAC9C",
+        heroDesc: "#EDEFF2",
+        heroScrim: "rgba(1,1,1,0.26)",
+      },
+      paraguay: {
+        footerLink: "#FAD881",
+        page: "#041537",
+        surface: "#0A2350",
+        raised: "#283052",
+        ink: "#FAD881",
+        muted: "#E0B400",
+        accent: "#FFAC99",
+        accent2: "#FFAC99",
+        line: "#373245",
+        fill: "#6E90FF",
+        onFill: "#131313",
+        soft: "#2F3961",
+        strong: "#FFAC99",
+        heroDesc: "#EBCB7D",
+        heroScrim: "rgba(1,1,1,0.26)",
+      },
+      portugal: {
+        footerLink: "#FDF0D5",
+        page: "#0A2E20",
+        surface: "#123D2B",
+        raised: "#2A493B",
+        ink: "#FDF0D5",
+        muted: "#F9CD51",
+        accent: "#7BD494",
+        accent2: "#D6C301",
+        line: "#344D3C",
+        fill: "#04AB79",
+        onFill: "#131313",
+        soft: "#2B5241",
+        strong: "#7BD494",
+        heroDesc: "#EDE3C9",
+        heroScrim: "rgba(1,0,1,0.26)",
+      },
+      qatar: {
+        footerLink: "#F7F1F0",
+        page: "#510F25",
+        surface: "#631632",
+        raised: "#6A2E3E",
+        ink: "#F7F1F0",
+        muted: "#E6CAC8",
+        accent: "#FFA9B4",
+        accent2: "#FFA9B4",
+        line: "#6F3744",
+        fill: "#FF598B",
+        onFill: "#131313",
+        soft: "#783245",
+        strong: "#FFA9B4",
+        heroDesc: "#EDE3E2",
+        heroScrim: "rgba(1,1,1,0.26)",
+      },
+      "saudi-arabia": {
+        footerLink: "#FDECCD",
+        page: "#072C19",
+        surface: "#0D3D24",
+        raised: "#294936",
+        ink: "#FDECCD",
+        muted: "#F8CC5B",
+        accent: "#7BD494",
+        accent2: "#7BD494",
+        line: "#314B35",
+        fill: "#02AC67",
+        onFill: "#131313",
+        soft: "#2A523B",
+        strong: "#7BD494",
+        heroDesc: "#ECE0C1",
+        heroScrim: "rgba(1,0,1,0.26)",
+      },
+      scotland: {
+        footerLink: "#FDDE94",
+        page: "#101B33",
+        surface: "#1A2A4A",
+        raised: "#2F374F",
+        ink: "#FDDE94",
+        muted: "#E8BC00",
+        accent: "#9CCBFF",
+        accent2: "#ABBFFF",
+        line: "#3A3944",
+        fill: "#5A93FF",
+        onFill: "#131313",
+        soft: "#353F5F",
+        strong: "#96C5F9",
+        heroDesc: "#EDD18E",
+        heroScrim: "rgba(1,0,0,0.26)",
+      },
+      senegal: {
+        footerLink: "#FDF0D8",
+        page: "#062F15",
+        surface: "#0C421F",
+        raised: "#2B4E34",
+        ink: "#FDF0D8",
+        muted: "#F8D382",
+        accent: "#7BD494",
+        accent2: "#CFC503",
+        line: "#314E33",
+        fill: "#03AD55",
+        onFill: "#131313",
+        soft: "#2C5737",
+        strong: "#7BD494",
+        heroDesc: "#ECE3CB",
+        heroScrim: "rgba(1,0,1,0.26)",
+      },
+      "south-africa": {
+        footerLink: "#FDD86A",
+        page: "#0B1914",
+        surface: "#142A20",
+        raised: "#293530",
+        ink: "#FDD86A",
+        muted: "#DEB602",
+        accent: "#FCB40C",
+        accent2: "#FBB415",
+        line: "#333623",
+        fill: "#05AA83",
+        onFill: "#131313",
+        soft: "#2B4038",
+        strong: "#FCB40B",
+        heroDesc: "#EDCB65",
+        heroScrim: "rgba(1,1,1,0.26)",
+      },
+      "south-korea": {
+        footerLink: "#EEEEEE",
+        page: "#25252D",
+        surface: "#33333D",
+        raised: "#414148",
+        ink: "#EEEEEE",
+        muted: "#CFCFCF",
+        accent: "#FFABA4",
+        accent2: "#FFABA4",
+        line: "#44444B",
+        fill: "#788DFF",
+        onFill: "#131313",
+        soft: "#474859",
+        strong: "#FFABA4",
+        heroDesc: "#E0E0E1",
+        heroScrim: "rgba(1,1,1,0.26)",
+      },
+      spain: {
+        footerLink: "#E6E6E6",
+        page: "#231F1F",
+        surface: "#332D2D",
+        raised: "#3F3B3B",
+        ink: "#E6E6E6",
+        muted: "#C7C7C7",
+        accent: "#FFAC99",
+        accent2: "#ECBB01",
+        line: "#413E3E",
+        fill: "#FF5D71",
+        onFill: "#131313",
+        soft: "#524040",
+        strong: "#FFAC99",
+        heroDesc: "#D9D8D8",
+        heroScrim: "rgba(1,1,1,0.26)",
+      },
+      sweden: {
+        footerLink: "#FEF1D7",
+        page: "#062A4A",
+        surface: "#0C3A63",
+        raised: "#314766",
+        ink: "#FEF1D7",
+        muted: "#FBD366",
+        accent: "#7CC7FF",
+        accent2: "#EABC03",
+        line: "#3A4962",
+        fill: "#089AFF",
+        onFill: "#131313",
+        soft: "#324F74",
+        strong: "#7FC8FF",
+        heroDesc: "#EFE3CE",
+        heroScrim: "rgba(1,0,0,0.26)",
+      },
+      switzerland: {
+        footerLink: "#F2E3D0",
+        page: "#3D100C",
+        surface: "#4F1813",
+        raised: "#572B27",
+        ink: "#F2E3D0",
+        muted: "#E6B887",
+        accent: "#FFAC99",
+        accent2: "#FFAC99",
+        line: "#5D322B",
+        fill: "#FF5F58",
+        onFill: "#131313",
+        soft: "#66302B",
+        strong: "#FFAC99",
+        heroDesc: "#E7D5C2",
+        heroScrim: "rgba(1,1,1,0.26)",
+      },
+      tunisia: {
+        footerLink: "#F3E7DC",
+        page: "#4A070D",
+        surface: "#5C0C15",
+        raised: "#632626",
+        ink: "#F3E7DC",
+        muted: "#E5BB9D",
+        accent: "#FFAC9A",
+        accent2: "#FFAC9A",
+        line: "#6A302D",
+        fill: "#FF5E62",
+        onFill: "#131313",
+        soft: "#712C2C",
+        strong: "#FFAC9A",
+        heroDesc: "#E9D9CE",
+        heroScrim: "rgba(1,1,1,0.26)",
+      },
+      turkey: {
+        footerLink: "#FAF6F2",
+        page: "#5C050A",
+        surface: "#700A12",
+        raised: "#772A26",
+        ink: "#FAF6F2",
+        muted: "#ECCDB9",
+        accent: "#FFAC9B",
+        accent2: "#FFAC9B",
+        line: "#7C352E",
+        fill: "#FF6057",
+        onFill: "#131313",
+        soft: "#832F2A",
+        strong: "#FFAC9B",
+        heroDesc: "#F2E7E2",
+        heroScrim: "rgba(1,1,1,0.26)",
+      },
+      "united-states": {
+        footerLink: "#FDE4AD",
+        page: "#151F3D",
+        surface: "#1F2C52",
+        raised: "#333957",
+        ink: "#FDE4AD",
+        muted: "#EFC100",
+        accent: "#9CCBFF",
+        accent2: "#FFABA7",
+        line: "#3F3D51",
+        fill: "#6991FF",
+        onFill: "#131313",
+        soft: "#394166",
+        strong: "#96C5F9",
+        heroDesc: "#EED7A6",
+        heroScrim: "rgba(1,0,0,0.26)",
+      },
+      uruguay: {
+        footerLink: "#FCFCFC",
+        page: "#0B3F56",
+        surface: "#12516E",
+        raised: "#395E74",
+        ink: "#FCFCFC",
+        muted: "#F1F1F1",
+        accent: "#8FD0FF",
+        accent2: "#BFB9FF",
+        line: "#3D5D72",
+        fill: "#00A1D9",
+        onFill: "#131313",
+        soft: "#39647E",
+        strong: "#87C8F7",
+        heroDesc: "#EDF0F1",
+        heroScrim: "rgba(1,0,0,0.26)",
+      },
+      uzbekistan: {
+        footerLink: "#FCCF00",
+        page: "#030E19",
+        surface: "#0A1B2A",
+        raised: "#1F2730",
+        ink: "#FCCF00",
+        muted: "#CCA702",
+        accent: "#6FD8EA",
+        accent2: "#53DB5D",
+        line: "#312C1F",
+        fill: "#099DF1",
+        onFill: "#131313",
+        soft: "#243140",
+        strong: "#66D0E2",
+        heroDesc: "#EBC20E",
+        heroScrim: "rgba(1,0,0,0.26)",
+      },
+    },
   };
-  window.addEventListener("fz:theme",function(){try{var pr=JSON.parse(localStorage.getItem("fz_profile")||"{}");if(pr.nation_theme)window.FZ_PAINT(pr.nation_theme);}catch(e){}});
+  var EXC = {
+    "bosnia-and-herzegovina": "bosnia-herzegovina",
+    bosnia: "bosnia-herzegovina",
+    "cape-verde": "cape-verde-islands",
+    "dr-congo": "congo-dr",
+    congo: "congo-dr",
+    "korea-republic": "south-korea",
+    korea: "south-korea",
+    turkiye: "turkey",
+    usa: "united-states",
+    "cote-d-ivoire": "ivory-coast",
+    curacao: "curacao",
+  };
+  function norm(v) {
+    var s = String(v || "")
+      .normalize("NFD")
+      .replace(/[̀-ͯ]/g, "")
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-+|-+$/g, "");
+    return EXC[s] || s;
+  }
+  var KEYS = [
+    ["page", "--fz-page"],
+    ["surface", "--fz-surface"],
+    ["raised", "--fz-raised"],
+    ["ink", "--fz-ink"],
+    ["muted", "--fz-muted"],
+    ["accent", "--fz-accent"],
+    ["accent2", "--fz-accent-2"],
+    ["line", "--fz-line"],
+    ["fill", "--fz-accent-fill"],
+    ["onFill", "--fz-on-fill"],
+    ["soft", "--fz-soft"],
+    ["strong", "--fz-strong"],
+  ];
+  window.FZ_PAINT = function (v) {
+    try {
+      var slug = norm(v),
+        h = document.documentElement,
+        b = document.body;
+      var theme = h.getAttribute("data-theme") === "dark" ? "dark" : "light";
+      var m = P[theme] && P[theme][slug];
+      if (!slug || !m) {
+        h.removeAttribute("data-fz-nation");
+        return;
+      }
+      h.setAttribute("data-fz-nation", slug);
+      h.setAttribute("data-fz-mode", theme);
+      if (
+        b &&
+        b.classList &&
+        !b.classList.contains("fz-page") &&
+        !b.classList.contains("fz-hub")
+      )
+        b.classList.add("fz-page");
+      var st = h.style;
+      KEYS.forEach(function (k) {
+        if (m[k[0]]) st.setProperty(k[1], m[k[0]]);
+      });
+      if (b) {
+        b.style.setProperty("background-color", m.page, "important");
+        b.style.setProperty("color", m.ink, "important");
+      }
+    } catch (e) {}
+  };
+  window.addEventListener("fz:theme", function () {
+    try {
+      var pr = JSON.parse(localStorage.getItem("fz_profile") || "{}");
+      if (pr.nation_theme) window.FZ_PAINT(pr.nation_theme);
+    } catch (e) {}
+  });
 })();
 /* fz-nation-paint end */

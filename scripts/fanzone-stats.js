@@ -36,7 +36,7 @@
   ];
 
   // ─── SHARED CONSTANTS ──────────────────────────────────
-  var CARD_TOTAL = 1248;
+  var CARD_TOTAL = 64;
   var EGG_TOTAL = 15;
   var SCORE_WEIGHTS = { achievements: 500, cards: 300, eggs: 200 };
   var SCORE_MAX =
@@ -98,6 +98,13 @@
 
     setText("fz-stat-level", level);
     setText("fz-stat-level-title", FZ.getLevelTitle(level));
+    if (FZ.getNextLevelUnlock) {
+      var next = FZ.getNextLevelUnlock();
+      setText(
+        "fz-stat-next-unlock",
+        next ? "Next unlock at level " + next.level + ": " + next.unlocks.join(", ") : "",
+      );
+    }
     setText("fz-stat-xp", fmt(xp));
     setText("fz-stat-xp-next", fmt(xpToNext) + " XP to next level");
     setText("fz-stat-games", fmt(totalGames));
@@ -214,7 +221,7 @@
   // ─── COLLECTION PROGRESS ───────────────────────────────
   function renderCollectionProgress() {
     var cardCount = FZ.getCardCount();
-    var cardTotal = 1248;
+    var cardTotal = 64;
     var cardPct = cardTotal > 0 ? (cardCount / cardTotal) * 100 : 0;
 
     FZ.getAchievementStats().then(function (stats) {
@@ -321,5 +328,35 @@
         "</p>" +
         "</div>";
     }
+  }
+})();
+
+/* P26 run line — independent painter so it never depends on another patch's
+   anchor. Waits for the level tile, then inserts the stored tournament run. */
+(function () {
+  function paintRunLine() {
+    try {
+      if (document.getElementById("fz-stat-run")) return;
+      var run = window.FZ && FZ.Store ? FZ.Store.get("p26_tournament_run", null) : null;
+      var host = document.getElementById("fz-stat-next-unlock");
+      if (!run || !host) return;
+      var node = document.createElement("div");
+      node.id = "fz-stat-run";
+      node.className = "fz-stat-tile-sub";
+      node.textContent =
+        "Last tournament run: " + run.team + " — " + (run.stage || "group stage") +
+        (run.champion ? " · champion: " + run.champion : "");
+      host.insertAdjacentElement("afterend", node);
+    } catch (e) {}
+  }
+  function boot() {
+    paintRunLine();
+    setTimeout(paintRunLine, 600);
+    setTimeout(paintRunLine, 1600);
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", boot);
+  } else {
+    boot();
   }
 })();

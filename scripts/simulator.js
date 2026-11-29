@@ -145,7 +145,8 @@
     }
     return FZ.escapeHtml(teamName);
   }
-  var selectedMode = "quick";
+  var selectedMode = "detailed";
+  var instantPlayback = false;
   var predictedWinner = null;
   var isSimulating = false;
   var matchHistory = [];
@@ -413,6 +414,7 @@
   // browsing the groups/bracket/stats detail view — showFullTournamentResult
   // only runs once they explicitly click "See My Result".
   var pendingFullTournamentResult = null;
+  var p26LastFixtures = [];
 
   function revealFullTournamentResult() {
     if (!pendingFullTournamentResult) return;
@@ -570,6 +572,56 @@
       );
     }
 
+    // Merge players.json (allPlayersData) into playerDB so p26BaseRating()
+    // can see tournament_2026 / form_score / market_value_eur IF that file
+    // has them. Previously players.json was fetched only for age lookup and
+    // never merged, so those fields were always undefined on playerDB
+    // players and p26BaseRating() always fell through to its 6.0 default.
+    // Match by normalised name, since the two files use different id systems.
+    try {
+      if (allPlayersData && allPlayersData.players) {
+        var flatPlayers = [];
+        (allPlayersData.players || []).forEach(function (group) {
+          if (Array.isArray(group)) flatPlayers = flatPlayers.concat(group);
+          else if (group && group.name) flatPlayers.push(group);
+        });
+        var byName = {};
+        flatPlayers.forEach(function (fp) {
+          if (!fp || !fp.name) return;
+          var key = String(fp.name)
+            .toLowerCase()
+            .normalize("NFD")
+            .replace(/[\u0300-\u036f]/g, "")
+            .trim();
+          if (!byName[key]) byName[key] = fp;
+        });
+        Object.keys(playerDB).forEach(function (nation) {
+          playerDB[nation].forEach(function (p) {
+            if (!p || !p.name) return;
+            var key = String(p.name)
+              .toLowerCase()
+              .normalize("NFD")
+              .replace(/[\u0300-\u036f]/g, "")
+              .trim();
+            var fp = byName[key];
+            if (!fp) return;
+            if (fp.tournament_2026 && !p.tournament_2026)
+              p.tournament_2026 = fp.tournament_2026;
+            if (
+              typeof fp.form_score === "number" &&
+              typeof p.form_score !== "number"
+            )
+              p.form_score = fp.form_score;
+            if (fp.market_value_eur && !p.market_value_eur)
+              p.market_value_eur = fp.market_value_eur;
+            if (fp.age && !p.age) p.age = fp.age;
+          });
+        });
+      }
+    } catch (e) {
+      console.warn("[Simulator] players.json merge skipped", e);
+    }
+
     populateTeamDropdowns();
     return true;
   }
@@ -594,7 +646,16 @@
   // Get players for a team from the stats database
   function getTeamPlayers(team) {
     var nation = teamIdToNation[team.team_id] || team.team_name;
-    return playerDB[nation] || [];
+    var squad = playerDB[nation] || [];
+    // Stamp a real rating onto every player once, so any renderer that reads
+    // stats.rating (sheet, sort, report, timeline) shows the same true number
+    // instead of a flat 6.0 fallback.
+    for (var i = 0; i < squad.length; i++) {
+      var p = squad[i];
+      if (!p.stats) p.stats = {};
+      if (!p.stats.rating) p.stats.rating = p26BaseRating(p);
+    }
+    return squad;
   }
 
   // ─── POPULATE TEAM DROPDOWNS ────────────────────────────
@@ -822,6 +883,21 @@
   }
 
   // ─── MODE SELECTION ────────────────────────────────────
+  function initInstantToggle() {
+    var box = document.getElementById("fz-sim-instant");
+    if (!box) return;
+    try {
+      box.checked = FZ.Store.get("p26_instant_playback", false) === true;
+    } catch (e) {}
+    instantPlayback = !!box.checked;
+    box.addEventListener("change", function () {
+      instantPlayback = !!box.checked;
+      try {
+        FZ.Store.set("p26_instant_playback", instantPlayback);
+      } catch (e) {}
+    });
+  }
+
   function initModeSelection() {
     el.modeGrid.addEventListener("click", function (e) {
       var btn = e.target.closest("[data-mode]");
@@ -830,13 +906,10 @@
       el.modeGrid.querySelectorAll(".fz-sim-mode-btn").forEach(function (b) {
         b.classList.toggle("selected", b === btn);
       });
-      if (selectedMode === "tournament" || selectedMode === "full-tournament") {
+      if (selectedMode === "full-tournament") {
         el.teamSelection.style.display = "none";
         el.tournamentSelection.style.display = "block";
-        el.startBtn.textContent =
-          selectedMode === "full-tournament"
-            ? "Simulate All 104 Matches"
-            : "Start Tournament";
+        el.startBtn.textContent = "Simulate All 104 Matches";
       } else {
         el.teamSelection.style.display = "block";
         el.tournamentSelection.style.display = "none";
@@ -973,7 +1046,7 @@
           return p.position !== "GK";
         })
         .sort(function (x, y) {
-          return (y.stats.rating || 6.5) - (x.stats.rating || 6.5);
+          return p26BaseRating(y) - p26BaseRating(x);
         })
         .slice(0, 5);
       if (topHome.length > 0) {
@@ -990,7 +1063,7 @@
           return p.position !== "GK";
         })
         .sort(function (x, y) {
-          return (y.stats.rating || 6.5) - (x.stats.rating || 6.5);
+          return p26BaseRating(y) - p26BaseRating(x);
         })
         .slice(0, 5);
       if (topAway.length > 0) {
@@ -1131,9 +1204,14 @@
       penalties: null,
     };
 
+    p26ApplyRatings(matchResult);
+
     // ── 9. Knockout draws → extra time + penalties ──
     if (isKnockout && homeGoals === awayGoals) {
       matchResult = simulateExtraTime(matchResult);
+      // Ratings must be recomputed AFTER extra time + shootout, or ET
+      // goals and penalty kicks never reach result.ratings.
+      p26ApplyRatings(matchResult);
     }
 
     return matchResult;
@@ -1199,66 +1277,128 @@
   }
 
   // ─── PENALTIES (uses real GK stats if available) ───────
+  // Rebuilt: every kick is now recorded — who took it, who was in goal,
+  // whether it was scored, missed, or saved. Previously only the totals
+  // (home/away/homeTaken/awayTaken) were stored, so the Starting XI
+  // could never show who missed a pen or who saved one.
   function simulatePenalties(matchResult) {
-    var r = matchResult.homeTeam.rating;
-    var a = matchResult.awayTeam.rating;
-
-    // Get real GK save percentage if available
-    var homeGKSavePct = r.goalkeeping / 100;
-    var awayGKSavePct = a.goalkeeping / 100;
-
-    // Try to get actual GK stats from fanzone_stats.json
     var homeGK = getTeamGK(matchResult.homeTeam);
     var awayGK = getTeamGK(matchResult.awayTeam);
+    var homeGKSavePct = matchResult.homeTeam.rating.goalkeeping / 100;
+    var awayGKSavePct = matchResult.awayTeam.rating.goalkeeping / 100;
     if (homeGK && homeGK.gk_stats && homeGK.gk_stats.save_pct > 0) {
       homeGKSavePct = homeGK.gk_stats.save_pct / 100;
     }
     if (awayGK && awayGK.gk_stats && awayGK.gk_stats.save_pct > 0) {
       awayGKSavePct = awayGK.gk_stats.save_pct / 100;
     }
-
+    var homeTakers =
+      getPenaltyTakers(matchResult.homeTeam) ||
+      p26TopXI(matchResult.homeTeam).filter(function (p) {
+        return p.position !== "GK";
+      });
+    var awayTakers =
+      getPenaltyTakers(matchResult.awayTeam) ||
+      p26TopXI(matchResult.awayTeam).filter(function (p) {
+        return p.position !== "GK";
+      });
+    if (!homeTakers.length) homeTakers = p26TopXI(matchResult.homeTeam);
+    if (!awayTakers.length) awayTakers = p26TopXI(matchResult.awayTeam);
+    var kicks = [];
     var homePenTaken = 0,
       homePenScored = 0;
     var awayPenTaken = 0,
       awayPenScored = 0;
-    var homePenShooter = 0,
-      awayPenShooter = 0;
-
-    // Get penalty takers from stats (sorted by goals)
-    var homeTakers = getPenaltyTakers(matchResult.homeTeam);
-    var awayTakers = getPenaltyTakers(matchResult.awayTeam);
-
+    function takeKick(
+      team,
+      takers,
+      kickIndex,
+      keeper,
+      keeperSavePct,
+      keeperTeam,
+    ) {
+      var taker = takers[kickIndex % takers.length] || takers[0];
+      var scored = Math.random() < 0.75 - keeperSavePct * 0.15;
+      var saved = false;
+      if (!scored) saved = Math.random() < keeperSavePct;
+      kicks.push({
+        minute: 120,
+        type: "penalty",
+        team: team,
+        team_id: team.team_id,
+        taker: taker ? taker.name : "Unknown",
+        keeper: keeper ? keeper.name : null,
+        keeperTeamId: keeperTeam ? keeperTeam.team_id : null,
+        scored: scored,
+        saved: saved,
+      });
+      return scored;
+    }
     for (var i = 0; i < 5; i++) {
       homePenTaken++;
-      var homeScoreChance = 0.75 - awayGKSavePct * 0.15;
-      if (Math.random() < homeScoreChance) homePenScored++;
-
+      if (
+        takeKick(
+          matchResult.homeTeam,
+          homeTakers,
+          homePenTaken - 1,
+          awayGK,
+          awayGKSavePct,
+          matchResult.awayTeam,
+        )
+      )
+        homePenScored++;
       awayPenTaken++;
-      var awayScoreChance = 0.75 - homeGKSavePct * 0.15;
-      if (Math.random() < awayScoreChance) awayPenScored++;
-
+      if (
+        takeKick(
+          matchResult.awayTeam,
+          awayTakers,
+          awayPenTaken - 1,
+          homeGK,
+          homeGKSavePct,
+          matchResult.homeTeam,
+        )
+      )
+        awayPenScored++;
       var homeRemaining = 5 - homePenTaken;
       var awayRemaining = 5 - awayPenTaken;
       if (homePenScored > awayPenScored + awayRemaining) break;
       if (awayPenScored > homePenScored + homeRemaining) break;
     }
-
     while (homePenScored === awayPenScored) {
       homePenTaken++;
-      if (Math.random() < 0.75 - awayGKSavePct * 0.15) homePenScored++;
+      if (
+        takeKick(
+          matchResult.homeTeam,
+          homeTakers,
+          homePenTaken - 1,
+          awayGK,
+          awayGKSavePct,
+          matchResult.awayTeam,
+        )
+      )
+        homePenScored++;
       awayPenTaken++;
-      if (Math.random() < 0.75 - homeGKSavePct * 0.15) awayPenScored++;
+      if (
+        takeKick(
+          matchResult.awayTeam,
+          awayTakers,
+          awayPenTaken - 1,
+          homeGK,
+          homeGKSavePct,
+          matchResult.homeTeam,
+        )
+      )
+        awayPenScored++;
       if (homePenScored !== awayPenScored) break;
     }
-
     matchResult.penalties = {
       home: homePenScored,
       away: awayPenScored,
       homeTaken: homePenTaken,
       awayTaken: awayPenTaken,
       winner: homePenScored > awayPenScored ? "home" : "away",
+      kicks: kicks,
     };
-
     return matchResult;
   }
 
@@ -1632,61 +1772,13 @@
   }
 
   // ─── DISPLAY: QUICK SIM ────────────────────────────────
-  function showQuickSim(result) {
-    showScoreboard(result);
-    el.sbHomeScore.textContent = result.homeGoals;
-    el.sbAwayScore.textContent = result.awayGoals;
-    el.sbClock.textContent = result.extraTime ? "AET" : "FT";
-
-    el.commentaryFeed.innerHTML = "";
-
-    if (result.extraTime) {
-      addCommentaryLine(pickRandom(COMMENTARY.extratime), {
-        home: result.homeTeam.team_name,
-        away: result.awayTeam.team_name,
-        hScore: result.homeGoals - (result.homeGoalsET || 0),
-        aScore: result.awayGoals - (result.awayGoalsET || 0),
-      });
-    }
-
-    if (result.penalties) {
-      var penWinner =
-        result.penalties.winner === "home"
-          ? result.homeTeam.team_name
-          : result.awayTeam.team_name;
-      var penLoser =
-        result.penalties.winner === "home"
-          ? result.awayTeam.team_name
-          : result.homeTeam.team_name;
-      var penScore = result.penalties.home + "-" + result.penalties.away;
-      addCommentaryLine(pickRandom(COMMENTARY.pensresult), {
-        winner: penWinner,
-        loser: penLoser,
-        penScore: penScore,
-      });
-    }
-
-    addCommentaryLine(
-      pickRandom(COMMENTARY.fulltime),
-      {
-        home: result.homeTeam.team_name,
-        away: result.awayTeam.team_name,
-        hScore: result.homeGoals,
-        aScore: result.awayGoals,
-      },
-      "fulltime",
-    );
-
-    showKeyEvents(result.events, result);
-    showStats(result.stats);
-    showResult(result);
-  }
 
   // ─── DISPLAY: DETAILED SIM ──────────────────────────────
   async function showDetailedSim(result) {
     showScoreboard(result);
     el.commentaryFeed.innerHTML = "";
     el.keyEvents.innerHTML = "";
+    var live = renderTeamSheets(result);
 
     addCommentaryLine(pickRandom(COMMENTARY.kickoff), {
       home: result.homeTeam.team_name,
@@ -1735,15 +1827,19 @@
       } else if (ev.type === "card") {
         addCommentaryLine(pickRandom(COMMENTARY.card), {
           team: ev.team.team_name,
+          player: ev.player || ev.scorer || "",
         });
         addKeyEvent(ev, result);
       } else if (ev.type === "redcard") {
         addCommentaryLine(pickRandom(COMMENTARY.redcard), {
           team: ev.team.team_name,
+          player: ev.player || ev.scorer || "",
         });
         addKeyEvent(ev, result);
       }
 
+      p26ApplyEventToLive(live, ev, result);
+      p26RefreshLiveSheet(live);
       if (Math.random() < 0.3) {
         await sleep(1000);
         var chanceTeam =
@@ -1802,6 +1898,8 @@
           );
           addKeyEvent(etEv, result);
         }
+        p26ApplyEventToLive(live, etEv, result);
+        p26RefreshLiveSheet(live);
       }
     }
 
@@ -1816,21 +1914,53 @@
           ? result.awayTeam.team_name
           : result.homeTeam.team_name;
       var penScore = result.penalties.home + "-" + result.penalties.away;
-
       addCommentaryLine(pickRandom(COMMENTARY.penalties), {
         home: result.homeTeam.team_name,
         away: result.awayTeam.team_name,
         hScore: currentHomeScore,
         aScore: currentAwayScore,
       });
-      await sleep(1500);
+      var kicks = result.penalties.kicks || [];
+      for (var k = 0; k < kicks.length; k++) {
+        var kick = kicks[k];
+        await sleep(1400 + Math.random() * 800);
+        var kickText = kick.scored
+          ? "SCORES! " +
+            kick.taker +
+            " finds the corner for " +
+            (kick.team ? kick.team.team_name : "") +
+            "!"
+          : kick.saved
+            ? "SAVED! " +
+              (kick.keeper || "The keeper") +
+              " denies " +
+              kick.taker +
+              "! Huge save!"
+            : "MISSES! " + kick.taker + " blazes it over! Agony!";
+        addCommentaryLine(
+          kickText,
+          { team: kick.team ? kick.team.team_name : "" },
+          kick.scored ? "goal" : "card",
+        );
+        addKeyEvent(
+          {
+            type: "penalty",
+            minute: 120,
+            team: kick.team,
+            taker: kick.taker,
+            keeper: kick.keeper,
+            scored: kick.scored,
+            saved: kick.saved,
+          },
+          result,
+        );
+        p26ApplyPenaltyKickToLive(live, kick, result);
+        p26RefreshLiveSheet(live);
+      }
+      await sleep(1200);
       addCommentaryLine(
         pickRandom(COMMENTARY.pensresult),
-        {
-          winner: penWinner,
-          loser: penLoser,
-          penScore: penScore,
-        },
+        { winner: penWinner, loser: penLoser, penScore: penScore },
         "goal",
       );
     }
@@ -1848,163 +1978,16 @@
       "fulltime",
     );
 
+    p26FinaliseLiveRatings(live, result);
+    p26RefreshLiveSheet(live);
     await sleep(500);
     showKeyEvents(result.events, result);
     showStats(result.stats);
+    renderMatchReport(result);
     showResult(result);
   }
 
   // ─── TOURNAMENT MODE ────────────────────────────────────
-  async function runTournament(userTeam) {
-    el.setup.style.display = "none";
-    el.tournament.classList.add("active");
-    el.tournamentBracket.innerHTML = "";
-    matchHistory = [];
-
-    var rounds = [
-      "Group Match 1",
-      "Group Match 2",
-      "Group Match 3",
-      "Round of 32",
-      "Round of 16",
-      "Quarter-Final",
-      "Semi-Final",
-      "Final",
-    ];
-    var isKnockoutPhase = [false, false, false, true, true, true, true, true];
-    var opponents = teams.filter(function (t) {
-      return t.team_id !== userTeam.team_id;
-    });
-    var totalXP = 0;
-
-    for (var i = 0; i < rounds.length; i++) {
-      var opponent = opponents[Math.floor(Math.random() * opponents.length)];
-      var isKnockout = isKnockoutPhase[i];
-
-      var roundEl = document.createElement("div");
-      roundEl.className = "fz-tournament-round current";
-      roundEl.innerHTML =
-        '<span class="fz-tournament-round-label">' +
-        rounds[i] +
-        ": " +
-        getFlagImgSmall(userTeam.team_id, userTeam.team_name) +
-        " " +
-        FZ.escapeHtml(userTeam.team_name) +
-        " vs " +
-        getFlagImgSmall(opponent.team_id, opponent.team_name) +
-        " " +
-        FZ.escapeHtml(opponent.team_name) +
-        "</span>" +
-        '<span class="fz-tournament-round-result">...</span>';
-      el.tournamentBracket.appendChild(roundEl);
-
-      await sleep(500);
-
-      var result = simulateMatch(userTeam, opponent, isKnockout);
-      matchHistory.push(result);
-
-      var userWon =
-        result.homeTeam.team_id === userTeam.team_id
-          ? result.homeGoals > result.awayGoals ||
-            (result.penalties && result.penalties.winner === "home")
-          : result.awayGoals > result.homeGoals ||
-            (result.penalties && result.penalties.winner === "away");
-      var isDraw = !result.penalties && result.homeGoals === result.awayGoals;
-
-      var scoreStr = result.homeGoals + " - " + result.awayGoals;
-      if (result.extraTime) scoreStr += " (AET)";
-      if (result.penalties)
-        scoreStr +=
-          " (" + result.penalties.home + "-" + result.penalties.away + " pen)";
-
-      var resultEl = roundEl.querySelector(".fz-tournament-round-result");
-      resultEl.textContent = scoreStr;
-      if (userWon) resultEl.classList.add("win");
-      else if (isDraw) resultEl.classList.add("draw");
-      else resultEl.classList.add("loss");
-
-      roundEl.style.cursor = "pointer";
-      (function (r) {
-        roundEl.addEventListener("click", function () {
-          showResultCard(r);
-        });
-      })(result);
-
-      roundEl.classList.remove("current");
-
-      var matchXP = 50;
-      if (userWon) matchXP += 50;
-      if (result.homeGoals + result.awayGoals >= 6) matchXP += 50;
-      if (result.penalties) matchXP += 25;
-      totalXP += matchXP;
-
-      if (!userWon && !isDraw) {
-        await sleep(500);
-        var elimEl = document.createElement("div");
-        elimEl.className = "fz-tournament-round";
-        elimEl.innerHTML =
-          '<span class="fz-tournament-round-label">Eliminated in ' +
-          rounds[i] +
-          "</span>" +
-          '<span class="fz-tournament-round-result loss">OUT</span>';
-        el.tournamentBracket.appendChild(elimEl);
-        break;
-      }
-
-      await sleep(800);
-    }
-
-    // Don't auto-advance to the result screen — whether the run ended in
-    // elimination or a full win, give the player a moment to read the
-    // bracket before moving on. A manual button also matches the rest of
-    // the Fan Zone's "no automatic redirects" convention.
-    var continueRow = document.createElement("div");
-    continueRow.className = "fz-tournament-continue";
-    continueRow.innerHTML =
-      '<button class="fz-btn fz-btn-primary" id="fz-tournament-continue-btn">See My Result →</button>';
-    el.tournamentBracket.appendChild(continueRow);
-    document.getElementById("fz-tournament-continue-btn").addEventListener(
-      "click",
-      function () {
-        showTournamentResult(userTeam, totalXP);
-      },
-      { once: true },
-    );
-    scrollWithOffset(continueRow);
-  }
-
-  function showTournamentResult(userTeam, totalXP) {
-    var teamColor =
-      (getNationColor(userTeam.team_name) || {}).primary ||
-      "var(--page-accent, #2bcf9c)";
-    el.finalScore.textContent = totalXP + " XP";
-    el.finalScore.style.color = teamColor;
-    el.finalScore.style.textShadow = "0 0 24px " + teamColor + "40";
-    el.winner.innerHTML =
-      getFlagImgSmall(userTeam.team_id, userTeam.team_name) +
-      ' <span style="color:' +
-      teamColor +
-      '; font-weight:700;">' +
-      getNationLink(userTeam.team_name, userTeam.team_id) +
-      "</span> — Tournament Complete";
-
-    var breakdown =
-      '<div class="fz-results-row"><span class="fz-results-row-label">Tournament XP</span><span class="fz-results-row-value">' +
-      totalXP +
-      "</span></div>";
-    el.xpBreakdown.innerHTML = breakdown;
-
-    el.tournament.classList.remove("active");
-    el.result.classList.add("active");
-
-    FZ.recordGameScore("simulator", totalXP, "tournament");
-    refreshSubnav();
-    FZ.checkCardUnlocks();
-    FZ.addXP(totalXP, "Tournament Mode");
-    if (FZ.updateStreak) FZ.updateStreak();
-    checkAchievements(totalXP, 0, 0, "tournament");
-    scrollWithOffset(el.result);
-  }
 
   // ═══════════════════════════════════════════════════════
   // ═══════════════════════════════════════════════════════
@@ -2336,7 +2319,24 @@
       userResult: userResult,
       tournamentStats: tournamentStats,
       champion: champion,
+      fixtures: p26UserFixtures(userTeam, groups, knockoutRounds),
     };
+    p26LastFixtures = pendingFullTournamentResult.fixtures;
+    try {
+      var _fx0 = p26LastFixtures;
+      p26SaveRun({
+        team: userTeam.team_name,
+        team_id: userTeam.team_id,
+        champion: champion ? champion.team_name : null,
+        stage: _fx0.length ? _fx0[_fx0.length - 1].stage : "group stage",
+        played: _fx0.length,
+        won: _fx0.filter(function (f) {
+          return f.result === "W";
+        }).length,
+        when: new Date().toISOString().slice(0, 10),
+      });
+    } catch (e) {}
+
     if (el.detailTournament) scrollWithOffset(el.detailTournament);
   }
 
@@ -2536,7 +2536,12 @@
       result.events.forEach(function (ev) {
         var playerName = ev.scorer || ev.player;
         if (!playerName) return;
-        var key = playerName + "|" + ev.team.team_id;
+        var key = playerName + "|" + ((ev.team && ev.team.team_id) || "");
+        perfMap[playerName] = perfMap[playerName] || {
+          goals: 0,
+          yellowCards: 0,
+          redCards: 0,
+        };
         if (!perfMap[key])
           perfMap[key] = {
             goals: 0,
@@ -2592,17 +2597,20 @@
         if (!playerTeamId) return;
 
         // === PERFORMANCE-BASED MATCH RATING ===
-        // Start at a neutral 6.0 base (not the player's static rating)
-        var matchRating = 6.0;
+        // Base from real player data (tournament rating, form, value, position),
+        // never a flat 6.0, so an unused squad player and a starter still differ.
+        var matchRating = p26BaseRating(p);
 
         // Get this player's in-match performance
         var perfKey = p.name + "|" + playerTeamId;
-        var perf = perfMap[perfKey] || {
-          goals: 0,
-          yellowCards: 0,
-          redCards: 0,
-          assists: 0,
-        };
+        var perf = perfMap[perfKey] ||
+          perfMap[p.name + "|" + String(playerTeamId)] ||
+          perfMap[p.name] || {
+            goals: 0,
+            yellowCards: 0,
+            redCards: 0,
+            assists: 0,
+          };
 
         // Goals: +0.8 per goal (forwards), +1.0 (midfielders), +1.2 (defenders - rare)
         if (perf.goals > 0) {
@@ -3501,6 +3509,10 @@
           "</div>" +
           rows +
           "</div>";
+        el.tournamentSummary.innerHTML += p26JourneyHTML(
+          userTeam,
+          p26LastFixtures,
+        );
         el.tournamentSummary.classList.add("active");
       } else {
         el.tournamentSummary.innerHTML = "";
@@ -3523,6 +3535,24 @@
   }
 
   // ─── VIEW ALL MATCH RESULTS ──────────────────────────
+
+  // Single close path for every simulator modal: clears the class AND the
+  // inline display, unlocks page scroll and drops the wide layout class so the
+  // page cannot stay shifted to the left after closing.
+  function p26CloseAllModals() {
+    [el.resultModal, document.getElementById("fz-result-modal")].forEach(
+      function (m) {
+        if (!m) return;
+        m.classList.remove("active");
+        m.style.display = "none";
+        var card = m.querySelector(".fz-result-modal-card");
+        if (card) card.classList.remove("fz-result-modal-card--wide");
+      },
+    );
+    document.body.style.overflow = "";
+    document.documentElement.style.overflow = "";
+  }
+
   function showAllResultsModal() {
     if (!el.resultModal || !el.resultModalContent) return;
     if (matchHistory.length === 0) return;
@@ -3564,7 +3594,30 @@
       "Final",
     ];
 
-    stageOrder.forEach(function (stage) {
+    // Order the known stages first, then append anything else that was played,
+    // so no round (Quarter-Finals, Semi-Finals, a renamed stage) is ever dropped.
+    // Stage names are singular in the data ("Quarter-Final") and plural in the
+    // canonical list, so compare normalised names. Known rounds keep their
+    // bracket order; anything unexpected is appended last so nothing is lost.
+    var normStage = function (st) {
+      return String(st)
+        .toLowerCase()
+        .replace(/[^a-z]/g, "")
+        .replace(/s$/, "");
+    };
+    var orderedStages = [];
+    stageOrder.forEach(function (st) {
+      Object.keys(stages).forEach(function (k) {
+        if (normStage(k) === normStage(st) && orderedStages.indexOf(k) === -1) {
+          orderedStages.push(k);
+        }
+      });
+    });
+    Object.keys(stages).forEach(function (st) {
+      if (orderedStages.indexOf(st) === -1) orderedStages.push(st);
+    });
+
+    orderedStages.forEach(function (stage) {
       if (!stages[stage]) return;
       html += '<div class="fz-all-results-stage">' + stage + "</div>";
       stages[stage].forEach(function (m) {
@@ -3606,6 +3659,25 @@
     el.resultModalContent.innerHTML = html;
     el.resultModal.style.display = "flex";
     el.resultModal.classList.add("active");
+    var _card = el.resultModal.querySelector(".fz-result-modal-card");
+    if (_card) _card.classList.add("fz-result-modal-card--wide");
+    document.body.style.overflow = "hidden";
+    if (el.resultModalClose)
+      el.resultModalClose.onclick = function (e) {
+        e.preventDefault();
+        p26CloseAllModals();
+      };
+    if (el.resultModalBackdrop)
+      el.resultModalBackdrop.onclick = function (e) {
+        e.preventDefault();
+        p26CloseAllModals();
+      };
+    if (!window.__p26EscBound) {
+      window.__p26EscBound = true;
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") p26CloseAllModals();
+      });
+    }
 
     // Make rows clickable
     el.resultModalContent
@@ -3616,8 +3688,7 @@
           var matchIdx = parseInt(row.dataset.matchId);
           if (matchHistory[matchIdx]) {
             // Close this modal and show the specific result card
-            el.resultModal.style.display = "none";
-            el.resultModal.classList.remove("active");
+            p26CloseAllModals();
             showResultCard(matchHistory[matchIdx]);
           }
         });
@@ -3793,6 +3864,29 @@
 
     html += "</div>";
 
+    if (
+      result.penalties &&
+      result.penalties.kicks &&
+      result.penalties.kicks.length > 0
+    ) {
+      html +=
+        '<div class="fz-rc-events"><div class="fz-rc-events-title">Penalty Shootout</div>';
+      result.penalties.kicks.forEach(function (kick) {
+        html +=
+          '<div class="fz-rc-event"><span class="fz-rc-event-min">PEN</span><span class="fz-rc-event-icon">' +
+          (kick.scored ? "🎯" : kick.saved ? "🧤" : "❌") +
+          '</span><span class="fz-rc-event-text">' +
+          FZ.escapeHtml(kick.taker || "") +
+          (kick.scored
+            ? " scored"
+            : kick.saved
+              ? " — saved by " + FZ.escapeHtml(kick.keeper || "keeper")
+              : " — missed") +
+          "</span></div>";
+      });
+      html += "</div>";
+    }
+
     // Key Events
     if (result.events && result.events.length > 0) {
       html += '<div class="fz-rc-events">';
@@ -3837,6 +3931,706 @@
   }
 
   // ─── SCOREBOARD DISPLAY ────────────────────────────────
+
+  // ─── P26 TEAM SHEETS + MATCH REPORT (career-mode journey) ──────────────
+  function p26TopXI(team) {
+    var players = (getTeamPlayers(team) || []).slice();
+    players.sort(function (a, b) {
+      return p26BaseRating(b) - p26BaseRating(a);
+    });
+    var xi = players.slice(0, 11);
+    if (
+      !xi.some(function (p) {
+        return p.position === "GK";
+      })
+    ) {
+      var gk = players.filter(function (p) {
+        return p.position === "GK";
+      })[0];
+      if (gk) xi = [gk].concat(xi.slice(0, 10));
+    }
+    return xi;
+  }
+
+  // ─── P26 RATINGS + DISCIPLINE ───────────────────────────
+  function p26BaseRating(p) {
+    if (!p) return 6.0;
+    var t = p.tournament_2026 || {};
+    if (t.avg_rating && t.avg_rating > 0) {
+      return Math.min(9.4, Math.max(5.6, t.avg_rating));
+    }
+    // If players.json merge supplied real form / market value, use the
+    // original formula. Do NOT default form to 50 and market value to 0
+    // when both are missing — that is exactly 6.0 + 0 + 0 = 6.0 for
+    // every player, which is the bug in the screenshot.
+    if (typeof p.form_score === "number" || p.market_value_eur) {
+      var form = typeof p.form_score === "number" ? p.form_score : 50;
+      var mv = p.market_value_eur ? Math.min(1, p.market_value_eur / 1e8) : 0;
+      return Math.min(
+        8.8,
+        Math.max(5.4, 6.0 + ((form - 50) / 50) * 1.1 + mv * 0.7),
+      );
+    }
+    // Fallback: derive from fields fanzone_stats.json players ACTUALLY
+    // have — stats.goals / stats.assists / stats cards, plus gk_stats
+    // for keepers. Diminishing (log) scaling so a 30-goal striker does
+    // not run away to 10.0, and a 0-goal defender does not collapse
+    // to the same number as everyone else.
+    var st = p.stats || {};
+    var goals = typeof st.goals === "number" ? st.goals : 0;
+    var assists = typeof st.assists === "number" ? st.assists : 0;
+    var yellows = typeof st.yellow_cards === "number" ? st.yellow_cards : 0;
+    var reds = typeof st.red_cards === "number" ? st.red_cards : 0;
+    var rating = 6.0;
+    rating += Math.min(
+      1.4,
+      Math.log1p(Math.max(0, goals)) * 0.55 +
+        Math.log1p(Math.max(0, assists)) * 0.35,
+    );
+    rating -= Math.min(0.4, yellows * 0.05 + reds * 0.2);
+    if (
+      p.position === "GK" &&
+      p.gk_stats &&
+      typeof p.gk_stats.save_pct === "number"
+    ) {
+      rating += (p.gk_stats.save_pct - 65) * 0.04;
+    }
+    // Small stable tie-breaker so two players with identical stat lines
+    // (e.g. two 0-goal defenders) do not both render as exactly 6.0.
+    // Hash of the name, +/-0.15, deterministic across reloads.
+    var h = 0;
+    var nm = String(p.name || "");
+    for (var i = 0; i < nm.length; i++) h = (h * 31 + nm.charCodeAt(i)) | 0;
+    rating += ((Math.abs(h) % 31) / 30 - 0.5) * 0.3;
+    return Math.min(8.8, Math.max(5.4, Math.round(rating * 10) / 10));
+  }
+
+  function p26CardEvents(result, stats) {
+    var out = [];
+    var want = {
+      home: (stats && stats.cards && stats.cards.home) || 0,
+      away: (stats && stats.cards && stats.cards.away) || 0,
+    };
+    [
+      ["home", result.homeTeam],
+      ["away", result.awayTeam],
+    ].forEach(function (pair) {
+      var side = pair[0];
+      var team = pair[1];
+      var n = want[side];
+      if (!n) return;
+      var xi = p26TopXI(team).filter(function (p) {
+        return p.position !== "GK";
+      });
+      if (!xi.length) return;
+      for (var i = 0; i < n; i++) {
+        var man = xi[Math.floor(Math.random() * xi.length)];
+        var isRed = Math.random() < 0.06;
+        out.push({
+          minute: 12 + Math.floor(Math.random() * 76),
+          type: isRed ? "redcard" : "card",
+          team: team,
+          player: man.name,
+          scorer: man.name,
+          description:
+            (isRed ? "Red card — " : "Yellow card — ") +
+            man.name +
+            " (" +
+            team.team_name +
+            ")",
+        });
+      }
+    });
+    return out.sort(function (a, b) {
+      return a.minute - b.minute;
+    });
+  }
+
+  // ─── P26 LIVE RATINGS — Starting XI that reacts to the match ───
+  // Single source of truth for the live Starting XI sheet AND the final
+  // Player Ratings block. Previously the sheet was rendered once before
+  // kickoff from base ratings and never touched again, while
+  // p26ApplyRatings() computed a different rating from the same events
+  // but was never shown in the detailed sim. Now both read this.
+  //
+  // Rating formula (per player, clamped 3.0-10.0, 1 decimal):
+  //   base (p26BaseRating) + goals*0.85 + assists*0.40
+  //   - yellow*0.35 - red*1.00
+  //   + penScored*0.50 - penMissed*0.60 + penSaved*0.60
+  //   - goalsConceded * (GK 0.25 / DEF 0.12 / MID 0.05 / FWD 0) [open play only]
+  //   - penConceded * 0.15 (keeper only, shootout pens do not kill a clean sheet)
+  //   + clean-sheet bonus at FT only (GK +0.80 / DEF +0.50 / MID +0.20)
+  function p26LiveKey(teamId, name) {
+    return teamId + "|" + name;
+  }
+  function p26MakeLiveEntry(p, team) {
+    var base =
+      p.stats && typeof p.stats.rating === "number"
+        ? p.stats.rating
+        : p26BaseRating(p);
+    return {
+      name: p.name,
+      position: p.position || "",
+      team_id: team.team_id,
+      team_name: team.team_name,
+      base: base,
+      goals: 0,
+      assists: 0,
+      yellow: 0,
+      red: 0,
+      penScored: 0,
+      penMissed: 0,
+      penSaved: 0,
+      penConceded: 0,
+      goalsConceded: 0,
+      isSub: false,
+      rating: base,
+    };
+  }
+  function p26BuildLiveRatings(result) {
+    var live = {
+      home: [],
+      away: [],
+      byKey: {},
+      homeConceded: 0,
+      awayConceded: 0,
+      isFinal: false,
+    };
+    [
+      ["home", result.homeTeam],
+      ["away", result.awayTeam],
+    ].forEach(function (pair) {
+      var side = pair[0];
+      var team = pair[1];
+      p26TopXI(team).forEach(function (p) {
+        var e = p26MakeLiveEntry(p, team);
+        live[side].push(e);
+        live.byKey[p26LiveKey(team.team_id, p.name)] = e;
+      });
+    });
+    result._live = live;
+    return live;
+  }
+  function p26EnsureLivePlayer(live, team, name) {
+    if (!team || !name) return null;
+    var key = p26LiveKey(team.team_id, name);
+    if (live.byKey[key]) return live.byKey[key];
+    var squad = getTeamPlayers(team) || [];
+    var found = null;
+    for (var i = 0; i < squad.length; i++) {
+      if (squad[i].name === name) {
+        found = squad[i];
+        break;
+      }
+    }
+    var e;
+    if (found) {
+      e = p26MakeLiveEntry(found, team);
+    } else {
+      e = {
+        name: name,
+        position: "",
+        team_id: team.team_id,
+        team_name: team.team_name,
+        base: 6.0,
+        goals: 0,
+        assists: 0,
+        yellow: 0,
+        red: 0,
+        penScored: 0,
+        penMissed: 0,
+        penSaved: 0,
+        penConceded: 0,
+        goalsConceded: 0,
+        isSub: true,
+        rating: 6.0,
+      };
+    }
+    e.isSub = true;
+    var side =
+      live.home[0] && live.home[0].team_id === team.team_id ? "home" : "away";
+    live[side].push(e);
+    live.byKey[key] = e;
+    return e;
+  }
+  function p26ComputeLiveRating(e, isFinal) {
+    var v =
+      e.base +
+      e.goals * 0.85 +
+      e.assists * 0.4 -
+      e.yellow * 0.35 -
+      e.red * 1.0 +
+      e.penScored * 0.5 -
+      e.penMissed * 0.6 +
+      e.penSaved * 0.6 -
+      (e.penConceded || 0) * 0.15;
+    var concedeRate =
+      e.position === "GK"
+        ? 0.25
+        : e.position === "DEF"
+          ? 0.12
+          : e.position === "MID"
+            ? 0.05
+            : 0;
+    v -= e.goalsConceded * concedeRate;
+    if (isFinal && e.goalsConceded === 0) {
+      if (e.position === "GK") v += 0.8;
+      else if (e.position === "DEF") v += 0.5;
+      else if (e.position === "MID") v += 0.2;
+    }
+    return Math.min(10, Math.max(3, Math.round(v * 10) / 10));
+  }
+  function p26ApplyEventToLive(live, ev, result) {
+    if (!live || !ev) return;
+    var team = ev.team;
+    if (!team) return;
+    var isHomeTeam = team.team_id === result.homeTeam.team_id;
+    var concedingSide = isHomeTeam ? "away" : "home";
+    if (ev.type === "goal") {
+      var scorer = p26EnsureLivePlayer(live, team, ev.scorer);
+      if (scorer) scorer.goals += 1;
+      if (ev.assister) {
+        var assister = p26EnsureLivePlayer(live, team, ev.assister);
+        if (assister) assister.assists += 1;
+      }
+      live[concedingSide].forEach(function (e) {
+        e.goalsConceded += 1;
+      });
+      if (isHomeTeam) live.awayConceded += 1;
+      else live.homeConceded += 1;
+    } else if (ev.type === "card") {
+      var carded = p26EnsureLivePlayer(live, team, ev.player || ev.scorer);
+      if (carded) carded.yellow += 1;
+    } else if (ev.type === "redcard") {
+      var sentOff = p26EnsureLivePlayer(live, team, ev.player || ev.scorer);
+      if (sentOff) sentOff.red += 1;
+    }
+    ["home", "away"].forEach(function (side) {
+      live[side].forEach(function (e) {
+        e.rating = p26ComputeLiveRating(e, false);
+      });
+    });
+  }
+  function p26ApplyPenaltyKickToLive(live, kick, result) {
+    if (!live || !kick) return;
+    var takerTeam =
+      kick.team ||
+      (kick.team_id === result.homeTeam.team_id
+        ? result.homeTeam
+        : result.awayTeam);
+    var keeperTeam =
+      kick.keeperTeamId === result.homeTeam.team_id
+        ? result.homeTeam
+        : kick.keeperTeamId === result.awayTeam.team_id
+          ? result.awayTeam
+          : takerTeam.team_id === result.homeTeam.team_id
+            ? result.awayTeam
+            : result.homeTeam;
+    var taker = p26EnsureLivePlayer(live, takerTeam, kick.taker);
+    if (taker) {
+      if (kick.scored) taker.penScored += 1;
+      else taker.penMissed += 1;
+    }
+    if (kick.keeper) {
+      var keeper = p26EnsureLivePlayer(live, keeperTeam, kick.keeper);
+      if (keeper) {
+        if (!kick.scored && kick.saved) keeper.penSaved += 1;
+        // Shootout goals are NOT open-play concessions: they must not
+        // kill a clean-sheet bonus or drop every defender. Only the
+        // keeper takes a small -0.15 hit for conceding a shootout pen.
+        if (kick.scored) keeper.penConceded = (keeper.penConceded || 0) + 1;
+      }
+    }
+    ["home", "away"].forEach(function (side) {
+      live[side].forEach(function (e) {
+        e.rating = p26ComputeLiveRating(e, false);
+      });
+    });
+  }
+  function p26FinaliseLiveRatings(live, result) {
+    if (!live) return;
+    live.isFinal = true;
+    ["home", "away"].forEach(function (side) {
+      live[side].forEach(function (e) {
+        e.rating = p26ComputeLiveRating(e, true);
+      });
+    });
+    result.ratings = {
+      home: live.home.slice().sort(function (a, b) {
+        return b.rating - a.rating;
+      }),
+      away: live.away.slice().sort(function (a, b) {
+        return b.rating - a.rating;
+      }),
+    };
+  }
+  function p26ApplyRatings(result) {
+    if (
+      !result.events.some(function (e) {
+        return e.type === "card" || e.type === "redcard";
+      })
+    ) {
+      p26CardEvents(result, result.stats).forEach(function (e) {
+        result.events.push(e);
+      });
+      result.events.sort(function (a, b) {
+        return a.minute - b.minute;
+      });
+    }
+    var live = p26BuildLiveRatings(result);
+    result.events.forEach(function (ev) {
+      p26ApplyEventToLive(live, ev, result);
+    });
+    if (result.penalties && result.penalties.kicks) {
+      result.penalties.kicks.forEach(function (kick) {
+        p26ApplyPenaltyKickToLive(live, kick, result);
+      });
+    }
+    p26FinaliseLiveRatings(live, result);
+    return result.ratings;
+  }
+  function p26SheetEventsHTML(e) {
+    var parts = [];
+    if (e.goals > 0)
+      parts.push(
+        '<span class="fz-sheet-badge fz-sheet-badge--goal" title="' +
+          e.goals +
+          ' goal(s)">⚽×' +
+          e.goals +
+          "</span>",
+      );
+    if (e.assists > 0)
+      parts.push(
+        '<span class="fz-sheet-badge fz-sheet-badge--assist" title="' +
+          e.assists +
+          ' assist(s)">🅰️×' +
+          e.assists +
+          "</span>",
+      );
+    if (e.yellow > 0)
+      parts.push(
+        '<span class="fz-sheet-badge fz-sheet-badge--yellow" title="' +
+          e.yellow +
+          ' yellow card(s)">🟨×' +
+          e.yellow +
+          "</span>",
+      );
+    if (e.red > 0)
+      parts.push(
+        '<span class="fz-sheet-badge fz-sheet-badge--red" title="' +
+          e.red +
+          ' red card(s)">🟥×' +
+          e.red +
+          "</span>",
+      );
+    if (e.penScored > 0)
+      parts.push(
+        '<span class="fz-sheet-badge fz-sheet-badge--pen-scored" title="' +
+          e.penScored +
+          ' penalty scored">🎯 PEN ✓×' +
+          e.penScored +
+          "</span>",
+      );
+    if (e.penMissed > 0)
+      parts.push(
+        '<span class="fz-sheet-badge fz-sheet-badge--pen-missed" title="' +
+          e.penMissed +
+          ' penalty missed">🎯 PEN ✕×' +
+          e.penMissed +
+          "</span>",
+      );
+    if (e.penSaved > 0)
+      parts.push(
+        '<span class="fz-sheet-badge fz-sheet-badge--pen-saved" title="' +
+          e.penSaved +
+          ' penalty saved">🧤 SAVE×' +
+          e.penSaved +
+          "</span>",
+      );
+    if (!parts.length)
+      return '<span class="fz-sheet-events fz-sheet-events--empty">—</span>';
+    return '<span class="fz-sheet-events">' + parts.join("") + "</span>";
+  }
+  function p26SheetRowHTML(e) {
+    var ratingClass = "fz-sheet-rating";
+    if (e.rating >= 8) ratingClass += " fz-sheet-rating--elite";
+    else if (e.rating >= 7) ratingClass += " fz-sheet-rating--good";
+    else if (e.rating < 6) ratingClass += " fz-sheet-rating--poor";
+    return (
+      '<li class="fz-sheet-row" data-live-key="' +
+      FZ.escapeHtml(p26LiveKey(e.team_id, e.name)) +
+      '" data-team-id="' +
+      FZ.escapeHtml(String(e.team_id)) +
+      '">' +
+      '<span class="fz-sheet-pos">' +
+      FZ.escapeHtml(e.position || "") +
+      (e.isSub ? '<span class="fz-sheet-sub">SUB</span>' : "") +
+      "</span>" +
+      '<span class="fz-sheet-main"><span class="fz-sheet-name">' +
+      FZ.escapeHtml(e.name || "") +
+      "</span>" +
+      p26SheetEventsHTML(e) +
+      "</span>" +
+      '<span class="' +
+      ratingClass +
+      '">' +
+      e.rating.toFixed(1) +
+      "</span></li>"
+    );
+  }
+  function p26SheetHTML(team) {
+    var fake = {
+      homeTeam: team,
+      awayTeam: team,
+      homeGoals: 0,
+      awayGoals: 0,
+      events: [],
+      stats: {},
+    };
+    var live = p26BuildLiveRatings(fake);
+    var entries = live.home;
+    return (
+      '<div class="fz-sheet-col"><div class="fz-sheet-team">' +
+      getFlagImgSmall(team.team_id, team.team_name) +
+      " " +
+      FZ.escapeHtml(team.team_name) +
+      "</div>" +
+      '<div class="fz-sheet-legend">⚽ goal &nbsp; 🅰️ assist &nbsp; 🟨 yellow &nbsp; 🟥 red &nbsp; 🎯 pen &nbsp; 🧤 save</div>' +
+      '<ul class="fz-sheet-list">' +
+      entries.map(p26SheetRowHTML).join("") +
+      "</ul></div>"
+    );
+  }
+  function p26SheetHTMLLive(team, entries) {
+    return (
+      '<div class="fz-sheet-col" data-sheet-team="' +
+      FZ.escapeHtml(String(team.team_id)) +
+      '"><div class="fz-sheet-team">' +
+      getFlagImgSmall(team.team_id, team.team_name) +
+      " " +
+      FZ.escapeHtml(team.team_name) +
+      "</div>" +
+      '<div class="fz-sheet-legend">⚽ goal &nbsp; 🅰️ assist &nbsp; 🟨 yellow &nbsp; 🟥 red &nbsp; 🎯 pen &nbsp; 🧤 save</div>' +
+      '<ul class="fz-sheet-list">' +
+      entries.map(p26SheetRowHTML).join("") +
+      "</ul></div>"
+    );
+  }
+  function renderTeamSheets(result) {
+    if (!el.commentaryFeed) return null;
+    var live = p26BuildLiveRatings(result);
+    var wrap = document.createElement("div");
+    wrap.className = "fz-team-sheets";
+    wrap.innerHTML =
+      '<div class="fz-team-sheets-title">Starting XI <span class="fz-team-sheets-live">● LIVE — ratings update as the match happens</span></div>' +
+      '<div class="fz-team-sheets-grid">' +
+      p26SheetHTMLLive(result.homeTeam, live.home) +
+      p26SheetHTMLLive(result.awayTeam, live.away) +
+      "</div>";
+    el.commentaryFeed.appendChild(wrap);
+    live._wrap = wrap;
+    return live;
+  }
+  function p26UpdateLiveRow(live, entry) {
+    if (!live || !live._wrap || !entry) return;
+    var row = live._wrap.querySelector(
+      '[data-live-key="' +
+        CSS.escape(p26LiveKey(entry.team_id, entry.name)) +
+        '"]',
+    );
+    if (!row) {
+      var col = live._wrap.querySelector(
+        '[data-sheet-team="' +
+          CSS.escape(String(entry.team_id)) +
+          '"] .fz-sheet-list',
+      );
+      if (!col) return;
+      var tmp = document.createElement("div");
+      tmp.innerHTML = p26SheetRowHTML(entry);
+      col.appendChild(tmp.firstChild);
+      return;
+    }
+    var ratingEl = row.querySelector(".fz-sheet-rating");
+    var oldVal = ratingEl ? parseFloat(ratingEl.textContent) : entry.rating;
+    var mainEl = row.querySelector(".fz-sheet-main");
+    if (mainEl)
+      mainEl.innerHTML =
+        '<span class="fz-sheet-name">' +
+        FZ.escapeHtml(entry.name || "") +
+        "</span>" +
+        p26SheetEventsHTML(entry);
+    if (ratingEl) {
+      ratingEl.textContent = entry.rating.toFixed(1);
+      ratingEl.classList.remove(
+        "fz-sheet-rating--up",
+        "fz-sheet-rating--down",
+        "fz-sheet-rating--elite",
+        "fz-sheet-rating--good",
+        "fz-sheet-rating--poor",
+      );
+      if (entry.rating >= 8) ratingEl.classList.add("fz-sheet-rating--elite");
+      else if (entry.rating >= 7)
+        ratingEl.classList.add("fz-sheet-rating--good");
+      else if (entry.rating < 6)
+        ratingEl.classList.add("fz-sheet-rating--poor");
+      if (entry.rating > oldVal) ratingEl.classList.add("fz-sheet-rating--up");
+      else if (entry.rating < oldVal)
+        ratingEl.classList.add("fz-sheet-rating--down");
+      row.classList.remove("fz-sheet-row--flash");
+      void row.offsetWidth;
+      row.classList.add("fz-sheet-row--flash");
+    }
+    var posEl = row.querySelector(".fz-sheet-pos");
+    if (posEl && entry.isSub && posEl.textContent.indexOf("SUB") === -1) {
+      posEl.innerHTML =
+        FZ.escapeHtml(entry.position || "") +
+        '<span class="fz-sheet-sub">SUB</span>';
+    }
+  }
+  function p26RefreshLiveSheet(live) {
+    if (!live) return;
+    ["home", "away"].forEach(function (side) {
+      live[side].forEach(function (e) {
+        p26UpdateLiveRow(live, e);
+      });
+    });
+    if (live.isFinal && live._wrap) {
+      ["home", "away"].forEach(function (side) {
+        var best = live[side].slice().sort(function (a, b) {
+          return b.rating - a.rating;
+        })[0];
+        if (!best) return;
+        var row = live._wrap.querySelector(
+          '[data-live-key="' +
+            CSS.escape(p26LiveKey(best.team_id, best.name)) +
+            '"]',
+        );
+        if (row) row.classList.add("fz-sheet-row--motm");
+      });
+    }
+  }
+
+  function p26ManOfTheMatch(result) {
+    var goals = (result.events || []).filter(function (e) {
+      return e.type === "goal";
+    });
+    var best = null;
+    var bestScore = -1;
+    goals.forEach(function (g) {
+      var key = g.scorer || "";
+      var n = goals.filter(function (x) {
+        return x.scorer === key;
+      }).length;
+      if (n > bestScore) {
+        bestScore = n;
+        best = g;
+      }
+    });
+    if (best)
+      return {
+        name: best.scorer,
+        team: best.team ? best.team.team_name : "",
+        goals: bestScore,
+      };
+    var xi = p26TopXI(result.homeTeam).concat(p26TopXI(result.awayTeam));
+    xi.sort(function (a, b) {
+      return p26BaseRating(b) - p26BaseRating(a);
+    });
+    return xi[0] ? { name: xi[0].name, team: "", goals: 0 } : null;
+  }
+
+  function p26RatingsHTML(result) {
+    if (!result.ratings) return "";
+    var side = function (label, rows) {
+      if (!rows || !rows.length) return "";
+      var list = rows
+        .slice(0, 11)
+        .map(function (r) {
+          return (
+            '<li class="fz-rating-row"><span class="fz-rating-main"><span class="fz-rating-name">' +
+            FZ.escapeHtml(r.name) +
+            "</span>" +
+            p26SheetEventsHTML(r) +
+            '</span><span class="fz-rating-num">' +
+            r.rating.toFixed(1) +
+            "</span></li>"
+          );
+        })
+        .join("");
+      return (
+        '<div class="fz-ratings-col"><div class="fz-ratings-team">' +
+        FZ.escapeHtml(label) +
+        '</div><ul class="fz-ratings-list">' +
+        list +
+        "</ul></div>"
+      );
+    };
+    return (
+      '<div class="fz-ratings"><div class="fz-ratings-title">Player ratings — final</div><div class="fz-ratings-grid">' +
+      side(result.homeTeam.team_name, result.ratings.home) +
+      side(result.awayTeam.team_name, result.ratings.away) +
+      "</div></div>"
+    );
+  }
+
+  function renderMatchReport(result) {
+    if (!el.commentaryFeed) return;
+    var motm = p26ManOfTheMatch(result);
+    var st = result.stats || {};
+    var line = function (label, h, a) {
+      return (
+        '<li class="fz-report-row"><span>' +
+        h +
+        "</span><span>" +
+        label +
+        "</span><span>" +
+        a +
+        "</span></li>"
+      );
+    };
+    var html =
+      '<div class="fz-match-report"><div class="fz-report-title">Match report</div>' +
+      '<div class="fz-report-score">' +
+      FZ.escapeHtml(result.homeTeam.team_name) +
+      " " +
+      result.homeGoals +
+      " — " +
+      result.awayGoals +
+      " " +
+      FZ.escapeHtml(result.awayTeam.team_name) +
+      "</div>" +
+      '<ul class="fz-report-list">' +
+      line(
+        "xG",
+        result.xG ? result.xG.home : "-",
+        result.xG ? result.xG.away : "-",
+      ) +
+      line(
+        "Possession",
+        st.possession ? st.possession.home + "%" : "-",
+        st.possession ? st.possession.away + "%" : "-",
+      ) +
+      line(
+        "Shots",
+        st.shots ? st.shots.home : "-",
+        st.shots ? st.shots.away : "-",
+      ) +
+      "</ul>";
+    if (motm) {
+      html +=
+        '<div class="fz-report-motm">Player of the match: <strong>' +
+        FZ.escapeHtml(motm.name) +
+        "</strong>" +
+        (motm.goals > 1 ? " (" + motm.goals + " goals)" : "") +
+        "</div>";
+    }
+    html += "</div>";
+    html += p26RatingsHTML(result);
+    var wrap = document.createElement("div");
+    wrap.innerHTML = html;
+    el.commentaryFeed.appendChild(wrap);
+  }
+
   function showScoreboard(result) {
     el.setup.style.display = "none";
     el.game.style.display = "block";
@@ -3885,6 +4679,16 @@
   // ─── KEY EVENTS ────────────────────────────────────────
   function addKeyEvent(ev, result) {
     var chip = document.createElement("span");
+    if (ev.type === "penalty") {
+      chip.className =
+        "fz-key-event penalty " +
+        (ev.scored ? "pen-scored" : ev.saved ? "pen-saved" : "pen-missed");
+      chip.innerHTML =
+        (ev.scored ? "🎯 PEN ✓ " : ev.saved ? "🧤 PEN SAVE " : "🎯 PEN ✕ ") +
+        (ev.taker || ev.scorer || ev.player || "");
+      el.keyEvents.appendChild(chip);
+      return;
+    }
     chip.className =
       "fz-key-event " +
       (ev.type === "goal"
@@ -3901,15 +4705,31 @@
       "'" +
       etLabel +
       " " +
-      (ev.scorer ? ev.scorer : "");
+      (ev.scorer ? ev.scorer : ev.player ? ev.player : "");
     el.keyEvents.appendChild(chip);
   }
 
   function showKeyEvents(events, result) {
     el.keyEvents.innerHTML = "";
-    events.forEach(function (ev) {
+    (events || []).forEach(function (ev) {
       addKeyEvent(ev, result);
     });
+    if (result && result.penalties && result.penalties.kicks) {
+      result.penalties.kicks.forEach(function (kick) {
+        addKeyEvent(
+          {
+            type: "penalty",
+            minute: 120,
+            team: kick.team,
+            taker: kick.taker,
+            keeper: kick.keeper,
+            scored: kick.scored,
+            saved: kick.saved,
+          },
+          result,
+        );
+      });
+    }
   }
 
   // ─── STATS DISPLAY ──────────────────────────────────────
@@ -4122,6 +4942,14 @@
     el.xpBreakdown.innerHTML = xpBreakdown;
 
     el.result.classList.add("active");
+    // P26 easter eggs: skill-based, no time gating
+    try {
+      var _homeWon = result.homeGoals > result.awayGoals;
+      var _margin = Math.abs(result.homeGoals - result.awayGoals);
+      if (_homeWon && result.awayGoals === 0)
+        FZ.discoverEasterEgg("clean_sheet");
+      if (_margin >= 4) FZ.discoverEasterEgg("big_win");
+    } catch (e) {}
     FZ.recordGameScore("simulator", xp, selectedMode);
     refreshSubnav();
     FZ.checkCardUnlocks();
@@ -4148,8 +4976,144 @@
     if (totalSims >= 10) FZ.unlockAchievement("tactical_analyst");
   }
 
+  // ─── P26 TOURNAMENT JOURNEY ─────────────────────────────
+  function p26CollectMatches(groups, knockoutRounds) {
+    var out = [];
+    (groups || []).forEach(function (g) {
+      (g.matches || []).forEach(function (m) {
+        out.push({ stage: "Group " + (g.letter || g.name || ""), m: m });
+      });
+    });
+    (knockoutRounds || []).forEach(function (r) {
+      (r.matches || []).forEach(function (m) {
+        out.push({ stage: r.name || "Knockout", m: m });
+      });
+    });
+    return out;
+  }
+
+  function p26UserFixtures(userTeam, groups, knockoutRounds) {
+    var id = userTeam && userTeam.team_id;
+    return p26CollectMatches(groups, knockoutRounds)
+      .filter(function (row) {
+        var m = row.m;
+        if (!m || !m.homeTeam || !m.awayTeam) return false;
+        return m.homeTeam.team_id === id || m.awayTeam.team_id === id;
+      })
+      .map(function (row) {
+        var m = row.m;
+        var home = m.homeTeam.team_id === id;
+        var gf = home ? m.homeGoals : m.awayGoals;
+        var ga = home ? m.awayGoals : m.homeGoals;
+        var opp = home ? m.awayTeam : m.homeTeam;
+        return {
+          stage: row.stage,
+          opponent: opp.team_name,
+          opponent_id: opp.team_id,
+          gf: gf,
+          ga: ga,
+          result: gf > ga ? "W" : gf < ga ? "L" : "D",
+        };
+      });
+  }
+
+  function p26SaveRun(payload) {
+    try {
+      FZ.Store.set("p26_tournament_run", payload);
+    } catch (e) {}
+  }
+
+  function p26JourneyHTML(userTeam, fixtures) {
+    if (!fixtures || !fixtures.length) return "";
+    var rows = fixtures
+      .map(function (f) {
+        var row = '<li class="fz-run-row">';
+        row += '<span class="fz-run-stage">' + f.stage + "</span>";
+        row += '<span class="fz-run-opp">' + (f.opponent || "") + "</span>";
+        row += '<span class="fz-run-score">' + f.gf + "-" + f.ga + "</span>";
+        row +=
+          '<span class="fz-run-res fz-run-res--' +
+          f.result +
+          '">' +
+          f.result +
+          "</span>";
+        return row + "</li>";
+      })
+      .join("");
+    var title = userTeam ? userTeam.team_name : "";
+    return (
+      '<div class="fz-run-panel"><div class="fz-run-title">Your run — ' +
+      title +
+      '</div><ol class="fz-run-list">' +
+      rows +
+      "</ol></div>"
+    );
+  }
+
+  // Career mode: restore the mode and the team from the stored run so the
+  // player can go again without re-picking everything.
+  function p26ContinueRun() {
+    var run = null;
+    try {
+      run = FZ.Store.get("p26_tournament_run", null);
+    } catch (e) {
+      return;
+    }
+    if (!run) return;
+
+    selectedMode = "full-tournament";
+    if (el.modeGrid) {
+      el.modeGrid.querySelectorAll(".fz-sim-mode-btn").forEach(function (b) {
+        b.classList.toggle("selected", b.dataset.mode === "full-tournament");
+      });
+    }
+    if (el.teamSelection) el.teamSelection.style.display = "none";
+    if (el.tournamentSelection) el.tournamentSelection.style.display = "block";
+    if (el.startBtn) el.startBtn.textContent = "Simulate All 104 Matches";
+
+    if (el.tournamentSelect && run.team_id) {
+      var match = Array.prototype.slice
+        .call(el.tournamentSelect.options)
+        .filter(function (o) {
+          return o.value === run.team_id;
+        })[0];
+      if (match) {
+        el.tournamentSelect.value = run.team_id;
+        if (el.tournamentInfo)
+          updateTeamInfo(el.tournamentSelect, el.tournamentInfo);
+      }
+    }
+    if (el.result) el.result.classList.remove("active");
+    if (el.game) el.game.style.display = "none";
+    if (el.setup) el.setup.style.display = "block";
+    scrollWithOffset(el.setup);
+  }
+
+  function p26LastRunHTML() {
+    var run = null;
+    try {
+      run = FZ.Store.get("p26_tournament_run", null);
+    } catch (e) {
+      return "";
+    }
+    if (!run || !run.team) return "";
+    return (
+      '<div class="fz-last-run">Your last run: <strong>' +
+      run.team +
+      "</strong> — " +
+      (run.stage || "group stage") +
+      (run.champion ? " · champion: " + run.champion : "") +
+      ' <button type="button" class="fz-last-run-btn" id="fz-continue-run" data-team-id="' +
+      (run.team_id || "") +
+      '">Run it back</button>' +
+      "</div>"
+    );
+  }
+
   // ─── UTILS ─────────────────────────────────────────────
   function sleep(ms) {
+    // Instant playback collapses every animation delay in the detailed sim
+    if (instantPlayback) ms = 0;
     return new Promise(function (resolve) {
       setTimeout(resolve, ms);
     });
@@ -4177,21 +5141,6 @@
         isSimulating = false;
         return;
       }
-    }
-
-    if (selectedMode === "tournament") {
-      var tournamentTeam = teams.find(function (t) {
-        return t.team_id === el.tournamentSelect.value;
-      });
-      if (!tournamentTeam) {
-        el.startBtn.disabled = false;
-        isSimulating = false;
-        return;
-      }
-      await runTournament(tournamentTeam);
-      isSimulating = false;
-      el.startBtn.disabled = false;
-      return;
     }
 
     if (selectedMode === "full-tournament") {
@@ -4273,8 +5222,23 @@
   async function init() {
     cacheElements();
     if (!el.setup) return;
+    try {
+      var lastRun = p26LastRunHTML();
+      if (lastRun && !document.getElementById("fz-last-run")) {
+        el.setup.insertAdjacentHTML(
+          "afterbegin",
+          lastRun.replace(
+            '<div class="fz-last-run">',
+            '<div class="fz-last-run" id="fz-last-run">',
+          ),
+        );
+        var _cont = document.getElementById("fz-continue-run");
+        if (_cont) _cont.addEventListener("click", p26ContinueRun);
+      }
+    } catch (e) {}
 
     initModeSelection();
+    initInstantToggle();
     initPrediction();
     initQuickButtons();
 

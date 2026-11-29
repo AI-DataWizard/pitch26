@@ -197,23 +197,20 @@
         <div class="fz-sim-setup" id="fz-sim-setup">
           <div class="fz-setup-label">Choose Mode</div>
           <div class="fz-sim-mode-grid" id="fz-sim-mode-grid">
-            <button class="fz-sim-mode-btn selected" data-mode="quick">
-              <span class="fz-sim-mode-name">Quick Sim</span>
-              <span class="fz-sim-mode-desc">Instant result</span>
-            </button>
-            <button class="fz-sim-mode-btn" data-mode="detailed">
+            <button class="fz-sim-mode-btn selected" data-mode="detailed">
               <span class="fz-sim-mode-name">Detailed Sim</span>
               <span class="fz-sim-mode-desc">Live commentary</span>
-            </button>
-            <button class="fz-sim-mode-btn" data-mode="tournament">
-              <span class="fz-sim-mode-name">Tournament</span>
-              <span class="fz-sim-mode-desc">8-match bracket</span>
             </button>
             <button class="fz-sim-mode-btn" data-mode="full-tournament">
               <span class="fz-sim-mode-name">Full Tournament</span>
               <span class="fz-sim-mode-desc">104 matches (WC 2026)</span>
             </button>
-          </div>
+          
+
+          <label class="fz-sim-instant-toggle">
+            <input type="checkbox" id="fz-sim-instant" />
+            <span>Instant result (skip the playback)</span>
+          </label></div>
 
           <div id="fz-team-selection">
             <div class="fz-setup-label">Select Teams</div>
