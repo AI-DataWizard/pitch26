@@ -1,8 +1,9 @@
 /* ============================================================
-   SIMULATOR.JS — Match Simulator game logic v3
+   SIMULATOR.JS — Match Simulator game logic v4
    Visual Identity: "The Broadcast Booth" — pitch green accent
    Loads: data/fanzone_simulator.json (48 teams + ratings + key players)
-          data/fanzone_stats.json   (1248 players, positions, stats)
+          data/fanzone_stats.json (1248 players, display_name, overall,
+            squad_ratings with official FIFA pots)
    ============================================================
    v3: flagcdn flags, real player data, result-card fix,
        third-place table, WC26 rules, optimizations
@@ -10,6 +11,17 @@
 
 (function () {
   "use strict";
+  // v4.4 — SELF-CONTAINED: flags + <450px mobile are fixed by THIS FILE ALONE.
+  // It injects its own <style> tag, so you do NOT need to replace CSS/HTML
+  // for the fix to land. Replace only simulator.js, hard-refresh, and check
+  // console for "[Simulator] v4.4 loaded" + <html data-sim-version="4.4">.
+  // Loads ONLY data/fanzone_stats.json.
+  try {
+    document.documentElement.setAttribute("data-sim-version", "4.4");
+    console.log(
+      "[Simulator] v4.4 loaded (self-contained p26-flag + <450px fix, stats only)",
+    );
+  } catch (e) {}
 
   // ─── STATE ─────────────────────────────────────────────
   var simData = null;
@@ -123,6 +135,199 @@
     Scotland: ["#1A70D0", "#F5F5F5"],
     Curaçao: ["#1A3A9E", "#F9D616"],
   };
+
+  // ─── OFFICIAL FIFA 2026 POTS ───────────────────────────────────
+  // Pots come from the draw, NOT from OVR thresholds. The old code did:
+  //   overall >= 85 -> Pot 1, >= 80 -> Pot 2, >= 75 -> Pot 3, else Pot 4
+  // which put Algeria (OVR 70 in the old file) in Pot 4. FIFA put
+  // Algeria in Pot 3. Hosts Canada / Mexico / USA are Pot 1 by hosting,
+  // and all six playoff winners (Bosnia, Czechia, Congo DR, Iraq,
+  // Turkey, Sweden) are Pot 4. Keep this table in sync with
+  // fanzone_stats.json -> squad_ratings[*].fifa_pot_2026.
+  var P26_OFFICIAL_POTS = {
+    Spain: 1,
+    Argentina: 1,
+    France: 1,
+    England: 1,
+    Brazil: 1,
+    Portugal: 1,
+    Netherlands: 1,
+    Belgium: 1,
+    Germany: 1,
+    "United States": 1,
+    Mexico: 1,
+    Canada: 1,
+    Croatia: 2,
+    Morocco: 2,
+    Colombia: 2,
+    Uruguay: 2,
+    Switzerland: 2,
+    Japan: 2,
+    Senegal: 2,
+    Iran: 2,
+    "South Korea": 2,
+    Ecuador: 2,
+    Austria: 2,
+    Australia: 2,
+    Algeria: 3,
+    Scotland: 3,
+    Paraguay: 3,
+    Tunisia: 3,
+    "Ivory Coast": 3,
+    Uzbekistan: 3,
+    Qatar: 3,
+    "Saudi Arabia": 3,
+    "South Africa": 3,
+    Norway: 3,
+    Panama: 3,
+    Egypt: 3,
+    Turkey: 4,
+    Sweden: 4,
+    Czechia: 4,
+    "Congo DR": 4,
+    Iraq: 4,
+    "Bosnia-Herzegovina": 4,
+    Jordan: 4,
+    "Cape Verde Islands": 4,
+    Ghana: 4,
+    Curaçao: 4,
+    Haiti: 4,
+    "New Zealand": 4,
+  };
+  function p26OfficialPot(teamName) {
+    var pot = P26_OFFICIAL_POTS[teamName];
+    return pot ? "Pot " + pot : "Pot -";
+  }
+  // FIFA-style short name for display. stats file adds display_name
+  // ("Riyad Mahrez"); the full name ("Riyad Karim Mahrez") is kept for
+  // joins/lookups and must never be shown in the UI.
+  function p26DisplayName(p) {
+    return (p && p.display_name) || (p && p.name) || "";
+  }
+  // A match rating exists only when the player actually played in the
+  // qualifier window (rating > 0 AND appearances > 0). 0 apps in the
+  // file means "no sample", not 0.0. stats file also sets
+  // stats.rating_is_missing for these players.
+  function p26HasMatchRating(p) {
+    if (!p || !p.stats) return false;
+    if (p.stats.rating_is_missing) return false;
+    return (
+      typeof p.stats.rating === "number" &&
+      p.stats.rating > 0 &&
+      typeof p.stats.appearances === "number" &&
+      p.stats.appearances > 0
+    );
+  }
+
+  // SELF-CONTAINED FIX — injected LAST, beats every stylesheet
+  // (fz-flags.css, fz-cards.css, fz-nations.css) even if
+  // fanzone-simulator.css is cached / not replaced. It does TWO jobs:
+  // 1) FLAGS: kills the themed accent-bar ::before/::after on the
+  //    team-info card and locks the new p26-flag to a white matte.
+  //    The old fz-flag-img / fz-ti-flag classes are the hooks those
+  //    shared files paint on, so we no longer emit them.
+  // 2) MOBILE <450px: 1-column group grid, compact 8-column tables
+  //    (GF/GA hidden, GD kept), smaller flags, wrapping headers.
+  function p26InjectFix() {
+    try {
+      if (document.getElementById("p26-fix")) return;
+      var st = document.createElement("style");
+      st.id = "p26-fix";
+      st.textContent =
+        ".p26-flag{display:inline-flex !important;align-items:center !important;justify-content:center !important;flex:0 0 auto !important;padding:0 !important;margin:0 !important;background:#ffffff !important;border:0 !important;outline:0 !important;box-shadow:none !important;overflow:hidden !important;border-radius:3px !important;vertical-align:middle !important;}" +
+        ".p26-flag-img{display:block !important;width:100% !important;height:100% !important;object-fit:cover !important;object-position:center !important;background:#ffffff !important;border:0 !important;outline:0 !important;box-shadow:none !important;border-radius:0 !important;}" +
+        ".fz-ti-card::before,.fz-ti-card::after,.fz-ti-header::before,.fz-ti-header::after{content:none !important;display:none !important;background:none !important;border:0 !important;}" +
+        ".fz-ti-card{border-left:1px solid #2a3a5c !important;}" +
+        ".fz-group-team .p26-flag{margin-right:4px !important;}" +
+        "@media (max-width:450px){" +
+        ".fz-groups-grid{grid-template-columns:1fr !important;gap:12px !important;}" +
+        ".fz-group-card{padding:10px 8px !important;overflow-x:auto !important;min-width:0 !important;box-sizing:border-box !important;}" +
+        ".fz-group-table{font-size:11px !important;width:100% !important;min-width:0 !important;}" +
+        ".fz-group-table th,.fz-group-table td{padding:3px 4px !important;}" +
+        ".fz-group-table th:nth-child(7),.fz-group-table td:nth-child(7),.fz-group-table th:nth-child(8),.fz-group-table td:nth-child(8){display:none !important;}" +
+        ".fz-group-team{max-width:118px !important;overflow:hidden !important;text-overflow:ellipsis !important;}" +
+        ".fz-group-team .p26-flag{width:24px !important;height:18px !important;}" +
+        ".fz-ti-header{flex-wrap:wrap !important;gap:6px !important;}" +
+        ".fz-ti-name{font-size:13px !important;min-width:0 !important;}" +
+        ".fz-scoreboard-main{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) !important;gap:8px !important;}" +
+        ".fz-scoreboard-team-name{font-size:12px !important;overflow-wrap:break-word !important;}" +
+        ".fz-run-row{grid-template-columns:1fr auto !important;gap:6px !important;}" +
+        ".fz-result-modal-card{max-width:calc(100vw - 24px) !important;margin:0 12px !important;box-sizing:border-box !important;}" +
+        ".fz-tournament-continue .fz-btn{min-width:0 !important;width:100% !important;box-sizing:border-box !important;}" +
+        ".fz-team-sheets-grid,.fz-ratings-grid{grid-template-columns:1fr !important;}" +
+        "}";
+      document.head.appendChild(st);
+    } catch (e) {}
+  }
+  // Run immediately — do not wait for loadData, or flags painted before
+  // data loads would use the old hooked classes.
+  try {
+    p26InjectFix();
+  } catch (e) {}
+  function p26NormKey(s) {
+    return String(s || "")
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .replace(/[^a-z0-9]+/g, " ")
+      .trim();
+  }
+  function p26SquadRatingFor(teamName) {
+    if (!statsData || !statsData.squad_ratings) return null;
+    var sr = statsData.squad_ratings;
+    if (sr[teamName]) return sr[teamName];
+    var norm = p26NormKey(teamName);
+    var keys = Object.keys(sr);
+    for (var i = 0; i < keys.length; i++) {
+      if (p26NormKey(keys[i]) === norm) return sr[keys[i]];
+    }
+    var statsNation = normalizeNationName(teamName);
+    if (sr[statsNation]) return sr[statsNation];
+    return null;
+  }
+  function p26ReadableColor(hex) {
+    try {
+      var h = String(hex || "").replace("#", "");
+      if (h.length === 3) h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2];
+      var r = parseInt(h.slice(0, 2), 16),
+        g = parseInt(h.slice(2, 4), 16),
+        b = parseInt(h.slice(4, 6), 16);
+      var lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+      if (lum >= 0.45) return hex;
+      var mix = function (c) {
+        return Math.round(c + (255 - c) * 0.45);
+      };
+      var toHex = function (c) {
+        var s = c.toString(16);
+        return s.length === 1 ? "0" + s : s;
+      };
+      return "#" + toHex(mix(r)) + toHex(mix(g)) + toHex(mix(b));
+    } catch (e) {
+      return hex;
+    }
+  }
+  function p26ApplySquadRatings() {
+    if (!statsData || !statsData.squad_ratings || !teams) return;
+    var applied = 0;
+    teams.forEach(function (t) {
+      var sr = p26SquadRatingFor(t.team_name);
+      if (!sr) return;
+      if (!t.rating) t.rating = {};
+      if (typeof sr.overall === "number") t.rating.overall = sr.overall;
+      if (typeof sr.attack === "number") t.rating.attack = sr.attack;
+      if (typeof sr.midfield === "number") t.rating.midfield = sr.midfield;
+      if (typeof sr.defense === "number") t.rating.defense = sr.defense;
+      if (typeof sr.goalkeeping === "number")
+        t.rating.goalkeeping = sr.goalkeeping;
+      if (!t.fifa_rank && sr.fifa_rank_nov_2025)
+        t.fifa_rank = sr.fifa_rank_nov_2025;
+      if (sr.fifa_pot_2026) t.fifa_pot_2026 = sr.fifa_pot_2026;
+      applied++;
+    });
+    try {
+      console.log("[Simulator] squad_ratings applied to " + applied + " teams");
+    } catch (e) {}
+  }
 
   // Look up a team's flag colors by name. Returns { primary, secondary } or null.
   function getNationColor(teamName) {
@@ -313,22 +518,46 @@
   }
 
   function getFlagImg(teamId, teamName, size) {
+    // p26-flag — old fz-flag-img / fz-ti-flag are hooks fz-flags.css /
+    // fz-cards.css paint themed frames + accent bars on, so we no longer
+    // emit them. Single wrapper, fresh class no other file knows.
+    // Sizing: small = 28x21 (table-friendly, exact 4:3), large = 48x36.
+    // display:inline-flex (NOT block) so flag stays BESIDE name in tables.
+    // Width/height are deliberately WITHOUT !important inline, so the
+    // <450px CSS in p26InjectFix() can shrink them to 24x18 with its own
+    // !important. Background/border ARE !important inline, so the white
+    // matte always wins over any themed background.
     size = size || 40;
     var code = getFlagCode(teamId, teamName);
+    var h = size <= 20 ? 20 : 40;
+    var w = size <= 20 ? 28 : 48;
+    var hh = size <= 20 ? 21 : 36;
+    var wrapStyle =
+      "display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;width:" +
+      w +
+      "px;height:" +
+      hh +
+      "px;padding:0;margin:0;background:#ffffff !important;border:0 !important;outline:0 !important;box-shadow:none !important;overflow:hidden;border-radius:3px;vertical-align:middle;";
+    var imgStyle =
+      "display:block;width:100%;height:100%;object-fit:cover;object-position:center;background:#ffffff !important;border:0 !important;outline:0 !important;box-shadow:none !important;border-radius:0;";
     return (
-      '<img src="https://flagcdn.com/w' +
-      size +
+      '<span class="p26-flag" style="' +
+      wrapStyle +
+      '"><img class="p26-flag-img" src="https://flagcdn.com/h' +
+      h +
       "/" +
       code +
       '.png" alt="' +
       FZ.escapeHtml(teamName || teamId || "") +
-      '" width="' +
-      Math.round(size * 1.25) +
+      ' flag" width="' +
+      w +
       '" height="' +
-      size +
-      '" loading="lazy" style="border-radius:3px;object-fit:cover;vertical-align:middle" onerror="this.src=\'https://flagcdn.com/w' +
-      size +
-      "/un.png'\" />"
+      hh +
+      '" loading="lazy" draggable="false" style="' +
+      imgStyle +
+      '" onerror="this.onerror=null;this.src=\'https://flagcdn.com/h' +
+      h +
+      "/un.png'\" /></span>"
     );
   }
 
@@ -482,11 +711,16 @@
     if (typeof FZ.loadData === "function") {
       // Also load stats — use fetch directly since FZ.loadData may not support multiple files
       try {
-        var statsPromise = fetch("../data/fanzone_stats.json").then(
-          function (r) {
+        // Stats: ONLY fanzone_stats.json. No second stats file.
+        var statsPromise = fetch("../data/fanzone_stats.json")
+          .then(function (r) {
+            if (!r.ok) throw new Error("fanzone_stats.json not found");
             return r.json();
-          },
-        );
+          })
+          .catch(function (e) {
+            console.error("[Simulator] Could not load fanzone_stats.json", e);
+            return null;
+          });
         promises.push(statsPromise);
         // Also load players.json for age data (Young Player award)
         var playersFullPromise = fetch("../data/players.json")
@@ -524,13 +758,20 @@
       allPlayersData = results[2];
       console.log("[Simulator] players.json loaded for age data");
     }
-    // results[3] = nation_archive_merged.json for FIFA rank + squad value
-    if (results[3] && results[3].teams) {
+    // results[3] applied AFTER teams = simData.teams below. Old code
+    // merged here when teams was still [], so fifa_rank never landed.
+    var archiveData = results[3] || null;
+
+    if (!simData || !simData.teams) {
+      console.error("[Simulator] Failed to load simulator data");
+      return false;
+    }
+    teams = simData.teams;
+    if (archiveData && archiveData.teams) {
       var archiveMap = {};
-      results[3].teams.forEach(function (t) {
+      archiveData.teams.forEach(function (t) {
         archiveMap[t.team_name] = t;
       });
-      // Merge FIFA rank and squad value into team objects
       teams.forEach(function (t) {
         var archive = archiveMap[t.team_name];
         if (archive) {
@@ -543,12 +784,8 @@
         "[Simulator] nation_archive_merged.json loaded for team metadata",
       );
     }
-
-    if (!simData || !simData.teams) {
-      console.error("[Simulator] Failed to load simulator data");
-      return false;
-    }
-    teams = simData.teams;
+    p26ApplySquadRatings();
+    p26InjectFix();
     // Build player database from stats
     if (statsData && statsData.players) {
       statsData.players.forEach(function (p) {
@@ -647,13 +884,17 @@
   function getTeamPlayers(team) {
     var nation = teamIdToNation[team.team_id] || team.team_name;
     var squad = playerDB[nation] || [];
-    // Stamp a real rating onto every player once, so any renderer that reads
-    // stats.rating (sheet, sort, report, timeline) shows the same true number
-    // instead of a flat 6.0 fallback.
+    // Do NOT stamp a rating onto players here. The old code did
+    // `if (!p.stats.rating) p.stats.rating = p26BaseRating(p)`, which
+    // turned "no qualifier sample" (0 apps) into a fake 6.0-ish rating
+    // and then every renderer displayed that fake number as if it
+    // were real. stats.rating stays exactly what the file says;
+    // missing stays missing and displays as "—". The sim engine
+    // already falls back to 6.5 internally where it needs a number
+    // (see simulateMatch), and p26BaseRating() is only for sim use.
     for (var i = 0; i < squad.length; i++) {
       var p = squad[i];
       if (!p.stats) p.stats = {};
-      if (!p.stats.rating) p.stats.rating = p26BaseRating(p);
     }
     return squad;
   }
@@ -704,13 +945,15 @@
     // Find star players (top 5 by rating for richer display)
     var starPlayers = [];
     if (players.length > 0) {
+      // Sort by REAL match rating only. Missing samples sort last
+      // (key -1), never as 6.0, so a 0-app bench player can no longer
+      // outrank a starter, and a fake 6.0 never appears in the list.
       var top5 = players
         .slice()
         .sort(function (a, b) {
-          return (
-            ((b.stats && b.stats.rating) || 6.0) -
-            ((a.stats && a.stats.rating) || 6.0)
-          );
+          var ra = p26HasMatchRating(a) ? a.stats.rating : -1;
+          var rb = p26HasMatchRating(b) ? b.stats.rating : -1;
+          return rb - ra;
         })
         .slice(0, 5);
       starPlayers = top5.map(function (p) {
@@ -723,26 +966,21 @@
               : pos === "MID"
                 ? "⚚"
                 : "⚽";
-        var rating =
-          p.stats && p.stats.rating ? p.stats.rating.toFixed(1) : "—";
+        var rating = p26HasMatchRating(p) ? p.stats.rating.toFixed(1) : "—";
         return {
           icon: posIcon,
-          name: playerLinkHTML(p.name, team.team_id),
+          // Display name (FIFA short name), lookup still by full name.
+          name: playerLinkHTMLForPlayer(p, team.team_id),
           rating: rating,
           position: pos,
         };
       });
     }
 
-    // Determine tournament pot based on overall rating
-    var pot =
-      team.rating.overall >= 85
-        ? "Pot 1"
-        : team.rating.overall >= 80
-          ? "Pot 2"
-          : team.rating.overall >= 75
-            ? "Pot 3"
-            : "Pot 4";
+    // Official FIFA 2026 pot from the draw table above. Never derive
+    // it from OVR: Algeria (OVR 73) is Pot 3, and hosts /
+    // playoff winners break any OVR rule (see P26_OFFICIAL_POTS).
+    var pot = p26OfficialPot(team.team_name);
     var potColor =
       pot === "Pot 1"
         ? "#FFD700"
@@ -804,11 +1042,11 @@
                 '<span class="fz-ti-star-icon">' +
                 p.icon +
                 "</span>" +
-                '<span class="fz-ti-star-name">' +
+                '<span class="fz-ti-star-name" style="color:#ffffff;">' +
                 p.name +
                 "</span>" +
                 '<span class="fz-ti-star-rating" style="color:' +
-                primary +
+                readablePrimary +
                 '">' +
                 p.rating +
                 "</span>" +
@@ -819,21 +1057,23 @@
           "</div>"
         : "";
 
-    // Build the full personalized card
+    // Build the full personalized card. No .fz-ti-flag wrapper — the
+    // flag already carries its own single p26-flag wrapper.
+    p26InjectFix();
+    if (infoEl && infoEl.setAttribute) infoEl.setAttribute("data-sim-v", "4.4");
+    var readablePrimary = p26ReadableColor(primary);
     infoEl.innerHTML =
       '<div class="fz-ti-card" style="--ti-primary:' +
       primary +
       ";--ti-secondary:" +
       secondary +
-      '">' +
+      ';position:relative;isolation:isolate;border-radius:10px;overflow:hidden;border:1px solid #2a3a5c !important;background:#131e36;box-shadow:0 4px 16px rgba(0,0,0,0.3);">' +
       '<div class="fz-ti-header" style="background:' +
       primary +
-      '">' +
-      '<div class="fz-ti-header-left">' +
-      '<span class="fz-ti-flag">' +
+      ' !important;display:flex;align-items:center;justify-content:space-between;padding:10px 14px;gap:8px;flex-wrap:wrap;">' +
+      '<div class="fz-ti-header-left" style="display:flex;align-items:center;gap:8px;min-width:0;">' +
       getFlagImgSmall(team.team_id, team.team_name) +
-      "</span>" +
-      '<span class="fz-ti-name">' +
+      '<span class="fz-ti-name" style="font-weight:700;font-size:15px;color:#ffffff;">' +
       nationLink +
       "</span>" +
       "</div>" +
@@ -1991,7 +2231,7 @@
 
   // ═══════════════════════════════════════════════════════
   // ═══════════════════════════════════════════════════════
-  // ─── FULL TOURNAMENT MODE (v2 — 104 matches, proper bracket) ───
+  // ─── FULL TOURNAMENT MODE ( 104 matches, proper bracket) ───
   // 2026 FIFA World Cup format:
   //   Group stage: 12 groups × 6 matches = 72 matches
   //   R32: 16 matches, R16: 8, QF: 4, SF: 2, Final: 1, 3rd place: 1
@@ -2424,6 +2664,25 @@
       );
     }
     return FZ.escapeHtml(name);
+  }
+
+  // Player link that looks up by the FULL name (the file's join key)
+  // but displays the FIFA short name (display_name). Keeps links
+  // working while the UI stops showing "Riyad Karim Mahrez".
+  function playerLinkHTMLForPlayer(p, teamId) {
+    if (!p) return "";
+    var link = getPlayerLink(p.name, teamId);
+    var label = FZ.escapeHtml(p26DisplayName(p));
+    if (link) {
+      return (
+        '<a class="fz-player-link" href="' +
+        link +
+        '" target="_blank" rel="noopener">' +
+        label +
+        "</a>"
+      );
+    }
+    return label;
   }
 
   function getMatchWinner(result) {
@@ -3492,9 +3751,7 @@
 
       if (rows) {
         el.tournamentSummary.innerHTML =
-          '<div class="fz-sim-summary-card" style="border-left-color:' +
-          userColor +
-          ';">' +
+          '<div class="fz-sim-summary-card">' +
           '<div class="fz-sim-summary-header" style="background:' +
           userColor +
           '1a;">' +

@@ -2125,13 +2125,34 @@
 }
 
 /* ─── PERSONALIZED TEAM INFO CARD ─── */
+/* The flag + card rules live here AND this file must load LAST in
+   simulator.html (after fz-flags.css / fz-cards.css / fz-nation-style.css).
+   Those files also style flags and cards, and they used to load after
+   this file, so they silently overrode these rules. Moving this file
+   last is the real fix for the pink lines; the rules below are written
+   so they do not depend on !important to win. */
 .fz-ti-card {
+  position: relative;
+  isolation: isolate;
   border-radius: 10px;
   overflow: hidden;
+  /* One uniform border on all four sides. No accent bar, no ::before
+     bar, no border-left in a theme colour. The old summary-card rule
+     below had a 4px page-accent left bar; the team-info card never had
+     one, so any coloured line on its left edge was a leak. */
   border: 1px solid var(--ink-line, #2a3a5c);
   margin-top: var(--space-xs, 0.5rem);
   background: var(--ink-2, #131e36);
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+}
+
+/* Never let a shared card rule paint a top/left accent bar here. */
+.fz-ti-card::before,
+.fz-ti-card::after,
+.fz-ti-header::before,
+.fz-ti-header::after {
+  content: none;
+  display: none;
 }
 
 .fz-ti-header {
@@ -2140,12 +2161,15 @@
   justify-content: space-between;
   padding: 10px 14px;
   gap: 8px;
+  /* Background is set inline by simulator.js (nation primary). The
+     card behind it is dark, so the header must be opaque. */
 }
 
 .fz-ti-header-left {
   display: flex;
   align-items: center;
   gap: 8px;
+  min-width: 0;
 }
 
 .fz-ti-header-right {
@@ -2154,22 +2178,68 @@
   gap: 10px;
 }
 
-.fz-ti-flag img {
-  width: 28px;
-  height: 20px;
+/* FLAG — the actual fix.
+   Old code had three different sizes: HTML width=25 height=20,
+   CSS width:28px height:20px, file 20x15 (4:3). The browser had to
+   stretch/crop, and the <span> had no size or background, so whatever
+   was painted behind the <img> (theme accent, link underline, flag
+   frame from fz-flags.css) showed as thin vertical slivers either
+   side of the flag.
+   Now: the wrapper owns the size (32x24, exact 4:3), has a solid
+   white matte behind the flag (flags are designed on white, and
+   white cannot read as a coloured line), clips to the same radius,
+   and the <img> fills it exactly with no inline size/border. */
+.fz-ti-flag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 32px;
+  height: 24px;
+  padding: 0;
+  margin: 0;
+  background: #ffffff;
+  border: 0;
+  outline: 0;
+  box-shadow: none;
+  overflow: hidden;
   border-radius: 3px;
+}
+
+.fz-ti-flag img,
+.fz-ti-flag .fz-flag-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 4 / 3;
   object-fit: cover;
+  object-position: center;
+  background: #ffffff;
+  border: 0;
+  outline: 0;
+  box-shadow: none;
+  border-radius: 0;
+}
+
+/* No image inside this card ever gets a global border/frame. This
+   beats fz-flags.css flag frames without needing !important, because
+   this file now loads after it (see simulator.html). */
+.fz-ti-card img {
+  border: 0;
+  outline: 0;
+  box-shadow: none;
 }
 
 .fz-ti-name {
   font-weight: 700;
   font-size: 15px;
-  color: var(--true-white);
+  color: var(--true-white, #ffffff);
   text-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+  min-width: 0;
 }
 
 .fz-ti-name a {
-  color: var(--true-white);
+  color: var(--true-white, #ffffff);
   text-decoration: none;
 }
 
@@ -2282,13 +2352,30 @@
 .fz-ti-star-name {
   flex: 1;
   font-size: 13px;
-  color: var(--ink-text, var(--ink-text));
+  /* Explicit white. Previously this used var(--ink-text), which the
+     nation theme redefines per nation (Algeria dark ink is cream,
+     and a theme accent-2 rule could recolour it pink). The card
+     body is always dark, so white is always correct here. */
+  color: #ffffff;
+}
+
+.fz-ti-star-name a {
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.fz-ti-star-name a:hover {
+  text-decoration: underline;
 }
 
 .fz-ti-star-rating {
   font-size: 12px;
   font-weight: 700;
   font-family: var(--font-mono, monospace);
+  /* Nation colour. simulator.js no longer sets this inline, so this
+     rule owns it. Inline styles used to fight theme !important
+     rules and lose; a single class in the last-loaded file wins. */
+  color: var(--ti-primary, #2bcf9c);
 }
 
 @media (max-width: 640px) {
@@ -2309,7 +2396,7 @@
 /* ─── FULL TOURNAMENT SUMMARY CARD ──────────────────── */
 /* Nation-accented overview of the user's team performance, shown on the
    result screen after a full 104-match bracket sim. The nation color is
-   applied inline by simulator.js (border-left color + header tint). */
+   applied inline by simulator.js (header tint only). */
 .fz-sim-summary-wrap {
   display: none;
   max-width: 480px;
@@ -2325,7 +2412,9 @@
 .fz-sim-summary-card {
   background: var(--ink-2, var(--ink-2));
   border: 1px solid var(--ink-line, #2a3a5c);
-  border-left: 4px solid var(--page-accent, var(--fwc-green));
+  /* No 4px page-accent left bar: on a nation-themed page that bar
+     reads as a stray coloured line, same family of bug as the
+     team-info card. The header tint already carries the nation. */
   border-radius: 12px;
   overflow: hidden;
 }
@@ -2669,5 +2758,134 @@
   }
   .fz-last-run-btn {
     margin-left: 0;
+  }
+}
+
+/* ─── v4.4 p26-flag + <450px — same rules as JS p26InjectFix(), for redundancy ─── */
+/* JS alone is enough (it injects these). These are here so the CSS file
+   also fixes it if JS is cached. Do NOT rely on CSS alone. */
+.p26-flag {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex: 0 0 auto !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  background: #ffffff !important;
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+  overflow: hidden !important;
+  border-radius: 3px !important;
+  vertical-align: middle !important;
+}
+.p26-flag-img {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: center !important;
+  background: #ffffff !important;
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+}
+.fz-group-team .p26-flag {
+  margin-right: 4px !important;
+}
+.fz-ti-card::before,
+.fz-ti-card::after,
+.fz-ti-header::before,
+.fz-ti-header::after {
+  content: none !important;
+  display: none !important;
+  background: none !important;
+  border: 0 !important;
+}
+.fz-ti-card {
+  border-left: 1px solid var(--ink-line, #2a3a5c) !important;
+}
+.fz-ti-flag,
+.fz-ti-flag img,
+.fz-ti-flag .fz-flag-img,
+.fz-flag-img {
+  background: #ffffff !important;
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+}
+.fz-group-team img {
+  display: inline-block !important;
+}
+@media (max-width: 450px) {
+  .fz-groups-grid {
+    grid-template-columns: 1fr !important;
+    gap: 12px !important;
+  }
+  .fz-group-card {
+    padding: 10px 8px !important;
+    overflow-x: auto !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+  }
+  .fz-group-table {
+    font-size: 11px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+  .fz-group-table th,
+  .fz-group-table td {
+    padding: 3px 4px !important;
+  }
+  /* 10 cols cannot fit <450px. Hide GF + GA, keep GD (goal diff tells the story). */
+  .fz-group-table th:nth-child(7),
+  .fz-group-table td:nth-child(7),
+  .fz-group-table th:nth-child(8),
+  .fz-group-table td:nth-child(8) {
+    display: none !important;
+  }
+  .fz-group-team {
+    max-width: 118px !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+  }
+  .fz-group-team .p26-flag {
+    width: 24px !important;
+    height: 18px !important;
+  }
+  .fz-ti-header {
+    flex-wrap: wrap !important;
+    gap: 6px !important;
+  }
+  .fz-ti-name {
+    font-size: 13px !important;
+    min-width: 0 !important;
+  }
+  .fz-scoreboard-main {
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) !important;
+    gap: 8px !important;
+  }
+  .fz-scoreboard-team-name {
+    font-size: 12px !important;
+    overflow-wrap: break-word !important;
+  }
+  .fz-run-row {
+    grid-template-columns: 1fr auto !important;
+    gap: 6px !important;
+  }
+  .fz-result-modal-card {
+    max-width: calc(100vw - 24px) !important;
+    margin: 0 12px !important;
+    box-sizing: border-box !important;
+  }
+  .fz-tournament-continue .fz-btn {
+    min-width: 0 !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  .fz-team-sheets-grid,
+  .fz-ratings-grid {
+    grid-template-columns: 1fr !important;
   }
 }

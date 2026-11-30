@@ -110,7 +110,11 @@
 
 /* ─── QUESTION CARD ─── */
 .fz-pq-question-card {
-  background: linear-gradient(180deg, var(--surface-2) 0%, var(--surface-1) 100%);
+  background: linear-gradient(
+    180deg,
+    var(--surface-2) 0%,
+    var(--surface-1) 100%
+  );
   border: 2px solid var(--border);
   border-radius: 16px;
   padding: var(--space-xl) var(--space-lg);
@@ -338,7 +342,7 @@
 
 .fz-pq-result-link--player {
   background: var(--page-accent);
-  color: var(--on-accent);
+  color: var(--on-accent) !important;
 }
 
 .fz-pq-result-link--player:hover {
@@ -354,7 +358,7 @@
 
 .fz-pq-result-link--wiki:hover {
   border-color: var(--page-accent);
-  color: var(--page-accent);
+  color: var(--on-accent) !important;
   transform: translateY(-1px);
 }
 
