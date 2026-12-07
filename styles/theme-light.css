@@ -285,12 +285,6 @@
 [data-theme="light"] .tc-card-header .tc-card-foil {
   color: #eef1fb;
 }
-[data-theme="light"] .tc-flip-button .tc-flip-text {
-  color: #eef1fb;
-}
-[data-theme="light"] .tc-stat-mini .tc-stat-value {
-  color: #eef1fb;
-}
 
 /* ===== HEADER + HERO — hand-authored light treatment ===== */
 [data-theme="light"] .nav {
@@ -1154,3 +1148,25 @@ html[data-theme="light"] .tpm-wiki-link{color:#0b6076}
 html[data-theme="light"] .tpm-profile-link{color:#0d7a54}
 html[data-theme="light"] .tpm-wiki-link:hover,html[data-theme="light"] .tpm-profile-link:hover{color:#141a2b}
 /* ===== end phase 14 light ===== */
+
+/* player card + WC stats grid contrast
+   The card and the stats grid paint light surfaces in light mode, so their
+   type must be dark charcoal. Selectors carry the theme attribute plus two
+   classes to outrank the dark-theme rules. */
+[data-theme="light"] .tc-card .tc-name,
+[data-theme="light"] .tc-card .tc-meta,
+[data-theme="light"] .tc-card .tc-info,
+[data-theme="light"] .tc-card .tc-disclaimer,
+[data-theme="light"] .tc-hero-section .tc-name,
+[data-theme="light"] .tc-hero-section .tc-meta { color: #1a2440; }
+[data-theme="light"] .tc-card .tc-badges .badge,
+[data-theme="light"] .tc-card .tc-badge-nation,
+[data-theme="light"] .tc-card .tc-badge-num,
+[data-theme="light"] .tc-card .tc-badge-pos,
+[data-theme="light"] .tc-card .tc-badge-wc { color: #1a2440; }
+[data-theme="light"] .scoreboard-panel .scoreboard-label,
+[data-theme="light"] .scoreboard-panel .scoreboard-value,
+[data-theme="light"] .scoreboard-strip .scoreboard-label,
+[data-theme="light"] .scoreboard-strip .scoreboard-value { color: #1a2440; }
+[data-theme="light"] .player-tournament-section .section-title,
+[data-theme="light"] .player-tournament-section .eyebrow { color: #1a2440; }

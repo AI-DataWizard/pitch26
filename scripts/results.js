@@ -300,24 +300,20 @@ function renderFullMatchDetail(match) {
         <a href="#md-header" class="md-section-nav-link active">Overview</a>
         <a href="#md-summary" class="md-section-nav-link">Summary</a>
         <a href="#md-stats" class="md-section-nav-link">Stats</a>
-        <a href="#md-momentum" class="md-section-nav-link">xG</a>
         <a href="#md-timeline" class="md-section-nav-link">Timeline</a>
-        <a href="#md-lineups" class="md-section-nav-link">Lineups</a>
         <a href="#md-ratings" class="md-section-nav-link">Ratings</a>
-        <a href="#md-h2h" class="md-section-nav-link">H2H</a>
-        <a href="#md-context" class="md-section-nav-link">Context</a>
       </div>
     </nav>
     <div class="md-container">
       ${renderMD_Header(match)}
       ${renderMD_Summary(match)}
       ${renderMD_Stats(match)}
-      ${renderMD_Momentum(match)}
+      
       ${renderMD_Timeline(match)}
-      ${renderMD_Lineups(match)}
+      
       ${renderMD_Ratings(match)}
-      ${renderMD_H2H(match)}
-      ${renderMD_Context(match)}
+      
+      
     </div>
   `;
 }
@@ -486,8 +482,8 @@ function renderMD_Stats(match) {
         </div>
         <span class="md-stat-label">${s.stat}</span>
         <div class="md-stat-bars">
-          <div class="md-stat-bar-home" style="width:${homePct}%; opacity:0.3"></div>
-          <div class="md-stat-bar-away" style="width:${awayPct}%; opacity:0.3"></div>
+          <div class="md-stat-bar-home" style="width:${homePct}%"></div>
+          <div class="md-stat-bar-away" style="width:${awayPct}%"></div>
         </div>
         <span class="md-stat-away">${s.away}</span>
       </div>
@@ -515,139 +511,6 @@ function renderMD_Stats(match) {
    Significant because it shows the FLOW of the match —
    not just who scored, but when each team was dominant.
    ════════════════════════════════════════════════════════════ */
-function renderMD_Momentum(match) {
-  const momentum = match.momentum || [];
-  const xgTimeline = match.xg_timeline || [];
-
-  // Build momentum SVG
-  let momentumSvg = "";
-  if (momentum.length > 1) {
-    const maxVal = 100;
-    const w = 800,
-      h = 120;
-    const stepX = w / (momentum.length - 1);
-    const points = momentum
-      .map((m, i) => {
-        const x = i * stepX;
-        const y = h / 2 - (m.value / maxVal) * (h / 2 - 10);
-        return `${x},${y}`;
-      })
-      .join(" ");
-
-    // Area fill above center line (home)
-    const homeArea = `M0,${h / 2} L${points.split(" ").join(" L")} L${w},${h / 2} Z`;
-    // Area fill below center line (away) — mirror
-    const awayPoints = momentum
-      .map((m, i) => {
-        const x = i * stepX;
-        const y = h / 2 + (Math.abs(m.value) / maxVal) * (h / 2 - 10);
-        return `${x},${y}`;
-      })
-      .join(" ");
-    const awayArea = `M0,${h / 2} L${awayPoints.split(" ").join(" L")} L${w},${h / 2} Z`;
-
-    momentumSvg = `
-      <svg class="md-momentum-svg" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none">
-        <defs>
-          <linearGradient id="momHome" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#4cc9f0" stop-opacity="0.3"/>
-            <stop offset="100%" stop-color="#4cc9f0" stop-opacity="0.02"/>
-          </linearGradient>
-          <linearGradient id="momAway" x1="0" y1="1" x2="0" y2="0">
-            <stop offset="0%" stop-color="#ef4360" stop-opacity="0.3"/>
-            <stop offset="100%" stop-color="#ef4360" stop-opacity="0.02"/>
-          </linearGradient>
-        </defs>
-        <line x1="0" y1="${h / 2}" x2="${w}" y2="${h / 2}" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
-        <path d="${homeArea}" fill="url(#momHome)"/>
-        <path d="${awayArea}" fill="url(#momAway)"/>
-        <polyline points="${points}" fill="none" stroke="#4cc9f0" stroke-width="2"/>
-      </svg>
-    `;
-  }
-
-  // Build xG SVG
-  let xgSvg = "";
-  if (xgTimeline.length > 1) {
-    const w = 800,
-      h = 160;
-    const allVals = xgTimeline.flatMap((d) => [d.home_xg, d.away_xg]);
-    const maxVal = Math.max(...allVals, 1) * 1.1;
-    const stepX = w / (xgTimeline.length - 1);
-
-    const homePath = xgTimeline
-      .map((d, i) => {
-        const x = i * stepX;
-        const y = h - (d.home_xg / maxVal) * (h - 20) - 10;
-        return `${i === 0 ? "M" : "L"}${x},${y}`;
-      })
-      .join(" ");
-
-    const awayPath = xgTimeline
-      .map((d, i) => {
-        const x = i * stepX;
-        const y = h - (d.away_xg / maxVal) * (h - 20) - 10;
-        return `${i === 0 ? "M" : "L"}${x},${y}`;
-      })
-      .join(" ");
-
-    xgSvg = `
-      <svg class="md-xg-svg" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none">
-        <line x1="0" y1="${h - 10}" x2="${w}" y2="${h - 10}" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
-        <path d="${homePath}" fill="none" stroke="#4cc9f0" stroke-width="2.5"/>
-        <path d="${awayPath}" fill="none" stroke="#ef4360" stroke-width="2.5"/>
-      </svg>
-    `;
-  }
-
-  return `
-    <section class="md-section dark-bg" id="md-momentum">
-      <div class="md-section-header">
-        <div class="md-section-header-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h4l3-9 4 18 3-9h4"/></svg>
-        </div>
-        <h3 class="md-section-title">Momentum & Expected Goals</h3>
-      </div>
-      ${
-        momentumSvg
-          ? `
-        <div class="md-momentum-container">
-          <div class="md-eyebrow">Momentum</div>
-          ${momentumSvg}
-          <div class="md-momentum-axis">
-            <span>0'</span>
-            <span>45'</span>
-            <span>90'</span>
-            <span>${match.duration?.extra_time_played ? "120'" : "90'"}</span>
-          </div>
-          <div class="md-xg-legend">
-            <div class="md-xg-legend-item"><span class="md-xg-legend-dot" style="background:var(--fwc-sky)"></span> ${match.home_team?.name || "Home"}</div>
-            <div class="md-xg-legend-item"><span class="md-xg-legend-dot" style="background:var(--fwc-red)"></span> ${match.away_team?.name || "Away"}</div>
-          </div>
-        </div>
-      `
-          : ""
-      }
-      ${
-        xgSvg
-          ? `
-        <div class="md-xg-container">
-          <div class="md-eyebrow">Cumulative xG</div>
-          ${xgSvg}
-          <div class="md-momentum-axis">
-            <span>0'</span>
-            <span>30'</span>
-            <span>60'</span>
-            <span>90'</span>
-            <span>${match.duration?.extra_time_played ? "120'" : ""}</span>
-          </div>
-        </div>
-      `
-          : ""
-      }
-    </section>
-  `;
-}
 
 /* ════════════════════════════════════════════════════════════
    MD SECTION 5 — EVENT TIMELINE
@@ -677,6 +540,8 @@ function renderMD_Timeline(match) {
       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/></svg>',
     penalty_shootout:
       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>',
+      second_yellow: '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="5" width="4" height="14" rx="1"/><rect x="10" y="5" width="4" height="14" rx="1" opacity=".55"/></svg>',
+    penalty_missed: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M6 6l12 12"/></svg>',
   };
 
   const eventDotClass = {
@@ -689,6 +554,8 @@ function renderMD_Timeline(match) {
     fulltime: "md-event-dot--halftime",
     full_time: "md-event-dot--halftime",
     penalty_shootout: "md-event-dot--goal",
+      second_yellow: "md-event-dot--second",
+    penalty_missed: "md-event-dot--miss",
   };
 
   const typeLabels = {
@@ -701,6 +568,8 @@ function renderMD_Timeline(match) {
     fulltime: "Full Time",
     full_time: "Full Time",
     penalty_shootout: "Shootout",
+      second_yellow: "Second Yellow",
+    penalty_missed: "Penalty Missed",
   };
 
   const typeLabelClass = {
@@ -710,6 +579,8 @@ function renderMD_Timeline(match) {
     penalty_shootout: "md-event-type-label--goal",
     full_time: "md-event-type-label--sub",
     substitution: "md-event-type-label--sub",
+      second_yellow: "md-event-type-label--card",
+    penalty_missed: "md-event-type-label--goal",
   };
 
   const eventsHtml = events
@@ -727,8 +598,8 @@ function renderMD_Timeline(match) {
           ${e.team ? `<span class="md-event-team-tag">${e.team}</span>` : ""}
           ${labelClass ? `<span class="md-event-type-label ${labelClass}">${typeLabel}</span>` : ""}
           ${e.player ? `<span class="md-event-player">${playerLink(e.player, e.player_id)}</span>` : ""}
-          <div class="md-event-desc">${e.description || ""}</div>
-          ${e.assist ? `<div class="md-event-assist">Assist: ${e.assist}</div>` : ""}
+          <div class="md-event-desc">${(e.event_type === "substitution" && e.description ? e.description.replace(" on for ", " replaces ") : e.description) || ""}</div>
+          ${e.assist && (e.event_type === "goal" || e.event_type === "penalty_goal") ? `<div class="md-event-assist">Assist: ${e.assist}</div>` : ""}
         </div>
       </div>
     `;
@@ -755,365 +626,6 @@ function renderMD_Timeline(match) {
    Significant because it's the tactical heart of the match
    page — users can see exactly how each team lined up.
    ════════════════════════════════════════════════════════════ */
-function renderMD_Lineups(match) {
-  const homeLineup = match.lineups?.home || {};
-  const awayLineup = match.lineups?.away || {};
-
-  /* ── FORMATION COORDINATES (12 formations) ── */
-  const formationCoords = {
-    "4-3-3": [
-      { x: 50, y: 92 },
-      { x: 15, y: 72 },
-      { x: 38, y: 75 },
-      { x: 62, y: 75 },
-      { x: 85, y: 72 },
-      { x: 25, y: 48 },
-      { x: 50, y: 52 },
-      { x: 75, y: 48 },
-      { x: 20, y: 20 },
-      { x: 50, y: 15 },
-      { x: 80, y: 20 },
-    ],
-    "4-4-2": [
-      { x: 50, y: 92 },
-      { x: 15, y: 72 },
-      { x: 38, y: 75 },
-      { x: 62, y: 75 },
-      { x: 85, y: 72 },
-      { x: 15, y: 45 },
-      { x: 38, y: 48 },
-      { x: 62, y: 48 },
-      { x: 85, y: 45 },
-      { x: 35, y: 18 },
-      { x: 65, y: 18 },
-    ],
-    "3-5-2": [
-      { x: 50, y: 92 },
-      { x: 25, y: 75 },
-      { x: 50, y: 78 },
-      { x: 75, y: 75 },
-      { x: 12, y: 50 },
-      { x: 32, y: 52 },
-      { x: 50, y: 48 },
-      { x: 68, y: 52 },
-      { x: 88, y: 50 },
-      { x: 35, y: 18 },
-      { x: 65, y: 18 },
-    ],
-    "5-3-2": [
-      { x: 50, y: 92 },
-      { x: 10, y: 72 },
-      { x: 30, y: 75 },
-      { x: 50, y: 78 },
-      { x: 70, y: 75 },
-      { x: 90, y: 72 },
-      { x: 25, y: 48 },
-      { x: 50, y: 52 },
-      { x: 75, y: 48 },
-      { x: 35, y: 18 },
-      { x: 65, y: 18 },
-    ],
-    "4-2-3-1": [
-      { x: 50, y: 92 },
-      { x: 15, y: 72 },
-      { x: 38, y: 75 },
-      { x: 62, y: 75 },
-      { x: 85, y: 72 },
-      { x: 30, y: 55 },
-      { x: 70, y: 55 },
-      { x: 20, y: 35 },
-      { x: 50, y: 38 },
-      { x: 80, y: 35 },
-      { x: 50, y: 15 },
-    ],
-    "3-4-3": [
-      { x: 50, y: 92 },
-      { x: 25, y: 75 },
-      { x: 50, y: 78 },
-      { x: 75, y: 75 },
-      { x: 15, y: 48 },
-      { x: 38, y: 50 },
-      { x: 62, y: 50 },
-      { x: 85, y: 48 },
-      { x: 20, y: 18 },
-      { x: 50, y: 15 },
-      { x: 80, y: 18 },
-    ],
-    "4-5-1": [
-      { x: 50, y: 92 },
-      { x: 15, y: 72 },
-      { x: 38, y: 75 },
-      { x: 62, y: 75 },
-      { x: 85, y: 72 },
-      { x: 12, y: 45 },
-      { x: 30, y: 48 },
-      { x: 50, y: 50 },
-      { x: 70, y: 48 },
-      { x: 88, y: 45 },
-      { x: 50, y: 18 },
-    ],
-    "3-4-2-1": [
-      { x: 50, y: 92 },
-      { x: 25, y: 75 },
-      { x: 50, y: 78 },
-      { x: 75, y: 75 },
-      { x: 15, y: 48 },
-      { x: 38, y: 50 },
-      { x: 62, y: 50 },
-      { x: 85, y: 48 },
-      { x: 35, y: 25 },
-      { x: 65, y: 25 },
-      { x: 50, y: 12 },
-    ],
-    "4-1-4-1": [
-      { x: 50, y: 92 },
-      { x: 15, y: 72 },
-      { x: 38, y: 75 },
-      { x: 62, y: 75 },
-      { x: 85, y: 72 },
-      { x: 50, y: 58 },
-      { x: 15, y: 38 },
-      { x: 38, y: 40 },
-      { x: 62, y: 40 },
-      { x: 85, y: 38 },
-      { x: 50, y: 15 },
-    ],
-    "5-4-1": [
-      { x: 50, y: 92 },
-      { x: 10, y: 72 },
-      { x: 30, y: 75 },
-      { x: 50, y: 78 },
-      { x: 70, y: 75 },
-      { x: 90, y: 72 },
-      { x: 20, y: 45 },
-      { x: 40, y: 48 },
-      { x: 60, y: 48 },
-      { x: 80, y: 45 },
-      { x: 50, y: 15 },
-    ],
-    "4-2-4": [
-      { x: 50, y: 92 },
-      { x: 15, y: 72 },
-      { x: 38, y: 75 },
-      { x: 62, y: 75 },
-      { x: 85, y: 72 },
-      { x: 25, y: 55 },
-      { x: 75, y: 55 },
-      { x: 12, y: 22 },
-      { x: 38, y: 20 },
-      { x: 62, y: 20 },
-      { x: 88, y: 22 },
-    ],
-    "6-2-2": [
-      { x: 50, y: 92 },
-      { x: 8, y: 70 },
-      { x: 26, y: 75 },
-      { x: 44, y: 78 },
-      { x: 62, y: 78 },
-      { x: 80, y: 75 },
-      { x: 92, y: 70 },
-      { x: 30, y: 45 },
-      { x: 70, y: 45 },
-      { x: 35, y: 15 },
-      { x: 65, y: 15 },
-    ],
-  };
-
-  /* ── POSITION GROUPING (for color-coding) ── */
-  const posGroups = {
-    GK: "gk",
-    RB: "def",
-    LB: "def",
-    CB: "def",
-    DEF: "def",
-    RWB: "def",
-    LWB: "def",
-    CDM: "mid",
-    CM: "mid",
-    CAM: "mid",
-    MID: "mid",
-    LW: "fwd",
-    RW: "fwd",
-    ST: "fwd",
-    CF: "fwd",
-    FWD: "fwd",
-  };
-
-  /* ── POSITION SORT ORDER (GK -> DEF -> MID -> FWD) ── */
-  const posOrder = {
-    GK: 0,
-    RB: 1,
-    LB: 1,
-    CB: 1,
-    DEF: 1,
-    RWB: 1,
-    LWB: 1,
-    CDM: 2,
-    CM: 2,
-    CAM: 2,
-    MID: 2,
-    LW: 3,
-    RW: 3,
-    ST: 3,
-    CF: 3,
-    FWD: 3,
-  };
-
-  /* ── POSITION SIDE (left → center → right within each line) ── */
-  const positionSide = {
-    GK: 1,
-    LB: 0,
-    LWB: 0,
-    LM: 0,
-    LW: 0,
-    LF: 0,
-    CB: 1,
-    DEF: 1,
-    CDM: 1,
-    CM: 1,
-    CAM: 1,
-    MID: 1,
-    ST: 1,
-    CF: 1,
-    FWD: 1,
-    RB: 2,
-    RWB: 2,
-    RM: 2,
-    RW: 2,
-    RF: 2,
-  };
-
-  function renderPitch(lineup, isHome) {
-    let players = lineup.starting_xi || [];
-    if (!players.length) return '<div class="md-pitch"></div>';
-
-    const formation = lineup.formation || "4-3-3";
-    const coords = formationCoords[formation] || formationCoords["4-3-3"];
-
-    // Parse formation to get line sizes: "4-3-3" → [4,3,3], "4-2-3-1" → [4,2,3,1]
-    const lineSizes = formation
-      .split("-")
-      .map(Number)
-      .filter((n) => !isNaN(n));
-
-    // Sort by position group first (GK=0 → DEF=1 → MID=2 → FWD=3)
-    players = [...players].sort(
-      (a, b) => (posOrder[a.position] ?? 2) - (posOrder[b.position] ?? 2),
-    );
-
-    // Split into lines: GK (1) + each line from formation string
-    const lines = [];
-    let idx = 0;
-    lines.push(players.slice(0, 1)); // GK line
-    idx = 1;
-    for (const size of lineSizes) {
-      lines.push(players.slice(idx, idx + size));
-      idx += size;
-    }
-
-    // Within each line, sort left-to-right by position side
-    // This places LB on the left, RB on the right, CB in center, etc.
-    lines.forEach((line) => {
-      line.sort(
-        (a, b) =>
-          (positionSide[a.position] ?? 1) - (positionSide[b.position] ?? 1),
-      );
-    });
-
-    // Flatten back to single array, now ordered correctly
-    const sorted = lines.flat();
-
-    const playersHtml = sorted
-      .map((p, i) => {
-        const c = coords[i] || { x: 50, y: 50 };
-        const group = posGroups[p.position] || "mid";
-        const rating = p.rating || 0;
-        const ratingClass =
-          rating >= 7.5 ? "high" : rating >= 6.5 ? "mid" : "low";
-        const lastName = p.name ? p.name.split(" ").pop() : "";
-        return `
-        <div class="md-pitch-player md-pitch-player--${group}" data-nation="${natKey(p.nation) || ""}" style="left:${c.x}%;top:${c.y}%">
-          <div class="md-pitch-player-circle">${p.shirt_number || ""}</div>
-          <div class="md-pitch-player-name">${playerLink(lastName || p.name || "", p.player_id)}</div>
-          <div class="md-pitch-player-rating ${ratingClass}">${rating > 0 ? rating.toFixed(1) : ""}</div>
-        </div>
-      `;
-      })
-      .join("");
-
-    return `<div class="md-pitch">${playersHtml}</div>`;
-  }
-
-  function renderSubs(lineup, match) {
-    const subs = lineup.substitutes || [];
-    if (!subs.length) return "";
-
-    // Cross-reference with timeline to verify sub times
-    const timelineEvents = (match && match.timeline) || [];
-    const subEvents = timelineEvents.filter(
-      (e) => e.event_type === "substitution",
-    );
-
-    const subsHtml = subs
-      .map((s) => {
-        // Try to find the sub time from timeline if minute_in is missing
-        let minute = s.minute_in || "";
-        if (!minute) {
-          const tlEvent = subEvents.find(
-            (e) =>
-              e.player === s.name ||
-              (e.description && e.description.includes(s.name)),
-          );
-          minute = tlEvent ? tlEvent.minute : "";
-        }
-        return `
-      <div class="md-sub-item">
-        <span class="md-sub-minute">${minute ? minute + "'" : ""}</span>
-        <span class="md-sub-name">${playerLink(s.name, s.player_id)}</span>
-        ${s.replaced ? `<span class="md-sub-replaced">↔ ${s.replaced}</span>` : ""}
-      </div>
-    `;
-      })
-      .join("");
-    return `
-      <div class="md-subs-list">
-        <div class="md-subs-title">Substitutes</div>
-        ${subsHtml}
-      </div>
-    `;
-  }
-
-  return `
-    <section class="md-section dark-bg" id="md-lineups">
-      <div class="md-section-header">
-        <div class="md-section-header-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><line x1="2" y1="12" x2="22" y2="12"/></svg>
-        </div>
-        <h3 class="md-section-title">Lineups & Formations</h3>
-      </div>
-      <div class="md-lineups">
-        <div class="md-lineup-team"${natKey(match.home_team?.name||"")?` data-nation="${natKey(match.home_team?.name||"")}"`:""}>
-          <div class="md-lineup-team-header">
-            <div class="md-lineup-team-name">${flagImg(match.home_team?.name || "", 20)} ${match.home_team?.name || "Home"}</div>
-            <div class="md-lineup-formation">${homeLineup.formation || "4-3-3"}</div>
-            <div class="md-lineup-manager">Manager: ${homeLineup.manager || "TBA"}</div>
-          </div>
-          ${renderPitch(homeLineup, true)}
-          ${renderSubs(homeLineup, match)}
-        </div>
-        <div class="md-lineup-team"${natKey(match.away_team?.name||"")?` data-nation="${natKey(match.away_team?.name||"")}"`:""}>
-          <div class="md-lineup-team-header">
-            <div class="md-lineup-team-name">${flagImg(match.away_team?.name || "", 20)} ${match.away_team?.name || "Away"}</div>
-            <div class="md-lineup-formation">${awayLineup.formation || "4-3-3"}</div>
-            <div class="md-lineup-manager">Manager: ${awayLineup.manager || "TBA"}</div>
-          </div>
-          ${renderPitch(awayLineup, false)}
-          ${renderSubs(awayLineup, match)}
-        </div>
-      </div>
-    </section>
-  `;
-}
 
 /* ════════════════════════════════════════════════════════════
    MD SECTION 7 — PLAYER RATINGS
@@ -1193,90 +705,6 @@ function renderMD_Ratings(match) {
    Significant because it provides historical context —
    users want to know the rivalry history between teams.
    ════════════════════════════════════════════════════════════ */
-function renderMD_H2H(match) {
-  const h2h = match.head_to_head || {};
-  const record = h2h.all_time_record || {};
-  const meetings = h2h.previous_meetings || [];
-  const form = match.form_guide || {};
-  const homeName = match.home_team?.name || "Home";
-  const awayName = match.away_team?.name || "Away";
-
-  const meetingsHtml = meetings
-    .map(
-      (m) => `
-    <div class="md-h2h-meeting">
-      <span class="md-h2h-date">${m.date || ""}</span>
-      <span class="md-h2h-competition">${m.competition || ""}</span>
-      <span class="md-h2h-result">${m.result || ""}</span>
-      <span class="md-h2h-winner">${m.winner || "Draw"}</span>
-    </div>
-  `,
-    )
-    .join("");
-
-  function renderForm(team, name) {
-    const last5 = team.last_5 || [];
-    const badges = last5
-      .map((r) => `<div class="md-form-badge md-form-badge--${r}">${r}</div>`)
-      .join("");
-    return `
-      <div class="md-form-team">
-        <div class="md-form-team-name">${name}</div>
-        <div class="md-form-badges">${badges}</div>
-      </div>
-    `;
-  }
-
-  return `
-    <section class="md-section dark-bg" id="md-h2h">
-      <div class="md-section-header">
-        <div class="md-section-header-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3v18M16 3v18M3 8h18M3 16h18"/></svg>
-        </div>
-        <h3 class="md-section-title">Head-to-Head & Form Guide</h3>
-      </div>
-      ${
-        record.total_matches
-          ? `
-        <div class="md-h2h-record">
-          <div class="md-h2h-record-item">
-            <div class="md-h2h-record-value">${record.spain_wins || record[Object.keys(record)[1]] || 0}</div>
-            <div class="md-h2h-record-team">${homeName}</div>
-            <div class="md-h2h-record-label">Wins</div>
-          </div>
-          <div class="md-h2h-record-item">
-            <div class="md-h2h-record-value">${record.draws || 0}</div>
-            <div class="md-h2h-record-label">Draws</div>
-          </div>
-          <div class="md-h2h-record-item">
-            <div class="md-h2h-record-value">${record.argentina_wins || record[Object.keys(record)[3]] || 0}</div>
-            <div class="md-h2h-record-team">${awayName}</div>
-            <div class="md-h2h-record-label">Wins</div>
-          </div>
-        </div>
-      `
-          : ""
-      }
-      ${
-        meetings.length
-          ? `
-        <div class="md-h2h-meetings">${meetingsHtml}</div>
-      `
-          : ""
-      }
-      ${
-        form.home || form.away
-          ? `
-        <div class="md-form-guide">
-          ${renderForm(form.home || {}, homeName)}
-          ${renderForm(form.away || {}, awayName)}
-        </div>
-      `
-          : ""
-      }
-    </section>
-  `;
-}
 
 /* ════════════════════════════════════════════════════════════
    MD SECTION 9 — MATCH CONTEXT
@@ -1286,70 +714,6 @@ function renderMD_H2H(match) {
    wider tournament narrative and provides closure with
    quotes and broadcasting info.
    ════════════════════════════════════════════════════════════ */
-function renderMD_Context(match) {
-  const ctx = match.tournament_context || {};
-  const post = match.post_match || {};
-  const quotes = post.quotes || [];
-  const broadcast = match.broadcasting || {};
-  const homeName = match.home_team?.name || "Home";
-  const awayName = match.away_team?.name || "Away";
-
-  const quotesHtml = quotes
-    .map(
-      (q) => `
-    <div class="md-quote">
-      <div class="md-quote-text">"${q.quote}"</div>
-      <div class="md-quote-author">${playerLink(q.person, q.player_id)}</div>
-      <div class="md-quote-role">${q.role || ""}</div>
-    </div>
-  `,
-    )
-    .join("");
-
-  return `
-    <section class="md-section" style="background: var(--ink-2);" id="md-context">
-      <div class="md-section-header">
-        <div class="md-section-header-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l2 2"/></svg>
-        </div>
-        <h3 class="md-section-title">Match Context</h3>
-      </div>
-      <div class="md-context-info">
-        <div class="md-context-card">
-          <div class="md-context-label">Tournament Stage</div>
-          <div class="md-context-value">${ctx.tournament_stage || match.round || ""}</div>
-        </div>
-        <div class="md-context-card">
-          <div class="md-context-label">Match Position</div>
-          <div class="md-context-value">${ctx.tournament_position || ""}</div>
-        </div>
-        <div class="md-context-card">
-          <div class="md-context-label">Previous Round</div>
-          <div class="md-context-value">${ctx.previous_round_result?.home || ""}<br>${ctx.previous_round_result?.away || ""}</div>
-        </div>
-        <div class="md-context-card">
-          <div class="md-context-label">What's Next</div>
-          <div class="md-context-value">${ctx.what_next?.home || ""}<br>${ctx.what_next?.away || ""}</div>
-        </div>
-        <div class="md-context-card">
-          <div class="md-context-label">Broadcaster</div>
-          <div class="md-context-value">${broadcast.broadcaster || "TBA"}</div>
-        </div>
-        <div class="md-context-card">
-          <div class="md-context-label">Global Viewership</div>
-          <div class="md-context-value">${broadcast.viewership_global || "TBA"}</div>
-        </div>
-      </div>
-      ${
-        quotes.length
-          ? `
-        <div class="md-quotes" style="margin-top: var(--space-xl);">${quotesHtml}</div>
-      `
-          : ""
-      }
-    </section>
-  `;
-}
 
 function renderBasicMatchDetail(match) {
   const homeName = match.home_team || "TBD";
@@ -2270,10 +1634,6 @@ function renderTeamOfTournament() {
   }
 
   /* Get full player data from appState */
-  function findPlayerData(pid) {
-    if (!window.appState || !window.appState.players) return null;
-    return window.appState.players.find((pp) => pp.id === pid) || null;
-  }
 
   /* Position badge color */
   const posColors = {

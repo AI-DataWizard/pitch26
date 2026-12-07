@@ -1,3 +1,29 @@
+/* short position code for display: ST, LW, CAM, CDM, LB, CB, GK ... */
+function shortPos(p) {
+  const raw = String((p && (p.detailed_position || p.position)) || '').toLowerCase();
+  const first = raw.split(/[,/]| or /)[0].trim();
+  const table = [
+    [/goalkeeper|\bgk\b/, 'GK'],
+    [/left[- ]back|\blb\b/, 'LB'],
+    [/right[- ]back|\brb\b/, 'RB'],
+    [/centre[- ]back|center[- ]back|\bcb\b/, 'CB'],
+    [/left wing[- ]back|\blwb\b/, 'LWB'],
+    [/right wing[- ]back|\brwb\b/, 'RWB'],
+    [/defensive midfield|\bcdm\b|\bdm\b/, 'CDM'],
+    [/attacking midfield|\bcam\b|\bam\b/, 'CAM'],
+    [/central midfield|\bcm\b|midfielder/, 'CM'],
+    [/left midfield|\blm\b/, 'LM'],
+    [/right midfield|\brm\b/, 'RM'],
+    [/left wing|\blw\b/, 'LW'],
+    [/right wing|\brw\b/, 'RW'],
+    [/second striker|\bss\b/, 'SS'],
+    [/centre[- ]forward|center[- ]forward|\bcf\b/, 'CF'],
+    [/striker|\bst\b|forward/, 'ST'],
+    [/winger/, 'W'],
+  ];
+  for (const [re, code] of table) if (re.test(first)) return code;
+  return first ? first.toUpperCase().slice(0, 3) : '';
+}
 /* ============================================
    PITCH26 — SQUAD PAGE JAVASCRIPT
    Version 5.0 | Restructured July 2026 — Retrospective Edition
@@ -495,11 +521,11 @@ function renderTopPerformers(players) {
 
   performers.forEach((player, i) => {
     const wc = player.tournament_2026 || {};
-    const rating = wc.avg_rating > 0 ? wc.avg_rating.toFixed(1) : "DNP";
+    const rating = wc.avg_rating > 0 ? wc.avg_rating.toFixed(1) : (wc.appearances > 0 ? "—" : "DNP");
     const goals = wc.goals || 0;
     const assists = wc.assists || 0;
     const apps = wc.appearances || 0;
-    const displayPos = player.detailed_position || player.position || "";
+    const displayPos = shortPos(player);
     const rank = i + 1;
 
     const card = document.createElement("div");
@@ -704,11 +730,11 @@ function renderKeySpotlight(nation, players) {
     const goals = wcStats.goals ?? 0;
     const assists = wcStats.assists ?? 0;
     const rating = wcStats.avg_rating ?? null;
-    const ratingText = rating > 0 ? rating.toFixed(1) : "DNP";
+    const ratingText = rating > 0 ? rating.toFixed(1) : ((wcStats.appearances || 0) > 0 ? "—" : "DNP");
 
     // v3.3: Don't use getPlayerImgSrc — it returns null now.
     // Use flagFallback as initial src, async-load via setPlayerImage.
-    const displayPos = player?.detailed_position || player?.position || "";
+    const displayPos = shortPos(player);
 
     const card = document.createElement("div");
     card.className = "key-spotlight-card";
@@ -845,7 +871,7 @@ function renderRoster() {
         ? player.career_history[player.career_history.length - 1].club || "—"
         : "—";
     // Show detailed_position (e.g. "RB") if available, fall back to position category
-    const displayPos = player.detailed_position || player.position;
+    const displayPos = shortPos(player);
 
     tr.innerHTML = `
       <td class="col-sticky col-player">
@@ -952,7 +978,7 @@ function openPlayerModal(player) {
   const playerId = player.id || player.player_id || "";
 
   // v3.3 FIX: displayPos was undefined here — define it
-  const displayPos = player.detailed_position || player.position;
+  const displayPos = shortPos(player);
   // v3.3: Add current club for the modal
   const currentClub = player.current_club
     ? player.current_club.name

@@ -1700,3 +1700,26 @@
 .modal-playing-style {
   border-top-color: var(--ink-line);
 }
+
+/* ── light-mode position badges ──────────────────────────────────────────
+   .roster-table .position-badge { color:#fff } has two classes and beat the
+   theme's [data-theme="light"] .position-badge rule, so badges rendered
+   white-on-pale. These selectors carry three classes + the theme attribute
+   so they win, and follow the light-mode rule: pale fill, dark type. */
+[data-theme="light"] .roster-table .position-badge {
+  background: rgba(20, 26, 43, 0.10);
+  color: #141a2b;
+  border: 1px solid rgba(20, 26, 43, 0.16);
+}
+[data-theme="light"] .roster-table .position-badge.pos-GK {
+  background: rgba(180, 30, 45, 0.12); color: #7a1220;
+}
+[data-theme="light"] .roster-table .position-badge.pos-DEF {
+  background: rgba(20, 90, 140, 0.14); color: #12516f;
+}
+[data-theme="light"] .roster-table .position-badge.pos-MID {
+  background: rgba(20, 120, 70, 0.14); color: #14532d;
+}
+[data-theme="light"] .roster-table .position-badge.pos-FWD {
+  background: rgba(170, 115, 20, 0.16); color: #6b4a06;
+}

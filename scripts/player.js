@@ -34,7 +34,7 @@ const PLAYER_COUNTRY_MAP = {
   ec: ["Ecuador"],
   py: ["Paraguay"],
   dz: ["Algeria"],
-  ci: ["Ivory Coast"],
+  ci: ["Ivory Coast", "Côte d'Ivoire"],
   at: ["Austria"],
   se: ["Sweden"],
   no: ["Norway"],
@@ -374,7 +374,9 @@ function hydratePage(player, nation) {
       "wc-rating",
       tournament.avg_rating > 0
         ? parseFloat(tournament.avg_rating).toFixed(1)
-        : "DNP",
+        : tournament.appearances > 0
+          ? "—"
+          : "DNP",
     );
     setText(
       "wc-yellow",
@@ -445,7 +447,9 @@ function hydratePage(player, nation) {
       const ratingVal =
         match.rating !== undefined && parseFloat(match.rating) > 0
           ? parseFloat(match.rating).toFixed(1)
-          : "DNP";
+          : match.minutes > 0
+            ? "—"
+            : "DNP";
       const ratingClass = getRatingClass(match.rating);
       const min = match.minutes !== undefined ? match.minutes : "--";
       const goals = match.goals !== undefined ? match.goals : 0;
@@ -607,49 +611,6 @@ function hydratePage(player, nation) {
     } else {
       timelineEl.innerHTML =
         '<p class="no-data">Career history coming soon.</p>';
-    }
-  }
-
-  // ── ACHIEVEMENTS ──
-  const achievementsEl = document.getElementById("achievements-grid");
-  if (achievementsEl) {
-    if (Array.isArray(player.achievements) && player.achievements.length > 0) {
-      let achievementsHtml = "";
-      player.achievements.forEach((ach) => {
-        const title = ach.title || "Achievement";
-        const year = ach.year || "--";
-        const type = ach.type || "club";
-        const icon = ach.icon || "trophy";
-        const desc = ach.description || "";
-        const typeClass =
-          type === "international"
-            ? "achievement-type--international"
-            : type === "individual"
-              ? "achievement-type--individual"
-              : "achievement-type--club";
-        const iconSvg = getAchievementIcon(icon);
-        let rarity = "common";
-        let rarityLabel = "Common";
-        const legendaryIcons = [
-          "ballon_dor",
-          "golden_boot",
-          "golden_ball",
-          "golden_glove",
-          "young_player",
-        ];
-        if (type === "international" || legendaryIcons.includes(icon)) {
-          rarity = "legendary";
-          rarityLabel = "Legendary";
-        } else if (type === "individual") {
-          rarity = "rare";
-          rarityLabel = "Rare";
-        }
-        achievementsHtml += `<div class="achievement-badge achievement-icon--${icon} rarity-${rarity}-card"><span class="achievement-rarity rarity-${rarity}">${rarityLabel}</span><span class="achievement-icon">${iconSvg}</span><h4 class="achievement-title">${title}</h4><span class="achievement-year">${year}</span>${desc ? `<p class="achievement-desc">${desc}</p>` : ""}<span class="achievement-type ${typeClass}">${type}</span></div>`;
-      });
-      achievementsEl.innerHTML = achievementsHtml;
-    } else {
-      achievementsEl.innerHTML =
-        '<p class="no-data">Achievements coming soon.</p>';
     }
   }
 
@@ -918,7 +879,8 @@ function relativeLuminance(rgb) {
   return 0.2126 * f(rgb.r) + 0.7152 * f(rgb.g) + 0.0722 * f(rgb.b);
 }
 function contrastRatio(a, b) {
-  const la = relativeLuminance(a), lb = relativeLuminance(b);
+  const la = relativeLuminance(a),
+    lb = relativeLuminance(b);
   return (Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05);
 }
 function mixTowardPaper(color) {

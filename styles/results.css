@@ -8618,13 +8618,13 @@
 /* Scroll offset so anchored sections aren't hidden behind sticky nav */
 [id^="md-"],
 [id^="results-"] {
-  scroll-margin-top: 80px;
+  scroll-margin-top: calc(var(--main-nav-height, 74px) + 57px + 16px);
 }
 
 /* Match Detail Section Nav */
 .md-section-nav {
   position: sticky;
-  top: 72px;
+  top: var(--main-nav-height, 74px);
   z-index: var(--z-sticky);
   background: rgba(11, 15, 30, 0.95);
   backdrop-filter: blur(10px);
@@ -10523,3 +10523,16 @@ html:not([data-theme="light"]) #match-detail-view .md-h2h-meeting:hover {
   background-color: rgba(11, 15, 30, 0.55) !important;
 }
 /* ===== end phase 15 ===== */
+
+/* second yellow + penalty miss dots */
+.md-event-dot--second {
+  border-color: var(--fwc-amber);
+  box-shadow: inset 0 0 0 2px var(--ink-2);
+}
+.md-event-dot--second svg { color: var(--fwc-amber); }
+.md-event-dot--miss {
+  border-color: var(--fwc-red);
+  border-style: dashed;
+  background: rgba(239, 67, 96, 0.06);
+}
+.md-event-dot--miss svg { color: var(--fwc-red); }

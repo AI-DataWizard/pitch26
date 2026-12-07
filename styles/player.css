@@ -146,22 +146,6 @@ html {
   padding-bottom: var(--space-xl);
   perspective: 1500px;
 }
-.tc-flip-container {
-  max-width: 900px;
-  margin: 0 auto;
-  perspective: 1500px;
-}
-/* FIX #1: min-height on inner so both faces have space; no overflow on back */
-.tc-flip-inner {
-  position: relative;
-  width: 100%;
-  min-height: 400px;
-  transform-style: preserve-3d;
-  transition: transform var(--transition-flip);
-}
-.tc-flip-container.is-flipped .tc-flip-inner {
-  transform: rotateY(180deg);
-}
 .tc-card {
   position: relative;
   width: 100%;
@@ -185,17 +169,6 @@ html {
 .tc-card-front {
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
-}
-.tc-card-back {
-  position: absolute;
-  top: 0;
-  left: 0;
-  height: 100%;
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
-  transform: rotateY(180deg);
-  display: flex;
-  flex-direction: column;
 }
 .tc-holo-overlay {
   position: absolute;
@@ -229,9 +202,6 @@ html {
   z-index: 2;
   transform: skewX(-20deg);
   transition: left 0.8s ease;
-}
-.tc-flip-container:hover .tc-holo-shine {
-  left: 150%;
 }
 .tc-card-header {
   position: relative;
@@ -294,13 +264,6 @@ html {
   transition:
     transform var(--transition-base),
     box-shadow var(--transition-base);
-}
-.tc-flip-container:hover .tc-photo {
-  transform: scale(1.05);
-  box-shadow:
-    0 0 0 4px rgba(255, 255, 255, 0.06),
-    0 0 40px var(--nation-primary-shadow, rgba(242, 183, 5, 0.35)),
-    0 16px 40px rgba(0, 0, 0, 0.4);
 }
 .tc-photo img {
   width: 100%;
@@ -372,101 +335,6 @@ html {
 .player-tournament-badge {
   background-color: var(--fwc-sky);
   color: var(--paper-text, #1a1f3a);
-}
-.tc-card-footer {
-  position: relative;
-  z-index: 3;
-  border-top: 1px solid var(--ink-line);
-  background: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.02) 0%,
-    rgba(0, 0, 0, 0.15) 100%
-  );
-}
-.tc-stat-strip {
-  display: flex;
-  align-items: stretch;
-  justify-content: space-around;
-  padding: var(--space-md) var(--space-lg);
-  gap: 0;
-}
-.tc-stat-mini {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 2px;
-  padding: 0 var(--space-xs);
-  text-align: center;
-}
-.tc-stat-value {
-  font-family: var(--font-display);
-  font-size: clamp(1.3rem, 2.5vw, 1.8rem);
-  color: var(--nation-primary-mixed, var(--fwc-amber));
-  line-height: 1.1;
-}
-/* GK/DEF: highlight the accent stat slot */
-.tc-stat-mini.is-gk-accent .tc-stat-value {
-  color: var(--fwc-green);
-  text-shadow: 0 0 12px rgba(43, 207, 156, 0.3);
-}
-.tc-stat-label {
-  font-family: var(--font-heading);
-  font-weight: 600;
-  font-size: 10px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--ink-muted);
-  opacity: 0.8;
-}
-.tc-stat-divider {
-  width: 1px;
-  background: linear-gradient(
-    180deg,
-    transparent 0%,
-    var(--ink-line) 30%,
-    var(--ink-line) 70%,
-    transparent 100%
-  );
-  flex-shrink: 0;
-}
-
-/* ════ STANDALONE FLIP BUTTON ════ */
-.tc-flip-action {
-  display: flex;
-  justify-content: center;
-  margin-top: var(--space-lg);
-}
-.tc-flip-button {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-sm);
-  padding: 12px 28px;
-  background: linear-gradient(145deg, var(--ink-3), var(--ink-2));
-  border: 2px solid var(--nation-primary, var(--fwc-amber));
-  border-radius: var(--radius-full);
-  color: var(--nation-primary-mixed, var(--fwc-amber));
-  font-family: var(--font-heading);
-  font-weight: 700;
-  font-size: 14px;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  cursor: pointer;
-  box-shadow:
-    0 4px 15px rgba(0, 0, 0, 0.3),
-    0 0 20px var(--nation-primary-shadow, rgba(242, 183, 5, 0.15));
-  transition: all var(--transition-base);
-  animation: flip-pulse 2.5s ease-in-out infinite;
-}
-.tc-flip-button:hover {
-  background: var(--nation-primary, var(--fwc-amber));
-  border-color: var(--nation-secondary, var(--fwc-red));
-  color: var(--paper-text, #1a1f3a);
-  box-shadow:
-    0 8px 25px rgba(0, 0, 0, 0.4),
-    0 0 30px var(--nation-primary-shadow, rgba(242, 183, 5, 0.3));
-  transform: translateY(-2px);
-  animation: none;
 }
 @keyframes flip-pulse {
   0%,
@@ -2025,22 +1893,6 @@ html[data-theme="light"] .collectors-panel-title {
 html[data-theme="light"] .eyebrow {
   color: #a11d33;
 }
-html[data-theme="light"] .tc-back-mini-label,
-html[data-theme="light"] .tc-stat-label,
-html[data-theme="light"] .scoreboard-label,
-html[data-theme="light"] .player-meta {
-  color: #4a5168;
-}
-html[data-theme="light"] .tc-back-mini-value,
-html[data-theme="light"] .tc-stat-value,
-html[data-theme="light"] .scoreboard-value {
-  color: #141a2b;
-}
-html[data-theme="light"] .passport-nation,
-html[data-theme="light"] .tc-flip-text,
-html[data-theme="light"] .bio-wiki-link {
-  color: #141a2b;
-}
 html[data-theme="light"] .wc-match-log-table th {
   color: #4a5168;
   background: #f6efe0;
@@ -2051,39 +1903,8 @@ html[data-theme="light"] .wc-match-log-table td {
 html[data-theme="light"] .rating-cell {
   color: #141a2b;
 }
-
-/* the trading-card back and the stat bands stay dark in light mode, so their
-   labels keep light type; the match-log table is paper, so its ratings go dark */
-html[data-theme="light"] .tc-back-mini-label,
-html[data-theme="light"] .tc-stat-label,
-html[data-theme="light"] .scoreboard-label {
-  color: #c8cddd;
-}
-html[data-theme="light"] .tc-back-mini-value,
-html[data-theme="light"] .tc-stat-value,
-html[data-theme="light"] .scoreboard-value {
-  color: #eef1fb;
-}
 html[data-theme="light"] .wc-match-log-table .rating-cell {
   color: #141a2b;
-}
-
-/* Final light-theme pass: every section is now a light surface, so its type
-   is dark. The trading-card BACK stays dark, so its labels stay light. */
-html[data-theme="light"] .scoreboard-value,
-html[data-theme="light"] .scoreboard-label,
-html[data-theme="light"] .tc-stat-value,
-html[data-theme="light"] .tc-stat-label,
-html[data-theme="light"] .passport-nation,
-html[data-theme="light"] .tc-flip-text,
-html[data-theme="light"] .collectors-panel-title,
-html[data-theme="light"] .tc-card-serial {
-  color: #141a2b;
-}
-html[data-theme="light"] .scoreboard-label,
-html[data-theme="light"] .tc-stat-label,
-html[data-theme="light"] .tc-card-serial {
-  color: #4a5168;
 }
 html[data-theme="light"] .bio-wiki-link {
   color: #12365a;
@@ -2093,31 +1914,6 @@ html[data-theme="light"] .tc-back-mini-label {
 }
 html[data-theme="light"] .tc-back-mini-value {
   color: #eef1fb;
-}
-
-/* These components sit on light surfaces now, but the generated light block
-   still carries "light text for a dark scoreboard" rules at higher
-   specificity. Invariant here: light surface -> dark type. */
-html[data-theme="light"] .scoreboard-value,
-html[data-theme="light"] .passport-nation,
-html[data-theme="light"] .tc-flip-text,
-html[data-theme="light"] .collectors-panel-title,
-html[data-theme="light"] .tc-stat-value {
-  color: #141a2b !important;
-}
-html[data-theme="light"] .scoreboard-label,
-html[data-theme="light"] .tc-stat-label,
-html[data-theme="light"] .tc-card-serial {
-  color: #4a5168 !important;
-}
-
-/* the trading-card art is a dark gradient in both themes, so its labels stay
-   light; the paper panels around it take dark type */
-html[data-theme="light"] .tc-stat-value {
-  color: #eef1fb !important;
-}
-html[data-theme="light"] .tc-stat-label {
-  color: #c8cddd !important;
 }
 html[data-theme="light"] .bio-wiki-link {
   color: #12365a !important;
@@ -2161,13 +1957,6 @@ html[data-theme="dark"] body.page-player .achievement-rarity,
 html[data-theme="dark"] body.page-player .dossier-field-label,
 html[data-theme="dark"] body.page-player .passport-row-label {
   color: var(--ink-muted);
-}
-/* the trading-card art is dark in both themes, so its labels stay light */
-html[data-theme="dark"] body.page-player .tc-stat-value,
-html[data-theme="dark"] body.page-player .tc-back-title,
-html[data-theme="dark"] body.page-player .tc-back-mini-label,
-html[data-theme="dark"] body.page-player .tc-back-mini-value {
-  color: #eef1fb;
 }
 
 /* the match log keeps its own paper colours; bind it to the theme */
@@ -2256,27 +2045,6 @@ html[data-theme="light"] body.page-player .tc-card-front {
   border-color: rgba(20, 26, 43, 0.14);
   color: #141a2b;
 }
-html[data-theme="light"] body.page-player .tc-card-back {
-  background-image: linear-gradient(
-    160deg,
-    #fdf9ef 0%,
-    #f3e9d4 100%
-  ) !important;
-  border-color: rgba(20, 26, 43, 0.14);
-  color: #141a2b;
-}
-html[data-theme="light"] body.page-player .tc-stat-value,
-html[data-theme="light"] body.page-player .tc-back-mini-value,
-html[data-theme="light"] body.page-player .tc-back-title,
-html[data-theme="light"] body.page-player .tc-card-foil,
-html[data-theme="light"] body.page-player .tc-card-serial,
-html[data-theme="light"] body.page-player .player-meta {
-  color: #141a2b !important;
-}
-html[data-theme="light"] body.page-player .tc-stat-label,
-html[data-theme="light"] body.page-player .tc-back-mini-label {
-  color: #4a5168 !important;
-}
 
 /* type that stayed white on a paper page */
 html[data-theme="light"] body.page-player .passport-title,
@@ -2354,3 +2122,8 @@ html[data-theme="light"] body.page-player .back-link,
 html[data-theme="light"] body.page-player .back-link:hover {
   color: #6d5202;
 }
+
+/* single-face player card: static, border retained */
+.tc-card-static { perspective: none; }
+.tc-card-static-inner { transform: none !important; transition: none !important; }
+.tc-card, .tc-card-front { transform: none !important; transition: none !important; animation: none !important; backface-visibility: visible !important; }

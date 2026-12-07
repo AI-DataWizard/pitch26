@@ -8,11 +8,62 @@
    ============================================================ */
 
 window.PITCH26_RELEASE_NOTES = {
-  version: "2.2",
-  updated: "2026-11-29",
+  version: "2.3",
+  updated: "2026-12-07",
   intro:
-    "Fan Zone refinement has landed: 64 earnable cards, theme sets that cover all 48 nations, 14 easter eggs counted the same way everywhere, a search that finds every player, and a simulator whose ratings finally respond to the match.",
+    "The archive is finished. Player images, identities, clubs and 2026 tournament numbers have been rebuilt and checked against official sources, the player page is a single static card, and every match timeline now reads in the right order. The gaps are documented, not hidden.",
   notes: [
+    /* PHASE-C:start — verification release notes. Rewritten in place on every run. */
+    {
+      date: "2026-12-07",
+      tag: "PLAYER IMAGES",
+      tone: "green",
+      title: "Every Face, Sourced or Honest",
+      text: "Player photos were audited for duplicates and placeholders, then resolved in a fixed order: Wikipedia, Wikidata, Wikimedia Commons, TheSportsDB. Where nothing verified, the page shows a labelled silhouette instead of another player's face.",
+    },
+    {
+      date: "2026-12-07",
+      tag: "PLAYER IDENTITY",
+      tone: "amber",
+      title: "Right Player, Right Birthday",
+      text: "Every player's Wikipedia link is now checked against their birth date rather than their name, so a nickname like Alex Grimaldo is kept and a wrong person is caught. 22 links were repaired and 165 confirmed. Nico O'Reilly reads born 21 March 2005 and links to his own page, not Myles Lewis-Skelly's.",
+    },
+    {
+      date: "2026-12-07",
+      tag: "PLAYER STATS",
+      tone: "sky",
+      title: "2026 Numbers, Rebuilt",
+      text: "Appearances, minutes, goals, assists and cards come from FIFA's official feed. Positions are normalised to short codes and clubs are corrected from Transfermarkt. Match minutes now parse stoppage time properly, so 90'+1' counts as 91 rather than 901.",
+    },
+    {
+      date: "2026-12-07",
+      tag: "PLAYER PAGE",
+      tone: "red",
+      title: "One Card, No Flip",
+      text: "The flip card is gone. The player card is a single static face with its border intact, showing only 2026 World Cup numbers, and the bottom stats strip has been removed. Fewer moving parts and less to get wrong.",
+    },
+    {
+      date: "2026-12-07",
+      tag: "RESULTS",
+      tone: "amber",
+      title: "Timelines That Read Correctly",
+      text: "Events are ordered by real match time including stoppage time, so 90'+2' no longer sorts before 84'. Yellow, red and second-yellow cards carry their own icons, penalty shootouts close with a final tally, and the timeline is ready to show penalty misses the moment a source supplies them.",
+    },
+    {
+      date: "2026-12-07",
+      tag: "LIGHT MODE",
+      tone: "sky",
+      title: "Readable In Both Modes",
+      text: "The player card and the tournament stats grid were light text on light surfaces in light mode. Both are dark charcoal now, measured at 14.6 to 1 contrast. Themes still differ only in colour, never in size or spacing.",
+    },
+    {
+      date: "2026-12-07",
+      tag: "THE FINE PRINT",
+      tone: "red",
+      title: "Complete, Not Perfect",
+      text: "Player data and results data are not 100% verified. Three identities remain unresolved, club data is Transfermarkt-backed for 554 of 1,248 players, and per-match assists and player ratings are not published by any free source. Where data does not exist the site shows a dash, never a made-up number.",
+    },
+    /* PHASE-C:end */
     /* PHASE-B:start — Fan Zone refinement release notes. Rewritten in place on every run. */
     {
       date: "2026-11-29",

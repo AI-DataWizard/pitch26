@@ -1278,7 +1278,7 @@
    ============================================ */
 .encyclopedia-directory-nav {
   position: sticky;
-  top: 72px;
+  top: var(--main-nav-height, 74px);
   z-index: var(--z-sticky);
   height: 57px;
   flex-shrink: 0;
@@ -1348,7 +1348,7 @@
 
 @media (max-width: 768px) {
   .encyclopedia-directory-nav {
-    top: 79px;
+    top: var(--main-nav-height, 74px);
   }
   .encyclopedia-directory-nav-link {
     padding: var(--space-sm) var(--space-md);
@@ -4137,5 +4137,5 @@ main {
 
 /* structural tokens lifted out of the palette block: same in both themes */
 :root {
-  --main-nav-height: 57px;
+  --main-nav-height: 73px !important;
 }

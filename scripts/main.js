@@ -743,8 +743,32 @@ function initGlobalSearch() {
 
   // Accent-insensitive normalization: strips diacritical marks so
   // "Nunez" matches "Núñez", "Mbappe" matches "Mbappé", etc.
+  /* P26 fold: search folding.
+     NFD strips accents that are combining marks (é, ñ, ü). It does NOT touch
+     letters that are distinct code points (ø, æ, ł, đ, ß), so those need an
+     explicit map or "odegaard" can never match "Ødegaard". */
+  const FOLD_MAP = {
+    "ø": "o", "Ø": "o", "æ": "ae", "Æ": "ae", "œ": "oe", "Œ": "oe",
+    "ł": "l", "Ł": "l", "đ": "d", "Đ": "d", "ð": "d", "Ð": "d",
+    "þ": "th", "Þ": "th", "ß": "ss", "ı": "i", "İ": "i", "ħ": "h",
+    "’": "", "‘": "", "'": "",
+  };
+
+  function foldText(str) {
+    if (str == null) return "";
+    let s = String(str);
+    // explicit map first: these letters have no NFD decomposition
+    s = s.replace(/[øØæÆœŒłŁđĐðÐþÞßıİħ’‘']/g, (c) => FOLD_MAP[c] ?? c);
+    // then strip combining marks
+    s = s.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    // drop remaining punctuation, collapse whitespace
+    s = s.toLowerCase().replace(/[^a-z0-9\s]/g, "").replace(/\s+/g, " ").trim();
+    return s;
+  }
+
+  // kept for any other call site that still uses the old name
   function normalizeAccent(str) {
-    return str.normalize("NFD").replace(/[\u0300-\u036f]/g, ""); // strip combining diacritical marks
+    return foldText(str);
   }
 
   input.addEventListener("input", () => {
