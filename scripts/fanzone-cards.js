@@ -752,7 +752,7 @@
     html += '<span class="fz-card-modal-unlock-icon">🎯</span>';
     html += "<span>" + FZ.escapeHtml(getDisplayCondition(card)) + "</span>";
     html += "</div>";
-    // Nation cards: per-theme checklist with Apply buttons
+    // Nation cards: per-theme checklist, display-only (no Apply buttons)
     html += renderThemeChecklist(card);
 
     // Progress bar
@@ -785,25 +785,13 @@
     html += "</div>";
     html += "</div>";
 
+    // Cards page is display-only for themes: no in-card theme switching.
+    // The checklist below links to Settings, where the Nation Theme picker lives.
+    // (Removed: Apply buttons here called FZ.updateProfile + FZ_APPLY_NATION +
+    // re-rendered the modal via showLockedCardModal -> showModal, which stacked
+    // a NEW overlay on top of the old one every click. Closing then felt like
+    // going back through pages, because you had to close each stacked modal.)
     showModal(html);
-    // Apply-a-theme buttons: change theme from the card, refresh this modal
-    // so the checklist ticks instantly. No Settings round-trip needed.
-    document.querySelectorAll(".fz-theme-apply-btn").forEach(function (btn) {
-      btn.addEventListener("click", function (e) {
-        e.stopPropagation();
-        var slug = btn.getAttribute("data-theme-slug");
-        if (!slug) return;
-        FZ.updateProfile({ nation_theme: slug });
-        if (window.FZ_APPLY_NATION) window.FZ_APPLY_NATION(slug);
-        // Unlock immediately if this was the last theme — do not wait
-        // for a later visit to the cards page.
-        if (FZ.checkCardUnlocks)
-          FZ.checkCardUnlocks().then(function () {
-            showLockedCardModal(card, player);
-          });
-        else showLockedCardModal(card, player);
-      });
-    });
   }
 
   // ─── UNLOCKED CARD MODAL ───────────────────────────────
@@ -999,6 +987,12 @@
 
   // ─── MODAL HELPER ──────────────────────────────────────
   function showModal(content) {
+    // Defensive: never stack modals. If a previous card modal is still in the DOM
+    // (e.g. a re-render fired before the old one closed), remove it first so
+    // one X click always exits — no back-through-pages feeling.
+    document.querySelectorAll(".fz-card-modal-overlay").forEach(function (o) {
+      o.remove();
+    });
     var overlay = document.createElement("div");
     overlay.className = "fz-card-modal-overlay";
 
@@ -1139,9 +1133,9 @@
     };
   }
 
-  // Checklist HTML for a nation card: every required theme, ticked or not.
-  // Each remaining theme gets an "Apply" button so the player can cycle
-  // themes from the card itself instead of Settings -> dropdown x48.
+  // Checklist HTML for a nation card: display-only, every required theme ticked or not.
+  // No theme switching here — the cards page only shows what is still needed.
+  // Theme changes live in Settings -> Nation Theme picker (settings.html).
   function renderThemeChecklist(card) {
     var tp = getThemesProgress(card);
     if (!tp) return "";
@@ -1168,14 +1162,12 @@
         html += '<span class="fz-card-modal-theme-state">Done</span>';
       } else {
         html +=
-          '<button type="button" class="fz-theme-apply-btn" data-theme-slug="' +
-          FZ.escapeHtml(slug) +
-          '">Apply theme</button>';
+          '<span class="fz-card-modal-theme-state fz-card-modal-theme-state--todo">To do</span>';
       }
       html += "</div>";
     });
     html +=
-      '<p class="fz-card-modal-theme-note">Changing the theme counts instantly. You do not need to revisit this page for it to count — open it to collect the card.</p>';
+      '<p class="fz-card-modal-theme-note">Change your theme in <a href="settings.html" class="fz-card-modal-theme-settings-link">Settings &rarr; Nation Theme</a>. Each theme counts instantly. Come back here to collect the card.</p>';
     html += "</div>";
     return html;
   }

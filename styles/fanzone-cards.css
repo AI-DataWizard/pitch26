@@ -1402,20 +1402,22 @@
   color: #22c55e;
   font-weight: 700;
 }
+/* Cards page is display-only for themes — no in-card Apply button.
+   The single way to change a theme is the Settings link below. */
 .fz-theme-apply-btn {
-  padding: 3px 10px;
-  border-radius: 14px;
-  border: 1px solid var(--page-accent, #eab308);
-  background: rgba(242, 183, 5, 0.12);
-  color: var(--page-accent, #eab308);
-  font-size: 0.7rem;
-  font-weight: 700;
-  cursor: pointer;
-  flex-shrink: 0;
+  display: none !important;
 }
-.fz-theme-apply-btn:hover {
-  background: var(--page-accent, #eab308);
-  color: #0a0a0a;
+.fz-card-modal-theme-state--todo {
+  color: var(--text-tertiary, #888);
+}
+.fz-card-modal-theme-settings-link {
+  color: var(--page-accent, #eab308);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.fz-card-modal-theme-settings-link:hover {
+  opacity: 0.85;
 }
 .fz-card-modal-theme-note {
   font-size: 0.75rem;
